@@ -65,6 +65,28 @@ for (const theme of ['dark', 'light'] as const) {
   });
 }
 
+test('mobile homepage keeps the header on one row and honors reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  const heading = page.getByRole('heading', { level: 1 });
+  await expect(heading).toHaveText('从组件，到完整应用。');
+  await expect(heading.getByText('到完整应用')).toHaveCSS('animation-name', 'none');
+
+  const header = page.getByRole('banner');
+  const links = await header.getByRole('link').all();
+  const controls = [...links, header.getByRole('button', { name: '主题', exact: true })];
+  const bounds = await Promise.all(controls.map(async (control) => {
+    await expect(control).toBeVisible();
+    const box = (await control.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+    return box.y + box.height / 2;
+  }));
+  expect(Math.max(...bounds) - Math.min(...bounds)).toBeLessThan(2);
+});
+
 for (const theme of ['dark', 'light'])
   for (const width of [1440, 390]) {
     test(`${theme}/${width}: readable layout, theme persistence and accessible controls`, async ({

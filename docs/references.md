@@ -537,3 +537,7 @@ Ring 采用现有 Base UI Collapsible 的高度测量、过渡生命周期与键
 在 Edge 检查了 PrimeVue 的深色对比、行内编辑、顺序列表和纵向分栏示例，以及 Nuxt UI 的深色身份信息示例。Ring UI 的对比示例使用中文导出记录和各自可操作的按钮。行内编辑将保存与取消放在字段右侧，顺序列表用本库的方形按钮和勾选标记表达操作。资料链接和宿主动作保留各自的焦点。 [PrimeVue Compare](https://primevue.dev/compare/) · [PrimeVue Inplace](https://primevue.dev/inplace/) · [PrimeVue OrderList](https://primevue.dev/orderlist/) · [PrimeReact OrderList](https://primereact.dev/docs/styled/components/orderlist) · [Nuxt UI User](https://ui.nuxt.com/docs/components/user)
 
 对照改动前的 1440px 桌面和 420px 窄屏预览，工作区分栏填满正文，窄屏的目录与文件改为上下排列。保留对两个面板独立滚动和调整比例的支持。身份信息的深色桌面预览从 448px 降到 79px。键值编辑宽容器共用列标题，窄容器保留逐字段标签。 [PrimeVue Splitter](https://primevue.dev/splitter/) · [Nuxt UI DashboardPanel](https://ui.nuxt.com/docs/components/dashboard-panel)
+
+## 手机首页与渐变标题（2026-12-09）
+
+对照用户提供的深色手机截图，在 Chromium 与 WebKit 检查了 390px 深色和 430px 浅色首页。品牌、导航和工具在同一行，标题离顶栏更近。参考 AffectUI 在短语上移动颜色的做法，Ring UI 使用自身的前景色和主题强调色，仅在「到完整应用」上播放一次。启用减少动态效果时保留静态渐变。[AffectUI Gradient Text](https://www.affectui.com/motion/gradient-text)

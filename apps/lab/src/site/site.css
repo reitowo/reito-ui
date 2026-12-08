@@ -530,6 +530,20 @@
   .site-container, .site-header-inner, .docs-layout { padding-inline: var(--rui-space-4); }
   .site-header-inner { gap: var(--rui-space-3); padding-block: var(--rui-space-3); }
   .site-nav { width: 100%; gap: var(--rui-space-3) var(--rui-space-4); }
+  [data-site-section="home"] .site-header-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--rui-space-2);
+  }
+  [data-site-section="home"] .site-header .site-logo { white-space: nowrap; }
+  [data-site-section="home"] .site-header .site-version { display: none; }
+  [data-site-section="home"] .site-nav {
+    width: auto;
+    justify-content: center;
+    gap: var(--rui-space-1) var(--rui-space-2);
+  }
+  [data-site-section="home"] .site-nav a { white-space: nowrap; }
+  [data-site-section="home"] .site-tools { gap: var(--rui-space-1); }
   .site-page[data-site-section=docs] .site-header .site-version { display: none; }
   .site-page[data-site-section=docs] .site-header .site-nav { width: auto; }
   .docs-layout { padding-top: var(--rui-space-3); }

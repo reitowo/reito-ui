@@ -3,6 +3,39 @@
 .home-hero { text-align: center; padding: calc(var(--rui-space-16) * 2) var(--rui-space-6) calc(var(--rui-space-16) * 1.5); }
 .home-version { display: inline-flex; align-items: center; gap: var(--rui-space-2); border-radius: var(--rui-radius-full); padding: var(--rui-space-1) var(--rui-space-3); background: var(--rui-surface); color: var(--rui-text-secondary); font-size: var(--rui-text-xs); }
 .home-hero h1 { margin-top: var(--rui-space-6); font-size: calc(var(--rui-font-display) * 1.5); line-height: var(--rui-leading-tight); font-weight: var(--rui-font-weight-medium); letter-spacing: var(--rui-tracking-tight); }
+@supports (background-clip: text) and (color: color-mix(in srgb, currentColor, transparent)) {
+  .home-title-gradient {
+    background-image: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--rui-accent) 70%, var(--rui-text)),
+      var(--rui-text),
+      color-mix(in srgb, var(--rui-accent) 88%, var(--rui-text)),
+      color-mix(in srgb, var(--rui-accent) 54%, var(--rui-text))
+    );
+    background-size: 220% 100%;
+    background-position: 85% center;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .home-title-gradient {
+      animation: home-title-sweep calc(var(--rui-motion-duration-lg) * 12) var(--rui-motion-easing) both;
+    }
+  }
+}
+
+@keyframes home-title-sweep {
+  from { background-position: 0% center; }
+  to { background-position: 85% center; }
+}
+
+@media (forced-colors: active) {
+  .home-title-gradient {
+    background: none;
+    color: inherit;
+  }
+}
 .home-hero p { max-width: var(--rui-container-2xl); margin: var(--rui-space-5) auto 0; color: var(--rui-text-secondary); font-size: var(--rui-text-lg); line-height: var(--rui-leading-relaxed); }
 .home-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--rui-space-3); margin-top: var(--rui-space-8); }
 .home-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--rui-space-6); margin-top: var(--rui-space-10); color: var(--rui-text-muted); font-size: var(--rui-text-sm); }
@@ -33,7 +66,7 @@
 
 @media (max-width: 640px) {
   .home-container { padding-inline: var(--rui-space-4); }
-  .home-hero { padding: var(--rui-space-12) var(--rui-space-4) var(--rui-space-10); }
+  .home-hero { padding: var(--rui-space-8) var(--rui-space-4) var(--rui-space-10); }
   .home-hero h1 { margin-top: var(--rui-space-6); font-size: var(--rui-font-display); }
   .home-hero p { margin-top: var(--rui-space-4); font-size: var(--rui-text-sm); }
   .home-hero-actions { margin-top: var(--rui-space-6); }

@@ -213,7 +213,9 @@ export function Home() {
             {manifest.total} 个组件 · Ring UI {version}
             <ArrowRight className="size-3" />
           </SiteLink>
-          <h1>从组件，到完整应用。</h1>
+          <h1>
+            从组件，<span className="home-title-gradient">到完整应用</span>。
+          </h1>
           <p>
             用 React 构建表单、数据表格和文档工作台。
           </p>
