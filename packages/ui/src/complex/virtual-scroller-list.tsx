@@ -13,7 +13,7 @@ import { defaultRangeExtractor, useVirtualizer, type Range } from '@tanstack/rea
 import { cn } from '../lib/utils.js';
 
 import { ScrollerSurface } from './virtual-scroller-surface.js';
-import type { IndexedListProps } from './virtual-scroller-types.js';
+import type { IndexedListProps, VirtualScrollerListHandle } from './virtual-scroller-types.js';
 
 /** Fixed token-height or measured rows. The host owns data fetching and stable item keys. */
 export function ListViewport<T>({
@@ -286,21 +286,34 @@ export function ListViewport<T>({
       setFocusedKey(null);
     }
   }, [focusedKey, focusedIndex]);
+  const clearScrollCorrection = useCallback(() => {
+    // An explicit jump supersedes pending restoration from data or density changes.
+    dataAnchor.current = null;
+    densityAnchor.current = null;
+    wasAtEnd.current = false;
+  }, []);
+  const scrollToIndex = useCallback<VirtualScrollerListHandle['scrollToIndex']>(
+    (index, align = 'auto') => {
+      if (!itemCount || !Number.isFinite(index)) return;
+      clearScrollCorrection();
+      virtualizer.scrollToIndex(Math.min(itemCount - 1, Math.max(0, Math.floor(index))), {
+        align,
+      });
+    },
+    [clearScrollCorrection, itemCount, virtualizer],
+  );
   useImperativeHandle(
     ref,
     () => ({
-      scrollToIndex: (index, align = 'auto') => {
-        if (!itemCount || !Number.isFinite(index)) return;
-        virtualizer.scrollToIndex(Math.min(itemCount - 1, Math.max(0, Math.floor(index))), {
-          align,
-        });
-      },
+      scrollToIndex,
       scrollToEnd: () => {
-        if (itemCount) virtualizer.scrollToEnd({ behavior: 'auto' });
+        if (!itemCount) return;
+        clearScrollCorrection();
+        virtualizer.scrollToEnd({ behavior: 'auto' });
       },
       isAtEnd: (threshold) => virtualizer.isAtEnd(threshold),
     }),
-    [itemCount, virtualizer],
+    [clearScrollCorrection, itemCount, scrollToIndex, virtualizer],
   );
   const rows = virtualizer.getVirtualItems();
   const start = rows[0]?.index ?? -1;
@@ -363,9 +376,10 @@ export function ListViewport<T>({
           if (event.target !== event.currentTarget) return;
           if (event.key === 'Home' || event.key === 'End') {
             event.preventDefault();
-            virtualizer.scrollToIndex(event.key === 'Home' ? 0 : itemCount - 1, {
-              align: event.key === 'Home' ? 'start' : 'end',
-            });
+            scrollToIndex(
+              event.key === 'Home' ? 0 : itemCount - 1,
+              event.key === 'Home' ? 'start' : 'end',
+            );
           }
         }}
       >

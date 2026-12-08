@@ -105,7 +105,7 @@ test('component resources copy documentation and expose clear outlined links', a
   await expect(resources.getByRole('link')).toHaveText(['查看源码', 'Storybook']);
   await expect(resources.getByRole('link', { name: '查看源码' })).toHaveAttribute(
     'href',
-    /github\.com\/reitowo\/ring-ui\/blob\/main\//,
+    /github\.com\/reitowo\/reito-ui\/blob\/main\//,
   );
   await expect(resources.getByRole('link', { name: 'Storybook' })).toHaveAttribute(
     'href',
