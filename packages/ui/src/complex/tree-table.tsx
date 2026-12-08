@@ -19,6 +19,7 @@ import { Button } from '../primitives/button.js';
 import { Checkbox } from '../primitives/checkbox.js';
 import { Input } from '../primitives/input.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
+import { TableHead } from './data-table-elements.js';
 import { cx } from './shared.js';
 import { TreeTableViewport } from './tree-table-viewport.js';
 
@@ -510,7 +511,10 @@ export function TreeTable<TData>({
       )}
     >
       {(searchable || columnManager) && (
-        <div className="flex min-w-0 items-center gap-[var(--rui-content-gap-sm)] border-b border-border p-[var(--rui-cell-padding-x)]">
+        <div
+          data-slot="tree-table-toolbar"
+          className="flex min-h-[var(--rui-control-height)] min-w-0 items-center gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-cell-padding-x)]"
+        >
           {searchable && (
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">搜索层级数据</span>
@@ -593,10 +597,7 @@ export function TreeTable<TData>({
           <thead className="bg-muted/40 text-muted-foreground">
             <tr>
               {selectionMode === 'checkbox' && (
-                <th
-                  scope="col"
-                  className="w-[var(--rui-control-height-lg)] px-[var(--rui-cell-padding-x)] py-[var(--rui-table-head-padding-y)]"
-                >
+                <TableHead scope="col" className="w-[var(--rui-control-height-lg)]">
                   <Checkbox
                     aria-label="选择全部层级行"
                     checked={allChecked}
@@ -604,19 +605,12 @@ export function TreeTable<TData>({
                     disabled={loading || Boolean(error) || !allEnabled.length}
                     onCheckedChange={toggleAll}
                   />
-                </th>
+                </TableHead>
               )}
               {visibleColumns.map((column) => (
-                <th
-                  key={column.id}
-                  scope="col"
-                  className={cx(
-                    'whitespace-nowrap px-[var(--rui-cell-padding-x)] py-[var(--rui-table-head-padding-y)] font-medium',
-                    column.className,
-                  )}
-                >
+                <TableHead key={column.id} scope="col" className={column.className}>
                   {column.header}
-                </th>
+                </TableHead>
               ))}
             </tr>
             {filterable && (

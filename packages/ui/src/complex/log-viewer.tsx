@@ -1,4 +1,8 @@
-import { focusRingBorderlessClassName, panelSurfaceClassName } from '../recipes/index.js';
+import {
+  focusRingBorderlessClassName,
+  panelSurfaceClassName,
+  panelToolbarClassName,
+} from '../recipes/index.js';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { ArrowDown, Pause, Search, Settings2, Trash2 } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -279,105 +283,131 @@ export function LogViewer({
       aria-busy={loading || loadingOlder}
       data-slot="log-viewer"
       className={cx(
-        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] font-sans text-sm text-foreground',
+        '@container/log-viewer min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] font-sans text-sm text-foreground',
         panelSurfaceClassName,
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)] px-[var(--rui-content-padding)] pt-[var(--rui-cell-padding-y)]">
-        <div className="relative min-w-40 flex-1">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            aria-label={`搜索${label}`}
-            value={search}
-            placeholder="搜索日志、来源或时间…"
-            controlSize="sm"
-            disabled={locked}
-            className="pl-9"
-            onChange={(event) => changeQuery(event.target.value)}
-          />
-        </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          aria-pressed={following}
-          disabled={locked}
-          onClick={() => {
-            const next = !following;
-            changeFollow(next);
-            if (next) requestAnimationFrame(scrollToLatest);
-          }}
-        >
-          {following ? <Pause aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
-          {following ? '暂停跟随' : '恢复跟随'}
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="sm" disabled={locked} />}>
-            <Settings2 aria-hidden="true" />
-            视图
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>日志视图</DropdownMenuLabel>
-              <DropdownMenuCheckboxItem
-                checked={preferences.wrapLines}
-                onCheckedChange={(checked) => changePreference('wrapLines', checked)}
-              >
-                自动换行
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem
-                checked={preferences.showTimestamp}
-                onCheckedChange={(checked) => changePreference('showTimestamp', checked)}
-              >
-                显示时间
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem
-                checked={preferences.showLevel}
-                onCheckedChange={(checked) => changePreference('showLevel', checked)}
-              >
-                显示级别
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem
-                checked={preferences.showSource}
-                onCheckedChange={(checked) => changePreference('showSource', checked)}
-              >
-                显示来源
-              </DropdownMenuCheckboxItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {onClear && (
-          <Button variant="ghost" size="sm" disabled={locked || !entries.length} onClick={onClear}>
-            <Trash2 aria-hidden="true" />
-            清除
-          </Button>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
-        <div role="group" aria-label="日志级别" className="flex flex-wrap gap-1">
-          {allLevels.map((level) => (
-            <Button
-              key={level}
-              size="sm"
-              variant={selectedLevels.includes(level) ? 'secondary' : 'ghost'}
-              aria-pressed={selectedLevels.includes(level)}
+      <div data-slot="log-viewer-toolbar" className={panelToolbarClassName}>
+        <div className="flex min-w-0 flex-auto basis-full flex-wrap items-center gap-1 @2xl/log-viewer:min-w-72 @2xl/log-viewer:basis-auto">
+          <div className="relative min-w-0 flex-1">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              aria-label={`搜索${label}`}
+              value={search}
+              placeholder="搜索日志、来源或时间…"
+              controlSize="sm"
               disabled={locked}
-              onClick={() => toggleLevel(level)}
+              className="pl-9"
+              onChange={(event) => changeQuery(event.target.value)}
+            />
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label={following ? '暂停跟随' : '恢复跟随'}
+            title={following ? '暂停跟随' : '恢复跟随'}
+            aria-pressed={following}
+            disabled={locked}
+            onClick={() => {
+              const next = !following;
+              changeFollow(next);
+              if (next) requestAnimationFrame(scrollToLatest);
+            }}
+          >
+            {following ? <Pause aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}
+            <span className="hidden @xs/log-viewer:inline">
+              {following ? '暂停跟随' : '恢复跟随'}
+            </span>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label="视图"
+                  title="视图"
+                  disabled={locked}
+                />
+              }
             >
-              {levelNames[level]}
+              <Settings2 aria-hidden="true" />
+              <span className="hidden @xs/log-viewer:inline">视图</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>日志视图</DropdownMenuLabel>
+                <DropdownMenuCheckboxItem
+                  checked={preferences.wrapLines}
+                  onCheckedChange={(checked) => changePreference('wrapLines', checked)}
+                >
+                  自动换行
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem
+                  checked={preferences.showTimestamp}
+                  onCheckedChange={(checked) => changePreference('showTimestamp', checked)}
+                >
+                  显示时间
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem
+                  checked={preferences.showLevel}
+                  onCheckedChange={(checked) => changePreference('showLevel', checked)}
+                >
+                  显示级别
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem
+                  checked={preferences.showSource}
+                  onCheckedChange={(checked) => changePreference('showSource', checked)}
+                >
+                  显示来源
+                </DropdownMenuCheckboxItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {onClear && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="清除"
+              title="清除"
+              disabled={locked || !entries.length}
+              onClick={onClear}
+            >
+              <Trash2 aria-hidden="true" />
+              <span className="hidden @xs/log-viewer:inline">清除</span>
             </Button>
-          ))}
+          )}
         </div>
-        <p role="status" className="text-xs text-muted-foreground">
-          {search || selectedLevels.length !== allLevels.length
-            ? `显示 ${filtered.length} / 已加载 ${entries.length}`
-            : `已加载 ${entries.length}`}
-          {normalizedTotal !== entries.length && ` / 共 ${normalizedTotal}`} ·{' '}
-          {following ? '跟随最新' : '跟随已暂停'}
-        </p>
+        <div className="flex min-w-0 basis-full flex-wrap items-center justify-between gap-x-[var(--rui-content-gap-sm)] gap-y-1 @2xl/log-viewer:basis-auto">
+          <div role="group" aria-label="日志级别" className="flex flex-wrap gap-1">
+            {allLevels.map((level) => (
+              <Button
+                key={level}
+                size="xs"
+                variant={selectedLevels.includes(level) ? 'secondary' : 'ghost'}
+                aria-pressed={selectedLevels.includes(level)}
+                disabled={locked}
+                onClick={() => toggleLevel(level)}
+              >
+                {levelNames[level]}
+              </Button>
+            ))}
+          </div>
+          <p role="status" className="text-xs text-muted-foreground">
+            {search || selectedLevels.length !== allLevels.length
+              ? `显示 ${filtered.length} / 已加载 ${entries.length}`
+              : `已加载 ${entries.length}`}
+            {normalizedTotal !== entries.length && ` / 共 ${normalizedTotal}`}
+            <span className="sr-only @2xl/log-viewer:not-sr-only">
+              {' · '}
+              {following ? '跟随最新' : '跟随已暂停'}
+            </span>
+          </p>
+        </div>
       </div>
       {error && (
         <p role="alert" className="px-[var(--rui-content-padding)] pt-2 text-sm text-destructive">

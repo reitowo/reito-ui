@@ -33,4 +33,8 @@ export {
   hoverSurfaceSubtleClassName,
   selectedSurfaceClassName,
 } from './state.js';
-export { panelSurfaceClassName, surfaceTransitionClassName } from './surface.js';
+export {
+  panelSurfaceClassName,
+  panelToolbarClassName,
+  surfaceTransitionClassName,
+} from './surface.js';

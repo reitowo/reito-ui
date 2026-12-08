@@ -36,6 +36,7 @@ Dashboard 组件管理完整导航与滚动；Stack、Inline、Grid、Text、Hea
 - **上下文随工作出现。** 产物预览、diff 与检查器在需要时打开；关闭后把空间还给主任务。组件工作台的参数与确认工具服务于组件检查，不应永久附着在每个业务示例旁边。
 - **布局服从用途。** 设置页保留清晰表单组，数据页使用表格与筛选，文档页保留阅读结构。复用的是灰阶、尺度、控件与层级，不是某一张聊天截图。
 - **短信息默认同排。** 浮层列表中的名称、路径、状态与计数优先以紧凑单行呈现，只有长描述才显式使用多行。使用共享 [PopoverList](components/popover.md) 组合，避免消费页重复添加标题、分隔线和纵向内距。
+- **顶栏随用途定高。** 紧凑密度下，CodeBlock 文件栏和 TerminalPrompt 记录栏基准为 32px，DiffViewer、Workspace 与 LogViewer 的操作栏最小高度为 36px。窄容器中操作可换行。DataTable 和 TreeTable 消费同一套列标题高度与单元格内距，紧凑密度下列标题为 36px。Card 和 SettingsSection 的标题区由标题、说明和操作自然撑开。
 
 ## Token 来源与分层
 

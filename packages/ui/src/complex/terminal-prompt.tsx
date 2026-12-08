@@ -256,7 +256,10 @@ function TerminalPromptRoot({
         className,
       )}
     >
-      <div className="flex h-[var(--rui-control-height-sm)] items-center gap-[var(--rui-space-1)] border-b border-border px-[var(--rui-cell-padding-x)]">
+      <div
+        data-slot="terminal-prompt-header"
+        className="flex min-h-[var(--rui-control-height)] items-center gap-1 border-b border-border px-[var(--rui-cell-padding-x)]"
+      >
         <h3 className="min-w-0 flex-1 truncate text-xs font-medium">{outputLabel}</h3>
         {!following && entries.length > 0 && (
           <Button

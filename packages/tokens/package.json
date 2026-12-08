@@ -1,6 +1,6 @@
 {
   "name": "@ringkits/tokens",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "type": "module",
   "description": "Original graphite desktop design tokens with dark/light themes and two densities",
   "exports": {
@@ -32,11 +32,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/reitowo/ring-ui.git",
+    "url": "git+https://github.com/reitowo/reito-ui.git",
     "directory": "packages/tokens"
   },
-  "homepage": "https://reitowo.github.io/ring-ui/",
+  "homepage": "https://reitowo.github.io/reito-ui/",
   "bugs": {
-    "url": "https://github.com/reitowo/ring-ui/issues"
+    "url": "https://github.com/reitowo/reito-ui/issues"
   }
 }

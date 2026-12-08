@@ -610,8 +610,13 @@
   },
   "code-block-header-height": {
     "$type": "dimension",
+    "$value": "{density.dense.control-height}"
+  },
+  "toolbar-height": {
+    "$type": "dimension",
+    "$description": "Minimum height for a panel toolbar with actions.",
     "$value": {
-      "value": 32,
+      "value": 28,
       "unit": "px"
     },
     "$extensions": {

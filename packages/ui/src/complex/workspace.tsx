@@ -3,7 +3,7 @@ import { useGroupRef } from 'react-resizable-panels';
 import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { Button } from '../primitives/button.js';
 import { Splitter, SplitterHandle, SplitterPanel } from '../primitives/splitter.js';
-import { panelSurfaceClassName } from '../recipes/index.js';
+import { panelSurfaceClassName, panelToolbarClassName } from '../recipes/index.js';
 import { cx } from './shared.js';
 
 export const RESIZABLE_WORKSPACE_VERSION = 1 as const;
@@ -470,7 +470,10 @@ export function WorkspacePane({
       className={cx('flex min-h-0 min-w-0 flex-col bg-background text-foreground', className)}
     >
       {(title || description || actions) && (
-        <header className="flex shrink-0 flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
+        <header
+          data-slot="workspace-pane-header"
+          className={cx(panelToolbarClassName, 'shrink-0 justify-between')}
+        >
           <div className="min-w-0 flex-1">
             {title && (
               <h2 id={titleId} className="truncate text-sm font-medium">
@@ -633,7 +636,10 @@ export function WorkspaceLayout({
       )}
     >
       {(title || toolbar || wideControls || narrowControls) && (
-        <header className="flex shrink-0 flex-wrap items-center gap-[var(--rui-content-gap-sm)] border-b border-border bg-muted/30 px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
+        <header
+          data-slot="workspace-toolbar"
+          className={cx(panelToolbarClassName, 'shrink-0 bg-muted/30')}
+        >
           {title && <div className="min-w-0 flex-1 truncate font-medium">{title}</div>}
           {!title && <div className="min-w-0 flex-1" />}
           {toolbar && (

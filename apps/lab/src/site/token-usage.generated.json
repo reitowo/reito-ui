@@ -1869,6 +1869,7 @@
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
         "--rui-content-padding",
+        "--rui-control-height",
         "--rui-control-height-lg",
         "--rui-control-height-sm",
         "--rui-danger",
@@ -1966,7 +1967,7 @@
         "--rui-border",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
-        "--rui-control-height-sm",
+        "--rui-control-height",
         "--rui-control-height-xs",
         "--rui-danger",
         "--rui-empty-padding",
@@ -2206,6 +2207,7 @@
       "semanticTokens": [
         "--rui-bg",
         "--rui-border",
+        "--rui-border-width",
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
         "--rui-content-padding",
@@ -2219,7 +2221,8 @@
         "--rui-surface-elevation",
         "--rui-surface-fill",
         "--rui-text",
-        "--rui-text-muted"
+        "--rui-text-muted",
+        "--rui-toolbar-height"
       ]
     },
     "content-toc": {
@@ -2245,6 +2248,7 @@
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
+        "--rui-border-width",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
@@ -2263,6 +2267,7 @@
         "--rui-surface-fill",
         "--rui-text",
         "--rui-text-muted",
+        "--rui-toolbar-height",
         "--rui-z-sticky"
       ]
     },
@@ -2273,6 +2278,7 @@
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
+        "--rui-border-width",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
@@ -2287,6 +2293,7 @@
         "--rui-surface-fill",
         "--rui-text",
         "--rui-text-muted",
+        "--rui-toolbar-height",
         "--rui-warning"
       ]
     },
@@ -2819,12 +2826,20 @@
         "name": "ColorPicker / ColorInput"
       },
       {
+        "id": "diff-viewer",
+        "name": "DiffViewer 差异查看"
+      },
+      {
         "id": "input-tags",
         "name": "InputTags"
       },
       {
         "id": "listbox",
         "name": "Listbox"
+      },
+      {
+        "id": "log-viewer",
+        "name": "LogViewer 日志查看"
       },
       {
         "id": "markdown-content",
@@ -2849,6 +2864,10 @@
       {
         "id": "tooltip",
         "name": "Tooltip"
+      },
+      {
+        "id": "workspace",
+        "name": "Workspace 工作区布局"
       }
     ],
     "--rui-button-height": [
@@ -4945,8 +4964,16 @@
         "name": "Stepper 分步流程"
       },
       {
+        "id": "terminal",
+        "name": "Terminal 终端"
+      },
+      {
         "id": "toggle",
         "name": "Toggle"
+      },
+      {
+        "id": "tree-table",
+        "name": "TreeTable 树表格"
       }
     ],
     "--rui-control-height-lg": [
@@ -5035,10 +5062,6 @@
       {
         "id": "sidebar",
         "name": "Sidebar"
-      },
-      {
-        "id": "terminal",
-        "name": "Terminal 终端"
       },
       {
         "id": "toggle",
@@ -9471,6 +9494,20 @@
       {
         "id": "dashboard",
         "name": "Dashboard / 工作台区域"
+      }
+    ],
+    "--rui-toolbar-height": [
+      {
+        "id": "diff-viewer",
+        "name": "DiffViewer 差异查看"
+      },
+      {
+        "id": "log-viewer",
+        "name": "LogViewer 日志查看"
+      },
+      {
+        "id": "workspace",
+        "name": "Workspace 工作区布局"
       }
     ],
     "--rui-tracking-tight": [

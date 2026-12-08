@@ -86,14 +86,14 @@ export const Interactive: Story = {
     const canvas = within(canvasElement);
     const search = canvas.getByRole('textbox', { name: '搜索日志' });
     await userEvent.type(search, '认证');
-    expect(canvas.getByText('显示 1 / 已加载 25 · 跟随最新')).toBeInTheDocument();
+    expect(canvas.getByRole('status')).toHaveTextContent('显示 1 / 已加载 25 · 跟随最新');
     await userEvent.click(canvas.getByRole('button', { name: '错误' }));
     expect(canvas.getByText('没有符合筛选条件的日志')).toBeInTheDocument();
     await userEvent.click(canvas.getByRole('button', { name: '错误' }));
     await userEvent.clear(search);
     await userEvent.click(canvas.getByRole('button', { name: '暂停跟随' }));
     await userEvent.click(canvas.getByRole('button', { name: '添加示例日志' }));
-    expect(canvas.getByText('已加载 26 · 跟随已暂停')).toBeInTheDocument();
+    expect(canvas.getByRole('status')).toHaveTextContent('已加载 26 · 跟随已暂停');
     await userEvent.click(canvas.getByRole('button', { name: '恢复跟随' }));
     await userEvent.click(canvas.getByRole('button', { name: '清除' }));
     expect(canvas.getByText('还没有日志记录')).toBeInTheDocument();

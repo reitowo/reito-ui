@@ -17,9 +17,6 @@ import {
 } from 'react';
 import { isComposingKey } from '../lib/keyboard.js';
 import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -1274,7 +1271,7 @@ function RecordTable<TData>({
             {headerGroups.map((group, groupIndex) => (
               <tr key={group.id} className={cx(virtualRows && 'flex w-full')}>
                 {selectable && groupIndex === 0 && (
-                  <th
+                  <TableHead
                     scope="col"
                     rowSpan={headerGroups.length}
                     style={
@@ -1283,7 +1280,7 @@ function RecordTable<TData>({
                         : undefined
                     }
                     className={cx(
-                      'w-[var(--rui-control-height-lg)] px-[var(--rui-cell-padding-x)] py-[var(--rui-table-head-padding-y)]',
+                      'w-[var(--rui-control-height-lg)]',
                       hasLeftPinned &&
                         'sticky left-0 z-[var(--rui-z-navigation)] border-r border-border bg-muted',
                     )}
@@ -1295,7 +1292,7 @@ function RecordTable<TData>({
                       disabled={loading || !data.length}
                       onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
                     />
-                  </th>
+                  </TableHead>
                 )}
                 {virtualRows && selectable && groupIndex > 0 && (
                   <th
@@ -1305,7 +1302,7 @@ function RecordTable<TData>({
                   />
                 )}
                 {group.headers.map((header) => (
-                  <th
+                  <TableHead
                     scope="col"
                     key={header.id}
                     colSpan={header.colSpan}
@@ -1320,30 +1317,25 @@ function RecordTable<TData>({
                       ...pinnedStyle(header.column),
                       ...(virtualRows ? { width: header.getSize(), flexShrink: 0 } : {}),
                     }}
-                    className={cx(
-                      'relative whitespace-nowrap px-[var(--rui-cell-padding-x)] py-[var(--rui-table-head-padding-y)] font-medium',
-                      pinnedClass(header.column, 'head'),
-                    )}
+                    className={cx('relative', pinnedClass(header.column, 'head'))}
                   >
                     {header.isPlaceholder ? null : (
                       <div className="flex items-center gap-0.5">
                         {header.column.getCanSort() ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="-ml-2"
+                          <TableSortButton
+                            direction={
+                              header.column.getIsSorted() === 'asc'
+                                ? 'ascending'
+                                : header.column.getIsSorted() === 'desc'
+                                  ? 'descending'
+                                  : 'none'
+                            }
+                            className="min-w-0 flex-1"
                             onClick={header.column.getToggleSortingHandler()}
                             disabled={loading}
                           >
                             {flexRender(header.column.columnDef.header, header.getContext())}
-                            {header.column.getIsSorted() === 'asc' ? (
-                              <ArrowUp aria-hidden="true" />
-                            ) : header.column.getIsSorted() === 'desc' ? (
-                              <ArrowDown aria-hidden="true" />
-                            ) : (
-                              <ArrowUpDown aria-hidden="true" className="text-muted-foreground" />
-                            )}
-                          </Button>
+                          </TableSortButton>
                         ) : (
                           flexRender(header.column.columnDef.header, header.getContext())
                         )}
@@ -1377,7 +1369,7 @@ function RecordTable<TData>({
                         className="absolute inset-y-0 right-0 w-1 cursor-col-resize touch-none outline-none hover:bg-ring focus-visible:bg-ring"
                       />
                     )}
-                  </th>
+                  </TableHead>
                 ))}
                 {editingEnabled && editMode === 'row' && groupIndex === 0 && (
                   <th

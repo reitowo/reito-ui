@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Code2, FileDiff, MoreHorizontal, WrapText } from 'lucide-react';
 import { Button } from '../primitives/button.js';
-import { panelSurfaceClassName } from '../recipes/index.js';
+import { panelSurfaceClassName, panelToolbarClassName } from '../recipes/index.js';
 import { cx } from './shared.js';
 
 export interface DiffSourceLine {
@@ -246,7 +246,10 @@ export function DiffViewer({
         className,
       )}
     >
-      <header className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border bg-muted/25 px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
+      <header
+        data-slot="diff-viewer-toolbar"
+        className={cx(panelToolbarClassName, 'justify-between bg-muted/25')}
+      >
         <div className="flex min-w-0 items-center gap-2">
           <FileDiff aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           <h3 className="min-w-0 truncate font-medium" title={filename}>

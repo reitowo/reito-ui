@@ -22,7 +22,7 @@ PR 不使用发布凭据。失败保留 Playwright 诊断。CI 同分支新提�
 | --- | --- |
 | Provider | GitHub Actions |
 | Organization or user | reitowo |
-| Repository | ring-ui |
+| Repository | reito-ui |
 | Workflow filename | publish.yml |
 | Environment name | npm |
 | Allowed actions | 允许直接 npm publish |

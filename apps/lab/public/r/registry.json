@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@ringkits",
-  "homepage": "https://reitowo.github.io/ring-ui/",
+  "homepage": "https://reitowo.github.io/reito-ui/",
   "items": [
     {
       "name": "ring-styles",
@@ -1631,6 +1631,7 @@
       "registryDependencies": [
         "@ringkits/button",
         "@ringkits/checkbox",
+        "@ringkits/data-table",
         "@ringkits/input",
         "@ringkits/popover",
         "@ringkits/ring-recipes",

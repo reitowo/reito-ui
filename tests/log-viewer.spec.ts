@@ -28,19 +28,38 @@ function readingAnchor(list: Locator) {
   });
 }
 
+test('fits its toolbar on one row at desktop width and two rows when narrow', async ({ page }) => {
+  const viewer = await open(page, 'overview');
+  const toolbar = viewer.locator('[data-slot="log-viewer-toolbar"]');
+  await expect(toolbar).toHaveCSS('height', '36px');
+
+  await page.setViewportSize({ width: 390, height: 720 });
+  const boxes = await toolbar.evaluate((element) => {
+    const filters = element.querySelector('[role="group"]')!.getBoundingClientRect();
+    const summary = element.querySelector('[role="status"]')!.getBoundingClientRect();
+    const input = element.querySelector('input')!.getBoundingClientRect();
+    return {
+      fits: element.scrollWidth <= element.clientWidth + 1,
+      searchAboveFilters: input.bottom <= filters.top,
+      summarySharesFilterRow: summary.top >= filters.top && summary.bottom <= filters.bottom,
+    };
+  });
+  expect(boxes).toEqual({ fits: true, searchAboveFilters: true, summarySharesFilterRow: true });
+});
+
 test('virtualizes ten thousand dynamic log entries and starts at the latest entry', async ({ page }) => {
   const viewer = await open(page, 'virtual-large');
   const rows = viewer.getByRole('listitem');
   await expect(viewer.getByText('任务 9999 已完成本地日志阶段。')).toBeVisible();
   expect(await rows.count()).toBeLessThan(80);
-  await expect(viewer.getByText('已加载 10000 · 跟随最新')).toBeVisible();
+  await expect(viewer.getByRole('status').filter({ hasText: '已加载 10000 · 跟随最新' })).toBeVisible();
 });
 
 test('query and level controls filter loaded logs', async ({ page }) => {
   const viewer = await open(page, 'playground');
   const search = viewer.getByRole('textbox', { name: '搜索日志' });
   await search.fill('认证');
-  await expect(viewer.getByText('显示 1 / 已加载 25 · 跟随最新')).toBeVisible();
+  await expect(viewer.getByRole('status').filter({ hasText: '显示 1 / 已加载 25 · 跟随最新' })).toBeVisible();
   await viewer.getByRole('button', { name: '错误' }).click();
   await expect(viewer.getByText('没有符合筛选条件的日志')).toBeVisible();
 });
@@ -49,7 +68,7 @@ test('append follows when pinned and keeps a paused reading position', async ({ 
   let viewer = await open(page, 'append-following');
   await viewer.locator('xpath=..').getByRole('button', { name: '追加 4 条日志' }).click();
   await expect(viewer.getByText('流式任务 123 已写入本地日志。')).toBeVisible();
-  await expect(viewer.getByText('已加载 124 · 跟随最新')).toBeVisible();
+  await expect(viewer.getByRole('status').filter({ hasText: '已加载 124 · 跟随最新' })).toBeVisible();
 
   viewer = await open(page, 'append-paused');
   const list = viewer.getByRole('list', { name: '日志内容' });
@@ -57,7 +76,7 @@ test('append follows when pinned and keeps a paused reading position', async ({ 
   await page.waitForTimeout(250);
   const anchor = await readingAnchor(list);
   await viewer.locator('xpath=..').getByRole('button', { name: '追加 4 条日志' }).click();
-  await expect(viewer.getByText('已加载 124 · 跟随已暂停')).toBeVisible();
+  await expect(viewer.getByRole('status').filter({ hasText: '已加载 124 · 跟随已暂停' })).toBeVisible();
   const retained = viewer.locator(`[data-log-id="${anchor.id}"]`);
   await expect(retained).toBeVisible();
   await expect.poll(async () => Math.abs((await relativeTop(retained)) - anchor.top)).toBeLessThanOrEqual(2);
@@ -86,7 +105,7 @@ test('prepending older logs preserves the stable reading anchor', async ({ page 
   const retained = viewer.locator(`[data-log-id="${anchor.id}"]`);
   await expect(retained).toBeVisible();
   await expect.poll(async () => Math.abs((await relativeTop(retained)) - anchor.top)).toBeLessThanOrEqual(2);
-  await expect(viewer.getByText('已加载 60 / 共 200 · 跟随已暂停')).toBeVisible();
+  await expect(viewer.getByRole('status').filter({ hasText: '已加载 60 / 共 200 · 跟随已暂停' })).toBeVisible();
 });
 
 test('view preferences toggle the log columns and wrapping', async ({ page }) => {
@@ -135,7 +154,7 @@ test('Playground controls update preferences without switching Story', async ({ 
   await page.locator('[id="control-showSource"]').evaluate((element: HTMLInputElement) => element.click());
   await expect(frame.getByText('[local-preview]', { exact: true })).toHaveCount(0);
   await page.locator('[id="control-query"]').fill('认证');
-  await expect(frame.getByText('显示 1 / 已加载 25 · 跟随最新')).toBeVisible();
+  await expect(frame.getByRole('status').filter({ hasText: '显示 1 / 已加载 25 · 跟随最新' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('path')).toBe(`/story/${prefix}--playground`);
 });
 
