@@ -1,3 +1,5 @@
+import { Radio as RadioPrimitive } from '@base-ui/react/radio';
+import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import * as React from 'react';
 import { Star, X } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -115,7 +117,6 @@ export function Rating({
     <fieldset
       {...props}
       id={id}
-      role="radiogroup"
       aria-labelledby={labelId}
       aria-describedby={describedBy}
       aria-invalid={Boolean(error) || undefined}
@@ -154,7 +155,19 @@ export function Rating({
         data-slot="rating-controls"
         className="flex min-h-[var(--rui-control-height-xs)] min-w-0 items-center gap-[var(--rui-space-1)]"
       >
-        <div
+        <RadioGroupPrimitive
+          name={inputName}
+          value={selectedValue}
+          onValueChange={(next) => setValue(next as number | null)}
+          required={required}
+          disabled={!interactive}
+          readOnly={readOnly}
+          aria-labelledby={labelId}
+          aria-describedby={describedBy}
+          aria-invalid={Boolean(error) || undefined}
+          aria-readonly={readOnly || undefined}
+          aria-disabled={disabled || undefined}
+          aria-required={required || undefined}
           ref={itemsRef}
           onPointerLeave={() => setPreviewValue(null)}
           data-slot="rating-items"
@@ -168,7 +181,7 @@ export function Rating({
                 data-slot="rating-item"
                 data-filled={fill >= 1 || undefined}
                 data-partial={(fill > 0 && fill < 1) || undefined}
-                className="relative isolate rounded-sm outline-none has-[input:focus-visible]:ring-[length:var(--rui-focus-width)] has-[input:focus-visible]:ring-ring/70"
+                className="relative isolate rounded-sm outline-none has-[[role=radio]:focus-visible]:ring-[length:var(--rui-focus-width)] has-[[role=radio]:focus-visible]:ring-ring/70"
               >
                 <span
                   aria-hidden="true"
@@ -181,7 +194,7 @@ export function Rating({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute inset-0 overflow-hidden',
+                    'pointer-events-none absolute inset-0 overflow-hidden transition-[width] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',
                     toneClasses[tone],
                   )}
                   style={{ width: `${fill * 100}%` }}
@@ -195,10 +208,13 @@ export function Rating({
                 {Array.from({ length: stepsPerItem }, (_, part) => {
                   const optionValue = index + (part + 1) * resolvedStep;
                   return (
-                    <label
+                    <RadioPrimitive.Root
                       key={part}
+                      value={optionValue}
+                      aria-label={`${formatNumber(optionValue)} 星，共 ${safeMax} 星`}
+                      aria-describedby={describedBy}
                       className={cn(
-                        'absolute inset-y-0',
+                        'absolute inset-y-0 outline-none',
                         interactive ? 'cursor-pointer' : 'cursor-default',
                       )}
                       style={{
@@ -208,26 +224,13 @@ export function Rating({
                       onPointerEnter={() => {
                         if (interactive && hoverable) setPreviewValue(optionValue);
                       }}
-                    >
-                      <input
-                        type="radio"
-                        name={inputName}
-                        value={formatNumber(optionValue)}
-                        checked={selectedValue === optionValue}
-                        required={required}
-                        disabled={!interactive}
-                        aria-label={`${formatNumber(optionValue)} 星，共 ${safeMax} 星`}
-                        aria-describedby={describedBy}
-                        onChange={() => setValue(optionValue)}
-                        className="sr-only"
-                      />
-                    </label>
+                    />
                   );
                 })}
               </span>
             );
           })}
-        </div>
+        </RadioGroupPrimitive>
         {allowClear && !required && interactive && (
           <Button
             type="button"
@@ -238,7 +241,9 @@ export function Rating({
             onClick={() => {
               setPreviewValue(null);
               setValue(null);
-              itemsRef.current?.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus();
+              itemsRef.current
+                ?.querySelector<HTMLElement>('[role=radio]:not([data-disabled])')
+                ?.focus();
             }}
           >
             <X aria-hidden="true" />

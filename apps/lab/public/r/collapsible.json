@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "按需展开的辅助内容。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/collapsible.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible.tsx",
+      "content": "import { hoverSurfaceClassName, interactiveItemTransitionClassName } from '@/lib/ring-ui/recipes';\nimport { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';\nimport { mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />;\n}\n\n/** `row` is a full-width disclosure row; a child with data-slot=\"collapsible-chevron\" rotates when open. */\nfunction CollapsibleTrigger({\n  className,\n  variant = 'plain',\n  ...props\n}: CollapsiblePrimitive.Trigger.Props & { variant?: 'plain' | 'row' }) {\n  return (\n    <CollapsiblePrimitive.Trigger\n      data-slot=\"collapsible-trigger\"\n      data-variant={variant}\n      className={mergeStateClassName(\n        className,\n        variant === 'row' && [\n          // Layout\n          'group/collapsible-trigger flex min-h-[var(--rui-control-height-xs)] w-full min-w-0 items-center',\n          // Spacing\n          'gap-1.5 px-[var(--rui-cell-padding-x)]',\n          // Surface\n          'rounded-xs',\n          // Typography\n          'text-left text-xs text-muted-foreground',\n          // Pointer interaction\n          hoverSurfaceClassName,\n          interactiveItemTransitionClassName,\n          'hover:text-foreground',\n          // Keyboard focus\n          'focus-visible:outline-[length:var(--rui-focus-width)] focus-visible:outline-ring',\n          // Disabled state\n          'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',\n          // Child and composition rules\n          \"[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-icon-size)]\",\n          '[&_[data-slot=collapsible-chevron]]:transition-transform motion-reduce:[&_[data-slot=collapsible-chevron]]:transition-none',\n          'data-panel-open:[&_[data-slot=collapsible-chevron]]:rotate-90',\n        ],\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CollapsibleContent({ className, ...props }: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel\n      data-slot=\"collapsible-content\"\n      className={mergeStateClassName(\n        className,\n        'h-[var(--collapsible-panel-height)] overflow-hidden',\n        'transition-[height] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)]',\n        'data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none',\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent };\n"
+    }
+  ]
+}

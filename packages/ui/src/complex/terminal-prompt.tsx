@@ -1,3 +1,5 @@
+import { focusRingInsetClassName, panelSurfaceClassName } from '../recipes/index.js';
+import { isComposingKey } from '../lib/keyboard.js';
 import {
   useEffect,
   useId,
@@ -12,6 +14,12 @@ import { ArrowDown, CircleAlert, CornerDownLeft, LoaderCircle, Square, Trash2 } 
 import { Button } from '../primitives/button.js';
 import { Input } from '../primitives/input.js';
 import { cx } from './shared.js';
+import { TerminalViewport } from './terminal-viewport.js';
+export type {
+  TerminalChunk,
+  TerminalConnection,
+  TerminalViewportProps,
+} from './terminal-viewport.js';
 
 export type TerminalPromptEntryStatus = 'running' | 'success' | 'error' | 'cancelled';
 
@@ -62,7 +70,7 @@ const statusLabels: Record<TerminalPromptEntryStatus, string> = {
 };
 
 /** Host-driven command history and response surface. It never executes commands or opens a PTY. */
-export function TerminalPrompt({
+function TerminalPromptRoot({
   entries,
   onSubmit,
   history,
@@ -207,7 +215,7 @@ export function TerminalPrompt({
   }
 
   function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    const ime = composing.current || event.nativeEvent.isComposing || event.keyCode === 229;
+    const ime = composing.current || isComposingKey(event.nativeEvent);
     if (ime) {
       if (event.key === 'Enter') event.preventDefault();
       return;
@@ -243,7 +251,8 @@ export function TerminalPrompt({
       aria-label={`${label}终端`}
       aria-busy={submitting || running || cancelling}
       className={cx(
-        'min-w-0 overflow-hidden rounded-lg border border-border bg-card font-sans text-foreground',
+        'min-w-0 overflow-hidden rounded-lg font-sans text-foreground',
+        panelSurfaceClassName,
         className,
       )}
     >
@@ -285,7 +294,8 @@ export function TerminalPrompt({
         tabIndex={0}
         onScroll={onOutputScroll}
         className={cx(
-          'min-w-0 overflow-auto bg-background outline-none focus-visible:ring-inset focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+          'min-w-0 overflow-auto bg-background outline-none',
+          focusRingInsetClassName,
           viewportClassName,
         )}
       >
@@ -448,3 +458,5 @@ export function TerminalPrompt({
     </section>
   );
 }
+
+export const TerminalPrompt = Object.assign(TerminalPromptRoot, { Session: TerminalViewport });

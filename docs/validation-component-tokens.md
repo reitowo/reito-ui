@@ -2,7 +2,7 @@
 
 ## 改动范围
 
-默认值仍由 `packages/tokens/src/tokens.json` 管理。CSS 构建保留普通引用，并新增 Button、Input、Menu、Card 组件默认别名与 Reito 计算表达式。Provider 增加受类型检查的 `tokens` 配置，逐键继承，局部主题和 Portal 重新绑定别名。数值 API 和容器查询继续使用构建期默认值。
+默认值仍由 `packages/tokens/src/tokens.json` 管理。CSS 构建保留普通引用，并新增 Button、Input、Menu、Card 组件默认别名与 Ring 计算表达式。Provider 增加受类型检查的 `tokens` 配置，逐键继承，局部主题和 Portal 重新绑定别名。数值 API 和容器查询继续使用构建期默认值。
 
 ## 实测
 
@@ -15,7 +15,7 @@ Lab `?view=theme-guide`，深色 / compact，1303 × 1244：
 
 第二种状态下，作用域外的“重置尺寸示例”按钮仍为28px。菜单主文字13px，输入框保持表单尺寸。多行条目自然增高，不强制截入单行目标高度。现场截图 `.logs/component-tokens-live-demo.png`。
 
-视觉参照为用户提供的本库紧凑主题菜单截图 `C:/Users/reito/AppData/Local/Temp/codex-clipboard-144fffaa-cee7-4233-a44e-d91810dd107f.png`，以及上一轮 `.logs/theme-menu-compact-after.png`。默认菜单保留修正后的28px、13px文字和横向较大的内距；没有恢复参考中松散的36px紧凑行。新增示例使用本库卡片，并明确展示同一组区域内距，不宣称复刻第三方页面。
+视觉参照为用户提供的本库紧凑主题菜单截图 `C:/Users/ring/AppData/Local/Temp/codex-clipboard-144fffaa-cee7-4233-a44e-d91810dd107f.png`，以及上一轮 `.logs/theme-menu-compact-after.png`。默认菜单保留修正后的28px、13px文字和横向较大的内距；没有恢复参考中松散的36px紧凑行。新增示例使用本库卡片，并明确展示同一组区域内距，不宣称复刻第三方页面。
 
 ## 检查记录
 

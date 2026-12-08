@@ -1,30 +1,60 @@
 import { useEffect, useRef, useState } from 'react';
-import { Palette, Sun, Moon, Monitor, Layers, RotateCcw, Braces } from 'lucide-react';
+import { Palette, Sun, Moon, Monitor, RotateCcw, Braces, SlidersHorizontal } from 'lucide-react';
+import { ActionLink } from './site/SiteLink';
+import { sitePath } from './routes';
 import { TokenReference } from './TokenReference';
-import { themeTokens } from '@reito/tokens/themes';
+import { themeTokens } from '@ringkits/tokens/themes';
 import {
   Button,
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuGroup,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuItem,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  ScrollArea,
+  Theme,
   type ThemeColors,
   type ThemeMode,
-} from '@reito/ui/basic';
-import { readThemeColors, readThemeDensity, type ThemeDensity } from './theme-preferences';
+} from '@ringkits/ui/basic';
+import {
+  readThemeColors,
+  readThemeDensity,
+  densityPosition,
+  type ThemeDensity,
+} from './theme-preferences';
+import {
+  ThemeParameter,
+  themeScaleParameters,
+  defaultThemeRadiusRem,
+} from '../../../packages/ui/src/basic/theme-parameter';
+import {
+  primaryColorLabel,
+  neutralColorLabel,
+} from './theme-color-labels';
+import {
+  readThemeAdjustments,
+  type ThemeAdjustments,
+} from './theme-adjustments';
+
+export function useThemeAdjustmentPreferences() {
+  const [adjustments, setAdjustments] = useState(readThemeAdjustments);
+  useEffect(() => {
+    try {
+      localStorage.setItem('ring-theme-adjustments', JSON.stringify(adjustments));
+    } catch {
+      /* Session adjustments remain available. */
+    }
+  }, [adjustments]);
+  return [adjustments, setAdjustments] as const;
+}
 export function useDensityPreferences() {
   const [density, setDensity] = useState(readThemeDensity);
   useEffect(() => {
     try {
-      localStorage.setItem('reito-density', density);
+      localStorage.setItem('ring-density', String(density));
     } catch {
       /* Session density remains usable. */
     }
@@ -35,15 +65,13 @@ export function useThemePreferences() {
   const [colors, setColors] = useState(readThemeColors);
   useEffect(() => {
     try {
-      localStorage.setItem('reito-colors', JSON.stringify(colors));
+      localStorage.setItem('ring-colors', JSON.stringify(colors));
     } catch {
       /* Session colors remain usable. */
     }
   }, [colors]);
   return [colors, setColors] as const;
 }
-const title = (value: string) =>
-  value === 'graphite' ? 'Graphite' : value[0].toUpperCase() + value.slice(1);
 function ColorDot({ value, action = false }: { value: string; action?: boolean }) {
   const color =
     value === 'graphite'
@@ -54,7 +82,7 @@ function ColorDot({ value, action = false }: { value: string; action?: boolean }
   return (
     <span
       aria-hidden="true"
-      className="size-2 shrink-0 rounded-full"
+      className="size-2.5 shrink-0 rounded-full"
       style={{ backgroundColor: color }}
     />
   );
@@ -64,7 +92,11 @@ const modeOptions = [
   { value: 'dark', label: '深色', Icon: Moon },
   { value: 'system', label: '跟随系统', Icon: Monitor },
 ] as const;
-/** Shared Lab header control: one entry, color submenus and mode radios. */
+const surfaceOptions = [
+  { value: 'card', label: '标准' },
+  { value: 'tactile', label: '立体' },
+] as const;
+const editorScale = { spacing: 1, size: 1, font: 1 } as const;
 export function ThemeControls({
   colors,
   onChange,
@@ -72,6 +104,8 @@ export function ThemeControls({
   onModeChange,
   density,
   onDensityChange,
+  adjustments,
+  onAdjustmentsChange,
 }: {
   colors: Partial<ThemeColors>;
   onChange: (colors: Partial<ThemeColors>) => void;
@@ -79,150 +113,262 @@ export function ThemeControls({
   onModeChange: (mode: ThemeMode) => void;
   density: ThemeDensity;
   onDensityChange: (density: ThemeDensity) => void;
+  adjustments: ThemeAdjustments;
+  onAdjustmentsChange: (adjustments: ThemeAdjustments) => void;
 }) {
+  const [open, setOpen] = useState(false);
   const [tokensOpen, setTokensOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const primary = colors.primary ?? 'neutral',
-    neutral = colors.neutral ?? 'graphite';
-  const primaryName = primary === 'neutral' ? '灰白' : title(primary);
+  const position = densityPosition(density);
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button ref={trigger} variant="ghost" aria-label="主题" />}>
+      <Popover
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next);
+          if (!next) setEditing(false);
+        }}
+      >
+        <PopoverTrigger render={<Button ref={trigger} variant="ghost" aria-label="主题" />}>
           <Palette className="text-primary" aria-hidden="true" />
           主题
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-60" aria-label="主题选择">
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger aria-label={'主色 ' + primaryName}>
-              <Palette aria-hidden="true" />
-              <span className="flex-1">主色</span>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                <ColorDot value={primary} action />
-                {primaryName}
-              </span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="w-44" aria-label="选择主色">
-              <DropdownMenuRadioGroup
-                value={primary}
-                onValueChange={(value) =>
-                  onChange({ ...colors, primary: value as ThemeColors['primary'] })
-                }
-              >
-                {['neutral', ...Object.keys(themeTokens.colors)].map((value) => (
-                  <DropdownMenuRadioItem
-                    key={value}
-                    value={value}
-                    closeOnClick={false}
-                    label={value === 'neutral' ? '灰白' : title(value)}
-                  >
-                    <ColorDot value={value} action />
-                    {value === 'neutral' ? '灰白' : title(value)}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger aria-label={'底色色系 ' + title(neutral)}>
-              <Layers aria-hidden="true" />
-              <span className="flex-1">底色色系</span>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                <ColorDot value={neutral} />
-                {title(neutral)}
-              </span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="w-44" aria-label="选择底色色系">
-              <DropdownMenuRadioGroup
-                value={neutral}
-                onValueChange={(value) =>
-                  onChange({ ...colors, neutral: value as ThemeColors['neutral'] })
-                }
-              >
-                {['graphite', ...Object.keys(themeTokens.neutrals)].map((value) => (
-                  <DropdownMenuRadioItem
-                    key={value}
-                    value={value}
-                    closeOnClick={false}
-                    label={title(value)}
-                  >
-                    <ColorDot value={value} />
-                    {title(value)}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className="flex items-center justify-between">
-              明暗模式<span>{modeOptions.find((option) => option.value === mode)?.label}</span>
-            </DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={mode}
-              onValueChange={(value) => onModeChange(value as ThemeMode)}
-              aria-label="明暗模式"
-              className="flex gap-1"
-            >
-              {modeOptions.map(({ value, label, Icon }) => (
-                <DropdownMenuRadioItem
-                  key={value}
-                  value={value}
-                  label={label}
-                  aria-label={label}
-                  title={label}
-                  closeOnClick={false}
-                  className="flex-1 justify-center px-2 text-muted-foreground aria-checked:bg-accent aria-checked:text-foreground [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden"
-                >
-                  <Icon aria-hidden="true" />
-                  <span className="sr-only">{label}</span>
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>界面密度</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={density}
-              onValueChange={(value) => onDensityChange(value as ThemeDensity)}
-              aria-label="界面密度"
-              className="flex gap-1"
-            >
-              {[
-                { value: 'compact', label: '紧凑' },
-                { value: 'comfortable', label: '舒适' },
-                { value: 'dense', label: '高密' },
-              ].map(({ value, label }) => (
-                <DropdownMenuRadioItem
-                  key={value}
-                  value={value}
-                  label={label}
-                  closeOnClick={false}
-                  className="flex-1 justify-center px-2 text-muted-foreground aria-checked:bg-accent aria-checked:text-foreground [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden"
-                >
-                  {label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => {
-              onChange({ ...colors, primary: 'neutral', neutral: 'graphite' });
-              onModeChange('dark');
-              onDensityChange('compact');
-            }}
+        </PopoverTrigger>
+        <Theme
+          density="compact"
+          scale={editorScale}
+          radius={`${defaultThemeRadiusRem}rem`}
+        >
+          <PopoverContent
+            align="end"
+            className="w-80 min-w-0 max-w-[var(--available-width)] overflow-hidden p-0"
+            aria-label="主题选择"
           >
-            <RotateCcw aria-hidden="true" />
-            恢复默认主题
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setTokensOpen(true)}>
-            <Braces aria-hidden="true" />
-            查看设计变量
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <ScrollArea
+              viewportProps={{ className: 'max-h-[var(--available-height)] overscroll-contain' }}
+            >
+              <div className="min-w-0 p-3">
+                {editing ? (
+                  <div
+                    key="parameters"
+                    className="rui-surface-enter grid gap-3"
+                    role="group"
+                    aria-label="主题参数"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-sm font-medium">主题参数</h2>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          size="xs"
+                          variant="ghost"
+                          aria-label="重置主题参数"
+                          onClick={() => {
+                            onDensityChange(0.5);
+                            onAdjustmentsChange({
+                              ...(adjustments.surfaceStyle
+                                ? { surfaceStyle: adjustments.surfaceStyle }
+                                : {}),
+                              scale: {},
+                            });
+                          }}
+                        >
+                          <RotateCcw aria-hidden="true" />
+                          重置
+                        </Button>
+                        <Button size="xs" variant="ghost" onClick={() => setEditing(false)}>
+                          返回
+                        </Button>
+                      </div>
+                    </div>
+                    <ThemeParameter
+                      label="界面密度"
+                      percentage
+                      value={position}
+                      onChange={onDensityChange}
+                      min={0}
+                      max={1}
+                      largeStep={0.1}
+                    />
+                    {themeScaleParameters.map(({ key, ...field }) => (
+                      <ThemeParameter
+                        key={key}
+                        {...field}
+                        unit="×"
+                        value={adjustments.scale[key] ?? 1}
+                        onChange={(value) =>
+                          onAdjustmentsChange({
+                            ...adjustments,
+                            scale: { ...adjustments.scale, [key]: value },
+                          })
+                        }
+                      />
+                    ))}
+                    <ThemeParameter
+                      label="圆角基准"
+                      min={0}
+                      max={1.25}
+                      unit="rem"
+                      value={adjustments.radius ?? defaultThemeRadiusRem}
+                      onChange={(radius) => onAdjustmentsChange({ ...adjustments, radius })}
+                    />
+                  </div>
+                ) : (
+                  <div key="appearance" className="rui-surface-enter grid min-w-0 gap-3">
+                    <div className="-mx-2 grid gap-0.5">
+                      {(['primary', 'neutral'] as const).map((role) => {
+                        const primary = role === 'primary';
+                        const selected = colors[role] ?? (primary ? 'neutral' : 'graphite');
+                        const label = primary ? '主色' : '底色色系';
+                        const name = (value: string) =>
+                          primary ? primaryColorLabel(value) : neutralColorLabel(value);
+                        return (
+                          <DropdownMenu key={role}>
+                            <DropdownMenuTrigger
+                              render={
+                                <Button variant="ghost" className="w-full justify-between px-2" />
+                              }
+                              aria-label={label + ' ' + name(selected)}
+                            >
+                              <span>{label}</span>
+                              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                                <ColorDot value={selected} action={primary} />
+                                {name(selected)}
+                              </span>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                              align="end"
+                              className="w-44"
+                              aria-label={primary ? '选择主色' : '选择底色色系'}
+                            >
+                              <DropdownMenuRadioGroup
+                                value={selected}
+                                onValueChange={(value) => onChange({ ...colors, [role]: value })}
+                              >
+                                {(primary
+                                  ? ['neutral', ...Object.keys(themeTokens.colors)]
+                                  : ['graphite', ...Object.keys(themeTokens.neutrals)]
+                                ).map((value) => (
+                                  <DropdownMenuRadioItem
+                                    key={value}
+                                    value={value}
+                                    closeOnClick={false}
+                                    label={name(value)}
+                                  >
+                                    <ColorDot value={value} action={primary} />
+                                    {name(value)}
+                                  </DropdownMenuRadioItem>
+                                ))}
+                              </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        );
+                      })}
+                    </div>
+                    <div className="grid gap-2" role="group" aria-label="明暗模式">
+                      <span className="text-sm font-medium">外观</span>
+                      <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
+                        {modeOptions.map(({ value, label, Icon }) => (
+                          <Button
+                            key={value}
+                            variant={mode === value ? 'secondary' : 'ghost'}
+                            size="sm"
+                            className="flex-1 gap-1"
+                            aria-label={label}
+                            aria-pressed={mode === value}
+                            onClick={() => onModeChange(value)}
+                          >
+                            <Icon aria-hidden="true" />
+                            <span>{value === 'system' ? '系统' : label}</span>
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="grid gap-2" role="group" aria-label="表面风格">
+                      <span className="text-sm font-medium">表面风格</span>
+                      <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
+                        {surfaceOptions.map(({ value, label }) => {
+                          const selected = (adjustments.surfaceStyle ?? 'card') === value;
+                          return (
+                            <Button
+                              key={value}
+                              variant={selected ? 'secondary' : 'ghost'}
+                              size="sm"
+                              className="flex-1"
+                              aria-label={label}
+                              aria-pressed={selected}
+                              onClick={() =>
+                                onAdjustmentsChange({ ...adjustments, surfaceStyle: value })
+                              }
+                            >
+                              {label}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <ThemeParameter
+                      label="界面密度"
+                      percentage
+                      value={position}
+                      onChange={onDensityChange}
+                      min={0}
+                      max={1}
+                      largeStep={0.1}
+                    />
+                    <div className="grid grid-cols-2 gap-1 border-t border-border pt-2 [&>*]:justify-start">
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        aria-label="恢复默认主题"
+                        onClick={() => {
+                          onChange({ ...colors, primary: 'neutral', neutral: 'graphite' });
+                          onModeChange('dark');
+                          onDensityChange(0.5);
+                          onAdjustmentsChange({ scale: {} });
+                        }}
+                      >
+                        <RotateCcw aria-hidden="true" />
+                        重置
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        aria-label="调整主题参数"
+                        onClick={() => setEditing(true)}
+                      >
+                        <SlidersHorizontal aria-hidden="true" />
+                        调整参数
+                      </Button>
+                      <ActionLink
+                        href={sitePath('templates?theme=1')}
+                        variant="ghost"
+                        size="xs"
+                        className="no-underline"
+                        onClick={() => setOpen(false)}
+                      >
+                        <Palette aria-hidden="true" />
+                        主题编辑器
+                      </ActionLink>
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        aria-label="查看设计变量"
+                        onClick={() => {
+                          setOpen(false);
+                          setTokensOpen(true);
+                        }}
+                      >
+                        <Braces aria-hidden="true" />
+                        设计变量
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </ScrollArea>
+          </PopoverContent>
+        </Theme>
+      </Popover>
       <TokenReference open={tokensOpen} onOpenChange={setTokensOpen} finalFocus={trigger} />
     </>
   );

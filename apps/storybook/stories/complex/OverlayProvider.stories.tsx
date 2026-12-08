@@ -23,7 +23,7 @@ const meta = { id: "复杂-overlayprovider-命令式浮层",
     docs: {
       story: { inline: false, height: 'var(--rui-container-lg)' },
       description: {
-        component: '在声明式 Dialog、Sheet、AlertDialog 之上提供可选的命令式事务层。open 返回带稳定 ID、result Promise、close、dismiss 和 patch 的句柄；Provider 管理栈、焦点归还、父层关闭和卸载收口。',
+        component: '在声明式 Dialog、Drawer、AlertDialog 之上提供可选的命令式事务层。open 返回带稳定 ID、result Promise、close、dismiss 和 patch 的句柄；Provider 管理栈、焦点归还、父层关闭和卸载收口。',
       },
     },
   },
@@ -61,7 +61,7 @@ type PlaygroundArgs = {
   confirmLabel: string;
   cancelLabel: string;
   closeLabel: string;
-  sheetSide: OverlaySide;
+  drawerSide: OverlaySide;
   destructive: boolean;
   dismissible: boolean;
   showCancel: boolean;
@@ -80,7 +80,7 @@ function PlaygroundLauncher({ update, ...args }: PlaygroundArgs & { update: (nex
       confirmValue: true,
       cancelLabel: args.cancelLabel,
       closeLabel: args.closeLabel,
-      sheetSide: args.sheetSide,
+      drawerSide: args.drawerSide,
       destructive: args.destructive,
       dismissible: args.dismissible,
       showCancel: args.showCancel,
@@ -103,27 +103,27 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     confirmLabel: '应用',
     cancelLabel: '取消',
     closeLabel: '关闭',
-    sheetSide: 'right',
+    drawerSide: 'right',
     destructive: false,
     dismissible: true,
     showCancel: true,
     status: '等待打开',
   },
   argTypes: {
-    kind: choiceControl(['dialog', 'sheet', 'alert-dialog']),
+    kind: choiceControl(['dialog', 'drawer', 'alert-dialog']),
     title: textControl,
     description: textControl,
     content: textControl,
     confirmLabel: textControl,
     cancelLabel: textControl,
     closeLabel: textControl,
-    sheetSide: choiceControl(['top', 'right', 'bottom', 'left']),
+    drawerSide: choiceControl(['top', 'right', 'bottom', 'left']),
     destructive: booleanControl,
     dismissible: booleanControl,
     showCancel: booleanControl,
     status: { control: false },
   },
-  parameters: { controls: { include: ['kind', 'title', 'description', 'content', 'confirmLabel', 'cancelLabel', 'closeLabel', 'sheetSide', 'destructive', 'dismissible', 'showCancel'] } },
+  parameters: { controls: { include: ['kind', 'title', 'description', 'content', 'confirmLabel', 'cancelLabel', 'closeLabel', 'drawerSide', 'destructive', 'dismissible', 'showCancel'] } },
   render: function PlaygroundRender(args) {
     const [, updateArgs] = useArgs<PlaygroundArgs>();
     return <OverlayProvider><PlaygroundLauncher {...args} update={updateArgs} /></OverlayProvider>;
@@ -143,9 +143,9 @@ export const DialogResult: Story = {
   },
 };
 
-export const SheetResult: Story = {
-  name: "Sheet 侧边详情",
-  render: () => <ResultStory label="打开任务详情" options={{ kind: 'sheet', sheetSide: 'right', title: '任务详情', description: '辅助详情从右侧进入。', content: '检查 tokens、Storybook 与四种主题密度组合。', confirmLabel: '完成', confirmValue: 'done', showCancel: false }} />,
+export const DrawerResult: Story = {
+  name: "Drawer 侧边详情",
+  render: () => <ResultStory label="打开任务详情" options={{ kind: 'drawer', drawerSide: 'right', title: '任务详情', description: '辅助详情从右侧进入。', content: '检查 tokens、Storybook 与四种主题密度组合。', confirmLabel: '完成', confirmValue: 'done', showCancel: false }} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
@@ -200,7 +200,7 @@ function ConcurrentLauncher() {
   const [status, setStatus] = useState('等待打开');
   async function openBoth() {
     const first = overlay.open({ title: '第一层任务', description: '较早打开的浮层位于栈底。', confirmLabel: '完成第一层' });
-    const second = overlay.open({ kind: 'sheet', title: '第二层详情', description: '较晚打开的浮层位于栈顶。', confirmLabel: '完成第二层' });
+    const second = overlay.open({ kind: 'drawer', title: '第二层详情', description: '较晚打开的浮层位于栈顶。', confirmLabel: '完成第二层' });
     const results = await Promise.all([first.result, second.result]);
     setStatus(results.map(outcomeText).join('；'));
   }

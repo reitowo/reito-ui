@@ -1,9 +1,10 @@
 'use client';
 import { ThemePortalScope } from '../theme.js';
 
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
-import { cn } from '../lib/utils.js';
+import { popupMotionClassName } from '../recipes/index.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 function TooltipProvider({
   delay = tokenMetrics['tooltip-delay'],
@@ -26,10 +27,13 @@ function TooltipContent({
   sideOffset = tokenMetrics['space-1'],
   align = 'center',
   alignOffset = 0,
+  showArrow = true,
   children,
   ...props
 }: TooltipPrimitive.Popup.Props &
-  Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>) {
+  Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
+    showArrow?: boolean;
+  }) {
   return (
     <TooltipPrimitive.Portal>
       <ThemePortalScope>
@@ -42,46 +46,40 @@ function TooltipContent({
         >
           <TooltipPrimitive.Popup
             data-slot="tooltip-content"
-            className={cn(
-              [
-                // Layout
-                'z-[var(--rui-z-popover)] inline-flex w-fit max-w-xs origin-(--transform-origin) items-center',
-                // Spacing
-                'gap-1.5',
-                // Surface
-                'rounded-md bg-foreground',
-                // Spacing
-                'px-3 py-1.5',
-                // Typography
-                'text-xs text-background',
-                // Child and composition rules
-                'has-data-[slot=kbd]:pr-1.5',
-                // Component state
-                'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2',
-                'data-[side=top]:slide-in-from-bottom-2',
-                // Child and composition rules
-                '**:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-[var(--rui-z-popover)] **:data-[slot=kbd]:rounded-sm',
-                // Component state
-                'data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0',
-                'data-closed:zoom-out-95',
-              ],
-              className,
-            )}
+            className={mergeStateClassName(className, [
+              // Layout
+              'z-[var(--rui-z-popover)] inline-flex w-fit max-w-[var(--rui-container-2xs)] origin-(--transform-origin) flex-wrap items-center',
+              // Spacing
+              'gap-1.5',
+              // Surface
+              'rounded-md bg-foreground shadow-[var(--rui-floating-elevation)]',
+              // Spacing
+              'px-[var(--rui-space-2)] py-[var(--rui-space-1)]',
+              // Typography
+              'text-xs leading-snug text-background',
+              // Child and composition rules
+              'has-data-[slot=kbd]:pr-1.5',
+              '**:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-[var(--rui-z-popover)] **:data-[slot=kbd]:rounded-sm',
+              // Motion
+              popupMotionClassName,
+            ])}
             {...props}
           >
             {children}
-            <TooltipPrimitive.Arrow
-              className={cn([
-                // Layout
-                'z-[var(--rui-z-popover)] size-2.5 translate-y-[calc(-50%-2*var(--rui-border-width))] rotate-45',
-                // Surface
-                'rounded-[var(--rui-radius-2xs)] bg-foreground fill-foreground',
-                // Component state
-                'data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1',
-                'data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2',
-                'data-[side=top]:-bottom-2.5',
-              ])}
-            />
+            {showArrow && (
+              <TooltipPrimitive.Arrow
+                className={cn([
+                  // Layout
+                  'z-[var(--rui-z-popover)] size-2.5 translate-y-[calc(-50%-2*var(--rui-border-width))] rotate-45',
+                  // Surface
+                  'rounded-[var(--rui-radius-2xs)] bg-foreground fill-foreground',
+                  // Component state
+                  'data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1',
+                  'data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2',
+                  'data-[side=top]:-bottom-2.5',
+                ])}
+              />
+            )}
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>
       </ThemePortalScope>

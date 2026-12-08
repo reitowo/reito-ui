@@ -23,6 +23,6 @@
 
 实际查看 Nuxt UI 官方 [User](https://ui.nuxt.com/docs/components/user) 当前浅色桌面文档，视口 1280 × 900；截图保存在 `.logs/references/nuxt-ui-user-2026-09-07.png` 与 `.logs/references/nuxt-ui-user-avatar-2026-09-07.png`。参考页面确认 User 的核心是同一紧凑横行中的 Avatar、name 和 description，并提供 size、chip、orientation 与 link 等独立配方。
 
-Reito UI 在 1440 × 1000 下检查了 Graphite dark/compact 与 light/comfortable。默认示例宽 448px：32px 头像、两级短文本、文字状态点和两个 24/32px 密度动作保持在一行；浅色和深色都只使用弱背景，未增加卡片阴影。长内容在 288px 容器内截断，动作仍可达。
+Ring UI 在 1440 × 1000 下检查了 Graphite dark/compact 与 light/comfortable。默认示例宽 448px：32px 头像、两级短文本、文字状态点和两个 24/32px 密度动作保持在一行；浅色和深色都只使用弱背景，未增加卡片阴影。长内容在 288px 容器内截断，动作仍可达。
 
-仍有意保持的差异：不复制 Nuxt UI 的品牌绿色、Vue API、chip、链接、纵向配方、字体、CSS 或示例图片。Reito UI 针对桌面列表补充动作组、独立 loading/disabled、长文本约束和 Graphite 状态色；导航、整行选择与菜单继续由宿主组合。
+仍有意保持的差异：不复制 Nuxt UI 的品牌绿色、Vue API、chip、链接、纵向配方、字体、CSS 或示例图片。Ring UI 针对桌面列表补充动作组、独立 loading/disabled、长文本约束和 Graphite 状态色；导航、整行选择与菜单继续由宿主组合。

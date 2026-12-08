@@ -16,6 +16,6 @@ EDIT-02 在 EDIT-01 的 Tiptap schema 文档上增加固定工具栏、选区格
 
 ## 视觉检查
 
-核对 Nuxt UI 4.11.0 当前 Editor/EditorToolbar 工作面与 `.logs/rich-text-editor/toolbar-dark-compact.png`、`dark-compact.png`、`light-comfortable.png`。两者都把 marks、heading、lists、blockquote、link 与 history 建模为可执行且可判断状态的工具项，并允许工具栏按场景组合。Nuxt UI 还提供 fixed/bubble/floating 三种布局；Reito 当前固定工具栏使用 XS 图标按钮、弱底色、短分隔线和单一底边界，窄面板时在自身横向滚动，正文仍是主要工作面。
+核对 Nuxt UI 4.11.0 当前 Editor/EditorToolbar 工作面与 `.logs/rich-text-editor/toolbar-dark-compact.png`、`dark-compact.png`、`light-comfortable.png`。两者都把 marks、heading、lists、blockquote、link 与 history 建模为可执行且可判断状态的工具项，并允许工具栏按场景组合。Nuxt UI 还提供 fixed/bubble/floating 三种布局；Ring 当前固定工具栏使用 XS 图标按钮、弱底色、短分隔线和单一底边界，窄面板时在自身横向滚动，正文仍是主要工作面。
 
-Reito 没有复制 Nuxt UI 的 Vue handler、模板、样式或图标资产。当前差异是未提供 bubble/floating 布局和自定义 handler 注册；这些能力需要与后续扩展、选择菜单和块操作一起设计，不能由 EDIT-02 的字符串 item 列表冒充。
+Ring 没有复制 Nuxt UI 的 Vue handler、模板、样式或图标资产。当前差异是未提供 bubble/floating 布局和自定义 handler 注册；这些能力需要与后续扩展、选择菜单和块操作一起设计，不能由 EDIT-02 的字符串 item 列表冒充。

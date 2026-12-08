@@ -1,5 +1,6 @@
+import { scanAccessibility } from './helpers/accessibility';
+import { expectStoryArgs, setStorySwitch } from './helpers/storybook';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-inputtags';
 
@@ -110,15 +111,17 @@ test('native form submission preserves repeated tag values', async ({ page }) =>
 test('Playground changes behavior props without leaving the story', async ({ page }) => {
   await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
-  await expect(frame.locator('[data-slot="input-tags-input"]')).toBeVisible({ timeout: 15_000 });
+  await expectStoryArgs(page, { duplicateBehavior: 'ignore' });
+  const input = frame.getByRole('combobox', { name: '项目标签', exact: true });
+  await expect(input).toBeVisible();
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
   await page.locator('[id="control-duplicateBehavior"]').selectOption({ label: 'allow' });
-  const input = frame.locator('[data-slot="input-tags-input"]');
+  await expectStoryArgs(page, { duplicateBehavior: 'allow' });
   await input.fill('React');
   await input.press('Enter');
   await expect(frame.getByRole('button', { name: '编辑标签 React' })).toHaveCount(2);
-  await page.getByRole('switch', { name: 'disabled', exact: true }).press('Space');
+  await setStorySwitch(page, 'disabled', true);
   await expect(input).toBeDisabled();
   expect(new URL(page.url()).searchParams.get('path')).toBe(path);
 });
@@ -131,8 +134,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await input.fill('Graphite');
   await input.press('Enter');
   await expect(page.getByRole('button', { name: '编辑标签 Graphite' })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/input-tags/${theme}-${density}.png`, fullPage: true });
 });

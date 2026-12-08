@@ -73,7 +73,7 @@ EDIT-03 安装固定版本的 Tiptap TaskList、TaskItem、TextAlign 与 Emoji �
   value={document}
   onValueChange={setDocument}
   mentionItems={[
-    { id: 'reito', label: 'Reito', description: '设计系统维护者' },
+    { id: 'ring', label: 'Ring', description: '设计系统维护者' },
     { id: 'lin', label: 'Lin', description: '组件工程' },
   ]}
   slashCommands={['paragraph', 'heading-1', 'heading-2', 'task-list', 'blockquote']}

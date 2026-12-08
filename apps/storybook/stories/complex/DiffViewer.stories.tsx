@@ -14,20 +14,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Interactive: Story = {
-  name: "交互 · 统一、并排与换行",
+  name: "交互 · 单列、并排与换行",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    expect(canvas.getByRole('table')).toHaveAccessibleName('统一差异：修改前与修改后');
+    expect(canvas.getByRole('table')).toHaveAccessibleName('单列差异：修改前与修改后');
     expect(canvas.getAllByText('新增行')).toHaveLength(2);
     expect(canvas.getAllByText('删除行')).toHaveLength(2);
     await userEvent.click(canvas.getByRole('button', { name: '并排视图' }));
     expect(canvas.getByRole('table')).toHaveAccessibleName('并排差异：修改前与修改后');
-    expect(canvas.getByText('density: "compact",')).toBeInTheDocument();
-    expect(canvas.getByText('legacyToolbar: true,')).toBeInTheDocument();
+    expect(canvas.getByRole('table')).toHaveTextContent('density: "compact",');
+    expect(canvas.getByRole('table')).toHaveTextContent('legacyToolbar: true,');
     await userEvent.click(canvas.getByRole('button', { name: '自动换行' }));
     expect(canvas.getByRole('button', { name: '自动换行' })).toHaveAttribute('aria-pressed', 'true');
-    await userEvent.click(canvas.getByRole('button', { name: '统一视图' }));
-    expect(canvas.getByRole('table')).toHaveAccessibleName('统一差异：修改前与修改后');
+    await userEvent.click(canvas.getByRole('button', { name: '单列视图' }));
+    expect(canvas.getByRole('table')).toHaveAccessibleName('单列差异：修改前与修改后');
   },
 };
 export const Empty: Story = { name: "无文本差异", render: () => <DiffViewer filename="unchanged.ts" hunks={[]} /> };
@@ -42,14 +42,24 @@ export const LongLines: Story = {
   }] }]} />,
 };
 
-export const Default: Story = { name: "统一视图", render: () => <DiffViewer filename="workspace.ts" hunks={demoDiffHunks} defaultView="unified" /> };
+export const Default: Story = { name: "单列视图", render: () => <DiffViewer filename="workspace.ts" hunks={demoDiffHunks} defaultView="inline" /> };
 export const Split: Story = { name: "并排视图", render: () => <DiffViewer filename="workspace.ts" hunks={demoDiffHunks} defaultView="split" /> };
+export const FoldedContext: Story = {
+  name: '折叠重复上下文',
+  render: () => <DiffViewer filename="workspace.ts" hunks={[{
+    id: 'long-context', header: '@@ -1,14 +1,14 @@',
+    rows: [
+      ...Array.from({ length: 13 }, (_, index) => ({ id: `line-${index + 1}`, kind: 'context' as const, before: { lineNumber: index + 1, text: `// 未修改的第 ${index + 1} 行` }, after: { lineNumber: index + 1, text: `// 未修改的第 ${index + 1} 行` } })),
+      { id: 'changed', kind: 'change', before: { lineNumber: 14, text: 'const density = 0.5;' }, after: { lineNumber: 14, text: 'const density = 0.63;' } },
+    ],
+  }]} />,
+};
 export const Wrapped: Story = { name: "自动换行", render: () => <DiffViewer filename="config.json" defaultWrap hunks={[{ id: 'long', header: '@@ -1 +1 @@', rows: [{ id: 'configuration', kind: 'change', before: { lineNumber: 1, text: JSON.stringify({ description: '原有工作区配置'.repeat(24) }) }, after: { lineNumber: 1, text: JSON.stringify({ description: '新增可读的共享配置'.repeat(28) }) } }] }]} /> };
 
 type PlaygroundArgs = Pick<ComponentProps<typeof DiffViewer>, 'view' | 'defaultWrap' | 'binary' | 'filename' | 'beforeLabel' | 'afterLabel' | 'error'> & { empty: boolean };
 export const Playground: StoryObj<PlaygroundArgs> = {
- name: "参数调试", args: { view: 'unified', defaultWrap: false, binary: false, filename: 'workspace.ts', beforeLabel: '修改前', afterLabel: '修改后', error: '', empty: false },
- argTypes: { view: choiceControl(['unified', 'split']), defaultWrap: { ...booleanControl, description: '初始换行状态；修改时重建此示例。工具栏的换行仍由组件内部管理。' }, binary: booleanControl, filename: textControl, beforeLabel: textControl, afterLabel: textControl, error: textControl, empty: recipeControl(booleanControl, '传入空 hunks。') },
+ name: "参数调试", args: { view: 'inline', defaultWrap: false, binary: false, filename: 'workspace.ts', beforeLabel: '修改前', afterLabel: '修改后', error: '', empty: false },
+ argTypes: { view: choiceControl(['inline', 'split']), defaultWrap: { ...booleanControl, description: '初始换行状态；修改时重建此示例。工具栏的换行仍由组件内部管理。' }, binary: booleanControl, filename: textControl, beforeLabel: textControl, afterLabel: textControl, error: textControl, empty: recipeControl(booleanControl, '传入空 hunks。') },
  parameters: { controls: { include: ['view', 'defaultWrap', 'binary', 'filename', 'beforeLabel', 'afterLabel', 'error', 'empty'] } },
  render: function PlaygroundRender(args) { const [, updateArgs] = useArgs(); const { empty, ...props } = args; return <DiffViewer key={String(args.defaultWrap)} {...props} hunks={empty ? [] : demoDiffHunks} onViewChange={view => updateArgs({ view })} onRetry={() => updateArgs({ error: '' })} />; },
 };

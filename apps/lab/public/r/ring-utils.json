@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ring-utils",
+  "type": "registry:lib",
+  "title": "Ring UI Utilities & Hooks",
+  "description": "Class merging, keyboard helpers, focus restoration, element metric probes, and responsive/motion hooks.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/lib/ring-ui/button-size-context.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/button-size-context.ts",
+      "content": "import { createContext } from 'react';\n\nexport type RingButtonSize = 'default' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-md' | 'icon-lg' | 'icon-xl';\n\n// 表格等组合只为未指定尺寸的按钮提供默认值，不改变显式 props 或用户主题。\n// 弹层开启新的操作区域，清除此组合默认值，保留原主题和密度。\nexport const ButtonSizeContext = createContext<RingButtonSize | undefined>(undefined);\n"
+    },
+    {
+      "path": "registry/ringkits/lib/ring-ui/keyboard.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/keyboard.ts",
+      "content": "/** Some IMEs report the candidate-confirmation key as 229 after compositionend. */\nexport function isComposingKey(event: Pick<KeyboardEvent, 'isComposing' | 'keyCode'>) {\n  return event.isComposing || event.keyCode === 229;\n}\n"
+    },
+    {
+      "path": "registry/ringkits/lib/ring-ui/return-popup-focus.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/return-popup-focus.ts",
+      "content": "/** Base UI chooses the first tabbable child of a returned container. A panel\n * fallback must be focused explicitly so it doesn't select an unrelated item. */\nexport function returnPopupFocus(trigger: HTMLElement | undefined, fallback: HTMLElement | null) {\n  if (trigger?.isConnected) return trigger;\n  fallback?.focus({ preventScroll: true });\n  return false as const;\n}\n"
+    },
+    {
+      "path": "registry/ringkits/lib/ring-ui/use-element-metrics.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/use-element-metrics.ts",
+      "content": "import { useLayoutEffect, useRef, useState, type RefObject } from 'react';\nexport type MetricSpec = {\n  variable: string;\n  type: 'length' | 'duration' | 'number';\n  fallback: number;\n};\n\n/** Resolve CSS expressions through native properties, including local token and scale overrides. */\nexport function useElementMetrics<T extends Record<string, MetricSpec>>(\n  element: RefObject<HTMLElement | null>,\n  spec: T,\n) {\n  const defaults = Object.fromEntries(\n    Object.entries(spec).map(([key, value]) => [key, value.fallback]),\n  ) as Record<keyof T, number>;\n  const [state, setState] = useState({ width: 0, values: defaults });\n  const latest = useRef(spec);\n  latest.current = spec;\n  useLayoutEffect(() => {\n    const host = element.current;\n    if (!host) return;\n    const probe = document.createElement('span');\n    probe.setAttribute('aria-hidden', 'true');\n    probe.className = 'rui-theme-metric-probe';\n    // Measuring successive widths must never start CSS transitions between them.\n    probe.style.transitionProperty = 'none';\n    probe.style.animationName = 'none';\n    host.append(probe);\n    let frame = 0;\n    const read = () => {\n      const values = {} as Record<keyof T, number>;\n      for (const [key, metric] of Object.entries(latest.current)) {\n        const property =\n          metric.type === 'length'\n            ? 'width'\n            : metric.type === 'duration'\n              ? 'animationDelay'\n              : 'flexGrow';\n        probe.style[property] = `var(${metric.variable})`;\n        const raw = getComputedStyle(probe)[property];\n        let value = parseFloat(raw);\n        if (metric.type === 'duration' && !raw.endsWith('ms')) value *= 1000;\n        values[key as keyof T] = Number.isFinite(value) ? value : metric.fallback;\n      }\n      const width = host.clientWidth;\n      setState((previous) =>\n        previous.width === width &&\n        Object.keys(values).every((key) => previous.values[key] === values[key])\n          ? previous\n          : { width, values },\n      );\n    };\n    const schedule = () => {\n      cancelAnimationFrame(frame);\n      frame = requestAnimationFrame(read);\n    };\n    const resize = new ResizeObserver(schedule);\n    resize.observe(host);\n    const mutation = new MutationObserver(schedule);\n    for (let parent: HTMLElement | null = host; parent; parent = parent.parentElement)\n      mutation.observe(parent, {\n        attributes: true,\n        attributeFilter: ['style', 'class', 'data-theme', 'data-density', 'data-surface-style'],\n      });\n    read();\n    schedule();\n    return () => {\n      cancelAnimationFrame(frame);\n      resize.disconnect();\n      mutation.disconnect();\n      probe.remove();\n    };\n  }, [element]);\n  return state;\n}\n"
+    },
+    {
+      "path": "registry/ringkits/lib/ring-ui/use-prefers-reduced-motion.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/use-prefers-reduced-motion.ts",
+      "content": "import { useEffect, useState } from 'react';\nexport function usePrefersReducedMotion() {\n  const [reduced, setReduced] = useState(false);\n  useEffect(() => {\n    const media = window.matchMedia('(prefers-reduced-motion: reduce)');\n    const sync = () => setReduced(media.matches);\n    sync();\n    media.addEventListener('change', sync);\n    return () => media.removeEventListener('change', sync);\n  }, []);\n  return reduced;\n}\n"
+    },
+    {
+      "path": "registry/ringkits/lib/ring-ui/utils.ts",
+      "type": "registry:lib",
+      "target": "lib/ring-ui/utils.ts",
+      "content": "import { cn as mergeClasses, type ClassValue } from 'cn';\n\ntype StaticClass = Exclude<ClassValue, object> | Record<string, unknown> | StaticClass[];\n\nexport const cn: (...classes: StaticClass[]) => string = mergeClasses;\n\n/** Let the primitive resolve its current state before merging consumer classes. */\nexport function mergeStateClassName<State>(\n  className: string | ((state: State) => string | undefined) | undefined,\n  ...base: StaticClass[]\n) {\n  return typeof className === 'function'\n    ? (state: State) => cn(...base, className(state))\n    : cn(...base, className);\n}\n"
+    },
+    {
+      "path": "registry/ringkits/hooks/ring-ui/use-mobile.ts",
+      "type": "registry:hook",
+      "target": "hooks/ring-ui/use-mobile.ts",
+      "content": "import * as React from 'react';\n\nconst MOBILE_BREAKPOINT = 768;\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);\n\n  React.useEffect(() => {\n    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);\n    const onChange = () => {\n      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);\n    };\n    mql.addEventListener('change', onChange);\n    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);\n    return () => mql.removeEventListener('change', onChange);\n  }, []);\n\n  return !!isMobile;\n}\n"
+    },
+    {
+      "path": "registry/ringkits/hooks/ring-ui/use-width-morph.ts",
+      "type": "registry:hook",
+      "target": "hooks/ring-ui/use-width-morph.ts",
+      "content": "import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';\n\nfunction parseCssMs(raw: string): number {\n  const trimmed = raw.trim();\n  if (!trimmed) return 0;\n  const parsed = parseFloat(trimmed);\n  if (!Number.isFinite(parsed) || parsed <= 0) return 0;\n  return trimmed.endsWith('ms') ? parsed : trimmed.endsWith('s') ? parsed * 1000 : parsed;\n}\n\nexport function useMounted(): boolean {\n  const [mounted, setMounted] = useState(false);\n  useEffect(() => {\n    setMounted(true);\n  }, []);\n  return mounted;\n}\n\nfunction readWidth(element: HTMLElement): number {\n  return Number.parseFloat(getComputedStyle(element).width);\n}\n\n/** Smoothly morphs element width via WAAPI when content changes, driven by motion tokens. */\nexport function useWidthMorph(ref: RefObject<HTMLElement | null>, contentKey: string) {\n  const previous = useRef<{ element: HTMLElement; key: string; width: number }>(null);\n  const activeAnimation = useRef<Animation | null>(null);\n\n  useLayoutEffect(() => () => activeAnimation.current?.cancel(), []);\n\n  useLayoutEffect(() => {\n    const element = ref.current;\n    if (!element) return;\n    const last = previous.current;\n    const animation = activeAnimation.current;\n    const animating = animation?.playState === 'running' || animation?.playState === 'paused';\n    const sameElement = last?.element === element;\n\n    if (sameElement && last.key === contentKey && animating) return;\n    // Read the visible width first so a second click continues from the current frame.\n    const start = sameElement && animating ? readWidth(element) : last?.width;\n    animation?.cancel();\n    activeAnimation.current = null;\n    const width = readWidth(element);\n    previous.current = { element, key: contentKey, width };\n    if (\n      !sameElement ||\n      last.key === contentKey ||\n      !start ||\n      !width ||\n      Math.abs(start - width) < 0.5\n    )\n      return;\n    if (typeof element.animate !== 'function') return;\n    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n    const styles = getComputedStyle(element);\n    const timeMs = parseCssMs(styles.getPropertyValue('--button-width-morph-duration'));\n    if (timeMs <= 0) return;\n    const curve = styles.getPropertyValue('--rui-motion-easing-emphasized').trim() || 'ease-out';\n    activeAnimation.current = element.animate([{ width: `${start}px` }, { width: `${width}px` }], {\n      duration: timeMs,\n      easing: curve,\n    });\n  });\n}\n"
+    }
+  ]
+}

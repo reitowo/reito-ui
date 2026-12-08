@@ -1,0 +1,19 @@
+{
+  "padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}",
+    "$extensions": {
+      "ring": {
+        "css": "calc({density.compact.content-padding} + {foundation.space-1} / 2)"
+      }
+    }
+  },
+  "padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "gap": {
+    "$type": "dimension",
+    "$value": "{density.compact.section-gap}"
+  }
+}

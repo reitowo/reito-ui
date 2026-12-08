@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "选中、部分选中、错误与禁用。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-theme",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox.tsx",
+      "content": "'use client';\nimport { focusRingClassName, selectionMarkClassName } from '@/lib/ring-ui/recipes';\nimport { useThemeColor, type ThemeColor } from '@/lib/ring-ui/theme';\n\nimport { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';\nimport { mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction Checkbox({\n  className,\n  color,\n  style,\n  ...props\n}: Omit<CheckboxPrimitive.Root.Props, 'color'> & { color?: ThemeColor }) {\n  const colorStyle = useThemeColor(color);\n  return (\n    <CheckboxPrimitive.Root\n      data-rui-color={color}\n      style={\n        typeof style === 'function'\n          ? (state) => ({ ...colorStyle, ...style(state) })\n          : { ...colorStyle, ...style }\n      }\n      data-slot=\"checkbox\"\n      className={mergeStateClassName(className, [\n        // Layout\n        'peer relative flex size-4 shrink-0 items-center justify-center',\n        // Surface\n        'group/checkbox rounded-[var(--rui-radius-xs)]',\n        selectionMarkClassName,\n        // Disabled state\n        'group-has-disabled/field:opacity-[var(--rui-opacity-disabled)]',\n        // Layout\n        'after:absolute after:-inset-x-3 after:-inset-y-2',\n        // Keyboard focus\n        focusRingClassName,\n        // Disabled state\n        'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--rui-opacity-disabled)]',\n        // Dark theme\n        'dark:bg-input/30',\n        // Validation state\n        'rui-validation',\n        // Component state\n        'data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:shadow-[var(--rui-control-elevation)]',\n        'data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground data-indeterminate:shadow-[var(--rui-control-elevation)]',\n        // Keyboard focus\n        'group-has-[:focus-visible]/field-label:data-checked:border-primary',\n        // Dark theme\n        'dark:data-checked:border-primary dark:data-checked:bg-primary dark:data-indeterminate:border-primary dark:data-indeterminate:bg-primary',\n      ])}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className={[\n          'grid place-content-center text-current',\n          'transition-[scale,opacity] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing-emphasized)]',\n          'data-starting-style:scale-[var(--rui-motion-popup-scale)] data-starting-style:opacity-0 data-ending-style:opacity-0',\n          'motion-reduce:transition-none [&>svg]:size-3.5',\n        ].join(' ')}\n      >\n        <svg\n          viewBox=\"0 0 24 24\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n          aria-hidden=\"true\"\n          className=\"lucide lucide-check [stroke-width:var(--rui-icon-dot-stroke-width)] group-data-indeterminate/checkbox:hidden\"\n        >\n          <path pathLength={1} className=\"rui-motion-stroke-draw\" d=\"M20 6 9 17l-5-5\" />\n        </svg>\n        <svg\n          viewBox=\"0 0 24 24\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n          aria-hidden=\"true\"\n          className=\"lucide lucide-minus hidden [stroke-width:var(--rui-icon-dot-stroke-width)] group-data-indeterminate/checkbox:block\"\n        >\n          <path pathLength={1} className=\"rui-motion-stroke-draw\" d=\"M5 12h14\" />\n        </svg>\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n"
+    }
+  ]
+}

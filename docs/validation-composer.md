@@ -14,7 +14,7 @@
 
 实际查看 [Nuxt UI ChatPrompt](https://ui.nuxt.com/docs/components/chat-prompt) v4.11.1 的 With an Editor 深色示例，1100×760，截图 `.logs/composer-reference.png`。参考把输入与模式/发送工具放在同一轻量容器，内部边界较弱。
 
-本地实际查看 `.logs/composer-dark-compact.png` 与 `.logs/composer-light-comfortable.png`，输入、上下文和操作共用同一圆角容器，候选列表使用中性选中背景。Reito 使用灰阶、中文提示和 ContextPill；与参考不同，当前候选内联展开，会增高输入容器，保留原生 textarea，不是 Tiptap 内联原子节点。附件属于下一验收项。其余两种主题密度截图已生成，自动组合检查通过。
+本地实际查看 `.logs/composer-dark-compact.png` 与 `.logs/composer-light-comfortable.png`，输入、上下文和操作共用同一圆角容器，候选列表使用中性选中背景。Ring 使用灰阶、中文提示和 ContextPill；与参考不同，当前候选内联展开，会增高输入容器，保留原生 textarea，不是 Tiptap 内联原子节点。附件属于下一验收项。其余两种主题密度截图已生成，自动组合检查通过。
 
 ## 补充验收与边界
 

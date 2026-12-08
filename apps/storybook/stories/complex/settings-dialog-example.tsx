@@ -14,10 +14,14 @@ const scopes = [
 ];
 
 /** Local state only: no messaging service or persistence. */
-export function SettingsDialogExample({ state = 'ready' }: { state?: 'ready' | 'loading' | 'error' }) {
+export function SettingsDialogExample({
+  state = 'ready',
+}: {
+  state?: 'ready' | 'loading' | 'error';
+}) {
   const id = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [enabled, setEnabled] = useState(true);
   const [newOnly, setNewOnly] = useState(true);
   const [scope, setScope] = useState('mention');

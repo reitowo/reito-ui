@@ -1,7 +1,7 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const story = '复杂-treeview-树形导航--playground';
+const story = '复杂-tree-树--playground';
 async function open(page: Page, globals = 'theme:dark;density:compact') {
   await page.goto(`http://127.0.0.1:6007/iframe.html?id=${story}&viewMode=story&globals=${globals}`);
   const tree = page.getByRole('tree', { name: '项目树' }); await expect(tree).toBeVisible(); return tree;
@@ -30,7 +30,7 @@ test('selection is controlled and disabled nodes stay navigable but cannot activ
 });
 
 test('collapsing an ancestor restores focus to the closest visible parent', async ({ page }) => {
-  await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-treeview-树形导航--focus-recovery&viewMode=story');
+  await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-tree-树--focus-recovery&viewMode=story');
   const input = page.getByRole('treeitem', { name: 'input.tsx' }); await input.focus();
   await page.getByRole('button', { name: '折叠 src' }).evaluate((element: HTMLButtonElement) => element.click());
   await expect(page.getByRole('treeitem', { name: 'src' })).toBeFocused();
@@ -53,8 +53,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   const first = tree.getByRole('treeitem', { name: 'src' });
   expect(await first.locator(':scope > [data-slot="tree-item-row"]').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 24 : 28);
   await first.focus(); await first.press('End'); await expect(tree.getByRole('treeitem', { name: /README.md/ })).toBeFocused();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/tree-view/${theme}-${density}.png`, fullPage: true });
 });

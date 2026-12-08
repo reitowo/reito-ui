@@ -11,7 +11,7 @@
 | InputGroupButton 只改 data-size，底层 Button 仍使用 default size | 传入真实 size，图标和按钮高度一同切换 |
 | 3px 焦点环、0.8rem 小字、Switch 任意 px、Sidebar 私有宽度、固定动画时间 | 原创 foundation 角色，焦点为 2px，小控件字号为 13px，侧栏为共享宽度 |
 | 遮罩黑色和 Slider 白色、禁用透明度在控件中写死 | `overlay`、`control-thumb`、`opacity-disabled` |
-| Popup 偏移与 Tooltip 延迟需要纯数字 | 生成 `@reito/tokens/metrics`，从同一 token 源取得默认值 |
+| Popup 偏移与 Tooltip 延迟需要纯数字 | 生成 `@ringkits/tokens/metrics`，从同一 token 源取得默认值 |
 | Composer 没用自己的背景与圆角，Attachment 按钮覆盖尺寸，Calendar 控件密度不同步 | 分别采用 composer 角色、真实 icon-sm 和统一日历单元格尺寸 |
 | 表格页码选择、复杂示例内容、AI 内距仍有局部固定值 | NativeSelect 与 content/cell/empty 等角色 |
 | Lab 字号、字重、边缘留白、图标尺寸；Workbench 面板宽度；Storybook 画布 padding 独立定义 | 共享字体、spacing、layout tokens；Lab 10/11px 辅助字统一为 12px，550 字重归为 500 |

@@ -1,0 +1,109 @@
+@layer components {
+  .rui-code-block {
+    color: var(--rui-component-code-block-foreground);
+  }
+  .rui-code-block[data-variant='default'],
+  .rui-code-block[data-variant='command'] {
+    box-shadow: 0 0 0 var(--rui-border-width) var(--rui-component-code-block-edge);
+  }
+  .rui-code-block pre:focus-visible {
+    outline-offset: calc(-1 * var(--rui-focus-width));
+  }
+  .rui-code-header {
+    border-color: var(--rui-component-code-block-divider);
+    min-height: var(--rui-component-code-block-header-height);
+    padding-inline: var(--rui-component-code-block-header-inset-start)
+      var(--rui-component-code-block-header-inset-end);
+    font-size: var(--rui-component-code-block-header-font);
+    color: var(--rui-component-code-block-header-foreground);
+    line-height: max(
+      var(--rui-component-code-block-header-line),
+      calc(var(--rui-component-code-block-header-font) * var(--rui-leading-tight))
+    );
+  }
+  .rui-code-body {
+    position: relative;
+    padding: var(--rui-component-code-block-padding-y) var(--rui-component-code-block-padding-x);
+    font-family: var(--rui-component-code-block-font-family);
+    font-size: var(--rui-component-code-block-font-size);
+    line-height: max(
+      var(--rui-component-code-block-line-height),
+      calc(var(--rui-component-code-block-font-size) * var(--rui-leading-normal))
+    );
+  }
+  .rui-code-body > code {
+    display: block;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    font: inherit;
+  }
+  .rui-code-block pre[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .rui-code-body[data-wrap] > code {
+    inline-size: auto;
+  }
+  .rui-code-body[data-line-numbers] {
+    --code-line-number-width: max(
+      var(--rui-component-code-block-line-number-width),
+      calc(
+        var(--code-line-number-digits) * var(--rui-component-code-block-line-number-character-width)
+      )
+    );
+    padding-inline-start: 0;
+  }
+  .rui-code-line {
+    display: block;
+    min-block-size: 1lh;
+  }
+  .rui-code-body[data-line-numbers] .rui-code-line {
+    display: flex;
+    align-items: baseline;
+  }
+  .rui-code-line-number {
+    position: sticky;
+    inset-inline-start: 0;
+    flex: none;
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: top;
+    inline-size: calc(
+      var(--rui-component-code-block-padding-x) + var(--code-line-number-width) +
+        var(--rui-component-code-block-line-number-gap)
+    );
+    padding-inline: var(--rui-component-code-block-padding-x)
+      var(--rui-component-code-block-line-number-gap);
+    background: var(--rui-component-code-block-surface);
+    color: var(--rui-component-code-block-line-number-foreground);
+    text-align: end;
+    user-select: none;
+    pointer-events: none;
+  }
+  .rui-code-body[data-line-numbers] .rui-code-line-text {
+    flex: 1 0 auto;
+  }
+  .rui-code-body[data-line-numbers][data-wrap] .rui-code-line-text {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .rui-code-line-number::before {
+    content: attr(data-line);
+  }
+  .rui-code-line[data-highlight] {
+    background: var(--rui-accent-soft);
+    box-shadow: inset var(--rui-border-width) 0 var(--rui-accent);
+  }
+  .rui-code-line[data-highlight] .rui-code-line-number {
+    background: var(--rui-accent-soft);
+  }
+  .rui-code-block[data-variant='command'] .rui-code-header {
+    padding-inline-start: var(--rui-component-code-block-header-inset-end);
+  }
+  .rui-code-block[data-variant='command'] .rui-code-body {
+    line-height: max(
+      var(--rui-component-code-block-header-line),
+      calc(var(--rui-component-code-block-font-size) * var(--rui-leading-tight))
+    );
+  }
+}

@@ -3,8 +3,8 @@
 `ConfirmPopover` 在触发器旁显示一个焦点受控的确认面，适合列表行、工具栏和属性面板中的归档、移除或删除操作。它复用 Graphite `Button` 与 Base UI `Popover`，宿主继续持有真正的异步请求和业务结果。
 
 ```tsx
-import { ConfirmPopover } from '@reito/ui/complex';
-import { Button } from '@reito/ui/basic';
+import { ConfirmPopover } from '@ringkits/ui/complex';
+import { Button } from '@ringkits/ui/basic';
 
 <ConfirmPopover
   trigger={<Button variant="outline">删除草稿</Button>}

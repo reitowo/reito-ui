@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { MenuIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, XIcon } from 'lucide-react';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { cn } from '../lib/utils.js';
+import { ScrollArea } from '../primitives/scroll-area.js';
 import { Button } from '../primitives/button.js';
 import {
   Sidebar,
@@ -84,22 +85,35 @@ export function DashboardSidebarHeader({
 }
 
 export function DashboardSidebarContent(props: ComponentProps<typeof SidebarContent>) {
-  return <SidebarContent {...props} />;
+  const { children, ...regionProps } = props;
+  return (
+    <SidebarContent {...regionProps} className={cn('overflow-hidden', regionProps.className)}>
+      <ScrollArea className="min-h-0 flex-1" viewportProps={{ className: 'overscroll-contain' }}>
+        {children}
+      </ScrollArea>
+    </SidebarContent>
+  );
 }
 
-export function DashboardSidebarFooter(props: ComponentProps<typeof SidebarFooter>) {
-  return <SidebarFooter {...props} />;
+export function DashboardSidebarFooter({
+  className,
+  ...props
+}: ComponentProps<typeof SidebarFooter>) {
+  return <SidebarFooter className={cn('shrink-0 border-t border-border', className)} {...props} />;
 }
 
 export interface DashboardPanelProps extends ComponentProps<'main'> {
   header?: ReactNode;
   footer?: ReactNode;
+  /** Set false when the child panes each own scrolling. */
+  scroll?: boolean;
 }
 
 /** A panel fixes header/footer and owns one scrolling body without adding page padding. */
 export function DashboardPanel({
   header,
   footer,
+  scroll = true,
   children,
   className,
   ...props
@@ -111,25 +125,38 @@ export function DashboardPanel({
       className={cn('min-h-0 min-w-0 overflow-hidden', className)}
     >
       {header}
-      <DashboardBody>{children}</DashboardBody>
+      {scroll ? (
+        <DashboardBody>{children}</DashboardBody>
+      ) : (
+        <div
+          data-slot="dashboard-body"
+          className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+        >
+          {children}
+        </div>
+      )}
       {footer && <DashboardFooter>{footer}</DashboardFooter>}
     </SidebarInset>
   );
 }
 
-export function DashboardBody({ className, ...props }: ComponentProps<'div'>) {
+export function DashboardBody({ className, children, ...props }: ComponentProps<'div'>) {
   return (
-    <div
-      role="region"
-      aria-label="主内容"
-      tabIndex={0}
-      {...props}
-      data-slot="dashboard-body"
-      className={cn(
-        'rui-scroll-focus flex min-h-0 min-w-0 flex-1 flex-col overflow-auto overscroll-contain',
-        className,
-      )}
-    />
+    <ScrollArea
+      className="min-h-0 min-w-0 flex-1"
+      viewportProps={
+        {
+          role: 'region',
+          'aria-label': '主内容',
+          tabIndex: 0,
+          'data-slot': 'dashboard-body',
+          ...props,
+          className: cn('min-h-0 min-w-0 overscroll-contain', className),
+        } as ComponentProps<typeof ScrollArea>['viewportProps']
+      }
+    >
+      {children}
+    </ScrollArea>
   );
 }
 

@@ -1,12 +1,17 @@
 'use client';
+import {
+  fieldStateClassName,
+  focusRingClassName,
+  menuItemStateClassName,
+  popupMotionClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
 import { ThemePortalScope } from '../theme.js';
-import { fieldStateClassName } from '../lib/state.js';
 
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import * as React from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { menuItemStateClassName, popupMotionClassName } from '../lib/state.js';
-import { cn } from '../lib/utils.js';
+import { mergeStateClassName } from '../lib/utils.js';
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from 'lucide-react';
 
 /** Graphite-themed product select. The browser picker lives in the separate native entry. */
@@ -16,7 +21,10 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn('scroll-my-1 p-[var(--rui-component-menu-popup-padding)]', className)}
+      className={mergeStateClassName(
+        className,
+        'scroll-my-1 px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]',
+      )}
       {...props}
     />
   );
@@ -26,7 +34,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn('flex min-w-0 flex-1 truncate text-left', className)}
+      className={mergeStateClassName(className, 'flex min-w-0 flex-1 truncate text-left')}
       {...props}
     />
   );
@@ -44,44 +52,39 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(
-        [
-          // Layout
-          'flex min-w-0 w-fit max-w-full items-center justify-between',
-          // Spacing
-          'gap-1.5',
-          // Surface
-          'rounded-[var(--rui-component-input-radius)] border',
-          fieldStateClassName,
-          // Spacing
-          'py-0 px-[var(--rui-component-input-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-input-font-size)] whitespace-nowrap',
-          // Motion
-          'transition-colors',
-          // Surface
-          'outline-none',
-          // Layout
-          'select-none',
-          // Keyboard focus
-          'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
-          // Disabled state
-          'disabled:cursor-not-allowed disabled:opacity-[var(--rui-opacity-disabled)]',
-          // Validation state
-          'rui-validation',
-          // Component state
-          'data-placeholder:text-muted-foreground data-[size=default]:h-[var(--rui-component-input-height)] data-[size=sm]:h-[var(--rui-control-height-sm)] data-[size=xs]:h-[var(--rui-control-height-xs)] data-[size=xs]:py-0',
-          // Child and composition rules
-          'data-[size=xs]:[&_svg]:size-3',
-          // Component state
-          // Child and composition rules
-          '*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
-          // Validation state
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'flex min-w-0 w-fit max-w-full items-center justify-between',
+        // Spacing
+        'gap-1.5',
+        // Surface
+        'rounded-[var(--rui-component-input-radius)] border',
+        fieldStateClassName,
+        // Spacing
+        'py-0 px-[var(--rui-component-input-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-input-font-size)] whitespace-nowrap',
+        // Surface
+        'outline-none',
+        // Layout
+        'select-none',
+        // Keyboard focus
+        focusRingClassName,
+        // Disabled state
+        'disabled:cursor-not-allowed disabled:opacity-[var(--rui-opacity-disabled)]',
+        // Validation state
+        'rui-validation',
+        // Component state
+        'data-placeholder:text-muted-foreground data-[size=default]:h-[var(--rui-component-input-height)] data-[size=sm]:h-[var(--rui-control-height-sm)] data-[size=xs]:h-[var(--rui-control-height-xs)] data-[size=xs]:py-0',
+        // Child and composition rules
+        'data-[size=xs]:[&_svg]:size-3',
+        // Component state
+        // Child and composition rules
+        '*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
+        // Validation state
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      ])}
       {...props}
     >
       {children}
@@ -94,6 +97,7 @@ function SelectTrigger({
 }
 
 function SelectContent({
+  header,
   className,
   children,
   side = 'bottom',
@@ -102,8 +106,7 @@ function SelectContent({
   alignOffset = 0,
   alignItemWithTrigger = false,
   ...props
-}: SelectPrimitive.Popup.Props &
-  Pick<
+}: SelectPrimitive.Popup.Props & { header?: React.ReactNode } & Pick<
     SelectPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
   >) {
@@ -121,26 +124,26 @@ function SelectContent({
           <SelectPrimitive.Popup
             data-slot="select-content"
             data-align-trigger={alignItemWithTrigger}
-            className={cn(
-              [
-                // Layout
-                'relative isolate z-[var(--rui-z-popover)] max-h-(--available-height) max-w-(--available-width) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
-                // Surface
-                'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
-                // Typography
-                'text-popover-foreground',
-                // Surface
-                'shadow-md ring-1 ring-foreground/10',
-                // Motion
-                popupMotionClassName,
-                'data-[align-trigger=true]:transition-none',
-              ],
-              className,
-            )}
+            className={mergeStateClassName(className, [
+              // Layout
+              'relative isolate z-[var(--rui-z-popover)] max-h-(--available-height) max-w-(--available-width) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
+              // Surface
+              'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
+              // Typography
+              'text-popover-foreground',
+              // Surface
+              popupSurfaceClassName,
+              // Motion
+              popupMotionClassName,
+              'data-[align-trigger=true]:transition-none',
+            ])}
             {...props}
           >
+            {header}
             <SelectScrollUpButton />
-            <SelectPrimitive.List>{children}</SelectPrimitive.List>
+            <SelectPrimitive.List className="px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]">
+              {children}
+            </SelectPrimitive.List>
             <SelectScrollDownButton />
           </SelectPrimitive.Popup>
         </SelectPrimitive.Positioner>
@@ -153,9 +156,9 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn(
-        'px-[var(--rui-component-menu-item-padding-x)] py-1 text-xs text-muted-foreground',
+      className={mergeStateClassName(
         className,
+        'px-[var(--rui-component-menu-item-padding-x)] py-1 text-xs text-muted-foreground',
       )}
       {...props}
     />
@@ -166,30 +169,27 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn(
-        [
-          // Layout
-          'relative flex min-h-[var(--rui-component-menu-item-height)] w-full cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)] *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'relative flex min-h-[var(--rui-component-menu-item-height)] w-full cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)] *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+      ])}
       {...props}
     >
       <SelectPrimitive.ItemText className="flex min-w-0 flex-1 gap-2 break-words whitespace-normal">
@@ -210,9 +210,9 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn(
-        'pointer-events-none mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
+      className={mergeStateClassName(
         className,
+        'pointer-events-none mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
       )}
       {...props}
     />
@@ -226,9 +226,9 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
-      className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+      className={mergeStateClassName(
         className,
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
       )}
       {...props}
     >
@@ -244,9 +244,9 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
-      className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+      className={mergeStateClassName(
         className,
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
       )}
       {...props}
     >

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "连续数值、范围与禁用状态。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-theme",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/slider.tsx",
+      "content": "import {\n  fieldElevationClassName,\n  focusRingBorderlessClassName,\n  thumbElevationClassName,\n} from '@/lib/ring-ui/recipes';\nimport { useThemeColor, type ThemeColor } from '@/lib/ring-ui/theme';\nimport { Slider as SliderPrimitive } from '@base-ui/react/slider';\nimport { cn, mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction Slider({\n  className,\n  color,\n  variant = 'default',\n  style,\n  defaultValue,\n  value,\n  min = 0,\n  max = 100,\n  ...props\n}: Omit<SliderPrimitive.Root.Props, 'color'> & {\n  color?: ThemeColor;\n  variant?: 'default' | 'filled';\n}) {\n  const colorStyle = useThemeColor(color);\n  const _values = Array.isArray(value)\n    ? value\n    : Array.isArray(defaultValue)\n      ? defaultValue\n      : typeof value === 'number' || typeof defaultValue === 'number'\n        ? [value ?? defaultValue]\n        : [min, max];\n\n  return (\n    <SliderPrimitive.Root\n      className={mergeStateClassName(className, 'data-horizontal:w-full data-vertical:h-full')}\n      data-rui-color={color}\n      style={\n        typeof style === 'function'\n          ? (state) => ({ ...colorStyle, ...style(state) })\n          : { ...colorStyle, ...style }\n      }\n      data-slot=\"slider\"\n      data-variant={variant}\n      defaultValue={defaultValue}\n      value={value}\n      min={min}\n      max={max}\n      thumbAlignment=\"edge\"\n      {...props}\n    >\n      <SliderPrimitive.Control className=\"relative flex w-full touch-none items-center select-none data-disabled:opacity-[var(--rui-opacity-disabled)] data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col\">\n        <SliderPrimitive.Track\n          data-slot=\"slider-track\"\n          className={cn(\n            'relative grow overflow-hidden select-none data-horizontal:w-full data-vertical:h-full',\n            fieldElevationClassName,\n            variant === 'filled'\n              ? 'rounded-[var(--rui-radius-control)] bg-background inset-ring inset-ring-border data-horizontal:h-[var(--rui-control-height-xs)] data-vertical:w-[var(--rui-control-height-xs)]'\n              : 'rounded-full bg-muted data-horizontal:h-1 data-vertical:w-1',\n          )}\n        >\n          <SliderPrimitive.Indicator\n            data-slot=\"slider-range\"\n            className=\"bg-primary select-none data-horizontal:h-full data-vertical:w-full\"\n          />\n        </SliderPrimitive.Track>\n        {Array.from({ length: _values.length }, (_, index) => (\n          <SliderPrimitive.Thumb\n            data-slot=\"slider-thumb\"\n            key={index}\n            index={index}\n            aria-label={\n              props['aria-label']\n                ? `${props['aria-label']}${_values.length > 1 ? ` ${index + 1}` : ''}`\n                : undefined\n            }\n            aria-labelledby={props['aria-labelledby']}\n            className={cn([\n              // Layout\n              'relative block shrink-0',\n              // Surface\n              thumbElevationClassName,\n              variant === 'filled'\n                ? 'cursor-grab rounded-full border border-ring bg-[var(--rui-control-thumb)] ring-ring/50 active:cursor-grabbing data-horizontal:h-4 data-horizontal:w-2.5 data-vertical:h-2.5 data-vertical:w-4'\n                : 'size-3 rounded-full border border-ring bg-[var(--rui-control-thumb)] ring-ring/50',\n              // Motion\n              'transition-[color,box-shadow] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',\n              // Layout\n              'select-none after:absolute',\n              variant === 'filled' ? 'after:-inset-3' : 'after:-inset-2',\n              // Pointer interaction\n              'hover:ring-[length:var(--rui-outline-width)]',\n              // Keyboard focus\n              focusRingBorderlessClassName,\n              // Pointer interaction\n              'active:ring-[length:var(--rui-outline-width)]',\n              // Disabled state\n              'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',\n            ])}\n          />\n        ))}\n      </SliderPrimitive.Control>\n    </SliderPrimitive.Root>\n  );\n}\n\nexport { Slider };\n"
+    }
+  ]
+}

@@ -21,4 +21,4 @@ TERMINAL-01 新增宿主驱动的命令交互面板，覆盖命令草稿、历�
 
 检查 `.logs/terminal-prompt/dark-compact.png` 与 `light-comfortable.png`。在 256px 宽窄面中，面板标题、提示符、命令、时间/状态和底部输入保持清楚的单列层级；输出行使用 cell padding，输入区使用 XS 高度控件，没有额外卡片嵌套。默认输出高度来自 `--rui-terminal-height`，长内容只在输出区域滚动。
 
-参考为 [PrimeVue Terminal 官方 Basic 与 Accessibility 说明](https://primevue.dev/terminal/)，检查日期 2026-09-07。共同结构是历史命令/响应、单行提示符、Enter 提交和 live 输出。Reito UI 增加了宿主状态、取消、失败恢复、历史草稿和滚动跟随，同时使用 Graphite 灰阶与紧凑工具栏；没有复制 PrimeVue 模板、源码或样式。剩余差异是本组件不模拟 ANSI、光标控制、PTY 尺寸或真实 shell 输出。
+参考为 [PrimeVue Terminal 官方 Basic 与 Accessibility 说明](https://primevue.dev/terminal/)，检查日期 2026-09-07。共同结构是历史命令/响应、单行提示符、Enter 提交和 live 输出。Ring UI 增加了宿主状态、取消、失败恢复、历史草稿和滚动跟随，同时使用 Graphite 灰阶与紧凑工具栏；没有复制 PrimeVue 模板、源码或样式。剩余差异是本组件不模拟 ANSI、光标控制、PTY 尺寸或真实 shell 输出。

@@ -43,6 +43,26 @@ function NotificationTrigger({ type }: { type: 'info' | 'loading' }) { const man
 export const Information: Story = { name: "普通信息", render: () => <ToastProvider timeout={0}><NotificationTrigger type="info" /></ToastProvider> };
 export const Loading: Story = { name: "持续加载", render: () => <ToastProvider timeout={0}><NotificationTrigger type="loading" /></ToastProvider> };
 
+function StackTrigger() {
+  const manager = useToastManager();
+  return <Button onClick={() => {
+    manager.add({ type: 'info', title: '导出已经开始' });
+    manager.add({ type: 'success', title: '报告已保存', data: { action: {
+      label: '撤销保存',
+      onClick: () => { manager.add({ type: 'info', title: '本地保存已撤销' }); },
+    } } });
+  }}>加入两条通知</Button>;
+}
+
+export const PositionedStack: Story = {
+  name: '局部通知堆叠与操作',
+  render: () => <div className="relative min-h-[var(--rui-container-2xs)] p-2">
+    <ToastProvider inline position="top-center" duration={Infinity} visibleToasts={2}>
+      <StackTrigger />
+    </ToastProvider>
+  </div>,
+};
+
 type ToastPlaygroundArgs = { type: 'info' | 'success' | 'error' | 'loading'; title: string; description: string; timeout: number };
 function ToastPlaygroundTrigger(args: ToastPlaygroundArgs) {
   const manager = useToastManager();

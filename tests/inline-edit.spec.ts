@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-inlineedit-行内编辑';
 async function open(page: Page, story = 'default', globals = 'theme:dark;density:compact') {
@@ -33,6 +33,24 @@ test('Escape cancels the draft and restores focus to the edit button', async ({ 
   inlineEdit = page.locator('[data-slot="inline-edit"]');
   await expect(inlineEdit).toContainText('Graphite 工作区');
   await expect.poll(() => edit.evaluate(element => element === document.activeElement)).toBe(true);
+});
+
+test('icon actions share one row with the editor and retain accessible names', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 540 });
+  const inlineEdit = await open(page, 'icon-actions');
+  const edit = inlineEdit.getByRole('button', { name: '编辑工作区名称' });
+  await edit.click();
+  const input = inlineEdit.getByRole('textbox');
+  const save = inlineEdit.getByRole('button', { name: '保存' });
+  const cancel = inlineEdit.getByRole('button', { name: '取消' });
+  const [fieldBox, saveBox, cancelBox] = await Promise.all([input.boundingBox(), save.boundingBox(), cancel.boundingBox()]);
+  const center = (box: NonNullable<typeof fieldBox>) => box.y + box.height / 2;
+  expect(Math.abs(center(fieldBox!) - center(saveBox!))).toBeLessThan(1);
+  expect(Math.abs(center(fieldBox!) - center(cancelBox!))).toBeLessThan(1);
+  await input.fill('新的工作区');
+  await save.click();
+  await expect(inlineEdit).toContainText('新的工作区');
+  await expect(edit).toBeFocused();
 });
 
 test('required and numeric range errors preserve the current draft', async ({ page }) => {
@@ -111,7 +129,6 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   const inlineEdit = await open(page, 'default', `theme:${theme};density:${density}`);
   expect((await inlineEdit.boundingBox())!.height).toBeLessThan(52);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   await page.screenshot({ path: `.logs/inline-edit/${theme}-${density}.png`, fullPage: true });
 });

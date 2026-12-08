@@ -12,7 +12,7 @@ Storybook 提供 13 个同族 Story。Playground 在同一画布公开 kind、�
 
 实际查看 Nuxt UI 4.11.1 当前 [useOverlay](https://ui.nuxt.com/docs/composables/use-overlay)、PrimeVue 当前 [DynamicDialog](https://primevue.dev/dynamicdialog/) 与 Base UI 当前 [Dialog](https://base-ui.com/react/components/dialog) 浅色桌面文档，视口 1280 × 900；截图为 `.logs/references/nuxt-ui-use-overlay-2026-09-08.png`、`.logs/references/primevue-dynamic-dialog-2026-09-08.png` 和 `.logs/references/base-ui-dialog-2026-09-08.png`。参考用于核对共享服务、实例句柄、Promise 结果、动态内容、更新、批量关闭、受控状态、焦点与嵌套语义。
 
-Reito UI 使用自己的 React Provider、判别结果联合与 Graphite 基础浮层。与参考相比，它显式结束 Provider 卸载和父层关闭造成的未决事务，并保留调用点/父层焦点；没有复制 Vue 插件 API、源码、CSS、品牌色、字体、图标或资源。官方页面是组件文档而非桌面应用截图，因此视觉比较只确认紧凑层级、明确操作与遮罩关系；实际 dark/compact 与 light/comfortable 截图显示弹层仍使用共享语义表面、软边界和 SM 操作，没有新增独立视觉 token。
+Ring UI 使用自己的 React Provider、判别结果联合与 Graphite 基础浮层。与参考相比，它显式结束 Provider 卸载和父层关闭造成的未决事务，并保留调用点/父层焦点；没有复制 Vue 插件 API、源码、CSS、品牌色、字体、图标或资源。官方页面是组件文档而非桌面应用截图，因此视觉比较只确认紧凑层级、明确操作与遮罩关系；实际 dark/compact 与 light/comfortable 截图显示弹层仍使用共享语义表面、软边界和 SM 操作，没有新增独立视觉 token。
 
 ## 仓库检查
 

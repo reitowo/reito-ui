@@ -8,6 +8,11 @@ export async function axeViolations(
 ): Promise<Result[]> {
   return page.evaluate(async ({ options, context, waitTimeoutMs }) => {
     const axe = (window as unknown as { axe: typeof import('axe-core') }).axe;
+    // Test the settled popup colors. A mid-fade capture blends its text into the page.
+    await new Promise(requestAnimationFrame);
+    await Promise.allSettled(document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition && animation.transitionProperty === 'opacity')
+      .map(animation => animation.finished));
     const deadline = performance.now() + waitTimeoutMs;
     for (;;) {
       try {

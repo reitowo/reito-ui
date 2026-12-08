@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-banner-通知条';
 async function open(page: Page, story = 'default', globals = 'theme:dark;density:compact') {
@@ -79,7 +79,6 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   const banner = await open(page, 'default', `theme:${theme};density:${density}`);
   expect((await banner.boundingBox())!.height).toBeLessThan(96);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   await page.screenshot({ path: `.logs/banner/${theme}-${density}.png`, fullPage: true });
 });

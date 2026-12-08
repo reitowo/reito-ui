@@ -1,0 +1,21 @@
+{
+  "track-size": {
+    "$type": "dimension",
+    "$value": "{foundation.space-3}",
+    "$description": "Transparent pointer target over the viewport."
+  },
+  "thumb-inset": {
+    "$type": "dimension",
+    "$value": "{foundation.space-1}",
+    "$description": "Inset on each side of the thumb inside the pointer target."
+  },
+  "padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.compact-surface-padding-x}"
+  },
+  "padding-y": {
+    "$type": "dimension",
+    "$value": "{foundation.space-1}",
+    "$description": "Fixed viewport edge for inset scroll areas; content rows own their own vertical spacing."
+  }
+}

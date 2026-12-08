@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-const storybook = process.env.REITO_STORYBOOK_URL || 'http://127.0.0.1:6007';
+const storybook = process.env.RING_STORYBOOK_URL || 'http://127.0.0.1:6007';
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) {
   test(`editable field actions align with controls: ${theme}/${density}`, async ({ page }) => {
     await page.goto(`${storybook}/iframe.html?id=基础-field--editable-group-layout&viewMode=story&globals=theme:${theme};density:${density}`);

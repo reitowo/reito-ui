@@ -3,7 +3,7 @@
 `Cascader` 用并列层级面板从任意深度的选项树中选择一条完整路径。它适合地区、组织、权限范围和分类等逐级选择；平面分组继续使用 Select、Listbox 或 TreeSelect。
 
 ```tsx
-import { Cascader, type CascaderOption } from '@reito/ui/complex';
+import { Cascader, type CascaderOption } from '@ringkits/ui/complex';
 
 const [path, setPath] = useState<string[]>();
 
@@ -23,4 +23,4 @@ const [path, setPath] = useState<string[]>();
 
 传入 `name` 时，隐藏字段使用 JSON 数组保存完整路径，例如 `["frontend","react","component-library"]`；服务端需重复验证路径连续性、禁用项和叶节点规则。`renderOption` 可以补充图标或富文本，但选项内部不能再嵌套交互控件。
 
-[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-cascader-级联选择--playground) 在同一 Canvas 中调整路径、选择边界、显示方式、清除、禁用、必填、加载与错误；另有 lazy 失败重试、键盘、表单与富内容预设。[Lab](http://127.0.0.1:5173/?layer=complex&component=cascader) 使用同一组件。
+[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-cascader-级联选择--playground) 在同一 Canvas 中调整路径、选择边界、显示方式、清除、禁用、必填、加载与错误；另有 lazy 失败重试、键盘、表单与富内容预设。

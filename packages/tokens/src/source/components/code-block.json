@@ -1,0 +1,127 @@
+{
+  "$description": "Readable shared code surfaces, toolbars and command excerpts.",
+  "font-size": {
+    "$type": "dimension",
+    "$value": {
+      "value": 12.5,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "$value": "{foundation.font-code}"
+  },
+  "line-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 21,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "header-font": {
+    "$type": "dimension",
+    "$value": "{density.compact.font-interface}"
+  },
+  "header-line": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18.571,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "icon-size": {
+    "$type": "dimension",
+    "$value": {
+      "value": 14,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "line-number-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-number-character-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "ch"
+    },
+    "$description": "One current monospace character; follows the rendered font without applying font scale twice."
+  },
+  "line-number-gap": {
+    "$type": "dimension",
+    "$value": "{foundation.space-4}"
+  },
+  "line-number-foreground": {
+    "$type": "color",
+    "$value": "{themes.dark.line-number}"
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{surfaceStyles.card.surface-fill}"
+  },
+  "edge": {
+    "$type": "color",
+    "$value": "{surfaceStyles.card.surface-edge}"
+  },
+  "foreground": {
+    "$type": "color",
+    "$value": "{themes.dark.text}"
+  },
+  "header-foreground": {
+    "$type": "color",
+    "$value": "{themes.dark.reading-text}"
+  },
+  "padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.code-block-padding-x}"
+  },
+  "padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.code-block-padding-y}"
+  },
+  "header-height": {
+    "$type": "dimension",
+    "$value": "{density.compact.code-block-header-height}"
+  },
+  "header-inset-start": {
+    "$type": "dimension",
+    "$value": "{density.compact.code-block-header-inset-start}"
+  },
+  "header-inset-end": {
+    "$type": "dimension",
+    "$value": "{density.compact.cell-padding-y}"
+  },
+  "divider": {
+    "$type": "color",
+    "$value": "{themes.dark.border-divider}"
+  }
+}

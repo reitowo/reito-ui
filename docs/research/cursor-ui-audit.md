@@ -23,10 +23,10 @@ Cursor 可以提供两类不同的参考：**经典 IDE 的工作台结构**，�
 
 | 安装范围 | 路径 | Cursor 版本 | `product.json` 的 `vscodeVersion` | 产品构建 commit | 构建时间 UTC |
 | --- | --- | --- | --- | --- | --- |
-| 用户安装，主要样本 | `C:\Users\reito\AppData\Local\Programs\cursor` | 3.19.7 | 1.128.0 | `90de2327392570a5f5f625c656c6749d228e6430` | 2026-09-02T23:03:07.739Z |
+| 用户安装，主要样本 | `C:\Users\ring\AppData\Local\Programs\cursor` | 3.19.7 | 1.128.0 | `90de2327392570a5f5f625c656c6749d228e6430` | 2026-09-02T23:03:07.739Z |
 | 系统安装，只比对元数据 | `C:\Program Files\cursor` | 3.18.9 | 1.128.0 | `2ba48ff3f7514cc4643c52ca9f7b3173d9b66130` | 2026-08-27T01:42:22.092Z |
 
-来源：[用户安装 package.json 第 2–17 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/package.json:2)、[用户安装 product.json 第 7 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/product.json:7)、[版本第 2209 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/product.json:2209)、[commit 第 2262 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/product.json:2262)、[构建时间第 2264 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/product.json:2264)。系统安装的同名字段位置相同。精简元数据和 SHA-256 已保存在 [installation-evidence.json](../../.logs/research/cursor-ui-audit/installation-evidence.json)。
+来源：[用户安装 package.json 第 2–17 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/package.json:2)、[用户安装 product.json 第 7 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/product.json:7)、[版本第 2209 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/product.json:2209)、[commit 第 2262 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/product.json:2262)、[构建时间第 2264 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/product.json:2264)。系统安装的同名字段位置相同。精简元数据和 SHA-256 已保存在 [installation-evidence.json](../../.logs/research/cursor-ui-audit/installation-evidence.json)。
 
 官方 VS Code 对照选择与元数据版本相同的 `1.128.0`，`git ls-remote` 将该 tag 解析为 `fc3def6774c76082adf699d366f31a557ce5573f`；本报告所有 VS Code 源码链接均固定到这个 revision。**这是匹配版本的上游对照，不是 Cursor 分叉的源码 commit。** 抓取记录见 [upstream-evidence.json](../../.logs/research/cursor-ui-audit/upstream-evidence.json)。
 
@@ -51,11 +51,11 @@ Cursor 可以提供两类不同的参考：**经典 IDE 的工作台结构**，�
 | ToolCall | 安装 CSS 明确存在 block-wrapper、block-card、simple-layout-header/body；`data-chrome=card` 控制卡片背景/边框；`data-density=flat/standard` 改变内距与 gap。 | 不把本库 Radix 或原生 details 方案声称为 Cursor 来源。 | 工具调用一定是无边界细行；所有状态都用同一高度；类名一一对应某个公开 React 组件。 |
 | Diff | 主题定义新增/删除的行、文本背景；本机 CSS 有 `.monaco-diff-editor` 及 hidden-lines 区域；官方区分 Agents Window 新的 diff 审阅体验。 | `DiffEditorWidget` 显式组合 original、modified、accessibleDiffViewer，并创建 CodeEditorWidget，按并排模式设置 sash。[DiffEditorWidget](https://github.com/microsoft/vscode/blob/fc3def6774c76082adf699d366f31a557ce5573f/src/vs/editor/browser/widget/diffEditor/diffEditorWidget.ts#L100) | Agents Window 的变更文件列表、PR 操作与每个 diff 块都由该 Widget 实现；自有审阅外壳的组件 API。 |
 
-本地 CSS 依据：[desktop bundle 第 3 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/out/vs/workbench/workbench.desktop.main.css:3)、[glass bundle 第 3 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/out/vs/workbench/workbench.glass.main.css:3)。这两个文件各约 1.34 MB / 1.44 MB，主要规则被压在第 3 行，因此另外记录 selector、字符 offset 和整文件 hash，避免只给“第 3 行”却无法复核。
+本地 CSS 依据：[desktop bundle 第 3 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/out/vs/workbench/workbench.desktop.main.css:3)、[glass bundle 第 3 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/out/vs/workbench/workbench.glass.main.css:3)。这两个文件各约 1.34 MB / 1.44 MB，主要规则被压在第 3 行，因此另外记录 selector、字符 offset 和整文件 hash，避免只给“第 3 行”却无法复核。
 
 ## 本机 Cursor 主题：可验证的颜色
 
-主题扩展清单见 [theme-cursor/package.json 第 1 行](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/package.json:1)。其中将 `Cursor Dark` 绑定为 `vs-dark`，将 `Cursor Light` 绑定为 `vs`，另有 Midnight、High Contrast 和 Light Colorblind。下表取两个普通主题，**没有读取用户实际选择了什么主题**。
+主题扩展清单见 [theme-cursor/package.json 第 1 行](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/package.json:1)。其中将 `Cursor Dark` 绑定为 `vs-dark`，将 `Cursor Light` 绑定为 `vs`，另有 Midnight、High Contrast 和 Light Colorblind。下表取两个普通主题，**没有读取用户实际选择了什么主题**。
 
 | 语义键 | Cursor Dark | Cursor Light |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Cursor 可以提供两类不同的参考：**经典 IDE 的工作台结构**，�
 | `diffEditor.removedTextBackground` | `#B8004922` | `#FF617B57` |
 | `scrollbarSlider.background` | `#F0F0F011` | `#14141424` |
 
-来源：[Dark JSON 第 1 行，`colors` 对象](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/themes/cursor-dark-color-theme.json:1)、[Light JSON 第 1 行，`colors` 对象](C:/Users/reito/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/themes/cursor-light-color-theme.json:1)。字段快照：[theme-color-evidence.json](../../.logs/research/cursor-ui-audit/theme-color-evidence.json)。
+来源：[Dark JSON 第 1 行，`colors` 对象](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/themes/cursor-dark-color-theme.json:1)、[Light JSON 第 1 行，`colors` 对象](C:/Users/ring/AppData/Local/Programs/cursor/resources/app/extensions/theme-cursor/themes/cursor-light-color-theme.json:1)。字段快照：[theme-color-evidence.json](../../.logs/research/cursor-ui-audit/theme-color-evidence.json)。
 
 八位十六进制最后两位是 alpha，而不是一种独立的不透明灰色；例如 `13/255 ≈ 7.45%`、`BD/255 ≈ 74.12%`。最终显示依赖底色，不能把该值直接与截图取色逐字比较。语义键和颜色格式可对照 [VS Code Theme Color](https://code.visualstudio.com/api/references/theme-color)。
 

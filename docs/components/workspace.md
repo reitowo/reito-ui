@@ -2,15 +2,17 @@
 
 `ResizableWorkspace` 负责两栏的指针与键盘缩放。`primaryPercent` / `onPrimaryPercentChange` 可将比例交给宿主控制；未传时使用 `defaultPrimaryPercent`。回调的第二个参数提供 `isUserInteraction`，应用可只保存指针和键盘产生的最终布局，忽略首次挂载或命令式同步。
 
-`useResizableWorkspaceState` 把 Sidebar 展开状态和主面板百分比保存在同一个版本化记录中。默认使用 `localStorage` 键 `reito.workspace.layout`，也可传入兼容 `getItem / setItem / removeItem` 的存储适配器。组件不会连接账号或远程偏好服务。
+`orientation="auto"` 在窄容器中改为上下分栏。放在 `DashboardPanel` 内时，传 `scroll={false}`，把完整正文高度交给分栏，由各个 `WorkspacePane` 滚动自己的内容。
+
+`useResizableWorkspaceState` 把 Sidebar 展开状态和主面板百分比保存在同一个版本化记录中。默认使用 `localStorage` 键 `ring.workspace.layout`，也可传入兼容 `getItem / setItem / removeItem` 的存储适配器。组件不会连接账号或远程偏好服务。
 
 ```tsx
-import { Sidebar, SidebarInset, SidebarProvider } from '@reito/ui/basic';
+import { Sidebar, SidebarInset, SidebarProvider } from '@ringkits/ui/basic';
 import {
   ResizableWorkspace,
   WorkspacePane,
   useResizableWorkspaceState,
-} from '@reito/ui/complex';
+} from '@ringkits/ui/complex';
 
 export function ProjectWorkspace() {
   const layout = useResizableWorkspaceState({
@@ -55,7 +57,7 @@ export function ProjectWorkspace() {
 import {
   WorkspaceLayout,
   useWorkspaceLayoutState,
-} from '@reito/ui/complex';
+} from '@ringkits/ui/complex';
 
 export function EditorWorkspace() {
   const preset = useWorkspaceLayoutState({
@@ -79,4 +81,4 @@ export function EditorWorkspace() {
 
 `mode="auto"` 默认按组件自身容器切换：宽容器同时呈现主工作面和已打开的辅助面板；窄容器只呈现 `activePanel`，顶部按钮在导航、工作区和检查器之间切换。`mode="wide" / "narrow"` 用于宿主已经拥有布局信号的场景，也方便测试固定模式。默认标签可以通过 `navigationLabel / workspaceLabel / inspectorLabel` 以及两个 group label 改写。
 
-`useWorkspaceLayoutState` 单独保存 `navigationOpen / inspectorOpen / activePanel`，当前 schema 为版本 1，默认键为 `reito.workspace.preset`。它支持旧的 `navigation / inspector / panel` 字段、跨标签页同步、损坏或未知版本回退和存储不可用降级。该状态不包含分栏百分比；需要可调整两栏时继续组合 `ResizableWorkspace` 与 `useResizableWorkspaceState`，避免预设层重定义底层分栏契约。
+`useWorkspaceLayoutState` 单独保存 `navigationOpen / inspectorOpen / activePanel`，当前 schema 为版本 1，默认键为 `ring.workspace.preset`。它支持旧的 `navigation / inspector / panel` 字段、跨标签页同步、损坏或未知版本回退和存储不可用降级。该状态不包含分栏百分比；需要可调整两栏时继续组合 `ResizableWorkspace` 与 `useResizableWorkspaceState`，避免预设层重定义底层分栏契约。

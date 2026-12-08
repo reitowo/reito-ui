@@ -1,4 +1,4 @@
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { Check } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BadgeDemo } from "../../../../packages/ui/src/basic/catalog.js";

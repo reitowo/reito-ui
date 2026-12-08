@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { FormDemo, FormArrayDemo, FormControlsDemo } from '../../../../packages/ui/src/complex/form-demo.js';
+import { AsyncFormDemo, FormDemo, FormArrayDemo, FormControlsDemo } from '../../../../packages/ui/src/complex/form-demo.js';
 import { booleanControl, choiceControl, recipeControl } from '../feature-controls.js';
 import { DynamicFormDemo } from '../../../../packages/ui/src/complex/dynamic-form-demo.js';
 
@@ -93,7 +93,7 @@ export const NestedAndArray: StoryObj<typeof FormArrayDemo> = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: '添加联系人' }));
     const second = canvas.getByRole('textbox', { name: '联系人 2 邮箱' });
-    await userEvent.type(second, 'reito@example.com');
+    await userEvent.type(second, 'ring@example.com');
     await userEvent.click(canvas.getByRole('button', { name: '保存联系人' }));
     await waitFor(() => expect(canvas.getByRole('alert')).toHaveTextContent('联系人邮箱不能重复'));
     expect(canvas.getByRole('status')).not.toHaveTextContent('已保存');
@@ -119,3 +119,28 @@ export const ControlsAndTransform: Story = {
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('editor · 保留 30 天（number）· 停用'));
   },
 };
+
+export const AsyncPlayground: StoryObj<typeof AsyncFormDemo> = {
+  name: "异步校验参数调试",
+  render: args => <AsyncFormDemo {...args} />,
+  parameters: { controls: { include: ['disabled', 'validationMode', 'manualResolution', 'submitBehavior'] } },
+  args: { disabled: false, validationMode: 'onBlur', manualResolution: false, submitBehavior: 'success' },
+  argTypes: { disabled: booleanControl, validationMode: choiceControl(['onSubmit', 'onBlur', 'onChange', 'onTouched', 'all']), manualResolution: booleanControl, submitBehavior: choiceControl(['success', 'error', 'field-error']) },
+};
+export const AsyncDisabled: StoryObj<typeof AsyncFormDemo> = { ...AsyncPlayground, name: "异步 · 禁用", args: { ...AsyncPlayground.args, disabled: true } };
+export const AsyncManualResponses: StoryObj<typeof AsyncFormDemo> = {
+  ...AsyncPlayground,
+  name: "异步 · 手动响应",
+  args: { ...AsyncPlayground.args, manualResolution: true, validationMode: 'onSubmit' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: '校验当前值' }));
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('校验中'));
+    await userEvent.click(canvas.getByRole('button', { name: '重置当前记录' }));
+    await userEvent.click(canvas.getByRole('button', { name: '返回请求 1' }));
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('就绪'));
+    expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
+  },
+};
+export const AsyncSubmitFailure: StoryObj<typeof AsyncFormDemo> = { ...AsyncPlayground, name: "异步 · 提交失败", args: { ...AsyncPlayground.args, submitBehavior: 'error' } };
+export const AsyncFieldFailure: StoryObj<typeof AsyncFormDemo> = { ...AsyncPlayground, name: "异步 · 字段校验失败", args: { ...AsyncPlayground.args, submitBehavior: 'field-error' } };

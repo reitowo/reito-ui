@@ -1,8 +1,13 @@
 'use client';
 
+import {
+  fieldElevationClassName,
+  focusRingClassName,
+  interactiveItemTransitionClassName,
+} from '../recipes/index.js';
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { mergeStateClassName } from '../lib/utils.js';
 
 function Tabs({ className, orientation = 'horizontal', ...props }: TabsPrimitive.Root.Props) {
   return (
@@ -10,9 +15,9 @@ function Tabs({ className, orientation = 'horizontal', ...props }: TabsPrimitive
       data-slot="tabs"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
-        'group/tabs flex min-w-0 gap-[var(--rui-content-gap)] data-horizontal:flex-col',
+      className={mergeStateClassName(
         className,
+        'group/tabs flex min-w-0 gap-[var(--rui-content-gap)] data-horizontal:flex-col',
       )}
       {...props}
     />
@@ -40,7 +45,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-muted',
+        default: ['bg-muted', fieldElevationClassName],
         line: [
           'gap-[var(--rui-content-gap-sm)] bg-transparent',
           'group-data-horizontal/tabs:w-full',
@@ -58,15 +63,26 @@ const tabsListVariants = cva(
 function TabsList({
   className,
   variant = 'default',
+  animated = false,
+  children,
   ...props
-}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants> & { animated?: boolean }) {
+  const showIndicator = animated && variant === 'default';
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      data-animated={showIndicator || undefined}
+      className={mergeStateClassName(
+        className,
+        tabsListVariants({ variant }),
+        showIndicator && 'relative isolate',
+      )}
       {...props}
-    />
+    >
+      {children}
+      {showIndicator && <TabsPrimitive.Indicator data-slot="tabs-indicator" aria-hidden="true" />}
+    </TabsPrimitive.List>
   );
 }
 
@@ -74,7 +90,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
-      className={cn(
+      className={mergeStateClassName(
+        className,
         [
           // Layout
           'relative inline-flex h-[var(--rui-button-height)] flex-1 items-center justify-center',
@@ -82,20 +99,20 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
           // Spacing
           'gap-1.5',
           // Surface
-          'rounded-sm border border-transparent',
+          'rounded-[var(--rui-radius-control-inset)] border border-transparent',
           // Spacing
           'px-[var(--rui-button-padding-x)] py-0',
           // Typography
           'text-[length:var(--rui-action-font-size)] font-normal whitespace-nowrap text-muted-foreground',
           // Motion
-          'transition-all',
+          interactiveItemTransitionClassName,
           // Component state
           'group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start',
           // Pointer interaction
           'hover:text-foreground',
           // Keyboard focus
-          'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)]',
-          'focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring',
+          focusRingClassName,
+          'focus-visible:outline-1 focus-visible:outline-ring',
           // Disabled state
           'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',
           // Child and composition rules
@@ -105,7 +122,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
           // Dark theme
           'dark:text-muted-foreground dark:hover:text-foreground',
           // Component state
-          'group-data-[variant=default]/tabs-list:data-active:shadow-sm',
+          'group-data-[variant=default]/tabs-list:data-active:shadow-[var(--rui-control-elevation)]',
           'group-data-[variant=line]/tabs-list:data-active:shadow-none',
           // Child and composition rules
           '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -117,7 +134,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         'dark:group-data-[variant=line]/tabs-list:data-active:border-transparent',
         'dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
         'data-active:bg-background data-active:text-foreground',
-        'dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
+        'dark:data-active:border-[var(--rui-component-input-border-rest)] dark:data-active:bg-input/30 dark:data-active:text-foreground',
         [
           // Layout
           'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity',
@@ -130,7 +147,6 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
           'group-data-vertical/tabs:after:w-[var(--rui-outline-width)]',
           'group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
         ],
-        className,
       )}
       {...props}
     />
@@ -141,7 +157,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn('rui-scroll-focus min-w-0 flex-1 text-sm', className)}
+      className={mergeStateClassName(className, 'rui-scroll-focus min-w-0 flex-1 text-sm')}
       {...props}
     />
   );

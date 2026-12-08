@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-treetable-树表格';
 
@@ -26,6 +26,35 @@ test('pointer disclosure collapses without selecting the row', async ({ page }) 
   await expect(grid.locator('[data-row-id="components"]')).not.toHaveAttribute('aria-selected', 'true');
   await expect(grid.locator('[data-row-id="components"]')).toBeFocused();
 });
+
+for (const reduced of [false, true]) {
+  test(`branch height changes with ${reduced ? 'reduced' : 'normal'} motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    const grid = await open(page, 'overview');
+    const viewport = page.locator('[data-slot="tree-table-viewport"]');
+    const frames = async () => viewport.evaluate(async (element) => {
+      element.querySelector<HTMLButtonElement>('button[aria-label$="层级行 components"]')?.click();
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      const effect = element.getAnimations().map((animation) => animation.effect as KeyframeEffect);
+      return effect.flatMap((animation) => animation.getKeyframes().map((frame) => frame.height).filter(Boolean)).map(Number.parseFloat);
+    });
+    const close = await frames();
+    await expect(grid.locator('[data-row-id="button"]')).toHaveCount(0);
+    if (reduced) expect(close).toEqual([]);
+    else {
+      expect(close).toHaveLength(2);
+      expect(close[0]).toBeGreaterThan(close[1]);
+    }
+    await viewport.evaluate(async (element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+    const openFrames = await frames();
+    await expect(grid.locator('[data-row-id="button"]')).toHaveCount(1);
+    if (reduced) expect(openFrames).toEqual([]);
+    else {
+      expect(openFrames).toHaveLength(2);
+      expect(openFrames[0]).toBeLessThan(openFrames[1]);
+    }
+  });
+}
 
 test('Right and Left navigate the visible hierarchy', async ({ page }) => {
   const grid = await open(page, 'collapsed');
@@ -137,8 +166,7 @@ test('Playground changes selection mode and expansion without leaving the Story'
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: treegrid stays compact, accessible and contained`, async ({ page }) => {
   await page.setViewportSize({ width: 560, height: 760 });
   await open(page, 'checkbox', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/tree-table/${theme}-${density}.png`, fullPage: true });
 });

@@ -2,8 +2,9 @@ import {
   createContext,
   useContext,
   useEffect,
-  useLayoutEffect,
+  useInsertionEffect,
   useMemo,
+  useRef,
   useSyncExternalStore,
   type CSSProperties,
   type HTMLAttributes,
@@ -12,20 +13,27 @@ import {
 import {
   themeTokens,
   type ColorPalette,
-  type DensityMode,
   type NeutralPalette,
   type ThemeTokenOverrides,
-} from '@reito/tokens/themes';
+} from '@ringkits/tokens/themes';
 import type { VariantProps } from 'class-variance-authority';
 import type { buttonVariants } from './primitives/button.js';
 import { ButtonSizeContext } from './lib/button-size-context.js';
+import {
+  densityValues,
+  scaleValues,
+  type ThemeDensity,
+  type ThemeScale,
+  type ThemeSurfaceStyle,
+} from './theme-geometry.js';
+export type { ThemeDensity, ThemeScale, ThemeSurfaceStyle } from './theme-geometry.js';
 
 export type {
   ColorPalette,
   DensityMode,
   NeutralPalette,
   ThemeTokenOverrides,
-} from '@reito/tokens/themes';
+} from '@ringkits/tokens/themes';
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type ThemeColor =
   | ColorPalette
@@ -53,14 +61,18 @@ export type ThemeComponentDefaults = {
 export type ThemeConfig = {
   mode?: ThemeMode;
   colors?: Partial<ThemeColors>;
-  density?: DensityMode;
+  density?: ThemeDensity;
+  scale?: ThemeScale;
+  surfaceStyle?: ThemeSurfaceStyle;
   tokens?: ThemeTokenOverrides;
   defaults?: ThemeComponentDefaults;
 };
 type ThemeState = {
   mode: ThemeMode;
   scheme: 'dark' | 'light';
-  density: DensityMode;
+  density: ThemeDensity;
+  scale: ThemeScale;
+  surfaceStyle: ThemeSurfaceStyle;
   colors: ThemeColors;
   tokens: ThemeTokenOverrides;
   defaults: ThemeComponentDefaults;
@@ -76,6 +88,8 @@ const defaultColors: ThemeColors = {
   info: 'blue',
 };
 const ThemeContext = createContext<ThemeState | null>(null);
+const ThemeDefaultsContext = createContext<ThemeComponentDefaults | null>(null);
+const ThemeColorsContext = createContext<ThemeColors | null>(null);
 const getSystemScheme = (): 'dark' | 'light' =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: light)').matches
     ? 'light'
@@ -87,7 +101,15 @@ const subscribeSystem = (onChange: () => void) => {
   media.addEventListener('change', onChange);
   return () => media.removeEventListener('change', onChange);
 };
-const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const getReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const subscribeReducedMotion = (onChange: () => void) => {
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+};
+// Root variables must exist before descendants measure geometry in layout effects.
+const useBrowserThemeEffect = typeof window === 'undefined' ? useEffect : useInsertionEffect;
 const aliases = (values: Record<string, string>): CSSProperties =>
   Object.fromEntries([
     ...Object.entries(values).map(([key, value]) => ['--rui-' + key, value]),
@@ -129,6 +151,8 @@ export function createTheme(...layers: ThemeConfig[]): ThemeConfig {
       mode: layer.mode ?? theme.mode,
       colors: { ...theme.colors, ...layer.colors },
       density: layer.density ?? theme.density,
+      scale: { ...theme.scale, ...layer.scale },
+      surfaceStyle: layer.surfaceStyle ?? theme.surfaceStyle,
       tokens: mergeTokens(theme.tokens, layer.tokens),
       defaults: mergeDefaults(theme.defaults, layer.defaults),
     }),
@@ -139,14 +163,18 @@ export function createTheme(...layers: ThemeConfig[]): ThemeConfig {
 function themeStyle(
   scheme: 'dark' | 'light',
   colors: ThemeColors,
-  density: DensityMode,
+  density: ThemeDensity,
   tokens: ThemeTokenOverrides,
+  scale: ThemeScale,
+  surfaceStyle: ThemeSurfaceStyle,
 ) {
   const values = {
     ...themeTokens.bindings,
-    ...themeTokens.densityBindings[density],
+    ...densityValues(density),
+    ...scaleValues(scale),
     ...themeTokens.themeBindings[scheme],
     ...(colors.neutral === 'graphite' ? {} : themeTokens.neutralBindings[colors.neutral][scheme]),
+    ...themeTokens.surfaceBindings[surfaceStyle],
   };
   // Neutral actions invert the current neutral surface; status colors remain independent.
   if (colors.neutral !== 'graphite') {
@@ -161,6 +189,14 @@ function themeStyle(
     values['action-accent'] = color.solid;
     values['action-accent-hover'] = color.hover;
     values['on-action-accent'] = color['on-solid'];
+    values.selection = color.solid;
+    values['on-selection'] = color['on-solid'];
+  }
+  if (colors.primary !== 'neutral' || colors.neutral !== 'graphite' || tokens.semantic?.primary) {
+    Object.assign(
+      values,
+      buttonStateAliases('var(--rui-primary)', 'var(--rui-primary-hover)', 'var(--rui-on-primary)'),
+    );
   }
   for (const role of ['success', 'warning', 'danger', 'info'] as const) {
     const color = themeTokens.colorBindings[colors[role]][scheme];
@@ -177,7 +213,19 @@ function themeStyle(
   return { ...aliases(values), colorScheme: scheme };
 }
 
-export type ReitoThemeProviderProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
+/** Resolve a standalone preset using the same variables as a root theme provider. */
+export function resolveThemeStyle(scheme: 'light' | 'dark', config: ThemeConfig): CSSProperties {
+  return themeStyle(
+    scheme,
+    { ...defaultColors, ...config.colors },
+    config.density ?? 'compact',
+    config.tokens ?? {},
+    config.scale ?? {},
+    config.surfaceStyle ?? 'card',
+  );
+}
+
+export type RingThemeProviderProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
   ThemeConfig & {
     /** A createTheme preset. The individual props above override its fields. */
     theme?: ThemeConfig;
@@ -189,17 +237,19 @@ export type ReitoThemeProviderProps = Omit<HTMLAttributes<HTMLDivElement>, 'colo
     root?: boolean;
     children?: ReactNode;
   };
-export type ThemeProps = Omit<ReitoThemeProviderProps, 'root'>;
+export type ThemeProps = Omit<RingThemeProviderProps, 'root'>;
 
 /**
  * A theme scope. Merge order is parent scope, then `theme`, then individual props.
  * `root` also themes document chrome and non-React surfaces.
  */
-export function ReitoThemeProvider({
+export function RingThemeProvider({
   theme,
   mode: modeProp,
   colors,
   density: densityProp,
+  scale,
+  surfaceStyle,
   radius,
   tokens,
   defaults,
@@ -208,7 +258,7 @@ export function ReitoThemeProvider({
   style,
   className,
   ...props
-}: ReitoThemeProviderProps) {
+}: RingThemeProviderProps) {
   const parent = useContext(ThemeContext);
   const mode = modeProp ?? theme?.mode;
   const density = densityProp ?? theme?.density;
@@ -219,78 +269,162 @@ export function ReitoThemeProvider({
     getServerScheme,
   );
   const scheme = selectedMode === 'system' ? systemScheme : selectedMode;
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+  const mergedColors = useMemo(
+    () => ({ ...defaultColors, ...parent?.colors, ...theme?.colors, ...colors }),
+    [
+      parent?.colors,
+      theme?.colors,
+      colors?.primary,
+      colors?.neutral,
+      colors?.success,
+      colors?.warning,
+      colors?.danger,
+      colors?.info,
+    ],
+  );
+  const mergedTokens = useMemo(
+    () =>
+      mergeTokens(
+        mergeTokens(parent?.tokens, theme?.tokens),
+        radius === undefined ? tokens : mergeTokens(tokens, { semantic: { radius } }),
+      ),
+    [parent?.tokens, theme?.tokens, radius, tokens],
+  );
+  const mergedDensity = density ?? parent?.density ?? 'compact';
+  const spacingScale = scale?.spacing ?? theme?.scale?.spacing ?? parent?.scale?.spacing;
+  const sizeScale = scale?.size ?? theme?.scale?.size ?? parent?.scale?.size;
+  const fontScale = scale?.font ?? theme?.scale?.font ?? parent?.scale?.font;
+  const motionScale = scale?.motion ?? theme?.scale?.motion ?? parent?.scale?.motion;
+  const mergedScale = useMemo<ThemeScale>(
+    () => ({
+      ...(spacingScale !== undefined ? { spacing: spacingScale } : {}),
+      ...(sizeScale !== undefined ? { size: sizeScale } : {}),
+      ...(fontScale !== undefined ? { font: fontScale } : {}),
+      ...(motionScale !== undefined ? { motion: motionScale } : {}),
+    }),
+    [spacingScale, sizeScale, fontScale, motionScale],
+  );
+  const mergedSurface = surfaceStyle ?? theme?.surfaceStyle ?? parent?.surfaceStyle ?? 'card';
+  const mergedDefaults = useMemo(
+    () => mergeDefaults(mergeDefaults(parent?.defaults, theme?.defaults), defaults),
+    [parent?.defaults, theme?.defaults, defaults],
+  );
   const state = useMemo<ThemeState>(() => {
-    const merged = { ...defaultColors, ...parent?.colors, ...theme?.colors, ...colors };
-    const mergedTokens = mergeTokens(
-      mergeTokens(parent?.tokens, theme?.tokens),
-      radius === undefined ? tokens : mergeTokens(tokens, { semantic: { radius } }),
-    );
-    const mergedDensity = density ?? parent?.density ?? 'compact';
     return {
       mode: selectedMode,
       scheme,
       density: mergedDensity,
-      colors: merged,
+      scale: mergedScale,
+      surfaceStyle: mergedSurface,
+      colors: mergedColors,
       tokens: mergedTokens,
-      defaults: mergeDefaults(mergeDefaults(parent?.defaults, theme?.defaults), defaults),
-      style: themeStyle(scheme, merged, mergedDensity, mergedTokens),
+      defaults: mergedDefaults,
+      style: themeStyle(
+        scheme,
+        mergedColors,
+        mergedDensity,
+        mergedTokens,
+        reducedMotion ? { ...mergedScale, motion: 0 } : mergedScale,
+        mergedSurface,
+      ),
       documentRoot: root,
     };
   }, [
     selectedMode,
+    reducedMotion,
     scheme,
-    density,
-    parent,
-    theme,
-    colors?.primary,
-    colors?.neutral,
-    colors?.success,
-    colors?.warning,
-    colors?.danger,
-    colors?.info,
-    radius,
-    tokens,
-    defaults,
+    mergedDensity,
+    mergedScale,
+    mergedSurface,
+    mergedColors,
+    mergedTokens,
+    mergedDefaults,
     root,
   ]);
-  useBrowserLayoutEffect(() => {
+  const initialRootRef = useRef<{
+    theme: string | null;
+    density: string | null;
+    surface: string | null;
+    props: Map<string, string>;
+  } | null>(null);
+  const appliedStyleRef = useRef<Map<string, string>>(new Map());
+  useBrowserThemeEffect(() => {
     if (!root) return;
     const html = document.documentElement;
-    const oldTheme = html.getAttribute('data-theme'),
-      oldDensity = html.getAttribute('data-density');
-    const entries = Object.entries(state.style);
-    const previous = entries.map(([key]) => [
-      key,
-      html.style.getPropertyValue(key === 'colorScheme' ? 'color-scheme' : key),
-    ]);
-    html.dataset.theme = state.scheme;
-    html.dataset.density = state.density;
-    for (const [key, value] of entries)
-      html.style.setProperty(key === 'colorScheme' ? 'color-scheme' : key, String(value));
+    initialRootRef.current = {
+      theme: html.getAttribute('data-theme'),
+      density: html.getAttribute('data-density'),
+      surface: html.getAttribute('data-surface-style'),
+      props: new Map(),
+    };
+    const applied = appliedStyleRef.current;
     return () => {
-      for (const [key, value] of previous) {
-        const cssKey = key === 'colorScheme' ? 'color-scheme' : key;
+      const initial = initialRootRef.current;
+      if (!initial) return;
+      for (const [cssKey, value] of initial.props) {
         if (value) html.style.setProperty(cssKey, value);
         else html.style.removeProperty(cssKey);
       }
-      if (oldTheme === null) html.removeAttribute('data-theme');
-      else html.setAttribute('data-theme', oldTheme);
-      if (oldDensity === null) html.removeAttribute('data-density');
-      else html.setAttribute('data-density', oldDensity);
+      if (initial.theme === null) html.removeAttribute('data-theme');
+      else html.setAttribute('data-theme', initial.theme);
+      if (initial.density === null) html.removeAttribute('data-density');
+      else html.setAttribute('data-density', initial.density);
+      if (initial.surface === null) html.removeAttribute('data-surface-style');
+      else html.setAttribute('data-surface-style', initial.surface);
+      applied.clear();
+      initialRootRef.current = null;
     };
+  }, [root]);
+  useBrowserThemeEffect(() => {
+    if (!root) return;
+    const initial = initialRootRef.current;
+    if (!initial) return;
+    const html = document.documentElement;
+    const nextDensity = String(state.density);
+    if (html.dataset.theme !== state.scheme) html.dataset.theme = state.scheme;
+    if (html.dataset.density !== nextDensity) html.dataset.density = nextDensity;
+    if (html.dataset.surfaceStyle !== state.surfaceStyle)
+      html.dataset.surfaceStyle = state.surfaceStyle;
+    const applied = appliedStyleRef.current;
+    const nextMap = new Map<string, string>();
+    for (const [key, rawValue] of Object.entries(state.style)) {
+      nextMap.set(key === 'colorScheme' ? 'color-scheme' : key, String(rawValue));
+    }
+    for (const cssKey of applied.keys()) {
+      if (!nextMap.has(cssKey)) {
+        const previous = initial.props.get(cssKey);
+        if (previous) html.style.setProperty(cssKey, previous);
+        else html.style.removeProperty(cssKey);
+        applied.delete(cssKey);
+      }
+    }
+    for (const [cssKey, nextValue] of nextMap) {
+      if (applied.get(cssKey) === nextValue) continue;
+      if (!initial.props.has(cssKey)) {
+        initial.props.set(cssKey, html.style.getPropertyValue(cssKey));
+      }
+      html.style.setProperty(cssKey, nextValue);
+      applied.set(cssKey, nextValue);
+    }
   }, [root, state]);
   return (
     <ThemeContext.Provider value={state}>
-      <div
-        {...props}
-        className={'reito-root' + (className ? ' ' + className : '')}
-        data-rui-theme=""
-        data-theme={root ? undefined : scheme}
-        data-density={!root && density ? density : undefined}
-        style={{ display: 'contents', ...(!root ? state.style : {}), ...style }}
-      >
-        {children}
-      </div>
+      <ThemeDefaultsContext.Provider value={mergedDefaults}>
+        <ThemeColorsContext.Provider value={mergedColors}>
+          <div
+            {...props}
+            className={'ring-root' + (className ? ' ' + className : '')}
+            data-rui-theme=""
+            data-theme={root ? undefined : scheme}
+            data-density={!root && density !== undefined ? density : undefined}
+            data-surface-style={root ? undefined : state.surfaceStyle}
+            style={{ display: 'contents', ...(!root ? state.style : {}), ...style }}
+          >
+            {children}
+          </div>
+        </ThemeColorsContext.Provider>
+      </ThemeDefaultsContext.Provider>
     </ThemeContext.Provider>
   );
 }
@@ -305,12 +439,11 @@ export function ThemePortalScope({ children }: { children: ReactNode }) {
   if (!theme) return content;
   return (
     <div
-      className="reito-root contents"
+      className="ring-root contents"
       data-rui-theme="portal"
       data-theme={theme.documentRoot ? undefined : theme.scheme}
-      data-density={
-        theme.density === document.documentElement.dataset.density ? undefined : theme.density
-      }
+      data-surface-style={theme.documentRoot ? undefined : theme.surfaceStyle}
+      data-density={theme.documentRoot ? undefined : theme.density}
       style={theme.documentRoot ? undefined : theme.style}
     >
       {content}
@@ -320,13 +453,13 @@ export function ThemePortalScope({ children }: { children: ReactNode }) {
 
 /**
  * Local theme scope for a subtree: colors, mode, density, tokens and component prop defaults
- * apply to descendants only. Use ReitoThemeProvider root once for the application.
+ * apply to descendants only. Use RingThemeProvider root once for the application.
  */
 export function Theme(props: ThemeProps) {
-  return <ReitoThemeProvider {...props} root={false} />;
+  return <RingThemeProvider {...props} root={false} />;
 }
 
-export function useReitoTheme() {
+export function useRingTheme() {
   return useContext(ThemeContext);
 }
 
@@ -335,16 +468,15 @@ const noDefaults = {};
 export function useThemeDefaults<Name extends keyof ThemeComponentDefaults>(
   name: Name,
 ): NonNullable<ThemeComponentDefaults[Name]> {
-  return (useContext(ThemeContext)?.defaults[name] ?? noDefaults) as NonNullable<
+  return (useContext(ThemeDefaultsContext)?.[name] ?? noDefaults) as NonNullable<
     ThemeComponentDefaults[Name]
   >;
 }
 
 /** Shared component color recipe; explicit colors never alter geometry or focus. */
 export function useThemeColor(color?: ThemeColor): CSSProperties | undefined {
-  const theme = useContext(ThemeContext);
+  const settings = useContext(ThemeColorsContext) ?? defaultColors;
   if (!color) return undefined;
-  const settings = theme?.colors ?? defaultColors;
   const family =
     color === 'primary'
       ? settings.primary

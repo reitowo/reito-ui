@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-inputtags';
 
@@ -66,8 +66,7 @@ test('suggestion error retries the current query', async ({ page }) => {
   const input = await open(page, 'suggestion-error-retry');
   await input.fill('react');
   await expect(page.getByRole('alert')).toHaveText('建议服务暂时不可用');
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   await page.getByRole('button', { name: '重试' }).click();
   await expect(page.getByRole('option', { name: /React/ })).toBeVisible();
 });
@@ -108,8 +107,7 @@ test('disabled and invalid tag metadata blocks mutation and remains described', 
   const invalidTag = page.locator('[data-tag-index="1"]');
   await expect(invalidTag).toHaveAttribute('aria-invalid', 'true');
   await expect(invalidTag.locator('.sr-only')).toHaveText('该标签已在远程删除');
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
 });
 
 test('chip keyboard navigation moves from entry across tags and Delete restores focus', async ({ page }) => {
@@ -150,8 +148,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await page.locator('[data-slot="input-tags"]').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
   await input.fill('tail');
   await expect(page.getByRole('option', { name: /Tailwind CSS/ })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/input-tags-advanced/${theme}-${density}.png`, fullPage: true });
 });

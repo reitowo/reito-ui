@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@reito/tokens/css';
-import '@reito/ui/styles.css';
+import '@ringkits/tokens/css';
+import '@ringkits/ui/styles.css';
 import { App } from './App.js';
 import './app.css';
 

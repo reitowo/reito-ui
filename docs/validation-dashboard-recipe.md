@@ -14,7 +14,7 @@
 
 DataTable 的滚动容器补充了可聚焦 `region` 与名称，使 loading 等没有可聚焦行的状态仍可通过键盘进入滚动区域。DataTable 列筛选、列管理、受控状态、编辑、偏好、虚拟化和行分组的 84 项相关回归全部通过。
 
-实际查看 Nuxt UI 4.11.1 当前 DashboardGroup、DashboardPanel、DashboardSidebar、DashboardSearch 与 DashboardToolbar 文档。参考工作面使用轻量导航、短工具栏、主内容面板与可折叠辅助区域。Reito UI 保留自己的 Graphite 灰阶、紧凑密度、React 状态契约和现有组件 API；本地页面没有复制 Vue context、源码、CSS、品牌色、字体、图标或资源。
+实际查看 Nuxt UI 4.11.1 当前 DashboardGroup、DashboardPanel、DashboardSidebar、DashboardSearch 与 DashboardToolbar 文档。参考工作面使用轻量导航、短工具栏、主内容面板与可折叠辅助区域。Ring UI 保留自己的 Graphite 灰阶、紧凑密度、React 状态契约和现有组件 API；本地页面没有复制 Vue context、源码、CSS、品牌色、字体、图标或资源。
 
 ## 仓库检查
 

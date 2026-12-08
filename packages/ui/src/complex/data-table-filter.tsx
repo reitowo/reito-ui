@@ -1,3 +1,4 @@
+import { hoverSurfaceClassName } from '../recipes/index.js';
 import { useEffect, useState, type ComponentProps } from 'react';
 import { ListFilter } from 'lucide-react';
 import type { Column, FilterFn } from '@tanstack/react-table';
@@ -345,7 +346,7 @@ function FilterEditor({
       {definition.options?.map((option) => (
         <label
           key={option.value}
-          className="flex min-h-[var(--rui-control-height-sm)] cursor-pointer items-center gap-[var(--rui-content-gap)] rounded-md px-1.5 text-sm hover:bg-muted"
+          className={`flex min-h-[var(--rui-control-height-sm)] cursor-pointer items-center gap-[var(--rui-content-gap)] rounded-md px-1.5 text-sm ${hoverSurfaceClassName}`}
         >
           <Checkbox
             checked={value.values.includes(option.value)}

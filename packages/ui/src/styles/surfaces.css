@@ -1,0 +1,141 @@
+/* Validation belongs inside the control. Preserve the independent keyboard
+   ring, and apply the glow once to composite fields rather than their inputs. */
+.rui-validation:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+  border-color: var(--rui-validation-border, var(--rui-component-input-border-invalid));
+  box-shadow:
+    inset 0 0 var(--rui-validation-glow-blur) var(--rui-validation-glow-width)
+      color-mix(
+        in srgb,
+        var(--rui-danger)
+          calc(var(--rui-validation-glow-opacity) * var(--rui-validation-glow-strength) * 100%),
+        transparent
+      ),
+    var(--tw-ring-offset-shadow, 0 0 transparent),
+    var(--tw-ring-shadow, 0 0 transparent),
+    var(--tw-shadow, 0 0 transparent);
+}
+.rui-validation[data-slot='input-group-control'] {
+  box-shadow: none;
+}
+.rui-validation:not([aria-invalid='true'], :has([aria-invalid='true'])):is(
+    :focus-visible,
+    :has(:focus-visible)
+  ) {
+  border-color: var(--rui-focus);
+}
+@media (forced-colors: active) {
+  .rui-validation:is([aria-invalid='true'], :has([aria-invalid='true'])) {
+    border-color: Mark;
+  }
+  .rui-validation:not([data-rui-button]):is(:focus-visible, :has(:focus-visible)) {
+    outline: var(--rui-focus-width) solid Highlight;
+    outline-offset: var(--rui-focus-width);
+  }
+}
+
+/* Keyboard focus is neutral and symmetric; pointer reading stays quiet. */
+.rui-scroll-focus {
+  outline: none;
+}
+.rui-scroll-focus:focus-visible {
+  outline: var(--rui-focus-width) solid var(--rui-focus);
+  outline-offset: calc(-1 * var(--rui-focus-width));
+}
+@media (forced-colors: active) {
+  .rui-scroll-focus:focus-visible {
+    outline: var(--rui-outline-width) solid Highlight;
+    outline-offset: calc(-1 * var(--rui-outline-width));
+  }
+}
+
+/* Tree focus belongs to the direct row, never descendants of a focused branch. */
+.rui-tree-item:focus-visible > [data-slot='tree-item-row'],
+.rui-navigation-row:focus-visible {
+  box-shadow: inset 0 0 0 var(--rui-focus-width) var(--rui-focus);
+  background-color: var(--rui-hover);
+}
+@media (forced-colors: active) {
+  .rui-tree-item:focus-visible > [data-slot='tree-item-row'],
+  .rui-navigation-row:focus-visible {
+    outline: var(--rui-outline-width) solid Highlight;
+    outline-offset: calc(-1 * var(--rui-outline-width));
+  }
+}
+
+.rui-organization-node:focus-visible > [data-slot='organization-chart-node'] {
+  outline: var(--rui-focus-width) solid var(--rui-focus);
+  outline-offset: calc(-1 * var(--rui-focus-width));
+}
+@media (forced-colors: active) {
+  .rui-organization-node:focus-visible > [data-slot='organization-chart-node'] {
+    outline-color: Highlight;
+  }
+}
+
+/* Explicit component colors share one recipe; uncolored controls retain their defaults. */
+[data-rui-color][data-slot='button'][data-variant='outline'],
+[data-rui-color][data-slot='badge'][data-variant='outline'] {
+  color: var(--rui-color-text);
+  border-color: var(--rui-color-border);
+  background-color: transparent;
+}
+[data-rui-color][data-slot='button'][data-variant='secondary'],
+[data-rui-color][data-slot='badge'][data-variant='secondary'] {
+  color: var(--rui-color-text);
+  background-color: var(--rui-color-soft);
+}
+[data-rui-color][data-slot='button']:is([data-variant='ghost'], [data-variant='link']),
+[data-rui-color][data-slot='badge']:is([data-variant='ghost'], [data-variant='link']) {
+  color: var(--rui-color-text);
+}
+[data-rui-color][data-slot='button']:is([data-variant='outline'], [data-variant='ghost']):hover:not(
+    :disabled
+  ) {
+  background-color: var(--rui-color-soft);
+}
+.rui-toggle[aria-pressed='true'] {
+  background-color: var(--rui-component-toggle-pressed-bg);
+  color: var(--rui-text);
+  box-shadow:
+    inset 0 0 0 var(--rui-border-width) var(--rui-component-toggle-pressed-edge),
+    var(--tw-ring-offset-shadow, 0 0 transparent),
+    var(--tw-ring-shadow, 0 0 transparent);
+}
+.rui-toggle[aria-pressed='true']:not(:focus-visible) {
+  border-color: transparent;
+}
+.rui-toggle[data-rui-color][aria-pressed='true'] {
+  background-color: color-mix(in srgb, var(--rui-color-text) 22%, var(--rui-bg));
+  color: var(--rui-color-text);
+  box-shadow:
+    inset 0 0 0 var(--rui-border-width) var(--rui-color-text),
+    var(--tw-ring-offset-shadow, 0 0 transparent),
+    var(--tw-ring-shadow, 0 0 transparent);
+}
+@media (forced-colors: active) {
+  .rui-toggle[aria-pressed='true']:not(:focus-visible) {
+    outline: var(--rui-border-width) solid Highlight;
+    outline-offset: calc(-1 * var(--rui-border-width));
+  }
+}
+[data-rui-color][data-slot='badge'][data-variant='default'][href]:hover {
+  background-color: var(--rui-primary-hover);
+}
+
+/* Five material surface slots decouple component structure from surface styles (card, tactile, glass). */
+.rui-material-panel {
+  background-color: var(--rui-surface-fill);
+  border-color: var(--rui-surface-edge);
+  box-shadow: var(--rui-surface-elevation);
+  backdrop-filter: var(--rui-panel-backdrop, none);
+}
+.rui-material-floating,
+[data-viewport='false'] [data-slot='navigation-menu-content'] {
+  background-color: var(--rui-floating-fill, var(--rui-elevated));
+  backdrop-filter: var(--rui-floating-backdrop, none);
+}
+.rui-material-field,
+.rui-material-control,
+.rui-material-item {
+  --material-slot: 1;
+}

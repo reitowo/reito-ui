@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 for (const theme of ['dark','light']) for (const density of ['compact','comfortable']) {
   test('tree focus stays on one row and pointer selection stays quiet: ' + theme + '/' + density, async ({ page }) => {
-    await page.addInitScript(({ theme, density }) => { localStorage.setItem('reito-theme', theme); localStorage.setItem('reito-density', density); }, { theme, density });
-    await page.goto('/?layer=complex&component=tree-view');
+    await page.addInitScript(({ theme, density }) => { localStorage.setItem('ring-theme', theme); localStorage.setItem('ring-density', density); }, { theme, density });
+    await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-tree-树--playground&viewMode=story&globals=theme:' + theme + ';density:' + density);
     const tree = page.getByRole('tree', { name: '项目树' });
     const branch = tree.getByRole('treeitem', { name: 'components', exact: true });
     const row = branch.locator(':scope > [data-slot="tree-item-row"]');
@@ -43,9 +43,9 @@ for (const theme of ['dark','light']) for (const density of ['compact','comforta
       await expect(child).toHaveCSS('outline-style','none');
     }
     await page.emulateMedia({ forcedColors: 'none' });
-    await page.goto('/?layer=complex&component=disclosure-tree');
-    const nav = page.locator('[data-slot="disclosure-tree"]');
-    const summary = nav.locator('summary').nth(1);
+    await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-tree-树--disclosure&viewMode=story&globals=theme:' + theme + ';density:' + density);
+    const nav = page.locator('[data-slot="tree"][data-mode="disclosure"]');
+    const summary = nav.locator('[data-slot=collapsible-trigger]').nth(1);
     await summary.click();
     await expect(summary).toHaveCSS('box-shadow','none');
     await summary.press('Tab');

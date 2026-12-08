@@ -1,3 +1,4 @@
+import { isComposingKey } from '../lib/keyboard.js';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { Row } from '@tanstack/react-table';
 import { Input } from '../primitives/input.js';
@@ -78,18 +79,14 @@ export function DataTableCellEditor<TData>({
   mode: DataTableEditMode;
 }) {
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (isComposingKey(event.nativeEvent)) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
       onCancel();
       return;
     }
-    const composing = event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229;
-    if (
-      event.key === 'Enter' &&
-      !composing &&
-      (mode === 'cell' || event.ctrlKey || event.metaKey)
-    ) {
+    if (event.key === 'Enter' && (mode === 'cell' || event.ctrlKey || event.metaKey)) {
       event.preventDefault();
       event.stopPropagation();
       onCommit();

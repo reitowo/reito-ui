@@ -20,4 +20,4 @@ COMPARE-01 新增独立图像对比组件，覆盖受控 0–100 比例、横/�
 
 ## 参考与边界
 
-能力与键盘范围对照 PrimeVue ImageCompare。Reito UI 使用独立 React 状态和图层结构，没有复制 Vue 模板、源码、CSS 或示例图片。当前只支持两张同舞台图像；文本差异继续由 DiffViewer 负责。
+能力与键盘范围对照 PrimeVue ImageCompare。Ring UI 使用独立 React 状态和图层结构，没有复制 Vue 模板、源码、CSS 或示例图片。当前只支持两张同舞台图像；文本差异继续由 DiffViewer 负责。

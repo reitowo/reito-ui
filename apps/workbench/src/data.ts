@@ -1,11 +1,17 @@
-import type { DiffHunk, LogEntry, QueueTask, ResourceItem } from '@reito/ui';
+import type { DiffHunk, LogEntry } from '@ringkits/ui';
 
-export const resources: ResourceItem[] = [
+export const resources = [
   { id: 'settings', name: 'workspace-settings.ts', kind: 'TypeScript', description: '工作区名称与默认密度' },
   { id: 'layout', name: 'workspace-layout.css', kind: 'CSS', description: '共享内容间距' },
   { id: 'notes', name: 'review-notes.md', kind: 'Markdown', description: '未修改的本地示例文件' },
 ];
-export const initialQueue: QueueTask[] = [
+export interface LocalTask {
+  id: string;
+  title: string;
+  status: 'queued' | 'running' | 'paused' | 'cancelled';
+  description?: string;
+}
+export const initialQueue: LocalTask[] = [
   { id: 'layout-review', title: '检查工作区布局', status: 'running', description: '本地状态示例，可暂停或取消' },
   { id: 'focus-review', title: '检查键盘焦点', status: 'queued' },
 ];

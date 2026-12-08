@@ -10,7 +10,7 @@ This does not remove application-owned selection outlines: a consumer's selected
 
 - `npm run build` passed for UI, Lab, Storybook and Workbench.
 - `npm run check` passed after building the library's declaration exports.
-- `REITO_BROWSER_CHANNEL=chrome npx playwright test tests/scroll-focus.spec.ts`: 13 passed. Covers pointer focus, Tab/Shift+Tab, blur, no layout movement, scroll keys and forced-colors, across dark/light and compact/comfortable.
+- `RING_BROWSER_CHANNEL=chrome npx playwright test tests/scroll-focus.spec.ts`: 13 passed. Covers pointer focus, Tab/Shift+Tab, blur, no layout movement, scroll keys and forced-colors, across dark/light and compact/comfortable.
 - Existing lockfile could not run `npm ci` (missing `@emnapi/core` and `@emnapi/runtime` entries). Used `npm install --ignore-scripts` locally; lockfile repair is not part of this change.
 
 ## Visual inspection

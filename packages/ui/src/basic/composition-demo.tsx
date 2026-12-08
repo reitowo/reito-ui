@@ -17,20 +17,38 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from '../primitives/
 import { ItemGroup, Item, ItemContent, ItemActions, ItemSeparator } from '../primitives/item.js';
 import { SelectInput } from './select-input.js';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../primitives/tabs.js';
-import { ReitoThemeProvider, type DensityMode, type ThemeMode } from '../theme.js';
+import { RingThemeProvider, type DensityMode, type ThemeMode } from '../theme.js';
 
 /** Public components only: this recipe also runs against the packed library without application CSS. */
 export function CompositionDemo({
   mode,
   density,
   customized = false,
-}: { mode?: ThemeMode; density?: DensityMode; customized?: boolean } = {}) {
+  thumbnail = false,
+}: { mode?: ThemeMode; density?: DensityMode; customized?: boolean; thumbnail?: boolean } = {}) {
   const inputId = useId();
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState('');
   const [searched, setSearched] = useState(false);
+  if (thumbnail) {
+    return (
+      <Page title="消息工作台" inset>
+        <Panel title="消息记录">
+          <ItemGroup>
+            <Item>
+              <ItemContent>接口字段已更新</ItemContent>
+            </Item>
+            <ItemSeparator />
+            <Item>
+              <ItemContent>发布窗口待确认</ItemContent>
+            </Item>
+          </ItemGroup>
+        </Panel>
+      </Page>
+    );
+  }
   return (
-    <ReitoThemeProvider
+    <RingThemeProvider
       mode={mode}
       density={density}
       tokens={
@@ -44,13 +62,7 @@ export function CompositionDemo({
           : undefined
       }
     >
-      <Page
-        inset
-        aria-label="积木组合示例"
-        title="消息工作台"
-        description="查询消息、查看上下文并跟进处理。"
-        actions={<Button>新增规则</Button>}
-      >
+      <Page inset aria-label="积木组合示例" title="消息工作台" actions={<Button>新增规则</Button>}>
         <Panel title="筛选消息">
           <Inline align="end">
             <Field>
@@ -63,7 +75,7 @@ export function CompositionDemo({
             </Field>
             <Field>
               <FieldLabel htmlFor={`${inputId}-scope`}>范围</FieldLabel>
-              <SelectInput
+              <SelectInput<string>
                 id={`${inputId}-scope`}
                 value={scope}
                 onValueChange={setScope}
@@ -94,12 +106,12 @@ export function CompositionDemo({
                       14:30
                     </Text>
                   </Inline>
-                  <Text>这是一条保留完整上下文的消息。正文跟随统一文字角色。</Text>
+                  <Text>接口字段已更新，请确认客户端兼容性。</Text>
                   <ItemActions>
-                    <Button variant="link" size="sm">
+                    <Button variant="outline" size="xs">
                       查看上下文
                     </Button>
-                    <Button variant="link" size="sm">
+                    <Button variant="outline" size="xs">
                       处理链路
                     </Button>
                   </ItemActions>
@@ -125,13 +137,12 @@ export function CompositionDemo({
             <Empty>
               <EmptyHeader>
                 <EmptyTitle>暂无告警</EmptyTitle>
-                <EmptyDescription>检查发现异常后，处理状态会显示在这里。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           </Panel>
         </Grid>
       </Page>
-    </ReitoThemeProvider>
+    </RingThemeProvider>
   );
 }
 
@@ -335,15 +346,22 @@ export function RegionPageDemo({
 }
 
 /** Dashboard owns navigation and scrolling; Page and Panel own their content geometry. */
-export function DashboardDemo({ bounded = false }: { bounded?: boolean }) {
+export function DashboardDemo({
+  bounded = false,
+  thumbnail = false,
+}: { bounded?: boolean; thumbnail?: boolean } = {}) {
   const [page, setPage] = useState<'requests' | 'admissions'>('requests');
   return (
     <DashboardGroup
       persistOpen={false}
+      keyboardShortcut={!thumbnail}
+      height={thumbnail ? 'parent' : 'viewport'}
       style={
-        bounded
-          ? { width: 'var(--rui-container-sm)', height: 'var(--rui-container-xl)' }
-          : undefined
+        thumbnail
+          ? { height: 'var(--rui-container-2xs)' }
+          : bounded
+            ? { width: 'var(--rui-container-sm)', height: 'var(--rui-container-xl)' }
+            : undefined
       }
     >
       <DashboardSidebar>
@@ -374,7 +392,23 @@ export function DashboardDemo({ bounded = false }: { bounded?: boolean }) {
       <DashboardPanel
         header={<DashboardNavbar title={page === 'requests' ? '权限申请' : '消息接纳'} />}
       >
-        <RegionPageDemo page={page} />
+        {thumbnail ? (
+          <Page inset>
+            <Panel title="最近申请">
+              <ItemGroup>
+                <Item>
+                  <ItemContent>发布权限 · 待审核</ItemContent>
+                </Item>
+                <ItemSeparator />
+                <Item>
+                  <ItemContent>只读访问 · 已批准</ItemContent>
+                </Item>
+              </ItemGroup>
+            </Panel>
+          </Page>
+        ) : (
+          <RegionPageDemo page={page} />
+        )}
       </DashboardPanel>
     </DashboardGroup>
   );

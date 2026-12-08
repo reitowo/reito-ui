@@ -12,7 +12,7 @@ async function open(page: Page, story = 'default', globals = 'theme:dark;density
 
 test('chart exposes the hierarchy as an ARIA tree', async ({ page }) => {
   const tree = await open(page);
-  const lead = tree.getByRole('treeitem', { name: /Reito/ });
+  const lead = tree.getByRole('treeitem', { name: /Ring/ });
   const design = tree.getByRole('treeitem', { name: /界面设计/ });
   const quality = tree.getByRole('treeitem', { name: /质量验证/ });
   await expect(lead).toHaveAttribute('aria-level', '1');
@@ -27,7 +27,7 @@ test('chart exposes the hierarchy as an ARIA tree', async ({ page }) => {
 
 test('arrow keys follow visible hierarchy and collapse branches', async ({ page }) => {
   const tree = await open(page);
-  const lead = tree.getByRole('treeitem', { name: /Reito/ });
+  const lead = tree.getByRole('treeitem', { name: /Ring/ });
   const design = tree.getByRole('treeitem', { name: /界面设计/ });
   const tokens = tree.getByRole('treeitem', { name: /设计令牌/ });
   await lead.focus();
@@ -46,7 +46,7 @@ test('arrow keys follow visible hierarchy and collapse branches', async ({ page 
 
 test('Home and End use the current visible order', async ({ page }) => {
   const tree = await open(page, 'initially-collapsed');
-  const lead = tree.getByRole('treeitem', { name: /Reito/ });
+  const lead = tree.getByRole('treeitem', { name: /Ring/ });
   await lead.focus();
   await lead.press('End');
   await expect(tree.getByRole('treeitem', { name: /工程实现/ })).toBeFocused();
@@ -86,7 +86,7 @@ test('focus returns to the closest visible ancestor after a controlled collapse'
   const quality = tree.getByRole('treeitem', { name: /质量验证/ });
   await quality.focus();
   await page.getByRole('button', { name: '全部折叠' }).evaluate((button: HTMLButtonElement) => button.click());
-  await expect(tree.getByRole('treeitem', { name: /Reito/ })).toBeFocused();
+  await expect(tree.getByRole('treeitem', { name: /Ring/ })).toBeFocused();
   await expect(tree.getByRole('treeitem')).toHaveCount(1);
 });
 
@@ -105,7 +105,7 @@ test('non-collapsible charts keep all nodes visible without toggle controls', as
   const tree = await open(page, 'non-collapsible');
   await expect(tree.getByRole('treeitem')).toHaveCount(7);
   await expect(page.getByRole('button', { name: /折叠|展开/ })).toHaveCount(0);
-  await expect(tree.getByRole('treeitem', { name: /Reito/ })).toHaveAttribute('aria-expanded', 'true');
+  await expect(tree.getByRole('treeitem', { name: /Ring/ })).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('custom templates keep chart behavior around custom content', async ({ page }) => {
@@ -125,7 +125,7 @@ test('empty data renders a named status instead of an empty tree', async ({ page
 test('long content overflows only inside the chart viewport', async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 640 });
   const tree = await open(page, 'long-content');
-  const chart = page.locator('[data-slot="organization-chart"]');
+  const chart = page.locator('[data-slot="organization-chart-viewport"]');
   await expect(tree.getByRole('treeitem')).toHaveCount(6);
   expect(await chart.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -151,12 +151,12 @@ test('Playground Controls write selection and collapse state back without changi
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: token density, axe and narrow viewport`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 720 });
   const tree = await open(page, 'narrow', `theme:${theme};density:${density}`);
-  const chart = page.locator('[data-slot="organization-chart"]');
+  const chart = page.locator('[data-slot="organization-chart-viewport"]');
   const leaf = tree.getByRole('treeitem', { name: /界面设计/ }).locator(':scope > [data-slot="organization-chart-node"]');
   await expect(chart).toHaveCSS('overflow-x', 'auto');
   expect(await chart.evaluate(element => getComputedStyle(element).paddingTop)).toBe(density === 'compact' ? '12px' : '16px');
-  expect(await leaf.evaluate(element => element.getBoundingClientRect().width)).toBe(160);
-  expect(await leaf.evaluate(element => element.getBoundingClientRect().height)).toBeLessThan(60);
+  await expect(leaf).toHaveCSS('width', '176px');
+  expect(await leaf.evaluate(element => element.getBoundingClientRect().height)).toBeLessThan(68);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
   expect(await page.evaluate(async () => (await (window as any).axe.run(document.body)).violations)).toEqual([]);

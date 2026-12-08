@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "Aspect Ratio",
+  "description": "保持固定比例的内容容器。",
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio.tsx",
+      "content": "import { cn } from '@/lib/ring-ui/utils';\n\nfunction AspectRatio({\n  ratio,\n  className,\n  ...props\n}: React.ComponentProps<'div'> & { ratio: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={\n        {\n          '--ratio': ratio,\n        } as React.CSSProperties\n      }\n      className={cn('relative aspect-(--ratio)', className)}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n"
+    }
+  ]
+}

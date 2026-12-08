@@ -21,7 +21,7 @@ const index = await fetch(`${baseUrl}/index.json`).then(r => { if(!r.ok) throw n
 const stories = Object.values(index.entries).filter(x => x.type === 'story' && (!selected || selected.includes(x.id))).sort((a,b)=>a.id.localeCompare(b.id));
 if(!stories.length) throw new Error('No stories found.');
 const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
-const browser = await chromium.launch({ headless: true, channel: process.env.REITO_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined) });
+const browser = await chromium.launch({ headless: true, channel: process.env.RING_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined) });
 const results = [];
 try {
   await Promise.all(['dark','light'].flatMap(theme => ['compact','comfortable'].map(async density => {

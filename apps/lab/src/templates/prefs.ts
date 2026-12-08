@@ -1,53 +1,22 @@
 import { useEffect, useState } from 'react';
-import type { DensityMode, ThemeTokenOverrides } from '@reito/ui';
+import type { ThemeDensity } from '@ringkits/ui/basic';
+import { readThemeMode, readThemeDensity, readThemeColors } from '../theme-preferences';
+import { readThemeAdjustments } from '../theme-adjustments';
 
-/**
- * Comfortable type in the token file matches compact (13px). Example chrome
- * steps the interface size up so 舒适 is visibly larger than 高密, while row
- * heights still come from the shared control-height scale.
- */
-export function exampleDensityTokens(density: DensityMode): ThemeTokenOverrides | undefined {
-  if (density !== 'comfortable') return undefined;
-  return {
-    semantic: {
-      'font-interface': 'var(--rui-text-md)',
-      'font-caption': 'var(--rui-text-sm)',
-      'line-interface': 'var(--rui-text-xl)',
-      'action-font-size': 'var(--rui-text-md)',
-    },
-  };
-}
-
-export function readExampleTheme(): 'dark' | 'light' {
-  const query = new URLSearchParams(location.search).get('theme');
-  if (query === 'light' || query === 'dark') return query;
-  try { return localStorage.getItem('reito-theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
-}
-
-export function readExampleDensity(fallback: DensityMode = 'compact'): DensityMode {
-  const query = new URLSearchParams(location.search).get('density');
-  if (query === 'dense' || query === 'compact' || query === 'comfortable') return query;
-  try {
-    const stored = localStorage.getItem('reito-density');
-    if (stored === 'dense' || stored === 'compact' || stored === 'comfortable') return stored;
-  } catch { /* keep the fallback */ }
-  return fallback;
-}
-
-/** Keep theme and density in the query and in local preferences. */
-export function useExamplePrefs(title: string, fallback: DensityMode = 'compact') {
-  const [theme, setTheme] = useState(readExampleTheme);
-  const [density, setDensity] = useState<DensityMode>(() => readExampleDensity(fallback));
+/** Template preferences use the same theme source and token values as the site. */
+export function useExamplePrefs(title: string) {
+  const [theme, setTheme] = useState(readThemeMode);
+  const [colors] = useState(readThemeColors);
+  const [density, setDensity] = useState<ThemeDensity>(readThemeDensity);
+  const [adjustments] = useState(readThemeAdjustments);
   useEffect(() => {
-    const url = new URL(location.href);
-    url.searchParams.set('theme', theme);
-    url.searchParams.set('density', density);
-    history.replaceState(null, '', url);
-    try {
-      localStorage.setItem('reito-theme', theme);
-      localStorage.setItem('reito-density', density);
-    } catch { /* session values remain */ }
     document.title = title;
+    try {
+      localStorage.setItem('ring-theme', theme);
+      localStorage.setItem('ring-density', String(density));
+    } catch {
+      /* Session preferences remain usable. */
+    }
   }, [theme, density, title]);
-  return { theme, setTheme, density, setDensity };
+  return { theme, setTheme, density, setDensity, colors, adjustments };
 }

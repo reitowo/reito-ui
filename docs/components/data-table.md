@@ -1,6 +1,26 @@
 # DataTable 数据表格
 
-`@reito/ui/complex` 导出 `DataTable` 和 `DataTableProps`。默认模式接收完整数据集，在浏览器内完成全局筛选、排序和分页；`manual` 模式接收宿主已经处理好的一页数据，并把查询状态交给宿主。
+`@ringkits/ui/complex` 导出 `DataTable` 和 `DataTableProps`。基础模式按 JSX 编排行列。数据模式接收列定义与记录，并提供排序、筛选和分页。[PrimeVue DataTable](https://primevue.dev/datatable/)
+
+## 基础表格
+
+`mode="basic"` 渲染语义表格。表头、表体、汇总、列标题和单元格分别使用 `DataTable.Header`、`Body`、`Footer`、`Head` 和 `Cell`。为整表设置 `Caption`，排序表头通过 `aria-sort` 和 `SortButton` 显示方向。
+
+```tsx
+<DataTable mode="basic">
+  <DataTable.Caption>交付清单</DataTable.Caption>
+  <DataTable.Header>
+    <DataTable.Row><DataTable.Head scope="col">任务</DataTable.Head></DataTable.Row>
+  </DataTable.Header>
+  <DataTable.Body>
+    <DataTable.Row><DataTable.Cell>验收版本</DataTable.Cell></DataTable.Row>
+  </DataTable.Body>
+</DataTable>
+```
+
+## 数据表格
+
+默认的数据模式使用 `data`、`columns` 和稳定的 `getRowId`。传入 `manual` 时由宿主处理查询并提供当前页。
 
 ```tsx
 const [sorting, setSorting] = useState<SortingState>([])

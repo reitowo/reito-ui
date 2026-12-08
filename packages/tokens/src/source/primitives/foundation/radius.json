@@ -1,0 +1,163 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "Global curvature base (Nuxt UI --ui-radius model). Every radius step except full is a multiple of it; set it once to rescale controls, surfaces and overlays together.",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    }
+  },
+  "radius-sm": {
+    "$type": "dimension",
+    "$description": "Base × 1.5; the control role (Button, Input, Select).",
+    "$value": {
+      "value": 6,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 1.5)"
+      }
+    }
+  },
+  "radius-md": {
+    "$type": "dimension",
+    "$description": "Base × 2; the surface role (Card, panels, menu popups).",
+    "$value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 2)"
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "dimension",
+    "$description": "Base × 3; popovers and larger panels.",
+    "$value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 3)"
+      }
+    }
+  },
+  "radius-full": {
+    "$type": "dimension",
+    "$value": {
+      "value": 9999,
+      "unit": "px"
+    }
+  },
+  "radius-composer": {
+    "$type": "dimension",
+    "$description": "Base × 3.5; conversation composer container (Tailwind rounded-xl).",
+    "$value": {
+      "value": 14,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 3.5)"
+      }
+    }
+  },
+  "radius-2xs": {
+    "$type": "dimension",
+    "$description": "Base × 0.5; inline marks such as kbd hints.",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 0.5)"
+      }
+    }
+  },
+  "radius-xs": {
+    "$type": "dimension",
+    "$description": "Base × 1; small indicators (Checkbox) and menu items.",
+    "$value": {
+      "value": 4,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 1)"
+      }
+    }
+  },
+  "radius-2xl": {
+    "$type": "dimension",
+    "$description": "Base × 4.",
+    "$value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 4)"
+      }
+    }
+  },
+  "radius-3xl": {
+    "$type": "dimension",
+    "$description": "Base × 6.",
+    "$value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 6)"
+      }
+    }
+  },
+  "radius-control": {
+    "$type": "dimension",
+    "$value": "{foundation.radius-sm}",
+    "$description": "Shared rectangular control shape."
+  },
+  "radius-surface": {
+    "$type": "dimension",
+    "$value": "{foundation.radius-md}",
+    "$description": "Panels, cards and content surfaces; separate from conversation composers."
+  },
+  "radius-documentation": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.radius} * 4.5)"
+      }
+    }
+  },
+  "radius-control-inset": {
+    "$type": "dimension",
+    "$description": "Concentric inner corner radius for elements nested inside a control container.",
+    "$value": "{foundation.radius-xs}",
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {foundation.radius-control} - {foundation.control-inset}))"
+      }
+    }
+  },
+  "radius-surface-inset": {
+    "$type": "dimension",
+    "$description": "Inner corner of a bordered surface with a space-1 inset.",
+    "$value": { "value": 3, "unit": "px" },
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {foundation.radius-surface} - {foundation.border-width} - {foundation.space-1}))"
+      }
+    }
+  }
+}

@@ -1,10 +1,11 @@
+import { storybookUrl } from './select-option';
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '基础-datetimepicker';
+const prefix = 'datepicker';
 
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--date-time-${story}&viewMode=story&globals=${globals}`);
   await expect(page.locator('[data-slot="date-time-picker"]').first()).toBeVisible({ timeout: 15_000 });
 }
 
@@ -99,7 +100,7 @@ test('read-only and disabled states reach both composed inputs', async ({ page }
 });
 
 test('Playground updates hour cycle and precision without changing stories', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--date-time-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.locator('[data-slot="date-time-picker"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
@@ -119,8 +120,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   const expectedHeight = density === 'compact' ? 32 : 36;
   expect(await date.evaluate(element => element.getBoundingClientRect().height)).toBe(expectedHeight);
   expect(await time.evaluate(element => element.getBoundingClientRect().height)).toBe(expectedHeight);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/date-time-picker/${theme}-${density}.png`, fullPage: true });
 });

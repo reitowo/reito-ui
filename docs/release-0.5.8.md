@@ -1,4 +1,4 @@
-# Reito UI 0.5.8
+# Ring UI 0.5.8
 
 发布日期：2026-10-17。
 
@@ -13,7 +13,7 @@
 安装：
 
 ```sh
-npm install @reito/ui@0.5.8 @reito/tokens@0.5.8
+npm install @ringkits/ui@0.5.8 @ringkits/tokens@0.5.8
 ```
 
-从 `@reito/ui/complex` 导入 `Kanban` 及其 props / 数据类型。它不连接外部任务服务。实际构建、检查、交互与发布验证见 [验证记录](validation-release-058.md)。
+从 `@ringkits/ui/complex` 导入 `Kanban` 及其 props / 数据类型。它不连接外部任务服务。实际构建、检查、交互与发布验证见 [验证记录](validation-release-058.md)。

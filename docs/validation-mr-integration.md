@@ -5,7 +5,7 @@ This integration combines PR #9 (Field control layout) and PR #26 (the separate 
 ## Integration decisions
 
 - Preserve the current compact Field spacing while adding FieldControlRow and the outlined FieldSet API.
-- Preserve the public site and Markdown/llms documentation pipeline. Add the Affect layer to gallery filtering, detail pages and generated documentation, using `@reito/ui/affect` rather than adding its conflicting names to the root entry.
+- Preserve the public site and Markdown/llms documentation pipeline. Add the Affect layer to gallery filtering, detail pages and generated documentation, using `@ringkits/ui/affect` rather than adding its conflicting names to the root entry.
 - Rebuild tokens before Lab, Storybook and Workbench development startup. The reported flattened homepage buttons used current source with stale generated token CSS, leaving the new XL height and button color variables undefined.
 - Resolve all public UI entry aliases to source during development, avoiding a mixture of current source and old compiled complex/AI components.
 - Keep the Affect button shine decorative for accessibility, and separate TaskBoard card opening from its favorite button.
@@ -27,7 +27,7 @@ The final interaction suite covers Field layout, homepage button geometry, share
 
 ## Visual comparison
 
-Reference: the user's cropped homepage screenshot showing the flattened primary action and short outlined secondary action. Inspected composed homepage captures in dark and light themes after rebuilding tokens. The homepage actions now resolve their XL height to 48px and render the intended filled primary action. This restores the current source design; it does not change all shared buttons into pills. The isolated Affect button capture was also inspected in light/compact mode; its separate 40px default surface remains distinct from the basic Reito controls.
+Reference: the user's cropped homepage screenshot showing the flattened primary action and short outlined secondary action. Inspected composed homepage captures in dark and light themes after rebuilding tokens. The homepage actions now resolve their XL height to 48px and render the intended filled primary action. This restores the current source design; it does not change all shared buttons into pills. The isolated Affect button capture was also inspected in light/compact mode; its separate 40px default surface remains distinct from the basic Ring controls.
 
 Local evidence is saved in ignored `.logs/home-merge-dark.png`, `.logs/home-merge-light.png`, `.logs/affect-merge-light-compact.png`, `.logs/merge-pr26-clock-build.log`, `.logs/merge-pr26-clock-check.log`, `.logs/merge-pr26-clock-tests.log` and `.logs/merge-composition-tests.log` in the integration worktree.
 

@@ -1,0 +1,16 @@
+.thumbnail-viewport {
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  min-width: 0;
+  min-height: 100%;
+  padding: var(--rui-space-3) var(--gallery-canvas-inset);
+}
+.thumbnail-content { width: 100%; min-width: 0; }
+.thumbnail-content [data-demo-note=context] { display: none; }
+.thumbnail-placeholder {
+  align-self: center;
+  justify-self: center;
+  width: min(50%, var(--rui-container-3xs));
+  height: var(--rui-space-6);
+}

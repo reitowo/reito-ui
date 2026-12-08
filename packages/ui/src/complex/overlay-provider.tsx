@@ -21,15 +21,15 @@ import {
   DialogTitle,
 } from '../primitives/dialog.js';
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from '../primitives/sheet.js';
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from '../primitives/drawer.js';
 
-export type OverlayKind = 'dialog' | 'sheet' | 'alert-dialog';
+export type OverlayKind = 'dialog' | 'drawer' | 'alert-dialog';
 export type OverlaySide = 'top' | 'right' | 'bottom' | 'left';
 export type OverlayDismissReason =
   | 'cancel'
@@ -66,7 +66,7 @@ export interface OverlayOptions<Value = void> {
   showCancel?: boolean;
   destructive?: boolean;
   dismissible?: boolean;
-  sheetSide?: OverlaySide;
+  drawerSide?: OverlaySide;
   className?: string;
 }
 
@@ -165,7 +165,7 @@ function footerFor(entry: InternalOverlay, context: OverlayRenderContext<unknown
         </AlertDialogAction>
       </AlertDialogFooter>
     );
-  if (options.kind === 'sheet')
+  if (options.kind === 'drawer')
     return (
       <>
         {showCancel && (
@@ -267,33 +267,33 @@ function OverlayLayer({
       </AlertDialog>
     );
 
-  if (kind === 'sheet')
+  if (kind === 'drawer')
     return (
-      <Sheet
+      <Drawer
         open
         onOpenChange={(open, details) => requestClose(open, details.reason, details.cancel)}
       >
-        <SheetContent
+        <DrawerContent
           data-overlay-id={entry.id}
-          side={entry.options.sheetSide ?? 'right'}
+          side={entry.options.drawerSide ?? 'right'}
           showCloseButton={false}
           className={entry.options.className}
         >
-          <SheetHeader>
-            <SheetTitle>{entry.options.title}</SheetTitle>
+          <DrawerHeader>
+            <DrawerTitle>{entry.options.title}</DrawerTitle>
             {entry.options.description && (
-              <SheetDescription>{entry.options.description}</SheetDescription>
+              <DrawerDescription>{entry.options.description}</DrawerDescription>
             )}
-          </SheetHeader>
+          </DrawerHeader>
           {body && (
             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-[var(--rui-content-padding)] text-sm">
               {body}
             </div>
           )}
-          <SheetFooter>{footer}</SheetFooter>
-        </SheetContent>
+          <DrawerFooter>{footer}</DrawerFooter>
+        </DrawerContent>
         {nested}
-      </Sheet>
+      </Drawer>
     );
 
   return (
@@ -404,7 +404,7 @@ export function OverlayProvider({ children }: OverlayProviderProps) {
   );
   const open = React.useCallback(
     <Value,>(options: OverlayOptions<Value>): OverlayHandle<Value> => {
-      const id = `reito-overlay-${++sequence.current}`;
+      const id = `ring-overlay-${++sequence.current}`;
       let resolveResult!: (outcome: OverlayOutcome<Value>) => void;
       const result = new Promise<OverlayOutcome<Value>>((resolve) => {
         resolveResult = resolve;

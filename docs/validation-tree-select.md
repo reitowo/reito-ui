@@ -6,6 +6,6 @@
 - 本族 15 个 Story 在 dark/light × compact/comfortable 共 60 次组合中全部通过；页面错误、自动可访问性违规与水平溢出均为 0。
 - 420px 工作面四种主题/密度截图均人工查看；弹层宽度、搜索区、XS 树行和底部操作保持紧凑，舒适密度只增加共享控件高度与间距。
 - 相关树回归合计 56 项；首次并行运行中仅 AsyncTreeView 的短暂 `aria-busy` 采样因 280ms 演示延迟错过，单项立即重跑通过。其余 TreeView、复选、异步、重排与 TreeSelect 场景通过。
-- 视觉能力对照 PrimeVue 3 TreeSelect 的单选、复选和半选，以及 Tree 的筛选/lazy 场景。Reito 保留 Graphite 的中性触发器、紧凑行和明确 focus ring，并采用独立搜索栏与底部完成操作；未复制其品牌样式或源码。
+- 视觉能力对照 PrimeVue 3 TreeSelect 的单选、复选和半选，以及 Tree 的筛选/lazy 场景。Ring 保留 Graphite 的中性触发器、紧凑行和明确 focus ring，并采用独立搜索栏与底部完成操作；未复制其品牌样式或源码。
 
 证据：[检查](../.logs/tree-select/check.log)、[构建](../.logs/tree-select/build.log)、[交互测试](../.logs/tree-select/tests.log)、[Story 扫描](../.logs/tree-select/storybook-audit.json)、[四组合截图](../.logs/tree-select)、[源码](../packages/ui/src/complex/tree-select.tsx)、[Story](../apps/storybook/stories/complex/TreeSelect.stories.tsx)、[用法](components/tree-select.md)。

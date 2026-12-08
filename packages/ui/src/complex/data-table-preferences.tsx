@@ -1,3 +1,4 @@
+import { isComposingKey } from '../lib/keyboard.js';
 import { useState } from 'react';
 import { Download, Save, SlidersHorizontal, Trash2 } from 'lucide-react';
 import type {
@@ -345,7 +346,7 @@ export function DataTablePreferences<TData>({
                   placeholder="视图名称"
                   onChange={(event) => setName(event.target.value)}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
+                    if (event.key === 'Enter' && !isComposingKey(event.nativeEvent)) {
                       event.preventDefault();
                       void saveView();
                     }

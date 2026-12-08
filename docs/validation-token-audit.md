@@ -24,7 +24,7 @@
 
 ## 初始失败与边界
 
-首次 UI 检查在新增 `@reito/tokens/metrics` 导出后命中了旧 Vite 导出缓存，16 项失败；服务重载后已完整重跑并通过，原日志保留 [于此](../.logs/token-audit/ui-initial.log)。
+首次 UI 检查在新增 `@ringkits/tokens/metrics` 导出后命中了旧 Vite 导出缓存，16 项失败；服务重载后已完整重跑并通过，原日志保留 [于此](../.logs/token-audit/ui-initial.log)。
 
 开发版 Storybook 首扫 870/880，10 次失败为导航中断/超时；最终改用构建产物的静态预览，避免开发服务热更新干扰。静态首扫 876/880，PropertyList 四组合由于生产 React 不提供 act 而失败。示例现按实际运行环境使用 act 或直接执行，再等待取消与焦点恢复；开发版定向 4/4 已通过。原始 [开发报告](../.logs/token-audit/storybook-dev-initial.json)、[静态报告](../.logs/token-audit/storybook-static-initial.json) 保留，不用最后结果覆盖初始失败。
 

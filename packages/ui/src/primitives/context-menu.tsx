@@ -1,11 +1,15 @@
 'use client';
+import {
+  menuItemStateClassName,
+  popupMotionClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
 import { ThemePortalScope } from '../theme.js';
 
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import * as React from 'react';
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
-import { menuItemStateClassName, popupMotionClassName } from '../lib/state.js';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 import { ChevronRightIcon, CheckIcon } from 'lucide-react';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
@@ -24,7 +28,7 @@ function ContextMenuTrigger({ className, ...props }: ContextMenuPrimitive.Trigge
   return (
     <ContextMenuPrimitive.Trigger
       data-slot="context-menu-trigger"
-      className={cn('select-none', className)}
+      className={mergeStateClassName(className, 'select-none')}
       {...props}
     />
   );
@@ -51,25 +55,22 @@ function ContextMenuContent({
         >
           <ContextMenuPrimitive.Popup
             data-slot="context-menu-content"
-            className={cn(
-              [
-                // Layout
-                'z-[var(--rui-z-popover)] max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
-                // Surface
-                'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
-                // Spacing
-                'p-[var(--rui-component-menu-popup-padding)]',
-                // Typography
-                'text-popover-foreground',
-                // Surface
-                'shadow-md ring-1 ring-foreground/10',
-                // Surface
-                'outline-none',
-                // Motion
-                popupMotionClassName,
-              ],
-              className,
-            )}
+            className={mergeStateClassName(className, [
+              // Layout
+              'z-[var(--rui-z-popover)] max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto',
+              // Surface
+              'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
+              // Spacing
+              'px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]',
+              // Typography
+              'text-popover-foreground',
+              // Surface
+              popupSurfaceClassName,
+              // Surface
+              'outline-none',
+              // Motion
+              popupMotionClassName,
+            ])}
             {...props}
           />
         </ContextMenuPrimitive.Positioner>
@@ -93,9 +94,9 @@ function ContextMenuLabel({
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-label"
       data-inset={inset}
-      className={cn(
-        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)] text-xs font-medium text-muted-foreground data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+      className={mergeStateClassName(
         className,
+        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)] text-xs font-medium text-muted-foreground data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
       )}
       {...props}
     />
@@ -116,32 +117,29 @@ function ContextMenuItem({
       data-slot="context-menu-item"
       data-inset={inset}
       data-variant={variant}
-      className={cn(
-        [
-          // Layout
-          'group/context-menu-item relative flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'group/context-menu-item relative flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       {...props}
     />
   );
@@ -163,30 +161,27 @@ function ContextMenuSubTrigger({
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      className={cn(
-        [
-          // Layout
-          'flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       {...props}
     >
       {children}
@@ -196,14 +191,7 @@ function ContextMenuSubTrigger({
 }
 
 function ContextMenuSubContent({ ...props }: React.ComponentProps<typeof ContextMenuContent>) {
-  return (
-    <ContextMenuContent
-      data-slot="context-menu-sub-content"
-      className="shadow-lg"
-      side="right"
-      {...props}
-    />
-  );
+  return <ContextMenuContent data-slot="context-menu-sub-content" side="right" {...props} />;
 }
 
 function ContextMenuCheckboxItem({
@@ -219,32 +207,29 @@ function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
-      className={cn(
-        [
-          // Layout
-          'relative flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'relative flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       checked={checked}
       {...props}
     >
@@ -274,32 +259,29 @@ function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       data-inset={inset}
-      className={cn(
-        [
-          // Layout
-          'relative flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'relative flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-inset-padding-x)] pl-[var(--rui-component-menu-item-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       {...props}
     >
       <span className="pointer-events-none absolute right-[var(--rui-component-menu-item-padding-x)]">
@@ -316,9 +298,9 @@ function ContextMenuSeparator({ className, ...props }: ContextMenuPrimitive.Sepa
   return (
     <ContextMenuPrimitive.Separator
       data-slot="context-menu-separator"
-      className={cn(
-        'mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
+      className={mergeStateClassName(
         className,
+        'mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
       )}
       {...props}
     />

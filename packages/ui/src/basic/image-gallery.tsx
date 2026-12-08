@@ -1,3 +1,4 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   ChevronLeft,
@@ -15,6 +16,11 @@ import {
   X,
 } from 'lucide-react';
 import { Button } from '../primitives/button.js';
+import {
+  focusRingClassName,
+  interactiveItemTransitionClassName,
+  raisedElevationClassName,
+} from '../recipes/index.js';
 import {
   Dialog,
   DialogClose,
@@ -70,15 +76,7 @@ export interface ImageGalleryProps {
   className?: string;
 }
 
-function GalleryImage({
-  item,
-  source,
-  retryKey,
-  onRetry,
-  className,
-  imageClassName,
-  imageStyle,
-}: {
+type GalleryImageProps = {
   item: ImageGalleryItem;
   source: string;
   retryKey: number;
@@ -86,11 +84,22 @@ function GalleryImage({
   className?: string;
   imageClassName?: string;
   imageStyle?: CSSProperties;
-}) {
+};
+
+function GalleryImage(props: GalleryImageProps) {
+  // Reset on a new resource, without a passive effect racing a cached image's load event.
+  return <GalleryImageContent key={props.retryKey + ':' + props.source} {...props} />;
+}
+
+function GalleryImageContent({
+  item,
+  source,
+  onRetry,
+  className,
+  imageClassName,
+  imageStyle,
+}: GalleryImageProps) {
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
-  useEffect(() => {
-    setState('loading');
-  }, [source, retryKey]);
   const visibleState = item.status ?? state;
   return (
     <div
@@ -123,7 +132,6 @@ function GalleryImage({
         </div>
       ) : (
         <img
-          key={`${source}-${retryKey}`}
           src={source}
           alt={item.alt}
           draggable={false}
@@ -179,7 +187,7 @@ export function ImageGallery({
   const [transform, setTransform] = useState<ImageViewerTransform>(initialTransform);
   const [fullscreen, setFullscreen] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const tabs = useRef(new Map<string, HTMLButtonElement>());
+  const tabs = useRef(new Map<string, HTMLElement>());
   const viewer = useRef<HTMLDivElement>(null);
   const drag = useRef<
     { pointerId: number; x: number; y: number; originX: number; originY: number } | undefined
@@ -324,7 +332,7 @@ export function ImageGallery({
               // Typography
               'text-xs text-popover-foreground',
               // Surface
-              'opacity-0 shadow-sm',
+              ['opacity-0', raisedElevationClassName],
               // Motion
               'transition-opacity',
               // Layout
@@ -351,10 +359,10 @@ export function ImageGallery({
           <div
             role="tablist"
             aria-label={`${label}缩略图`}
-            className="flex min-w-0 gap-[var(--rui-space-2)] overflow-x-auto pb-[var(--rui-space-1)]"
+            className="flex min-w-0 gap-[var(--rui-space-2)] overflow-x-auto p-[var(--rui-space-1)]"
           >
             {items.map((item, index) => (
-              <button
+              <ButtonPrimitive
                 ref={(node) => {
                   if (node) tabs.current.set(item.id, node);
                   else tabs.current.delete(item.id);
@@ -392,11 +400,11 @@ export function ImageGallery({
                   // Surface
                   'outline-none',
                   // Motion
-                  'transition-colors',
+                  interactiveItemTransitionClassName,
                   // Component state
                   'aria-selected:border-ring aria-selected:ring-[length:var(--rui-outline-width)] aria-selected:ring-ring/30',
                   // Keyboard focus
-                  'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+                  focusRingClassName,
                   // Disabled state
                   'disabled:opacity-[var(--rui-opacity-disabled)]',
                 ])}
@@ -407,7 +415,7 @@ export function ImageGallery({
                   retryKey={retryKeys[item.id] ?? 0}
                   className="size-full rounded-sm"
                 />
-              </button>
+              </ButtonPrimitive>
             ))}
           </div>
         )}

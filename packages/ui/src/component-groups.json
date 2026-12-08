@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "id": "button",
+      "name": "按钮",
+      "examples": [
+        {
+          "id": "button",
+          "name": "按钮"
+        },
+        {
+          "id": "icon-button",
+          "name": "图标按钮",
+          "component": "button"
+        },
+        {
+          "id": "link",
+          "name": "导航链接",
+          "component": "button"
+        }
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "name": "切换组",
+      "examples": [
+        {
+          "id": "toggle-group",
+          "name": "切换组"
+        },
+        {
+          "id": "segmented",
+          "name": "分段选择",
+          "component": "toggle-group"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "name": "表单字段",
+      "examples": [
+        {
+          "id": "field",
+          "name": "表单字段"
+        },
+        {
+          "id": "label",
+          "name": "表单标签",
+          "component": "field"
+        }
+      ]
+    },
+    {
+      "id": "combobox",
+      "name": "可搜索选择",
+      "examples": [
+        {
+          "id": "combobox",
+          "name": "可搜索选择"
+        },
+        {
+          "id": "multi-select",
+          "name": "下拉多选",
+          "component": "combobox"
+        },
+        {
+          "id": "async-combobox",
+          "name": "远程搜索单选",
+          "component": "combobox"
+        },
+        {
+          "id": "async-multi-select",
+          "name": "远程搜索多选",
+          "component": "combobox"
+        }
+      ]
+    },
+    {
+      "id": "date-picker",
+      "name": "日期时间选择",
+      "examples": [
+        {
+          "id": "date-picker",
+          "name": "日期时间选择"
+        },
+        {
+          "id": "calendar",
+          "name": "常驻日历",
+          "component": "date-picker"
+        },
+        {
+          "id": "input-date",
+          "name": "日期输入",
+          "component": "date-picker"
+        },
+        {
+          "id": "input-time",
+          "name": "时间输入",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-time-picker",
+          "name": "日期时间选择",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-range-picker",
+          "name": "日期范围",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-time-range-picker",
+          "name": "日期时间范围",
+          "component": "date-picker"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "name": "通知",
+      "examples": [
+        {
+          "id": "toast",
+          "name": "通知"
+        },
+        {
+          "id": "notice-stack",
+          "name": "可回看的通知堆栈",
+          "component": "toast"
+        }
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "头像",
+      "examples": [
+        {
+          "id": "avatar",
+          "name": "头像"
+        },
+        {
+          "id": "avatar-group",
+          "name": "头像组",
+          "component": "avatar"
+        }
+      ]
+    },
+    {
+      "id": "data-table",
+      "name": "表格",
+      "examples": [
+        {
+          "id": "data-table",
+          "name": "表格"
+        },
+        {
+          "id": "table",
+          "name": "基础表格",
+          "component": "data-table"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "name": "树",
+      "examples": [
+        {
+          "id": "tree",
+          "name": "树"
+        },
+        {
+          "id": "tree-view",
+          "name": "层级树",
+          "component": "tree"
+        },
+        {
+          "id": "async-tree-view",
+          "name": "按需加载树",
+          "component": "tree"
+        },
+        {
+          "id": "reorderable-tree-view",
+          "name": "可重排树",
+          "component": "tree"
+        },
+        {
+          "id": "disclosure-tree",
+          "name": "折叠目录树",
+          "component": "tree"
+        }
+      ]
+    },
+    {
+      "id": "virtual-scroller",
+      "name": "虚拟滚动",
+      "examples": [
+        {
+          "id": "virtual-scroller",
+          "name": "虚拟滚动"
+        },
+        {
+          "id": "virtual-list",
+          "name": "虚拟长列表",
+          "component": "virtual-scroller"
+        },
+        {
+          "id": "virtual-grid",
+          "name": "双轴虚拟网格",
+          "component": "virtual-scroller"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "components",
+      "label": "组件",
+      "description": "按使用目的选择控件与工作流组件。",
+      "categories": [
+        {
+          "id": "actions",
+          "label": "动作与命令",
+          "description": "执行操作、切换状态与命令检索。",
+          "components": ["button", "button-group", "toggle", "toggle-group", "toolbar", "command"]
+        },
+        {
+          "id": "forms",
+          "label": "表单与输入",
+          "description": "填写文本、数值、文件与校验表单。",
+          "components": [
+            "input",
+            "textarea",
+            "field",
+            "input-group",
+            "password-input",
+            "number-field",
+            "input-mask",
+            "input-tags",
+            "input-otp",
+            "file-upload",
+            "form"
+          ]
+        },
+        {
+          "id": "selection",
+          "label": "选择与调节",
+          "description": "勾选、单选、检索选择与参数调节。",
+          "components": [
+            "checkbox",
+            "radio-group",
+            "switch",
+            "select",
+            "combobox",
+            "listbox",
+            "date-picker",
+            "color-picker",
+            "slider",
+            "rating",
+            "knob",
+            "tree-select",
+            "cascader",
+            "transfer"
+          ]
+        },
+        {
+          "id": "navigation",
+          "label": "导航与菜单",
+          "description": "切换视图、菜单操作与页面定位。",
+          "components": [
+            "breadcrumb",
+            "tabs",
+            "navigation-menu",
+            "dropdown-menu",
+            "context-menu",
+            "menubar",
+            "sidebar",
+            "pagination",
+            "stepper",
+            "content-toc",
+            "scroll-top"
+          ]
+        },
+        {
+          "id": "layout",
+          "label": "布局与展开",
+          "description": "容器、展开收起、分栏与工作区布局。",
+          "components": [
+            "card",
+            "collapsible",
+            "accordion",
+            "separator",
+            "scroll-area",
+            "splitter",
+            "aspect-ratio",
+            "settings-section",
+            "workspace",
+            "composition",
+            "section-label",
+            "dashboard",
+            "item"
+          ]
+        },
+        {
+          "id": "overlays",
+          "label": "浮层与确认",
+          "description": "对话框、抽屉、锚定气泡与确认操作。",
+          "components": [
+            "dialog",
+            "alert-dialog",
+            "drawer",
+            "popover",
+            "tooltip",
+            "confirm-popover",
+            "overlay-provider"
+          ]
+        },
+        {
+          "id": "feedback",
+          "label": "反馈与状态",
+          "description": "提示、通知、占位与进度指示。",
+          "components": [
+            "alert",
+            "banner",
+            "toast",
+            "badge",
+            "empty",
+            "skeleton",
+            "spinner",
+            "progress",
+            "meter"
+          ]
+        },
+        {
+          "id": "data",
+          "label": "数据与集合",
+          "description": "表格、树形结构、时间线、图表与看板。",
+          "components": [
+            "data-table",
+            "tree",
+            "tree-table",
+            "order-list",
+            "virtual-scroller",
+            "chart",
+            "timeline",
+            "activity-timeline",
+            "organization-chart",
+            "kanban",
+            "scheduler"
+          ]
+        },
+        {
+          "id": "content",
+          "label": "内容与媒体",
+          "description": "代码、文档渲染、头像、快捷键与媒体对比。",
+          "components": [
+            "avatar",
+            "user",
+            "kbd",
+            "one-time-code",
+            "code-block",
+            "markdown-content",
+            "image-gallery",
+            "carousel",
+            "compare"
+          ]
+        },
+        {
+          "id": "editors",
+          "label": "编辑与开发工具",
+          "description": "行内编辑、富文本、差异视图、日志与终端。",
+          "components": [
+            "inline-edit",
+            "key-value-editor",
+            "rich-text-editor",
+            "diff-viewer",
+            "log-viewer",
+            "terminal"
+          ]
+        }
+      ]
+    }
+  ]
+}

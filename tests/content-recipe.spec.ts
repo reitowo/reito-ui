@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-contentrecipe-内容工作面配方';
 
@@ -12,8 +12,8 @@ test('content recipe composes collection, navigation, reading and related action
   await openStory(page, 'default');
   await expect(page.locator('[data-slot="dashboard-panel"]')).toBeVisible();
   await expect(page.locator('[data-slot="workspace-layout"]')).toHaveCount(2);
-  await expect(page.locator('[data-slot="resource-view"]')).toBeVisible();
-  await expect(page.locator('[data-slot="content-navigation"]')).toBeVisible();
+  await expect(page.getByRole('region', { name: '文档索引' })).toBeVisible();
+  await expect(page.locator('[data-slot="content-toc"]')).toBeVisible();
   await expect(page.locator('[data-slot="markdown-content"]')).toHaveCount(3);
   await expect(page.getByRole('toolbar', { name: '文档操作' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: '相邻文档' })).toBeVisible();
@@ -31,7 +31,7 @@ test('library selection opens one document and resets its section', async ({ pag
 test('narrow recipe moves from library to document and table of contents', async ({ page }) => {
   await page.setViewportSize({ width: 620, height: 760 });
   await openStory(page, 'narrow');
-  await expect(page.locator('[data-slot="resource-view"]')).toBeVisible();
+  await expect(page.getByRole('region', { name: '文档索引' })).toBeVisible();
   await page.getByRole('button', { name: '选择 Storybook 验收' }).click();
   await expect(page.getByRole('heading', { name: 'Storybook 验收' })).toBeVisible();
   const readerControls = page.getByRole('group', { name: '窄布局面板' });
@@ -47,9 +47,9 @@ test('library failure preserves the selected document and retries', async ({ pag
   await openStory(page, 'error-library');
   await expect(page.getByRole('alert')).toContainText('文档索引读取失败');
   await expect(page.getByRole('article', { name: '快速开始正文' })).toBeVisible();
-  await page.getByRole('button', { name: '重试加载资源' }).click();
+  await page.getByRole('button', { name: '重试加载文档' }).click();
   await expect(page.getByRole('alert')).toBeHidden();
-  await expect(page.locator('[data-slot="resource-view"]')).toBeVisible();
+  await expect(page.getByRole('region', { name: '文档索引' })).toBeVisible();
 });
 
 test('reader failure keeps selection and retries into the same document', async ({ page }) => {
@@ -64,7 +64,7 @@ test('empty and loading states explain both collection and reader boundaries', a
   await openStory(page, 'empty-library');
   await expect(page.getByRole('region', { name: '阅读' }).getByRole('status')).toHaveText('文档库中还没有内容。');
   await openStory(page, 'loading-library');
-  await expect(page.getByText('正在加载资源…')).toBeVisible();
+  await expect(page.getByText('正在加载文档…')).toBeVisible();
   await openStory(page, 'empty-document');
   await expect(page.getByRole('region', { name: '正文' }).getByText('此文档还没有正文。')).toBeVisible();
   await openStory(page, 'loading-document');
@@ -117,8 +117,7 @@ test('Playground Controls change collection, reader and layout state in one stor
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: content recipe is accessible and contained`, async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 760 });
   await openStory(page, 'default', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/content-recipe/${theme}-${density}.png`, fullPage: true });
 });

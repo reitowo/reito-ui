@@ -8,7 +8,7 @@ const axeSource = readFileSync(new URL('../node_modules/axe-core/axe.min.js', im
 const screenshotDirectory = new URL('../.logs/form/', import.meta.url);
 const errors = new WeakMap<Page, string[]>();
 
-test.use(process.env.REITO_LAB_URL ? { baseURL: process.env.REITO_LAB_URL } : {});
+test.use(process.env.RING_LAB_URL ? { baseURL: process.env.RING_LAB_URL } : {});
 
 test.beforeEach(async ({ page }) => {
   const messages: string[] = [];
@@ -20,20 +20,22 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]));
 
 async function openForm(page: Page) {
-  await page.goto('/?layer=complex&component=form');
-  const form = page.getByRole('form', { name: '工作区设置', exact: true });
+  await page.goto('/docs/components/form');
+  const preview = page.getByTestId('site-component-preview');
+  const form = preview.getByRole('form', { name: '工作区设置', exact: true });
   await expect(form).toBeVisible();
+  await preview.getByRole('button', { name: '测试提交结果' }).click();
   return {
     form,
     name: form.getByRole('textbox', { name: '工作区名称', exact: true }),
     email: form.getByRole('textbox', { name: '通知邮箱', exact: true }),
     confirmation: form.getByRole('textbox', { name: '确认邮箱', exact: true }),
-    notifications: form.getByRole('checkbox', { name: '启用通知', exact: true }),
+    notifications: form.getByRole('switch', { name: '启用通知', exact: true }),
     save: form.getByRole('button', { name: '保存设置', exact: true }),
     reset: form.getByRole('button', { name: '重置', exact: true }),
-    outcome: page.getByRole('combobox', { name: '提交结果', exact: true }),
-    status: page.getByRole('status').filter({ hasText: '已保存本地设置' }),
-    payload: page.getByLabel('提交数据', { exact: true }),
+    outcome: preview.getByRole('combobox', { name: '提交结果', exact: true }),
+    status: preview.getByRole('status').filter({ hasText: '已保存本地设置' }),
+    payload: preview.getByLabel('提交数据', { exact: true }),
   };
 }
 
@@ -48,8 +50,8 @@ async function expectAssociatedError(input: Locator, message: string) {
 
 async function expectDefaults(fields: Awaited<ReturnType<typeof openForm>>) {
   await expect(fields.name).toHaveValue('Graphite 工作区');
-  await expect(fields.email).toHaveValue('reito@example.com');
-  await expect(fields.confirmation).toHaveValue('reito@example.com');
+  await expect(fields.email).toHaveValue('ring@example.com');
+  await expect(fields.confirmation).toHaveValue('ring@example.com');
   await expect(fields.notifications).toBeChecked();
 }
 
@@ -86,18 +88,21 @@ test('form labels, errors and invalid-submit focus follow the fields', async ({ 
 });
 
 test('form submits a boolean false, locks every control and reports one successful receipt', async ({ page }) => {
+  await page.clock.install({ time: 0 });
   const fields = await openForm(page);
   await fields.name.fill('禁用通知的工作区');
   await fields.notifications.uncheck();
-  await fields.save.click();
+  await page.clock.pauseAt(60_000);
+  await fields.save.evaluate((button: HTMLButtonElement) => button.click());
   await expect(fields.form.getByRole('button', { name: /保存中…/ })).toBeDisabled();
   // This reaches the form handler after React has rendered its busy state.
   await fields.form.dispatchEvent('submit');
   for (const input of [fields.name, fields.email, fields.confirmation, fields.notifications, fields.reset, fields.outcome]) {
     await expect(input).toBeDisabled();
   }
+  await page.clock.resume();
   await expect(fields.status).toBeVisible();
-  await expect(page.getByText('提交次数=1', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('site-component-preview').getByText('提交次数=1', { exact: false })).toBeVisible();
   const submitted = JSON.parse(await fields.payload.innerText());
   expect(submitted.notifications).toBe(false);
   expect(Object.values(submitted)).toContain('禁用通知的工作区');
@@ -209,7 +214,7 @@ test('form ignores repeated submit events delivered in the same tick', async ({ 
   });
   await expect(fields.status).toBeVisible();
   await expect(fields.save).toBeEnabled();
-  await expect(page.getByText('提交次数=1', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('site-component-preview').getByText('提交次数=1', { exact: false })).toBeVisible();
   await expect(page.getByText(/提交次数=[23]/)).toHaveCount(0);
 });
 
@@ -234,14 +239,14 @@ test('form prevents IME confirmation Enter but accepts a subsequent ordinary Ent
   await expect(fields.save).toBeEnabled();
   await fields.name.press('Enter');
   await expect(fields.status).toBeVisible();
-  await expect(page.getByText('提交次数=1', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('site-component-preview').getByText('提交次数=1', { exact: false })).toBeVisible();
 });
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) {
   test(`form ${theme}/${density}: accessible labels, error state and responsive layout`, async ({ page }) => {
     await page.addInitScript(({ theme, density }) => {
-      localStorage.setItem('reito-theme', theme);
-      localStorage.setItem('reito-density', density);
+      localStorage.setItem('ring-theme', theme);
+      localStorage.setItem('ring-density', density);
     }, { theme, density });
     await page.setViewportSize({ width: 1280, height: 800 });
     const fields = await openForm(page);

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-const storybook = process.env.REITO_STORYBOOK_URL || 'http://127.0.0.1:6007';
+const storybook = process.env.RING_STORYBOOK_URL || 'http://127.0.0.1:6007';
 async function open(page: import('@playwright/test').Page, story = 'playground') {
   await page.goto(`${storybook}/iframe.html?id=复杂-kanban-看板--${story}&viewMode=story`);
   await expect(page.getByRole('region', { name: '本地任务看板', exact: true })).toBeVisible({
@@ -74,6 +74,11 @@ test('Controls recover failed save and toggle readonly in the same Story', async
   await page.getByRole('tab', { name: /^Controls/ }).click();
   await page.locator('label[for="control-failSave"]').getByText('True', { exact: true }).click();
   await expect(page.getByRole('switch', { name: 'failSave', exact: true })).toBeChecked();
+  // Confirm that Controls updates reached the preview before the next action.
+  await page.locator('label[for="control-readOnly"]').getByText('True', { exact: true }).click();
+  await expect(frame.getByRole('button', { name: '移动 检查布局', exact: true })).toBeDisabled();
+  await page.locator('label[for="control-readOnly"]').getByText('False', { exact: true }).click();
+  await expect(frame.getByRole('button', { name: '移动 检查布局', exact: true })).toBeEnabled();
   await frame.getByRole('button', { name: '移动 检查布局', exact: true }).press('Alt+ArrowRight');
   await expect(frame.getByRole('alert')).toHaveText('本地保存失败');
   await page.locator('label[for="control-failSave"]').getByText('False', { exact: true }).click();

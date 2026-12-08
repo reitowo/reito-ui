@@ -1,14 +1,20 @@
+import {
+  focusRingBorderlessClassName,
+  interactiveItemTransitionClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { useIsMobile } from '../hooks/use-mobile.js';
 import { Button } from './button.js';
 import { Input } from './input.js';
 import { Separator } from './separator.js';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet.js';
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from './drawer.js';
 import { Skeleton } from './skeleton.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 import { PanelLeftIcon } from 'lucide-react';
@@ -52,6 +58,7 @@ function SidebarProvider({
   open: openProp,
   onOpenChange: setOpenProp,
   persistOpen = true,
+  keyboardShortcut = true,
   mobile,
   position = 'fixed',
   className,
@@ -63,6 +70,7 @@ function SidebarProvider({
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   persistOpen?: boolean | SidebarPersistenceOptions;
+  keyboardShortcut?: boolean;
   /** A bounded DashboardGroup supplies its available-width state. */
   mobile?: boolean;
   position?: 'fixed' | 'absolute';
@@ -107,6 +115,7 @@ function SidebarProvider({
 
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
+    if (!keyboardShortcut) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
@@ -116,7 +125,7 @@ function SidebarProvider({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggleSidebar]);
+  }, [keyboardShortcut, toggleSidebar]);
 
   // We add a state so that we can do data-state="expanded" or "collapsed".
   // This makes it easier to style the sidebar with Tailwind classes.
@@ -193,8 +202,8 @@ function Sidebar({
 
   if (isMobile) {
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
-        <SheetContent
+      <Drawer open={openMobile} onOpenChange={setOpenMobile} {...props}>
+        <DrawerContent
           dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -207,13 +216,13 @@ function Sidebar({
           }
           side={side}
         >
-          <SheetHeader className="sr-only">
-            <SheetTitle>{label}</SheetTitle>
-            <SheetDescription>选择页面或关闭导航返回主内容。</SheetDescription>
-          </SheetHeader>
+          <DrawerHeader className="sr-only">
+            <DrawerTitle>{label}</DrawerTitle>
+            <DrawerDescription>选择页面或关闭导航返回主内容。</DrawerDescription>
+          </DrawerHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
-        </SheetContent>
-      </Sheet>
+        </DrawerContent>
+      </Drawer>
     );
   }
 
@@ -263,7 +272,11 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border"
+          className={cn(
+            'flex size-full flex-col bg-sidebar',
+            variant === 'floating' && 'rounded-lg',
+            variant === 'floating' && popupSurfaceClassName,
+          )}
         >
           {children}
         </div>
@@ -281,7 +294,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
-      className={cn(className)}
+      className={className}
       onClick={(event) => {
         onClick?.(event);
         toggleSidebar();
@@ -298,7 +311,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <button
+    <ButtonPrimitive
       data-sidebar="rail"
       data-slot="sidebar-rail"
       aria-label="Toggle Sidebar"
@@ -310,7 +323,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
           // Layout
           'absolute inset-y-0 z-20 hidden w-4',
           // Motion
-          'transition-all ease-[var(--rui-ease)]',
+          interactiveItemTransitionClassName,
           // Component state
           'group-data-[side=left]:-right-4 group-data-[side=right]:left-0',
           // Layout
@@ -337,7 +350,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        'relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
+        'relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-[var(--rui-surface-elevation)] md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
         className,
       )}
       {...props}
@@ -350,7 +363,7 @@ function SidebarInput({ className, ...props }: React.ComponentProps<typeof Input
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn('h-[var(--rui-control-height)] w-full bg-background shadow-none', className)}
+      className={cn('h-[var(--rui-control-height)] w-full', className)}
       {...props}
     />
   );
@@ -383,7 +396,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof S
     <Separator
       data-slot="sidebar-separator"
       data-sidebar="separator"
-      className={cn('mx-2 w-auto bg-sidebar-border', className)}
+      className={mergeStateClassName(className, 'mx-0 w-full bg-sidebar-border')}
       {...props}
     />
   );
@@ -428,7 +441,7 @@ function SidebarGroupLabel({
             // Layout
             'flex h-[var(--rui-control-height)] shrink-0 items-center',
             // Surface
-            'rounded-md',
+            'rounded-control',
             // Spacing
             'px-2',
             // Typography
@@ -440,7 +453,7 @@ function SidebarGroupLabel({
             // Component state
             'group-data-[collapsible=icon]:-mt-[var(--rui-control-height)] group-data-[collapsible=icon]:opacity-0',
             // Keyboard focus
-            'focus-visible:ring-[length:var(--rui-focus-width)]',
+            focusRingBorderlessClassName,
             // Child and composition rules
             '[&>svg]:size-[var(--rui-icon-size)] [&>svg]:shrink-0',
           ],
@@ -471,7 +484,7 @@ function SidebarGroupAction({
             // Layout
             'absolute top-[calc(var(--rui-space-2)+(var(--rui-control-height)-var(--rui-space-5))/2)] right-3 flex aspect-square w-5 items-center justify-center',
             // Surface
-            'rounded-md',
+            'rounded-control',
             // Spacing
             'p-0',
             // Typography
@@ -487,7 +500,7 @@ function SidebarGroupAction({
             // Pointer interaction
             'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
             // Keyboard focus
-            'focus-visible:ring-[length:var(--rui-focus-width)]',
+            focusRingBorderlessClassName,
             // Layout
             'md:after:hidden',
             // Child and composition rules
@@ -548,7 +561,7 @@ const sidebarMenuButtonVariants = cva(
     // Layout
     'overflow-hidden',
     // Surface
-    'rounded-md',
+    'rounded-control rui-material-item',
     // Spacing
     'p-2',
     // Typography
@@ -556,7 +569,7 @@ const sidebarMenuButtonVariants = cva(
     // Surface
     'ring-sidebar-ring outline-hidden',
     // Motion
-    'transition-[width,height,padding]',
+    'transition-[width,height,padding,background-color,box-shadow]',
     // Child and composition rules
     'group-has-data-[sidebar=menu-action]/menu-item:pr-8',
     // Component state
@@ -564,13 +577,13 @@ const sidebarMenuButtonVariants = cva(
     // Pointer interaction
     'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
     // Keyboard focus
-    'focus-visible:ring-[length:var(--rui-focus-width)]',
+    focusRingBorderlessClassName,
     // Pointer interaction
     'active:bg-sidebar-accent active:text-sidebar-accent-foreground',
     // Disabled state
     'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--rui-opacity-disabled)]',
     // Component state
-    'data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground',
+    'data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
     // Child and composition rules
     '[&_svg]:size-[var(--rui-icon-size)] [&_svg]:shrink-0 [&>span:last-child]:truncate',
   ],
@@ -666,7 +679,7 @@ function SidebarMenuAction({
             // Layout
             'absolute top-[calc((var(--rui-control-height)-var(--rui-space-5))/2)] right-1 flex aspect-square w-5 items-center justify-center',
             // Surface
-            'rounded-md',
+            'rounded-control',
             // Spacing
             'p-0',
             // Typography
@@ -687,7 +700,7 @@ function SidebarMenuAction({
             // Pointer interaction
             'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
             // Keyboard focus
-            'focus-visible:ring-[length:var(--rui-focus-width)]',
+            focusRingBorderlessClassName,
             // Layout
             'md:after:hidden',
             // Child and composition rules
@@ -718,7 +731,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'div'>) 
           // Layout
           'pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center',
           // Surface
-          'rounded-md',
+          'rounded-control',
           // Spacing
           'px-1',
           // Typography
@@ -757,12 +770,14 @@ function SidebarMenuSkeleton({
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
       className={cn(
-        'flex h-[var(--rui-control-height)] items-center gap-2 rounded-md px-2',
+        'flex h-[var(--rui-control-height)] items-center gap-2 rounded-control px-2',
         className,
       )}
       {...props}
     >
-      {showIcon && <Skeleton className="size-4 rounded-md" data-sidebar="menu-skeleton-icon" />}
+      {showIcon && (
+        <Skeleton className="size-4 rounded-control" data-sidebar="menu-skeleton-icon" />
+      )}
       <Skeleton
         className="h-4 max-w-(--skeleton-width) flex-1"
         data-sidebar="menu-skeleton-text"
@@ -825,7 +840,7 @@ function SidebarMenuSubButton({
             // Layout
             'overflow-hidden',
             // Surface
-            'rounded-md',
+            'rounded-control rui-material-item',
             // Spacing
             'px-2',
             // Typography
@@ -837,13 +852,13 @@ function SidebarMenuSubButton({
             // Pointer interaction
             'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
             // Keyboard focus
-            'focus-visible:ring-[length:var(--rui-focus-width)]',
+            focusRingBorderlessClassName,
             // Pointer interaction
             'active:bg-sidebar-accent active:text-sidebar-accent-foreground',
             // Disabled state
             'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--rui-opacity-disabled)]',
             // Component state
-            'data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+            'data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
             // Child and composition rules
             '[&>span:last-child]:truncate [&>svg]:size-[var(--rui-icon-size)] [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground',
           ],

@@ -1,0 +1,72 @@
+/* Scroll rails overlay the viewport; a wider transparent track keeps the narrow thumb draggable. */
+.rui-overlay-scrollbar {
+  z-index: var(--rui-z-navigation);
+  background: transparent;
+}
+.rui-overlay-scrollbar[data-orientation='vertical'] {
+  width: var(--rui-component-scroll-area-track-size);
+  padding-inline: var(--rui-component-scroll-area-thumb-inset);
+  padding-block: var(--rui-space-1);
+}
+.rui-overlay-scrollbar[data-orientation='horizontal'] {
+  height: var(--rui-component-scroll-area-track-size);
+  padding-block: var(--rui-component-scroll-area-thumb-inset);
+  padding-inline: var(--rui-space-1);
+}
+.rui-overlay-scrollbar-thumb {
+  background: color-mix(in srgb, var(--rui-text-muted) 48%, transparent);
+  transition: background-color var(--rui-duration-fast) var(--rui-motion-easing);
+}
+.rui-overlay-scrollbar:is(:hover, :active, [data-scrolling]) .rui-overlay-scrollbar-thumb {
+  background: var(--rui-text-muted);
+}
+
+/* Embedded native overflow still follows the surface palette. */
+.rui-editor-scrollbar {
+  display: none;
+}
+@supports (top: anchor(top)) and (height: anchor-size(height)) {
+  @media (forced-colors: none) {
+    textarea[data-overlay-editor] {
+      scrollbar-width: none;
+    }
+    textarea[data-overlay-editor] + .rui-editor-scrollbar {
+      display: block;
+      visibility: hidden;
+      position: absolute;
+      top: calc(anchor(top) + var(--rui-space-1));
+      right: anchor(right);
+      height: calc(anchor-size(height) - var(--rui-space-2));
+      touch-action: none;
+      user-select: none;
+    }
+    textarea[data-overlay-editor] + .rui-editor-scrollbar:dir(rtl) {
+      right: auto;
+      left: anchor(left);
+    }
+    textarea[data-overlay-editor] + .rui-editor-scrollbar[data-resizable] {
+      height: calc(anchor-size(height) - var(--rui-space-2) - var(--rui-space-3));
+    }
+    textarea[data-overlay-editor] + .rui-editor-scrollbar[data-overflow] {
+      visibility: visible;
+    }
+    .rui-editor-scrollbar > .rui-overlay-scrollbar-thumb {
+      display: block;
+      min-height: min(100%, var(--rui-control-height-xs));
+      border-radius: var(--rui-radius-full);
+    }
+  }
+}
+
+.rui-scroll-focus:not([data-overlay-viewport]) {
+  scrollbar-color: color-mix(in srgb, var(--rui-text-muted) 48%, transparent) transparent;
+  scrollbar-width: thin;
+}
+@media (forced-colors: active) {
+  .rui-overlay-scrollbar-thumb {
+    background: GrayText;
+  }
+  .rui-overlay-scrollbar:is(:hover, :active, [data-scrolling]) .rui-overlay-scrollbar-thumb {
+    background: CanvasText;
+  }
+}

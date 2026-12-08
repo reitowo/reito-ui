@@ -1,10 +1,12 @@
 # SettingsSection / SettingsRow
 
-从 `@reito/ui/complex` 导入。组件只负责布局与标签节点，控件状态、禁用、校验、保存和请求由宿主负责。
+从 `@ringkits/ui/complex` 导入。组件只负责布局与标签节点，控件状态、禁用、校验、保存和请求由宿主负责。
 
 ## 分组外观
 
 `SettingsSection.variant` 默认为 `outlined`，保留已有外框、圆角和行内距。`plain` 保留行间分隔，去掉外框及直接子级 SettingsRow 的横向内距，适合已有 Dialog 或面板容器。任意嵌套内容不会被递归改写。
+
+设置行按所在容器调整布局，窄处将控件放到标签下方。`actions` 放分区级操作，`footer` 放保存或重置操作。行可设置 `icon`，并用 `tone="danger"` 标识删除等高影响操作。
 
 ## 设置行
 
@@ -44,6 +46,4 @@ const id = useId();
 </SettingsSection>
 ```
 
-完整可运行组合见 Storybook 的「复杂 / SettingsSection 设置分组」：参数调试、平铺分组、设置弹窗、加载中、失败与重试。示例中的保存只更新当前挂载实例的 React 状态，刷新后重置；不连接外部服务。
-
-[验证记录与截图](../validation-settings-composition.md)
+弹窗示例只保存当前预览的设置，刷新页面会恢复默认值。

@@ -1,3 +1,10 @@
+import {
+  interactiveItemTransitionClassName,
+  hoverSurfaceClassName,
+  focusRingBorderlessClassName,
+} from '../recipes/index.js';
+import { HiddenInput } from '../primitives/form-input.js';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as React from 'react';
 import {
   Check,
@@ -138,7 +145,7 @@ export function Cascader({
   const [loads, setLoads] = React.useState<Map<string, LoadEntry>>(() => new Map());
   const requests = React.useRef(new Map<string, AbortController>());
   const requestCounter = React.useRef(0);
-  const optionRefs = React.useRef(new Map<string, HTMLButtonElement>());
+  const optionRefs = React.useRef(new Map<string, HTMLElement>());
   const selectedPath = value === undefined ? internalValue : value;
   const isOpen = open === undefined ? internalOpen : open;
 
@@ -364,7 +371,8 @@ export function Cascader({
           <PopoverContent
             id={`${id}-popup`}
             align="start"
-            className="w-max max-w-[calc(100vw-var(--rui-space-8))] gap-0 overflow-hidden p-0"
+            variant="list"
+            className="max-w-[calc(100vw-var(--rui-space-8))] overflow-hidden p-0"
           >
             <PopoverTitle className="sr-only">{label}</PopoverTitle>
             {loading ? (
@@ -404,9 +412,10 @@ export function Cascader({
                   {columns.map((column, depth) => (
                     <ul
                       key={depth}
+                      data-slot="cascader-column"
                       role="listbox"
                       aria-label={`${label}，第 ${depth + 1} 级`}
-                      className="max-h-72 w-56 shrink-0 overflow-y-auto p-1"
+                      className="max-h-72 w-56 shrink-0 overflow-y-auto px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]"
                     >
                       {column.length ? (
                         column.map((option) => {
@@ -418,7 +427,7 @@ export function Cascader({
                           const load = loads.get(option.id);
                           return (
                             <li key={option.id} role="none">
-                              <button
+                              <ButtonPrimitive
                                 ref={(element) => {
                                   if (element) optionRefs.current.set(option.id, element);
                                   else optionRefs.current.delete(option.id);
@@ -437,7 +446,16 @@ export function Cascader({
                                     : -1
                                 }
                                 disabled={option.disabled}
-                                className="flex min-h-[var(--rui-control-height-xs)] w-full min-w-0 items-center gap-1 rounded-md px-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring data-[active=true]:bg-muted disabled:opacity-[var(--rui-opacity-disabled)]"
+                                className={cn(
+                                  'flex min-h-[var(--rui-component-menu-item-height)] w-full min-w-0 items-center',
+                                  'gap-[var(--rui-component-menu-item-gap)] rounded-[var(--rui-component-menu-item-radius)]',
+                                  'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
+                                  'text-start text-sm leading-snug outline-none',
+                                  interactiveItemTransitionClassName,
+                                  hoverSurfaceClassName,
+                                  focusRingBorderlessClassName,
+                                  'rui-material-item data-[active=true]:bg-[var(--rui-active)] data-[active=true]:shadow-[var(--rui-menu-item-elevation)] disabled:opacity-[var(--rui-opacity-disabled)]',
+                                )}
                                 data-active={active || undefined}
                                 onMouseEnter={() => {
                                   if (!option.disabled)
@@ -483,7 +501,7 @@ export function Cascader({
                                     aria-hidden="true"
                                   />
                                 ) : null}
-                              </button>
+                              </ButtonPrimitive>
                             </li>
                           );
                         })
@@ -562,8 +580,7 @@ export function Cascader({
         ) : null}
       </div>
       {name && (
-        <input
-          type="hidden"
+        <HiddenInput
           name={name}
           form={form}
           value={serializeCascaderPath(selectedPath)}

@@ -1,0 +1,318 @@
+{
+  "inspector-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 40,
+      "unit": "rem"
+    },
+    "$description": "Stable working height for developer inspection dialogs; constrained by the viewport."
+  },
+  "sidebar-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 14,
+      "unit": "rem"
+    }
+  },
+  "inspector-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 17,
+      "unit": "rem"
+    }
+  },
+  "reading-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 720,
+      "unit": "px"
+    }
+  },
+  "canvas-max-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1480,
+      "unit": "px"
+    }
+  },
+  "titlebar-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2.625,
+      "unit": "rem"
+    }
+  },
+  "statusbar-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.75,
+      "unit": "rem"
+    }
+  },
+  "switch-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18.4,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-height-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 14,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-width-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "sidebar-width-mobile": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18,
+      "unit": "rem"
+    }
+  },
+  "sidebar-width-icon": {
+    "$type": "dimension",
+    "$value": {
+      "value": 3,
+      "unit": "rem"
+    }
+  },
+  "documentation-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 96,
+      "unit": "rem"
+    }
+  },
+  "workspace-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 74,
+      "unit": "rem"
+    }
+  },
+  "settings-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 54,
+      "unit": "rem"
+    }
+  },
+  "support-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 26,
+      "unit": "rem"
+    }
+  },
+  "support-min-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18,
+      "unit": "rem"
+    }
+  },
+  "component-preview-height": {
+    "$type": "dimension",
+    "$description": "Minimum canvas height for isolated interactive component previews; independent of control density.",
+    "$value": {
+      "value": 28,
+      "unit": "rem"
+    }
+  },
+  "preview-min-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 12.5,
+      "unit": "rem"
+    }
+  },
+  "scheduler-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 32,
+      "unit": "rem"
+    }
+  },
+  "terminal-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 16,
+      "unit": "rem"
+    }
+  },
+  "editor-min-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 14,
+      "unit": "rem"
+    }
+  },
+  "sidebar-width-narrow": {
+    "$type": "dimension",
+    "$value": {
+      "value": 12.75,
+      "unit": "rem"
+    }
+  },
+  "container-3xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 16,
+      "unit": "rem"
+    }
+  },
+  "container-2xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18,
+      "unit": "rem"
+    }
+  },
+  "container-xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 20,
+      "unit": "rem"
+    }
+  },
+  "container-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 24,
+      "unit": "rem"
+    }
+  },
+  "container-md": {
+    "$type": "dimension",
+    "$value": {
+      "value": 28,
+      "unit": "rem"
+    }
+  },
+  "container-lg": {
+    "$type": "dimension",
+    "$value": {
+      "value": 32,
+      "unit": "rem"
+    }
+  },
+  "container-xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 36,
+      "unit": "rem"
+    }
+  },
+  "container-2xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 42,
+      "unit": "rem"
+    }
+  },
+  "container-3xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 48,
+      "unit": "rem"
+    }
+  },
+  "container-4xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 56,
+      "unit": "rem"
+    }
+  },
+  "container-5xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 64,
+      "unit": "rem"
+    }
+  },
+  "container-6xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 72,
+      "unit": "rem"
+    }
+  },
+  "container-7xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 80,
+      "unit": "rem"
+    }
+  },
+  "prose-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 65,
+      "unit": "ch"
+    }
+  },
+  "touch-control-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2.5,
+      "unit": "rem"
+    },
+    "$description": "Stepper responsive/touch boundary; touch minimums remain readable independently of density."
+  },
+  "touch-action-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2.25,
+      "unit": "rem"
+    },
+    "$description": "Stepper responsive/touch boundary; touch minimums remain readable independently of density."
+  },
+  "code-block-header-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 40,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  }
+}

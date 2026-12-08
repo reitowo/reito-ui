@@ -1,7 +1,7 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '复杂-treeview-树形导航';
+const prefix = '复杂-tree-树';
 async function open(page: Page, variant: string, globals = 'theme:dark;density:compact') {
   await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${variant}&viewMode=story&globals=${globals}`);
   const tree = page.getByRole('tree'); await expect(tree).toBeVisible(); return tree;
@@ -75,8 +75,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await first.locator(':scope > [data-slot="tree-item-row"]').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 24 : 28);
   await first.focus();
   expect(await first.locator(':scope > [data-slot="tree-item-row"]').evaluate(element => getComputedStyle(element).boxShadow)).not.toBe('none');
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/tree-view-checkbox/${theme}-${density}.png`, fullPage: true });
 });

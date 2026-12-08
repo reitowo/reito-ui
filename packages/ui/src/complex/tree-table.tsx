@@ -1,4 +1,10 @@
 import {
+  focusRingInsetClassName,
+  hoverSurfaceSubtleClassName,
+  panelSurfaceClassName,
+  selectedSurfaceClassName,
+} from '../recipes/index.js';
+import {
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -14,6 +20,7 @@ import { Checkbox } from '../primitives/checkbox.js';
 import { Input } from '../primitives/input.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
 import { cx } from './shared.js';
+import { TreeTableViewport } from './tree-table-viewport.js';
 
 export interface TreeTableNode<TData> {
   id: string;
@@ -496,7 +503,11 @@ export function TreeTable<TData>({
   return (
     <div
       data-slot="tree-table"
-      className={cx('min-w-0 overflow-hidden rounded-lg border border-border', className)}
+      className={cx(
+        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
+        panelSurfaceClassName,
+        className,
+      )}
     >
       {(searchable || columnManager) && (
         <div className="flex min-w-0 items-center gap-[var(--rui-content-gap-sm)] border-b border-border p-[var(--rui-cell-padding-x)]">
@@ -535,7 +546,7 @@ export function TreeTable<TData>({
                     return (
                       <label
                         key={column.id}
-                        className="flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-muted/50"
+                        className={`flex items-center gap-2 rounded-md px-1.5 py-1 ${hoverSurfaceSubtleClassName}`}
                       >
                         <Checkbox
                           checked={isVisible}
@@ -567,7 +578,11 @@ export function TreeTable<TData>({
           )}
         </div>
       )}
-      <div className="overflow-auto">
+      <TreeTableViewport
+        animate={!loading && !error && !hasFilters}
+        pageKey={JSON.stringify([refreshKey, ...pagedNodes.map((node) => node.id)])}
+        rowsKey={JSON.stringify(visible.map(({ node }) => node.id))}
+      >
         <table
           role="treegrid"
           aria-label={caption}
@@ -694,7 +709,7 @@ export function TreeTable<TData>({
                     aria-busy={loadState === 'loading' || undefined}
                     data-row-id={node.id}
                     data-selected={isSelected || undefined}
-                    className="group border-t border-border outline-none hover:bg-muted/30 focus-visible:ring-inset focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring data-selected:bg-muted/60 aria-disabled:opacity-[var(--rui-opacity-disabled)]"
+                    className={`group border-t border-border outline-none ${hoverSurfaceSubtleClassName} ${focusRingInsetClassName} ${selectedSurfaceClassName} aria-disabled:opacity-[var(--rui-opacity-disabled)]`}
                     onFocus={() => {
                       focusOwned.current = true;
                       setActiveId(node.id);
@@ -757,7 +772,10 @@ export function TreeTable<TData>({
                                 ) : (
                                   <ChevronRight
                                     aria-hidden="true"
-                                    className={cx('transition-transform', isOpen && 'rotate-90')}
+                                    className={cx(
+                                      'motion-safe:transition-transform motion-safe:duration-[var(--rui-motion-duration)]',
+                                      isOpen && 'rotate-90',
+                                    )}
                                   />
                                 )}
                               </Button>
@@ -807,7 +825,7 @@ export function TreeTable<TData>({
             )}
           </tbody>
         </table>
-      </div>
+      </TreeTableViewport>
       {(selectionMode === 'checkbox' || pageSize) && !loading && !error && (
         <div
           className="flex items-center justify-between gap-2 border-t border-border px-[var(--rui-cell-padding-x)] py-[var(--rui-table-head-padding-y)] text-xs text-muted-foreground"

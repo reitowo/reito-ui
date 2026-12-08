@@ -1,6 +1,9 @@
+import * as RemoteMultipleExamples from './async-multi-select.examples.js';
+import * as RemoteExamples from './async-combobox.examples.js';
+import * as MultipleExamples from './multi-select.examples.js';
 import { useArgs } from "storybook/preview-api";
 import * as React from "react";
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within, waitFor } from "storybook/test";
@@ -148,3 +151,52 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     </P.Combobox></div>;
   },
 };
+
+export const MultipleDefault = { ...MultipleExamples.Default, name: '多选 · 搜索、选择与移除' };
+export const MultipleDisabled = { ...MultipleExamples.Disabled, name: '多选 · 状态 · 禁用' };
+export const MultipleLoading = { ...MultipleExamples.Loading, name: '多选 · 加载选项' };
+export const MultipleEmpty = { ...MultipleExamples.Empty, name: '多选 · 无可选项' };
+export const MultipleInvalid = { ...MultipleExamples.Invalid, name: '多选 · 字段错误' };
+export const MultipleUnselected = { ...MultipleExamples.Unselected, name: '多选 · 尚未选择' };
+export const MultipleGrouped = { ...MultipleExamples.Grouped, name: '多选 · 分组选项' };
+export const MultiplePartialSelection = { ...MultipleExamples.PartialSelection, name: '多选 · 局部全选与半选' };
+export const MultipleDisabledBoundary = { ...MultipleExamples.DisabledBoundary, name: '多选 · 禁用项批量边界' };
+export const MultipleCreateOption = { ...MultipleExamples.CreateOption, name: '多选 · 创建新项' };
+export const MultipleFilteredBulk = { ...MultipleExamples.FilteredBulk, name: '多选 · 筛选范围批量操作' };
+export const MultipleVirtualLarge = { ...MultipleExamples.VirtualLarge, name: '多选 · 五万项虚拟弹层' };
+export const MultipleVirtualVariableRows = { ...MultipleExamples.VirtualVariableRows, name: '多选 · 可变选项高度' };
+export const MultipleVirtualRange = { ...MultipleExamples.VirtualRange, name: '多选 · 虚拟范围回调' };
+export const MultiplePlayground = { ...MultipleExamples.Playground, name: '多选 · 参数调试' };
+
+export const RemoteOverview = { ...RemoteExamples.Overview, name: '异步单选 · 总览对比' };
+export const RemoteDefault = { ...RemoteExamples.Default, name: '异步单选 · 查询与选择' };
+export const RemoteMinimumQuery = { ...RemoteExamples.MinimumQuery, name: '异步单选 · 最少查询字符' };
+export const RemoteLoading = { ...RemoteExamples.Loading, name: '异步单选 · 状态 · 加载中' };
+export const RemoteEmpty = { ...RemoteExamples.Empty, name: '异步单选 · 无结果' };
+export const RemoteErrorRetry = { ...RemoteExamples.ErrorRetry, name: '异步单选 · 失败与重试' };
+export const RemoteStaleResults = { ...RemoteExamples.StaleResults, name: '异步单选 · 过期结果保护' };
+export const RemoteSelectedCache = { ...RemoteExamples.SelectedCache, name: '异步单选 · 选中项缓存' };
+export const RemoteDisabled = { ...RemoteExamples.Disabled, name: '异步单选 · 状态 · 禁用' };
+export const RemoteInvalid = { ...RemoteExamples.Invalid, name: '异步单选 · 字段错误' };
+export const RemotePlayground = { ...RemoteExamples.Playground, name: '异步单选 · 参数调试' };
+
+export const RemoteMultipleOverview = { ...RemoteMultipleExamples.Overview, name: '异步多选 · 总览对比' };
+export const RemoteMultipleDefault = { ...RemoteMultipleExamples.Default, name: '异步多选 · 查询、选择与移除' };
+export const RemoteMultipleMinimumQuery = { ...RemoteMultipleExamples.MinimumQuery, name: '异步多选 · 最少查询字符' };
+export const RemoteMultipleLoading = { ...RemoteMultipleExamples.Loading, name: '异步多选 · 状态 · 加载中' };
+export const RemoteMultipleEmpty = { ...RemoteMultipleExamples.Empty, name: '异步多选 · 无结果' };
+export const RemoteMultipleErrorRetry = { ...RemoteMultipleExamples.ErrorRetry, name: '异步多选 · 失败与重试' };
+export const RemoteMultipleStaleResults = { ...RemoteMultipleExamples.StaleResults, name: '异步多选 · 过期结果保护' };
+export const RemoteMultipleSelectedCache = { ...RemoteMultipleExamples.SelectedCache, name: '异步多选 · 已选标签跨结果保留' };
+export const RemoteMultipleGroupedResults = { ...RemoteMultipleExamples.GroupedResults, name: '异步多选 · 分组结果' };
+export const RemoteMultiplePartialSelection = { ...RemoteMultipleExamples.PartialSelection, name: '异步多选 · 当前结果半选' };
+export const RemoteMultiplePageBulkSelection = { ...RemoteMultipleExamples.PageBulkSelection, name: '异步多选 · 当前结果批量选择' };
+export const RemoteMultipleCreateOption = { ...RemoteMultipleExamples.CreateOption, name: '异步多选 · 异步创建新项' };
+export const RemoteMultipleCreateFailure = { ...RemoteMultipleExamples.CreateFailure, name: '异步多选 · 创建失败' };
+export const RemoteMultipleDisabledBoundary = { ...RemoteMultipleExamples.DisabledBoundary, name: '异步多选 · 禁用项批量边界' };
+export const RemoteMultipleVirtualRemotePages = { ...RemoteMultipleExamples.VirtualRemotePages, name: '异步多选 · 虚拟远程分页' };
+export const RemoteMultipleVirtualLoadFailure = { ...RemoteMultipleExamples.VirtualLoadFailure, name: '异步多选 · 远程增量失败' };
+export const RemoteMultipleDisabled = { ...RemoteMultipleExamples.Disabled, name: '异步多选 · 状态 · 禁用' };
+export const RemoteMultipleInvalid = { ...RemoteMultipleExamples.Invalid, name: '异步多选 · 字段错误' };
+export const RemoteMultipleFormValue = { ...RemoteMultipleExamples.FormValue, name: '异步多选 · 原生表单值' };
+export const RemoteMultiplePlayground = { ...RemoteMultipleExamples.Playground, name: '异步多选 · 参数调试' };

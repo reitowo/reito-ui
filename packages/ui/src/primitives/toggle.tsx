@@ -1,12 +1,19 @@
 import { useThemeColor, type ThemeColor } from '../theme.js';
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { mergeStateClassName } from '../lib/utils.js';
+import {
+  controlGhostSurfaceClassName,
+  controlOutlineSurfaceClassName,
+  controlPressClassName,
+  controlTransitionClassName,
+  focusRingClassName,
+} from '../recipes/index.js';
 
 const toggleVariants = cva(
   [
     // Layout
-    'group/toggle inline-flex items-center justify-center',
+    'rui-toggle group/toggle inline-flex items-center justify-center',
     // Spacing
     'gap-1',
     // Surface
@@ -14,28 +21,24 @@ const toggleVariants = cva(
     // Typography
     'text-[length:var(--rui-action-font-size)] font-normal whitespace-nowrap',
     // Motion
-    'transition-all',
+    controlTransitionClassName,
+    controlPressClassName,
     // Surface
     'outline-none',
-    // Pointer interaction
-    'hover:bg-muted hover:text-foreground',
     // Keyboard focus
-    'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+    focusRingClassName,
     // Disabled state
     'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',
     // Validation state
     'rui-validation',
-    // Component state
-    'aria-pressed:bg-muted data-[state=on]:bg-muted',
-    // Validation state
     // Child and composition rules
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-icon-size)]",
   ],
   {
     variants: {
       variant: {
-        default: 'bg-transparent',
-        outline: 'border border-input bg-transparent hover:bg-muted',
+        default: controlGhostSurfaceClassName,
+        outline: controlOutlineSurfaceClassName,
       },
       size: {
         xs: "h-[var(--rui-control-height-xs)] min-w-[var(--rui-control-height-xs)] px-1.5 text-xs dense:px-1 [&_svg:not([class*='size-'])]:size-3 dense:[&_svg:not([class*='size-'])]:size-2.5",
@@ -73,7 +76,7 @@ function Toggle({
           : { ...colorStyle, ...style }
       }
       data-slot="toggle"
-      className={cn(toggleVariants({ variant, size, className }))}
+      className={mergeStateClassName(className, toggleVariants({ variant, size }))}
       {...props}
     />
   );

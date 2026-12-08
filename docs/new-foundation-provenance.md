@@ -15,7 +15,7 @@
 
 ## 使用边界
 
-- `@reito/ui/basic` 导出 `ToastProvider`、`useToastManager`、`createToastManager`。Provider 接受上游 `timeout`、`limit`、`toastManager`，并增加通知区、关闭按钮名称和通知区 class。通知管理保留上游 add/update/close/promise API；计时、暂停、焦点、F6 导航和公告由 Base UI 管理。撤销操作示例只改变本地状态；异步示例只运行本地 Promise。
+- `@ringkits/ui/basic` 导出 `ToastProvider`、`useToastManager`、`createToastManager`。Provider 接受上游 `timeout`、`limit`、`toastManager`，并增加通知区、关闭按钮名称和通知区 class。通知管理保留上游 add/update/close/promise API；计时、暂停、焦点、F6 导航和公告由 Base UI 管理。撤销操作示例只改变本地状态；异步示例只运行本地 Promise。
 - `MultiSelect` 接受 `label`、`options: {value, label, disabled?}[]`、受控或非受控 `string[]`、`onValueChange`、`name`、disabled/loading/error/description。它是方便消费的字符串值封装；需要更细的完整组合控制时，仍可使用已导出的 Combobox 原语。键盘选择、标签导航、移除和弹层焦点仍由 Base UI 处理。
 - `NumberField` 接受上游 Root 的公共属性（除 children、className），再增加 label、description、error、placeholder 和步进按钮名称。使用官方 Group 与公共 Button/Label；只在整个字段 disabled 时降低输入组权重。达到 min/max 时只禁用相应步进按钮，仍可编辑的输入保持正常对比度。数值解析、边界提交、键盘步进与格式化没有另写实现。
 - `Meter` 显示容量、质量、预算等**有界测量值**；任务运行使用现有 Progress。它增加 label、description、valueLabel、tone；明确数值和说明补充颜色意义，保留上游 min/max/format/locale 和 aria 属性。

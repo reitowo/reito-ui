@@ -1,43 +1,36 @@
+import { ButtonDemo } from './button-demo.js';
+export { ButtonDemo } from './button-demo.js';
 import { CompositionDemo, DashboardDemo } from './composition-demo.js';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { OneTimeCodeDemo } from './one-time-code-demo.js';
 import { ScrollTopDemo } from './scroll-top-demo.js';
 import { SectionLabel } from './section-label.js';
-import { JumpToLatest } from './jump-to-latest.js';
 import * as React from 'react';
-import * as Native from '../native.js';
 import { SelectInput } from './select-input.js';
-import { ToastProvider, useToastManager } from './feedback.js';
-import { AsyncCombobox, type AsyncComboboxOption } from './async-combobox.js';
-import { AsyncMultiSelect } from './async-multi-select.js';
+import { ToastProvider, useToastManager } from './toast.js';
+import { type AsyncComboboxOption } from './combobox-remote.js';
+import { Combobox } from './combobox.js';
 import { InputTags } from './input-tags.js';
-import { MultiSelect } from './multi-select.js';
-import { NumberField } from './number-field.js';
+import { InputNumber } from './number-field.js';
 import { Meter } from './meter.js';
-import { MeterGroup } from './meter-group.js';
 import { Rating } from './rating.js';
 import { Knob } from './knob.js';
 import { ColorPicker } from './color-picker.js';
-import { InputDate } from './input-date.js';
-import { InputTime, formatTimeValue, type TimeValue } from './input-time.js';
-import {
-  DateTimePicker,
-  formatLocalDateTime,
-  type LocalDateTimeValue,
-} from './date-time-picker.js';
-import { PasswordInput, type PasswordRule } from './password-input.js';
-import { InputMask, formatMaskValue } from './input-mask.js';
+import { InputPassword, type PasswordRule } from './password-input.js';
+import { InputMask } from './input-mask.js';
 import { Listbox, type ListboxOption } from './listbox.js';
 import { ImageGallery, type ImageGalleryItem } from './image-gallery.js';
 import { Carousel } from './carousel.js';
-import { ImageCompare } from './image-compare.js';
+import { CompareDemo } from './compare-demo.js';
+export { CompareDemo } from './compare-demo.js';
 import {
-  ArrowUp,
   Bold,
   Check,
   ChevronDown,
+  Download,
   FileText,
   Folder,
+  GitBranch,
   Inbox,
   Info,
   Italic,
@@ -49,6 +42,7 @@ import {
   X,
 } from 'lucide-react';
 import * as P from '../primitives/index.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 
 function Stack({
   children,
@@ -72,42 +66,12 @@ function Note({ children }: { children: React.ReactNode }) {
   return <p className="text-xs leading-relaxed text-muted-foreground">{children}</p>;
 }
 
-export function ButtonDemo() {
-  const [count, setCount] = React.useState(0);
-  return (
-    <Stack>
-      <Row>
-        <P.Button onClick={() => setCount(count + 1)}>保存更改</P.Button>
-        <P.Button variant="accent">强调操作</P.Button>
-        <P.Button variant="secondary">次要操作</P.Button>
-        <P.Button variant="outline">描边按钮</P.Button>
-        <P.Button variant="ghost">轻量操作</P.Button>
-        <P.Button variant="link">查看文档</P.Button>
-        <P.Button variant="destructive">移除</P.Button>
-      </Row>
-      <Row>
-        <P.Button size="xs">XS</P.Button>
-        <P.Button size="sm">Small</P.Button>
-        <P.Button>Default</P.Button>
-        <P.Button size="md">Medium</P.Button>
-        <P.Button size="lg">Large</P.Button>
-        <P.Button size="xl">XL</P.Button>
-        <P.Button size="icon" aria-label="添加项目">
-          <Plus />
-        </P.Button>
-        <P.Button disabled>不可用</P.Button>
-        <P.Button disabled aria-busy="true">
-          <P.Spinner />
-          保存中
-        </P.Button>
-      </Row>
-      <output aria-live="polite">已保存 {count} 次</output>
-    </Stack>
-  );
-}
-export function ButtonGroupDemo() {
+export function ButtonGroupDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [page, setPage] = React.useState(2);
-  return (
+  const [revision, setRevision] = React.useState(1);
+  const [zoom, setZoom] = React.useState(100);
+  const [splitMessage, setSplitMessage] = React.useState('');
+  const pagination = (
     <P.ButtonGroup aria-label="浏览记录">
       <P.Button variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>
         上一页
@@ -117,6 +81,92 @@ export function ButtonGroupDemo() {
         下一页
       </P.Button>
     </P.ButtonGroup>
+  );
+  if (thumbnail) return pagination;
+  return (
+    <div className="grid justify-items-start gap-4">
+      <figure className="grid justify-items-start gap-1">
+        {pagination}
+        <figcaption className="text-xs text-muted-foreground">带页码 · 描边</figcaption>
+      </figure>
+      <figure className="grid justify-items-start gap-1">
+        <P.ButtonGroup aria-label="编辑历史">
+          <P.Button
+            variant="secondary"
+            disabled={revision === 0}
+            onClick={() => setRevision((n) => n - 1)}
+          >
+            撤销
+          </P.Button>
+          <P.Button
+            variant="secondary"
+            disabled={revision === 2}
+            onClick={() => setRevision((n) => n + 1)}
+          >
+            重做
+          </P.Button>
+        </P.ButtonGroup>
+        <figcaption className="text-xs text-muted-foreground" aria-live="polite">
+          横向操作 · 版本 {revision + 1} / 3
+        </figcaption>
+      </figure>
+      <figure className="grid justify-items-start gap-1">
+        <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)]">
+          <P.ButtonGroup aria-label="发布操作">
+            <P.Button>发布</P.Button>
+            <P.ButtonGroupSeparator />
+            <P.Button size="icon" aria-label="发布选项">
+              <ChevronDown />
+            </P.Button>
+          </P.ButtonGroup>
+          <P.ButtonGroup
+            mode="split"
+            label="保存"
+            groupLabel="保存拆分操作"
+            variant="outline"
+            menuLabel="更多保存操作"
+            actionShortcut="Ctrl+S"
+            items={[
+              {
+                id: 'save-copy',
+                label: '保存副本',
+                icon: <Download aria-hidden="true" />,
+                shortcut: 'Ctrl+Shift+S',
+              },
+              {
+                id: 'save-branch',
+                label: '保存并创建分支',
+                icon: <GitBranch aria-hidden="true" />,
+                shortcut: 'Ctrl+Alt+S',
+              },
+              { id: 'publish', label: '发布到远端', disabled: true },
+            ]}
+            onAction={() => setSplitMessage('已运行主操作：保存')}
+            onItemSelect={(item) => setSplitMessage(`已选择：${String(item.label)}`)}
+          />
+        </div>
+        <figcaption className="text-xs text-muted-foreground" aria-live="polite">
+          {splitMessage || '主色与拆分菜单组合'}
+        </figcaption>
+      </figure>
+      <figure className="grid justify-items-start gap-1">
+        <P.ButtonGroup orientation="vertical" aria-label="缩放">
+          <P.Button
+            variant="outline"
+            disabled={zoom === 150}
+            onClick={() => setZoom((n) => n + 25)}
+          >
+            放大
+          </P.Button>
+          <P.Button variant="outline" disabled={zoom === 50} onClick={() => setZoom((n) => n - 25)}>
+            缩小
+          </P.Button>
+        </P.ButtonGroup>
+        <figcaption className="text-xs text-muted-foreground" aria-live="polite">
+          纵向操作 · {zoom}%
+        </figcaption>
+      </figure>
+    </div>
   );
 }
 export function BadgeDemo() {
@@ -133,7 +183,7 @@ export function BadgeDemo() {
     </Row>
   );
 }
-export function InputDemo() {
+export function InputDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const id = React.useId();
   const [value, setValue] = React.useState('');
   return (
@@ -142,35 +192,37 @@ export function InputDemo() {
         <P.FieldLabel htmlFor={id}>项目名称</P.FieldLabel>
         <P.Input
           id={id}
-          placeholder="例如：个人工作台"
-          value={value}
+          placeholder="例如：团队工作区"
+          value={thumbnail ? '产品设计工作区' : value}
           onChange={(event) => setValue(event.target.value)}
         />
-        <P.FieldDescription>支持中文输入；这里不会提交到外部服务。</P.FieldDescription>
       </P.Field>
-      <P.Input aria-label="无效项目名称" aria-invalid="true" defaultValue="已有同名项目" />
-      <P.Input aria-label="只读项目编号" readOnly value="RUI-003" />
-      <P.Input aria-label="禁用输入" disabled placeholder="不可编辑" />
-      <output>当前：{value || '尚未输入'}</output>
+      {!thumbnail && (
+        <>
+          <P.Input aria-label="无效项目名称" aria-invalid="true" defaultValue="已有同名项目" />
+          <P.Input aria-label="只读项目编号" readOnly value="RUI-003" />
+          <P.Input aria-label="禁用输入" disabled placeholder="不可编辑" />
+        </>
+      )}
     </Stack>
   );
 }
-export function InputTagsDemo() {
+export function InputTagsDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [value, setValue] = React.useState(['React', 'TypeScript']);
   return (
     <Stack>
       <InputTags
         label="项目标签"
+        placeholder={thumbnail ? '添加标签' : undefined}
         value={value}
         onValueChange={setValue}
         maxTags={5}
-        description="输入任意内容后按 Enter 或逗号创建；点击标签文字可编辑。"
+        description={thumbnail ? undefined : '按 Enter 添加，点击标签可改名。'}
       />
-      <output>当前标签：{value.join(', ') || '无'}</output>
     </Stack>
   );
 }
-export function ColorPickerDemo() {
+export function ColorPickerDemo(_options?: { thumbnail?: boolean }) {
   const [value, setValue] = React.useState('#4F7DFFFF');
   return (
     <Stack>
@@ -180,67 +232,7 @@ export function ColorPickerDemo() {
         onValueChange={setValue}
         allowAlpha
         presets={['#4F7DFF', '#29A36A', '#C58A21', '#B64655', '#8A63D2']}
-        description="可直接输入 HEX、RGB 或 HSL；打开色板后调整区域、色相、透明度与通道。"
       />
-      <output className="font-mono text-xs text-muted-foreground">当前颜色：{value}</output>
-    </Stack>
-  );
-}
-export function InputDateDemo() {
-  const [value, setValue] = React.useState<Date | null>(new Date(2026, 8, 7));
-  return (
-    <Stack>
-      <InputDate
-        label="交付日期"
-        value={value}
-        onValueChange={setValue}
-        min={new Date(2026, 0, 1)}
-        max={new Date(2027, 11, 31)}
-        description="分段输入本地日历日；方向键调整，日历与文本保持同步。"
-      />
-      <output className="font-mono text-xs text-muted-foreground">
-        当前日期：
-        {value
-          ? `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`
-          : '未选择'}
-      </output>
-    </Stack>
-  );
-}
-export function InputTimeDemo() {
-  const [value, setValue] = React.useState<TimeValue | null>({ hour: 9, minute: 30, second: 0 });
-  return (
-    <Stack>
-      <InputTime
-        label="提醒时间"
-        value={value}
-        onValueChange={setValue}
-        minuteStep={5}
-        description="纯时间值，不附带任意日期；方向键按分段与步进调整。"
-      />
-      <output className="font-mono text-xs text-muted-foreground">
-        当前时间：{formatTimeValue(value) || '未选择'}
-      </output>
-    </Stack>
-  );
-}
-export function DateTimePickerDemo() {
-  const [value, setValue] = React.useState<LocalDateTimeValue | null>({
-    date: new Date(2026, 8, 7),
-    time: { hour: 9, minute: 30 },
-  });
-  return (
-    <Stack>
-      <DateTimePicker
-        label="计划执行时间"
-        value={value}
-        onValueChange={setValue}
-        minuteStep={5}
-        description="本地日期时间；不隐式附加浏览器时区或 UTC 标记。"
-      />
-      <output className="font-mono text-xs text-muted-foreground">
-        当前：{formatLocalDateTime(value) || '未选择'}
-      </output>
     </Stack>
   );
 }
@@ -250,40 +242,25 @@ const passwordRules: PasswordRule[] = [
   { id: 'number', label: '包含数字', test: /\d/ },
   { id: 'symbol', label: '包含符号', test: /[^\p{L}\p{N}]/u },
 ];
-export function PasswordInputDemo() {
-  const [value, setValue] = React.useState('Graphite9!');
+export function PasswordInputDemo(_options?: { thumbnail?: boolean }) {
   return (
-    <Stack>
-      <PasswordInput
-        label="访问密码"
-        value={value}
-        onValueChange={setValue}
-        rules={passwordRules}
-        autoComplete="new-password"
-        description="规则由宿主传入；强度随当前规则结果更新。"
-      />
-      <output className="text-xs text-muted-foreground">已输入 {value.length} 个字符</output>
-    </Stack>
+    <InputPassword
+      label="访问密码"
+      defaultValue="Graphite9!"
+      rules={passwordRules}
+      autoComplete="new-password"
+    />
   );
 }
-export function InputMaskDemo() {
-  const [value, setValue] = React.useState('02155551234');
+export function InputMaskDemo(_options?: { thumbnail?: boolean }) {
   return (
-    <Stack>
-      <InputMask
-        label="联系电话"
-        mask="999-9999-9999? x99999"
-        value={value}
-        onValueChange={setValue}
-        inputMode="numeric"
-        placeholder="021-5555-1234"
-        description="公开值不含格式符；问号后的分机段可选。"
-      />
-      <output className="font-mono text-xs text-muted-foreground">
-        raw={value || 'empty'} · display=
-        {formatMaskValue(value, '999-9999-9999? x99999') || 'empty'}
-      </output>
-    </Stack>
+    <InputMask
+      label="联系电话"
+      mask="999-9999-9999? x99999"
+      defaultValue="02155551234"
+      inputMode="numeric"
+      placeholder="021-5555-1234"
+    />
   );
 }
 const listboxOptions: ListboxOption[] = [
@@ -311,23 +288,19 @@ const listboxOptions: ListboxOption[] = [
     disabled: true,
   },
 ];
-export function ListboxDemo() {
+export function ListboxDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [value, setValue] = React.useState<string[]>(['react']);
   return (
     <Stack>
       <Listbox
         label="项目技术栈"
-        options={listboxOptions}
+        options={thumbnail ? listboxOptions.slice(0, 3) : listboxOptions}
         selectionMode="multiple"
         value={value}
         onValueChange={(next) => setValue(Array.isArray(next) ? next : [])}
-        searchable
-        clearable
-        description="方向键移动活动项；Space 切换，Shift 连选。"
+        searchable={!thumbnail}
+        clearable={!thumbnail}
       />
-      <output className="font-mono text-xs text-muted-foreground">
-        value={JSON.stringify(value)}
-      </output>
     </Stack>
   );
 }
@@ -342,7 +315,7 @@ export function AsyncComboboxDemo() {
   const [query, setQuery] = React.useState('');
   return (
     <Stack>
-      <AsyncCombobox
+      <Combobox
         label="异步查找技术栈"
         query={query}
         onQueryChange={setQuery}
@@ -378,7 +351,8 @@ export function AsyncMultiSelectDemo() {
   const [query, setQuery] = React.useState('');
   return (
     <Stack>
-      <AsyncMultiSelect
+      <Combobox
+        multiple
         label="异步选择技术栈"
         query={query}
         onQueryChange={setQuery}
@@ -404,23 +378,27 @@ export function AsyncMultiSelectDemo() {
         }}
         description="当前查询结果变化时，已选标签继续保留。"
       />
-      <output>
-        query={JSON.stringify(query)} · value={JSON.stringify(value)}
-      </output>
     </Stack>
   );
 }
 export function TextareaDemo() {
+  const [resizable, setResizable] = React.useState(false);
   const [value, setValue] = React.useState('');
   return (
     <Stack>
       <P.Textarea
         aria-label="任务说明"
+        rows={3}
+        className="field-sizing-fixed"
+        resizable={resizable}
         placeholder="描述你准备完成的工作…"
         value={value}
         onChange={(event) => setValue(event.target.value)}
       />
-      <Note>{value.length} 字 · 中文多行编辑</Note>
+      <P.Label>
+        <P.Switch checked={resizable} onCheckedChange={setResizable} />
+        允许调整高度
+      </P.Label>
       <P.Textarea aria-label="不可编辑的说明" disabled defaultValue="已归档任务" />
     </Stack>
   );
@@ -428,9 +406,8 @@ export function TextareaDemo() {
 export function LabelDemo() {
   const id = React.useId();
   return (
-    <P.Field className="max-w-sm">
-      <P.Label htmlFor={id}>工作目录</P.Label>
-      <P.Input id={id} defaultValue="~/projects/reito" />
+    <P.Field className="max-w-sm" label="工作目录" htmlFor={id}>
+      <P.Input id={id} defaultValue="~/projects/ring" />
     </P.Field>
   );
 }
@@ -440,10 +417,8 @@ export function FieldDemo() {
     <P.FieldSet className="max-w-sm">
       <P.FieldLegend>工作区设置</P.FieldLegend>
       <P.FieldGroup>
-        <P.Field>
-          <P.FieldLabel htmlFor={`${id}-name`}>名称</P.FieldLabel>
-          <P.Input id={`${id}-name`} defaultValue="Reito UI" />
-          <P.FieldDescription>仅用于本地展示。</P.FieldDescription>
+        <P.Field label="名称" htmlFor={`${id}-name`}>
+          <P.Input id={`${id}-name`} defaultValue="Ring UI" />
         </P.Field>
         <P.Field data-invalid="true">
           <P.FieldLabel htmlFor={`${id}-path`}>目录</P.FieldLabel>
@@ -460,52 +435,66 @@ export function FieldDemo() {
   );
 }
 export function InputGroupDemo() {
+  const id = React.useId();
+  const [domain, setDomain] = React.useState('studio');
   return (
-    <Stack>
+    <P.Field label="工作区网址" htmlFor={id}>
       <P.InputGroup>
         <P.InputGroupAddon>
-          <Search />
+          <P.InputGroupText>https://</P.InputGroupText>
         </P.InputGroupAddon>
-        <P.InputGroupInput aria-label="搜索组件" placeholder="搜索组件…" />
+        <P.InputGroupInput
+          id={id}
+          value={domain}
+          onChange={(event) => setDomain(event.target.value)}
+          placeholder="工作区名称"
+        />
         <P.InputGroupAddon align="inline-end">
-          <P.Kbd>⌘ K</P.Kbd>
+          <P.InputGroupText>.example.com</P.InputGroupText>
         </P.InputGroupAddon>
       </P.InputGroup>
-      <P.InputGroup>
-        <P.InputGroupTextarea aria-label="附加说明" placeholder="添加说明…" />
-        <P.InputGroupAddon align="block-end">
-          <P.InputGroupText>本地示例</P.InputGroupText>
-          <P.InputGroupButton
-            className="ml-auto"
-            variant="default"
-            size="icon-sm"
-            aria-label="添加说明"
-          >
-            <ArrowUp />
-          </P.InputGroupButton>
-        </P.InputGroupAddon>
-      </P.InputGroup>
-    </Stack>
+    </P.Field>
   );
 }
 export function CheckboxDemo() {
-  const id = React.useId();
-  const [checked, setChecked] = React.useState(false);
+  const [selected, setSelected] = React.useState(['draft']);
+  const files = [
+    ['draft', '设计草稿'],
+    ['notes', '评审记录'],
+  ];
   return (
-    <Stack>
-      <Row>
-        <P.Checkbox id={id} checked={checked} onCheckedChange={setChecked} />
-        <P.Label htmlFor={id}>保存本地草稿</P.Label>
-      </Row>
-      <Row>
-        <P.Checkbox aria-label="部分选中" indeterminate />
-        <span>部分选中</span>
-        <P.Checkbox aria-label="禁用复选框" disabled defaultChecked />
-        <span>已锁定</span>
-        <P.Checkbox aria-label="需要确认" aria-invalid="true" />
-      </Row>
-      <output>{checked ? '草稿保存已开启' : '草稿保存已关闭'}</output>
-    </Stack>
+    <div className="grid w-fit gap-2">
+      <P.Label>
+        <P.Checkbox
+          checked={selected.length === files.length}
+          indeterminate={selected.length > 0 && selected.length < files.length}
+          onCheckedChange={() =>
+            setSelected(selected.length === files.length ? [] : files.map(([key]) => key))
+          }
+        />
+        全部文件
+      </P.Label>
+      <div className="ml-2 grid gap-2 border-l border-border pl-4">
+        {files.map(([key, name]) => (
+          <P.Label key={key}>
+            <P.Checkbox
+              value={key}
+              checked={selected.includes(key)}
+              onCheckedChange={(on) =>
+                setSelected((current) =>
+                  on ? [...current, key] : current.filter((value) => value !== key),
+                )
+              }
+            />
+            {name}
+          </P.Label>
+        ))}
+      </div>
+      <P.Label className="text-muted-foreground">
+        <P.Checkbox disabled defaultChecked />
+        已归档文件
+      </P.Label>
+    </div>
   );
 }
 export function SwitchDemo() {
@@ -519,7 +508,6 @@ export function SwitchDemo() {
         <P.Switch size="sm" aria-label="紧凑开关" defaultChecked />
         <P.Switch disabled aria-label="禁用开关" />
       </Row>
-      <output>{checked ? '自动保存开启' : '自动保存关闭'}</output>
     </Stack>
   );
 }
@@ -540,7 +528,6 @@ export function RadioGroupDemo() {
           </Row>
         ))}
       </P.RadioGroup>
-      <Note>当前：{value}</Note>
     </Stack>
   );
 }
@@ -561,13 +548,13 @@ export function SliderDemo() {
 export function ToggleDemo() {
   return (
     <Row>
-      <P.Toggle aria-label="粗体" variant="outline">
+      <P.Toggle aria-label="粗体" variant="outline" defaultPressed>
         <Bold />
       </P.Toggle>
-      <P.Toggle aria-label="斜体">
+      <P.Toggle aria-label="斜体" variant="outline">
         <Italic />
       </P.Toggle>
-      <P.Toggle aria-label="禁用下划线" disabled>
+      <P.Toggle aria-label="禁用下划线" variant="outline" disabled>
         <Underline />
       </P.Toggle>
     </Row>
@@ -605,10 +592,16 @@ export function SelectDemo() {
     <Stack>
       <SelectInput
         aria-label="选择执行位置"
+        showClear
+        filter
         className="w-60"
         value={value}
         onValueChange={setValue}
-        options={options.map((option) => ({ ...option, disabled: option.value === 'cloud' }))}
+        options={options.map((option) => ({
+          ...option,
+          group: option.value === 'cloud' ? '远程' : '本机',
+          disabled: option.value === 'cloud',
+        }))}
         placeholder="选择位置"
       />
       <P.Select disabled>
@@ -616,30 +609,18 @@ export function SelectDemo() {
           <P.SelectValue placeholder="当前不可用" />
         </P.SelectTrigger>
       </P.Select>
-      <output>已选择：{value}</output>
+      <output className="sr-only">已选择：{value}</output>
     </Stack>
   );
 }
 export function ComboboxDemo() {
-  const items = ['React', 'TypeScript', 'Tailwind CSS', 'Storybook', 'Base UI'];
-  const [value, setValue] = React.useState<string | null>(null);
+  const names = ['React', 'TypeScript', 'Tailwind CSS', 'Storybook', 'Base UI'];
   return (
-    <Stack>
-      <P.Combobox items={items} value={value} onValueChange={setValue}>
-        <P.ComboboxInput aria-label="查找技术栈" placeholder="输入名称筛选…" showClear />
-        <P.ComboboxContent>
-          <P.ComboboxEmpty>没有匹配项</P.ComboboxEmpty>
-          <P.ComboboxList>
-            {(item: string) => (
-              <P.ComboboxItem key={item} value={item}>
-                {item}
-              </P.ComboboxItem>
-            )}
-          </P.ComboboxList>
-        </P.ComboboxContent>
-      </P.Combobox>
-      <output>已选择：{value ?? '尚未选择'}</output>
-    </Stack>
+    <Combobox
+      label="查找技术栈"
+      placeholder="输入名称筛选…"
+      options={names.map((name) => ({ value: name, label: name }))}
+    />
   );
 }
 export function AccordionDemo() {
@@ -760,7 +741,7 @@ export function DialogDemo() {
           </P.DialogHeader>
           <P.Field>
             <P.FieldLabel htmlFor={id}>项目名称</P.FieldLabel>
-            <P.Input id={id} defaultValue="Reito UI" />
+            <P.Input id={id} defaultValue="Ring UI" />
           </P.Field>
           <P.DialogFooter>
             <P.DialogClose render={<P.Button variant="outline" />}>取消</P.DialogClose>
@@ -799,6 +780,7 @@ export function AlertDialogDemo() {
           <P.AlertDialogFooter>
             <P.AlertDialogCancel>取消</P.AlertDialogCancel>
             <P.AlertDialogAction
+              variant="destructive"
               onClick={() => {
                 setArchived(true);
                 setOpen(false);
@@ -901,6 +883,20 @@ export function PopoverDemo() {
           </P.Field>
         </P.PopoverContent>
       </P.Popover>
+      <P.Popover mode="hover">
+        <P.PopoverTrigger render={<P.Button variant="ghost" size="sm" />}>
+          悬停预览
+        </P.PopoverTrigger>
+        <P.PopoverContent>
+          <P.PopoverHeader>
+            <P.PopoverTitle>Ring UI 组件库</P.PopoverTitle>
+            <P.PopoverDescription>
+              同一 Popover 支持点击交互与 mode="hover" 悬停预览。
+            </P.PopoverDescription>
+          </P.PopoverHeader>
+          <P.Badge variant="secondary">本地文档</P.Badge>
+        </P.PopoverContent>
+      </P.Popover>
     </div>
   );
 }
@@ -918,50 +914,24 @@ export function TooltipDemo() {
     </P.TooltipProvider>
   );
 }
-export function HoverCardDemo() {
+export function DrawerDemo() {
   return (
-    <P.HoverCard>
-      <P.HoverCardTrigger
-        render={
-          <a
-            href="#component-details"
-            onClick={(event) => event.preventDefault()}
-            className="text-sm underline underline-offset-4"
-          />
-        }
-      >
-        Reito UI
-      </P.HoverCardTrigger>
-      <P.HoverCardContent>
-        <div className="space-y-2">
-          <p className="font-medium">Reito UI 组件库</p>
-          <p className="text-sm text-muted-foreground">
-            用于桌面工作区的共享基础组件、复杂结构与 AI 交互模式。
-          </p>
-          <P.Badge variant="secondary">本地文档</P.Badge>
-        </div>
-      </P.HoverCardContent>
-    </P.HoverCard>
-  );
-}
-export function SheetDemo() {
-  return (
-    <P.Sheet>
-      <P.SheetTrigger render={<P.Button variant="outline" />}>打开任务详情</P.SheetTrigger>
-      <P.SheetContent>
-        <P.SheetHeader>
-          <P.SheetTitle>任务详情</P.SheetTitle>
-          <P.SheetDescription>按需展示的辅助面板。</P.SheetDescription>
-        </P.SheetHeader>
+    <P.Drawer>
+      <P.DrawerTrigger render={<P.Button variant="outline" />}>打开任务详情</P.DrawerTrigger>
+      <P.DrawerContent>
+        <P.DrawerHeader>
+          <P.DrawerTitle>任务详情</P.DrawerTitle>
+          <P.DrawerDescription>按需展示的辅助面板。</P.DrawerDescription>
+        </P.DrawerHeader>
         <div className="space-y-4 p-4">
           <P.Badge variant="secondary">本地草稿</P.Badge>
           <p className="text-sm">主题与组件已准备好，可继续查看变体和状态。</p>
         </div>
-        <P.SheetFooter>
-          <P.SheetClose render={<P.Button variant="outline" />}>完成</P.SheetClose>
-        </P.SheetFooter>
-      </P.SheetContent>
-    </P.Sheet>
+        <P.DrawerFooter>
+          <P.DrawerClose render={<P.Button variant="outline" />}>完成</P.DrawerClose>
+        </P.DrawerFooter>
+      </P.DrawerContent>
+    </P.Drawer>
   );
 }
 export function CardDemo() {
@@ -991,9 +961,13 @@ export function CardDemo() {
 export function AlertDemo() {
   return (
     <Stack>
+      <P.Alert variant="info">
+        <Info />
+        <P.AlertTitle>修改已保存在本地，可继续调整主题与表面风格。</P.AlertTitle>
+      </P.Alert>
       <P.Alert>
         <Info />
-        <P.AlertTitle>修改已保存在本地</P.AlertTitle>
+        <P.AlertTitle>默认工作区提示</P.AlertTitle>
         <P.AlertDescription>可以继续预览主题、密度和交互状态。</P.AlertDescription>
       </P.Alert>
       <P.Alert variant="destructive">
@@ -1039,14 +1013,14 @@ export function AvatarDemo() {
       <P.Avatar size="lg">
         <P.AvatarFallback>UI</P.AvatarFallback>
       </P.Avatar>
-      <P.AvatarGroup>
+      <P.Avatar.Group>
         {['A', 'B', 'C'].map((name) => (
           <P.Avatar key={name}>
             <P.AvatarFallback>{name}</P.AvatarFallback>
           </P.Avatar>
         ))}
-        <P.AvatarGroupCount>+2</P.AvatarGroupCount>
-      </P.AvatarGroup>
+        <P.Avatar.GroupCount>+2</P.Avatar.GroupCount>
+      </P.Avatar.Group>
     </Row>
   );
 }
@@ -1133,35 +1107,6 @@ export function ProgressDemo() {
     </Stack>
   );
 }
-export function TableDemo() {
-  return (
-    <P.Table>
-      <P.TableCaption>本地组件清单示例</P.TableCaption>
-      <P.TableHeader>
-        <P.TableRow>
-          <P.TableHead>组件</P.TableHead>
-          <P.TableHead>类别</P.TableHead>
-          <P.TableHead className="text-right">状态</P.TableHead>
-        </P.TableRow>
-      </P.TableHeader>
-      <P.TableBody>
-        {[
-          ['Button', '基础'],
-          ['DataTable', '复杂'],
-          ['Message', 'AI'],
-        ].map(([name, kind]) => (
-          <P.TableRow key={name}>
-            <P.TableCell className="font-medium">{name}</P.TableCell>
-            <P.TableCell>{kind}</P.TableCell>
-            <P.TableCell className="text-right">
-              <P.Badge variant="secondary">可预览</P.Badge>
-            </P.TableCell>
-          </P.TableRow>
-        ))}
-      </P.TableBody>
-    </P.Table>
-  );
-}
 export function PaginationDemo() {
   const [page, setPage] = React.useState(1);
   return (
@@ -1246,10 +1191,10 @@ export function BreadcrumbDemo() {
   );
 }
 export function CommandDemo() {
-  const [selection, setSelection] = React.useState('尚未选择');
+  const [selection, setSelection] = React.useState('');
   return (
     <Stack>
-      <P.Command className="max-w-md border">
+      <P.Command className="max-w-md">
         <P.CommandInput aria-label="搜索命令" placeholder="搜索命令…" />
         <P.CommandList>
           <P.CommandEmpty>没有匹配的命令。</P.CommandEmpty>
@@ -1266,53 +1211,32 @@ export function CommandDemo() {
           </P.CommandGroup>
         </P.CommandList>
       </P.Command>
-      <output>命令：{selection}</output>
+      {selection && <output role="status">已执行{selection}</output>}
     </Stack>
   );
 }
-export function ResizableDemo() {
+export function SplitterDemo() {
   return (
-    <P.ResizablePanelGroup
-      orientation="horizontal"
-      className="min-h-44 w-full max-w-xl rounded-lg border"
-    >
-      <P.ResizablePanel defaultSize="35%" minSize="20%">
+    <P.Splitter orientation="horizontal" className="min-h-44 w-full max-w-xl rounded-lg border">
+      <P.SplitterPanel defaultSize="35%" minSize="20%">
         <div className="flex h-44 items-center justify-center p-3">导航</div>
-      </P.ResizablePanel>
-      <P.ResizableHandle withHandle aria-label="调整面板宽度" />
-      <P.ResizablePanel defaultSize="65%" minSize="30%">
+      </P.SplitterPanel>
+      <P.SplitterHandle withHandle aria-label="调整面板宽度" />
+      <P.SplitterPanel defaultSize="65%" minSize="30%">
         <div className="flex h-44 items-center justify-center p-3">
           拖动分隔线，或聚焦后使用方向键
         </div>
-      </P.ResizablePanel>
-    </P.ResizablePanelGroup>
+      </P.SplitterPanel>
+    </P.Splitter>
   );
 }
-export function CalendarDemo() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 8, 6));
-  return (
-    <Stack>
-      <P.Calendar
-        mode="single"
-        selected={date}
-        onSelect={setDate}
-        defaultMonth={new Date(2026, 8, 1)}
-        disabled={{ before: new Date(2026, 8, 1) }}
-        className="rounded-lg border"
-      />
-      <output>
-        已选日期：
-        {date
-          ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-          : '尚未选择'}
-      </output>
-    </Stack>
-  );
-}
-export function SidebarDemo() {
+export function SidebarDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [active, setActive] = React.useState('收件箱');
   return (
-    <P.SidebarProvider className="min-h-80 overflow-hidden rounded-lg border">
+    <P.SidebarProvider
+      keyboardShortcut={!thumbnail}
+      className="min-h-80 overflow-hidden rounded-lg border"
+    >
       <P.Sidebar collapsible="none" className="min-h-80">
         <P.SidebarHeader>
           <P.SidebarInput aria-label="搜索任务" placeholder="搜索任务…" />
@@ -1388,12 +1312,13 @@ export const galleryDemoItems: ImageGalleryItem[] = gallerySources.map((src, ind
   title: ['视觉方向', '工作区布局', '连接关系'][index],
   description: '本地 SVG 示例资源，不请求外部服务。',
 }));
-export function ImageGalleryDemo() {
+const galleryThumbnailItems = galleryDemoItems.map(({ id, src, alt }) => ({ id, src, alt }));
+export function ImageGalleryDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [activeId, setActiveId] = React.useState(galleryDemoItems[0]?.id);
   return (
-    <div className="w-full max-w-xl">
+    <div className={thumbnail ? 'mx-auto w-full max-w-48' : 'w-full max-w-xl'}>
       <ImageGallery
-        items={galleryDemoItems}
+        items={thumbnail ? galleryThumbnailItems : galleryDemoItems}
         activeId={activeId}
         onActiveChange={setActiveId}
         onRetry={() => {}}
@@ -1412,14 +1337,20 @@ export const carouselDemoItems = [
   },
   { id: 'share', eyebrow: '04', title: '交付结果', description: '整理验证证据并交给使用方。' },
 ];
-export function CarouselDemo() {
+export function CarouselDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   return (
     <div className="w-full max-w-xl">
       <Carousel
         items={carouselDemoItems}
         getItemId={(item) => item.id}
         renderItem={(item) => (
-          <article className="min-h-36 rounded-lg border border-border bg-card p-[var(--rui-content-padding)]">
+          <article
+            className={`${panelSurfaceClassName} ${
+              thumbnail
+                ? 'min-h-28 rounded-[var(--rui-radius-surface)] p-[var(--rui-content-padding)]'
+                : 'min-h-36 rounded-[var(--rui-radius-surface)] p-[var(--rui-content-padding)]'
+            }`}
+          >
             <p className="text-xs text-muted-foreground">步骤 {item.eyebrow}</p>
             <h3 className="mt-[var(--rui-space-2)] text-sm font-medium">{item.title}</h3>
             <p className="mt-[var(--rui-space-1)] text-xs leading-relaxed text-muted-foreground">
@@ -1432,34 +1363,13 @@ export function CarouselDemo() {
     </div>
   );
 }
-export function ImageCompareDemo() {
-  const [position, setPosition] = React.useState(48);
-  return (
-    <div className="w-full max-w-xl">
-      <ImageCompare
-        before={{ src: gallerySources[0]!, alt: '调整前的山形工作区', label: '调整前' }}
-        after={{ src: gallerySources[1]!, alt: '调整后的面板工作区', label: '调整后' }}
-        position={position}
-        onPositionChange={setPosition}
-      />
-    </div>
-  );
-}
 export function InputOTPDemo() {
+  const id = React.useId();
   const [value, setValue] = React.useState('');
   return (
-    <Stack>
-      <P.InputOTP aria-label="六位验证码" maxLength={6} value={value} onChange={setValue}>
-        <P.InputOTPGroup>
-          {[0, 1, 2, 3, 4, 5].map((index) => (
-            <P.InputOTPSlot key={index} index={index} />
-          ))}
-        </P.InputOTPGroup>
-      </P.InputOTP>
-      <Note>
-        {value.length === 6 ? '输入已完成（仅本地示例）' : `已输入 ${value.length} / 6 位`}
-      </Note>
-    </Stack>
+    <P.Field label="六位验证码" htmlFor={id}>
+      <P.InputOtp id={id} length={6} integerOnly value={value} onChange={setValue} />
+    </P.Field>
   );
 }
 export function ItemDemo() {
@@ -1496,27 +1406,7 @@ export function KbdDemo() {
     </Row>
   );
 }
-export function NativeSelectDemo() {
-  const [value, setValue] = React.useState('system');
-  return (
-    <Stack>
-      <Native.NativeSelect
-        aria-label="主题偏好"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-      >
-        <Native.NativeSelectOption value="system">跟随系统</Native.NativeSelectOption>
-        <Native.NativeSelectOption value="light">浅色</Native.NativeSelectOption>
-        <Native.NativeSelectOption value="dark">深色</Native.NativeSelectOption>
-      </Native.NativeSelect>
-      <Native.NativeSelect aria-label="禁用的原生选择器" disabled>
-        <Native.NativeSelectOption>不可用</Native.NativeSelectOption>
-      </Native.NativeSelect>
-      <Note>平台兼容示例，仅从 @reito/ui/native 导入。产品界面使用 SelectInput 或 Select。</Note>
-      <Note>偏好：{value}</Note>
-    </Stack>
-  );
-}
+
 export function NavigationMenuDemo() {
   const [page, setPage] = React.useState('选择一个文档');
   return (
@@ -1606,64 +1496,6 @@ export function SectionLabelDemo() {
   );
 }
 
-export function JumpToLatestDemo() {
-  const viewport = React.useRef<HTMLDivElement>(null);
-  const id = React.useId();
-  const [lines, setLines] = React.useState(() =>
-    Array.from({ length: 24 }, (_, index) => `本地日志 ${index + 1}`),
-  );
-  const [atEnd, setAtEnd] = React.useState(true);
-  const [unread, setUnread] = React.useState(0);
-  const measure = () => {
-    const element = viewport.current;
-    if (!element) return;
-    const next =
-      element.scrollHeight - element.clientHeight - element.scrollTop < tokenMetrics['space-4'];
-    setAtEnd(next);
-    if (next) setUnread(0);
-  };
-  React.useEffect(measure, []);
-  const jump = () => {
-    const element = viewport.current;
-    if (!element) return;
-    element.scrollTop = element.scrollHeight;
-    measure();
-  };
-  return (
-    <Stack>
-      <div className="relative h-48 w-full max-w-md overflow-hidden rounded-lg border">
-        <div
-          id={id}
-          ref={viewport}
-          role="region"
-          aria-label="本地日志"
-          tabIndex={0}
-          onScroll={measure}
-          className="rui-scroll-focus h-full overflow-y-auto px-[var(--rui-cell-padding-x)] py-1 font-mono text-xs leading-[var(--rui-line-caption)]"
-        >
-          {lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-        <JumpToLatest visible={!atEnd} count={unread} aria-controls={id} onClick={jump} />
-      </div>
-      <div className="flex gap-2">
-        <P.Button
-          variant="outline"
-          size="xs"
-          onClick={() => {
-            setLines((current) => [...current, `本地日志 ${current.length + 1}`]);
-            if (!atEnd) setUnread((count) => count + 1);
-          }}
-        >
-          追加一条本地日志
-        </P.Button>
-        <JumpToLatest floating={false} label="静态示例" />
-      </div>
-    </Stack>
-  );
-}
-
 export const basicCatalog: BasicCatalogEntry[] = [
   {
     id: 'dashboard',
@@ -1682,12 +1514,6 @@ export const basicCatalog: BasicCatalogEntry[] = [
     name: 'SectionLabel',
     description: '高密列表中的轮次、日期等轻量分组标签。',
     component: SectionLabelDemo,
-  },
-  {
-    id: 'jump-to-latest',
-    name: 'JumpToLatest',
-    description: '离开底部后出现的浮动“回到最新”胶囊。',
-    component: JumpToLatestDemo,
   },
   {
     id: 'scroll-top',
@@ -1738,26 +1564,8 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: ColorPickerDemo,
   },
   {
-    id: 'input-date',
-    name: 'InputDate',
-    description: '日期分段、locale 顺序、范围、日历与表单值。',
-    component: InputDateDemo,
-  },
-  {
-    id: 'input-time',
-    name: 'InputTime',
-    description: '时间分段、小时制、精度、步进、范围与表单值。',
-    component: InputTimeDemo,
-  },
-  {
-    id: 'date-time-picker',
-    name: 'DateTimePicker',
-    description: '本地日期时间、跨日范围、一致提交与序列化。',
-    component: DateTimePickerDemo,
-  },
-  {
     id: 'password-input',
-    name: 'PasswordInput',
+    name: 'InputPassword',
     description: '显隐、规则、强度反馈与宿主校验接点。',
     component: PasswordInputDemo,
   },
@@ -1778,12 +1586,6 @@ export const basicCatalog: BasicCatalogEntry[] = [
     name: 'Textarea',
     description: '多行编辑与字数反馈。',
     component: TextareaDemo,
-  },
-  {
-    id: 'label',
-    name: 'Label',
-    description: '与控件显式关联的表单标签。',
-    component: LabelDemo,
   },
   {
     id: 'field',
@@ -1846,18 +1648,6 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: ComboboxDemo,
   },
   {
-    id: 'async-combobox',
-    name: 'AsyncCombobox',
-    description: '宿主异步查询、取消过期请求、重试与选中项缓存。',
-    component: AsyncComboboxDemo,
-  },
-  {
-    id: 'async-multi-select',
-    name: 'AsyncMultiSelect',
-    description: '宿主异步多选、过期请求保护与跨结果页标签缓存。',
-    component: AsyncMultiSelectDemo,
-  },
-  {
     id: 'accordion',
     name: 'Accordion',
     description: '分组折叠内容与禁用章节。',
@@ -1912,16 +1702,10 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: TooltipDemo,
   },
   {
-    id: 'hover-card',
-    name: 'Hover Card',
-    description: '链接预览卡片。',
-    component: HoverCardDemo,
-  },
-  {
-    id: 'sheet',
-    name: 'Sheet',
+    id: 'drawer',
+    name: 'Drawer',
     description: '按需打开的任务详情抽屉。',
-    component: SheetDemo,
+    component: DrawerDemo,
   },
   {
     id: 'card',
@@ -1978,12 +1762,6 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: ProgressDemo,
   },
   {
-    id: 'table',
-    name: 'Table',
-    description: '表格标题、列头、行与状态。',
-    component: TableDemo,
-  },
-  {
     id: 'pagination',
     name: 'Pagination',
     description: '页码选择与相邻页导航。',
@@ -2002,16 +1780,10 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: CommandDemo,
   },
   {
-    id: 'resizable',
-    name: 'Resizable',
+    id: 'splitter',
+    name: 'Splitter',
     description: '鼠标与键盘可调整的双面板。',
-    component: ResizableDemo,
-  },
-  {
-    id: 'calendar',
-    name: 'Calendar',
-    description: '固定月份的可控单日选择与禁用日期。',
-    component: CalendarDemo,
+    component: SplitterDemo,
   },
   {
     id: 'sidebar',
@@ -2038,14 +1810,14 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: CarouselDemo,
   },
   {
-    id: 'image-compare',
-    name: 'ImageCompare',
-    description: '横纵图像重叠、受控比例与键盘范围。',
-    component: ImageCompareDemo,
+    id: 'compare',
+    name: 'Compare',
+    description: '横纵图像或内容重叠对比、受控比例与键盘范围。',
+    component: CompareDemo,
   },
   {
     id: 'input-otp',
-    name: 'Input OTP',
+    name: 'InputOtp',
     description: '分组验证码输入与完成反馈。',
     component: InputOTPDemo,
   },
@@ -2060,12 +1832,6 @@ export const basicCatalog: BasicCatalogEntry[] = [
     name: 'Kbd',
     description: '单键与组合快捷键提示。',
     component: KbdDemo,
-  },
-  {
-    id: 'native-select',
-    name: 'Native Select',
-    description: '平台兼容入口；产品界面请使用 SelectInput / Select。',
-    component: NativeSelectDemo,
   },
   {
     id: 'navigation-menu',
@@ -2086,28 +1852,16 @@ export const basicCatalog: BasicCatalogEntry[] = [
     component: ToastDemo,
   },
   {
-    id: 'multi-select',
-    name: 'MultiSelect',
-    description: '可搜索多选、标签移除与空/加载/禁用状态。',
-    component: MultiSelectDemo,
-  },
-  {
     id: 'number-field',
-    name: 'NumberField',
+    name: 'InputNumber',
     description: '本地化数值输入、步进、边界与空值。',
     component: NumberFieldDemo,
   },
   {
     id: 'meter',
     name: 'Meter',
-    description: '容量、预算与质量的有界测量值。',
+    description: '单值与多段构成测量。',
     component: MeterDemo,
-  },
-  {
-    id: 'meter-group',
-    name: 'MeterGroup / ProgressGroup',
-    description: '多段容量构成与任务进度。',
-    component: MeterGroupDemo,
   },
   {
     id: 'rating',
@@ -2228,7 +1982,8 @@ export function MultiSelectDemo({
   const [value, setValue] = React.useState<string[]>(['react']);
   return (
     <Stack>
-      <MultiSelect
+      <Combobox
+        multiple
         label="项目技术栈"
         options={state === 'empty' ? [] : multiSelectOptions}
         value={state === 'empty' ? [] : value}
@@ -2251,7 +2006,7 @@ export function NumberFieldDemo({
   );
   return (
     <Stack>
-      <NumberField
+      <InputNumber
         label={state === 'currency' ? '月度预算' : '并发任务数'}
         value={value}
         onValueChange={setValue}
@@ -2263,14 +2018,10 @@ export function NumberFieldDemo({
         disabled={state === 'disabled'}
         inputPlaceholder="输入数值"
         error={state === 'invalid' ? '当前方案最多允许 1 个并发任务。' : undefined}
-        description={
-          state === 'currency'
-            ? '支持本地化金额与 0.5 元步进。'
-            : '允许 1–8；方向键调整，直接输入可在失焦时提交。'
-        }
+        description={state === 'currency' ? '步长 ¥0.50' : '范围 1–8'}
       />
-      <output>当前数值：{value ?? '空'}</output>
-      {state === 'disabled' && <NumberField label="只读配额" value={8} readOnly />}
+      <output className="sr-only">当前数值：{value ?? '空'}</output>
+      {state === 'disabled' && <InputNumber label="只读配额" value={8} readOnly />}
     </Stack>
   );
 }
@@ -2308,35 +2059,19 @@ export function MeterDemo({
           归零
         </P.Button>
       </Row>
-    </Stack>
-  );
-}
-
-export function MeterGroupDemo({
-  state = 'default',
-}: { state?: 'default' | 'zero' | 'overflow' } = {}) {
-  const items =
-    state === 'zero'
-      ? []
-      : [
-          {
-            id: 'projects',
-            label: '项目文件',
-            value: state === 'overflow' ? 72 : 42,
-            tone: 'default' as const,
-          },
-          { id: 'indexes', label: '本地索引', value: 18, tone: 'accent' as const },
-          { id: 'cache', label: '缓存', value: 12, tone: 'muted' as const },
-        ];
-  return (
-    <Stack>
-      <MeterGroup
-        label="工作区存储构成"
-        items={items}
-        max={state === 'overflow' ? 96 : 128}
-        formatValue={(value) => `${value} GB`}
-        description="分段显示容量构成；任务执行状态应使用 ProgressGroup。"
-      />
+      {state === 'default' && (
+        <Meter
+          label="工作区存储构成"
+          items={[
+            { id: 'projects', label: '项目文件', value: 42, tone: 'default' },
+            { id: 'indexes', label: '本地索引', value: 18, tone: 'accent' },
+            { id: 'cache', label: '缓存', value: 12, tone: 'muted' },
+          ]}
+          max={128}
+          formatValue={(itemValue) => `${itemValue} GB`}
+          description="同一 Meter 支持单标量与分段构成；任务完成进度可使用 ProgressGroup。"
+        />
+      )}
     </Stack>
   );
 }
@@ -2354,9 +2089,7 @@ export function RatingDemo({
         step={state === 'half' ? 0.5 : 1}
         readOnly={state === 'readonly'}
         error={state === 'error' ? '请选择评分后再提交。' : undefined}
-        description="方向键移动，空格选择；可用清除按钮恢复未评分。"
       />
-      <output>当前评分：{value ?? '未评分'}</output>
     </Stack>
   );
 }

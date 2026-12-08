@@ -1,5 +1,7 @@
+import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { cn } from '../lib/utils.js';
+import { focusRingBorderlessClassName, panelSurfaceClassName } from '../recipes/index.js';
 
 export type KnobSize = 'sm' | 'default' | 'lg';
 export type KnobTone = 'default' | 'accent' | 'success' | 'warning' | 'danger';
@@ -21,6 +23,7 @@ export interface KnobProps extends Omit<React.ComponentProps<'div'>, 'defaultVal
   showRange?: boolean;
   description?: React.ReactNode;
   error?: React.ReactNode;
+  valueTemplate?: string;
   formatValue?: (value: number) => React.ReactNode;
   valueText?: (value: number) => string;
   name?: string;
@@ -29,12 +32,14 @@ export interface KnobProps extends Omit<React.ComponentProps<'div'>, 'defaultVal
 const sizeClasses: Record<KnobSize, string> = { sm: 'size-16', default: 'size-20', lg: 'size-24' };
 const toneClasses: Record<KnobTone, string> = {
   default: 'text-primary',
-  accent: 'text-accent',
+  accent: 'text-[var(--rui-accent)]',
   success: 'text-success',
   warning: 'text-warning',
   danger: 'text-destructive',
 };
 const strokeWidths: Record<KnobStroke, number> = { thin: 4, default: 6, thick: 8 };
+const indicatorRadii: Record<KnobStroke, number> = { thin: 2.8, default: 3.8, thick: 4.8 };
+const indicatorStrokeWidths: Record<KnobStroke, number> = { thin: 1.5, default: 2, thick: 2.5 };
 const finite = (value: number, fallback: number) => (Number.isFinite(value) ? value : fallback);
 
 function clamp(value: number, min: number, max: number, step: number) {
@@ -75,7 +80,8 @@ export function Knob({
   showRange = false,
   description,
   error,
-  formatValue = (current) => current,
+  valueTemplate = '{value}',
+  formatValue = (current) => valueTemplate.replaceAll('{value}', String(current)),
   valueText,
   name,
   className,
@@ -139,6 +145,8 @@ export function Knob({
     update(next, true);
   }
 
+  const activeAngle = -135 + progress * 270;
+  const tip = point(activeAngle);
   return (
     <div
       {...props}
@@ -156,7 +164,10 @@ export function Knob({
           {label}
         </span>
       </div>
-      <div data-slot="knob-control" className="grid w-fit gap-[var(--rui-space-1)]">
+      <div
+        data-slot="knob-control"
+        className="grid w-fit justify-items-center gap-[var(--rui-space-1)]"
+      >
         <div
           role="slider"
           tabIndex={interactive ? 0 : -1}
@@ -171,7 +182,8 @@ export function Knob({
           aria-invalid={Boolean(error) || undefined}
           data-slot="knob"
           className={cn(
-            'relative touch-none select-none rounded-full outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/70',
+            'relative touch-none select-none rounded-full outline-none',
+            focusRingBorderlessClassName,
             interactive && 'cursor-pointer',
             sizeClasses[size],
             toneClasses[tone],
@@ -192,6 +204,13 @@ export function Knob({
             event.currentTarget.releasePointerCapture(event.pointerId);
           }}
         >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-[22%] rounded-full',
+              panelSurfaceClassName,
+            )}
+          />
           <svg
             aria-hidden="true"
             viewBox="0 0 100 100"
@@ -203,17 +222,25 @@ export function Knob({
               stroke="currentColor"
               strokeWidth={strokeWidths[stroke]}
               strokeLinecap="round"
-              className="text-muted"
+              className="text-[var(--rui-border-strong)]"
             />
             {progress > 0 && (
               <path
-                d={arc(-135 + progress * 270)}
+                d={arc(activeAngle)}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={strokeWidths[stroke]}
                 strokeLinecap="round"
               />
             )}
+            <circle
+              cx={tip.x}
+              cy={tip.y}
+              r={indicatorRadii[stroke]}
+              fill="var(--rui-control-thumb)"
+              stroke="currentColor"
+              strokeWidth={indicatorStrokeWidths[stroke]}
+            />
           </svg>
           <span
             data-slot="knob-value"
@@ -225,7 +252,7 @@ export function Knob({
         {showRange && (
           <div
             data-slot="knob-range"
-            className="flex justify-between text-xs tabular-nums text-muted-foreground"
+            className="-mt-[var(--rui-space-1)] flex w-full justify-between px-[var(--rui-space-1)] text-xs tabular-nums text-muted-foreground"
           >
             <span>{formatValue(safeMin)}</span>
             <span>{formatValue(safeMax)}</span>
@@ -242,7 +269,7 @@ export function Knob({
           {error}
         </p>
       )}
-      {name && <input type="hidden" name={name} value={current} disabled={disabled} />}
+      {name && <HiddenInput name={name} value={current} disabled={disabled} />}
     </div>
   );
 }

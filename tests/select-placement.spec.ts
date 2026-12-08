@@ -2,12 +2,12 @@ import { expect, test } from '@playwright/test';
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) {
   test(`Select anchors its popup outside the trigger: ${theme}/${density}`, async ({ page }) => {
-    await page.goto('/?layer=basic&component=select');
+    await page.goto('/docs/components/select');
     await page.evaluate(({ theme, density }) => {
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.density = density;
     }, { theme, density });
-    const trigger = page.getByRole('combobox', { name: '选择执行位置', exact: true });
+    const trigger = page.getByTestId('site-component-preview').getByRole('combobox', { name: '选择执行位置', exact: true });
     await trigger.scrollIntoViewIfNeeded();
     await trigger.click();
     const popup = page.locator('[data-slot="select-content"]');

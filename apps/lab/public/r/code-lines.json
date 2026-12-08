@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-lines",
+  "type": "registry:ui",
+  "title": "code-lines",
+  "description": "Ring UI content module (code-lines).",
+  "registryDependencies": [
+    "@ringkits/ring-styles"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/code-lines.ts",
+      "type": "registry:ui",
+      "target": "components/ui/code-lines.ts",
+      "content": "import { cloneElement, isValidElement, type ReactNode } from 'react';\n\ninterface CodeLine {\n  content: ReactNode[];\n  ending: string;\n}\n\n/** Split rendered tokens at the original source's line boundaries, even inside a token. */\nexport function codeLines(source: string, content: ReactNode): CodeLine[] {\n  const runs = (Array.isArray(content) ? content : [content]).map((node: ReactNode) => ({\n    node,\n    text: isValidElement<{ children: string }>(node) ? node.props.children : String(node ?? ''),\n  }));\n  let runIndex = 0;\n  let offset = 0;\n  function consume(length: number, into?: ReactNode[]) {\n    while (length > 0 && runIndex < runs.length) {\n      const { node, text } = runs[runIndex]!;\n      const size = Math.min(length, text.length - offset);\n      if (into && size > 0) {\n        const piece = text.slice(offset, offset + size);\n        into.push(isValidElement(node) ? cloneElement(node, { key: runIndex }, piece) : piece);\n      }\n      offset += size;\n      length -= size;\n      if (offset === text.length) {\n        runIndex++;\n        offset = 0;\n      }\n    }\n  }\n  const fragments = source.split(/(\\r\\n|\\r|\\n)/);\n  const lines: CodeLine[] = [];\n  for (let index = 0; index < fragments.length; index += 2) {\n    const line = fragments[index]!;\n    const ending = fragments[index + 1] ?? '';\n    if (index > 0 && !line && !ending) break;\n    const parts: ReactNode[] = [];\n    consume(line.length, parts);\n    consume(ending.length);\n    lines.push({ content: parts, ending });\n  }\n  return lines;\n}\n"
+    }
+  ]
+}

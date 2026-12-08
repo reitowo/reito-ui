@@ -1,22 +1,22 @@
 ---
 title: 主题
-description: ReitoThemeProvider、Theme 局部作用域、createTheme 预设、--rui-radius 全局圆角与 tokens 覆盖。
+description: RingThemeProvider、Theme 局部作用域、createTheme 预设、--rui-radius 全局圆角与 tokens 覆盖。
 ---
 
 # 主题
 
-主题是代码：一个根 `ReitoThemeProvider` 定义全局主题，嵌套 Provider 或 `Theme` 定义局部作用域。应用代码中的 className 与 CSS 变量不是主题机制。
+主题是代码：一个根 `RingThemeProvider` 定义全局主题，嵌套 Provider 或 `Theme` 定义局部作用域。应用代码中的 className 与 CSS 变量不是主题机制。
 
 ## 明暗与配色
 
 ```tsx
-import { ReitoThemeProvider, Button, Badge } from '@reito/ui/basic';
+import { RingThemeProvider, Button, Badge } from '@ringkits/ui/basic';
 
-<ReitoThemeProvider root mode="system" colors={{ primary: 'violet', neutral: 'zinc' }}>
+<RingThemeProvider root mode="system" colors={{ primary: 'violet', neutral: 'zinc' }}>
   <Button>跟随主题</Button>
   <Button color="green" variant="outline">独立绿色</Button>
   <Badge color="success" variant="secondary">已完成</Badge>
-</ReitoThemeProvider>
+</RingThemeProvider>
 ```
 
 - `mode`：`dark`、`light` 或 `system`（监听系统偏好）。
@@ -37,16 +37,16 @@ import { ReitoThemeProvider, Button, Badge } from '@reito/ui/basic';
 | `radius-sm` | × 1.5 | 6px | `radius-control`：Button、Input、Select |
 | `radius-md` | × 2 | 8px | `radius-surface`：Card、面板、菜单弹层 |
 | `radius-lg` | × 3 | 12px | Popover、较大面板 |
-| `radius-composer` | × 3.5 | 14px | 会话 Composer、Dialog |
+| `radius-composer` | × 3.5 | 14px | Dialog 等大圆角表面 |
 | `radius-2xl` / `radius-3xl` | × 4 / × 6 | 16 / 24px | 大型展示面 |
 
 `radius-full` 不随基准变化，胶囊与圆形动作保持全圆。
 
 ```tsx
 // 一个旋钮：控件 9px、表面 12px……
-<ReitoThemeProvider root radius="0.375rem">…</ReitoThemeProvider>
+<RingThemeProvider root radius="0.375rem">…</RingThemeProvider>
 // 等价的类型化 token 覆盖
-<ReitoThemeProvider root tokens={{ semantic: { radius: '0.375rem' } }}>…</ReitoThemeProvider>
+<RingThemeProvider root tokens={{ semantic: { radius: '0.375rem' } }}>…</RingThemeProvider>
 ```
 
 纯 CSS 宿主可以在 `:root` 或带 `data-theme` / `data-density` 的作用域上设置 `--rui-radius`。只改某一角色时，覆盖 `radius-control`、`radius-surface` 或组件 token（如 `components.card.radius`）。
@@ -57,7 +57,7 @@ import { ReitoThemeProvider, Button, Badge } from '@reito/ui/basic';
 
 ```tsx
 // theme.ts
-import { createTheme } from '@reito/ui/basic';
+import { createTheme } from '@ringkits/ui/basic';
 
 export const baseTheme = createTheme({
   colors: { primary: 'violet', neutral: 'zinc' },
@@ -69,9 +69,9 @@ export const productTheme = createTheme(baseTheme, {
 });
 
 // main.tsx
-<ReitoThemeProvider root mode="system" theme={productTheme}>
+<RingThemeProvider root mode="system" theme={productTheme}>
   <App />
-</ReitoThemeProvider>
+</RingThemeProvider>
 ```
 
 ## Theme 局部作用域
@@ -79,7 +79,7 @@ export const productTheme = createTheme(baseTheme, {
 `Theme` 只影响子树，从不接管 html。它与 Provider 接受同样的 `theme / mode / colors / density / tokens / defaults / radius`。合并顺序是：父作用域、本层 `theme`、本层单独属性；组件上显式传入的属性永远优先。
 
 ```tsx
-import { Theme, Button, SelectInput } from '@reito/ui/basic';
+import { Theme, Button, SelectInput } from '@ringkits/ui/basic';
 
 <Theme mode="light" colors={{ primary: 'rose' }} defaults={{ Button: { variant: 'secondary', size: 'sm' } }}>
   <Button>使用 secondary / sm</Button>
@@ -92,21 +92,37 @@ Dialog、Select、DropdownMenu、Popover、Tooltip 等弹层传递最近的 Reac
 
 ## Tokens 覆盖
 
-`tokens` 是 `@reito/tokens` 生成的 `ThemeTokenOverrides`，键名有类型检查；值应引用其他 `--rui-*` token，而不是字面颜色或像素：
+`tokens` 是 `@ringkits/tokens` 生成的 `ThemeTokenOverrides`，键名有类型检查；值应引用其他 `--rui-*` token，而不是字面颜色或像素：
 
 ```tsx
-import { ReitoThemeProvider, type ThemeTokenOverrides } from '@reito/ui/basic';
+import { RingThemeProvider, type ThemeTokenOverrides } from '@ringkits/ui/basic';
 
 export const appTheme = {
   semantic: { 'radius-surface': 'var(--rui-radius-lg)' },
   components: { button: { radius: 'var(--rui-radius-md)' } },
 } satisfies ThemeTokenOverrides;
 
-<ReitoThemeProvider root tokens={appTheme}>…</ReitoThemeProvider>
+<RingThemeProvider root tokens={appTheme}>…</RingThemeProvider>
 ```
 
 ## 密度
 
-`density` 支持 `compact`（默认）、`comfortable` 与 `dense`。密度是样式能力：应用作者在代码里选择，不要在产品的页头或设置中加入密度切换，除非用户明确需要。
+`density` 支持 `compact`（默认）、`comfortable`、`dense`，也接受 0 到 1 的连续数值：0 为 dense，0.5 为 compact，1 为 comfortable。中间值按相邻预设插值，预设更新后插值同步变化。超出区间的有限值限制在端点；NaN 和 Infinity 会抛出错误。
 
-在 [配色示例](/theme-guide) 中可以实时切换主色、底色和局部主题。完整说明与验证记录见仓库 [theme-guide.md](https://github.com/reitowo/reito-ui/blob/main/docs/theme-guide.md)。
+```tsx
+<RingThemeProvider
+  density={0.63}
+  scale={{ spacing: 1.1, size: 1.05, font: 1, motion: 0.8 }}
+  surfaceStyle="tactile"
+>
+  <Panel title="工作区">…</Panel>
+</RingThemeProvider>
+```
+
+`scale.spacing` 调整基础 spacing 和语义 padding/gap，因此使用这些尺度的 margin 同步变化；`size` 调整控件高度等尺寸，`font` 调整字号和对应行高，`motion` 调整 token 动效时长。倍率默认 1，局部 Theme 按字段继承。字号与控件尺寸可以独立调节，不使用 zoom 或 transform 缩放整个页面。前三项倍率必须是有限正数，motion 可为 0；系统要求减少动效时，token 动效倍率强制为 0。
+
+`surfaceStyle` 提供 `card`（标准）和 `tactile`（立体）。Card、Panel、输入框、按钮与浮层使用语义表面。立体模式用轻微的描边与投影区分控件和浮层。主题内的密度可拖动滑轨或直接输入 0 到 1 之间的数值。
+
+密度是样式能力：应用作者在代码里选择，不要在产品的页头或设置中加入密度切换，除非用户明确需要。下方交互示例用于组件检查。
+
+在 [配色示例](/theme-guide) 中可以实时切换主色、底色和局部主题。完整说明与验证记录见仓库 [theme-guide.md](https://github.com/reitowo/ring-ui/blob/main/docs/theme-guide.md)。

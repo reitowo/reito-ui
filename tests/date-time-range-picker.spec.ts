@@ -1,10 +1,11 @@
+import { storybookUrl } from './select-option';
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '复杂-datetimerangepicker-日期时间范围';
+const prefix = 'datepicker';
 
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--date-time-range-${story}&viewMode=story&globals=${globals}`);
   await expect(page.locator('[data-slot="date-time-range-picker"]')).toBeVisible({ timeout: 15_000 });
 }
 
@@ -75,7 +76,7 @@ test('12-hour, read-only, disabled and required states reach both endpoints', as
 });
 
 test('Playground changes precision and zone without switching Story', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--date-time-range-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.locator('[data-slot="date-time-range-picker"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
@@ -95,8 +96,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     const heights = await page.locator(`[data-slot="${slot}"]`).evaluateAll(elements => elements.map(element => element.getBoundingClientRect().height));
     expect(heights).toEqual([expectedHeight, expectedHeight]);
   }
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/date-time-range-picker/${theme}-${density}.png`, fullPage: true });
 });

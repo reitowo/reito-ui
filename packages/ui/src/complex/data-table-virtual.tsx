@@ -45,7 +45,7 @@ export function DataTableVirtualBody<TEntry extends DataTableVirtualEntry>({
   renderEntry: (
     entry: TEntry,
     index: number,
-    virtual: { ref: RefCallback<Element>; style: CSSProperties; ariaRowIndex: number },
+    virtual: { ref: RefCallback<Element>; style: CSSProperties },
   ) => ReactNode;
 }) {
   const [estimate, setEstimate] = useState(options.estimateSize ?? 36);
@@ -127,7 +127,6 @@ export function DataTableVirtualBody<TEntry extends DataTableVirtualEntry>({
             width: '100%',
             transform: `translateY(${item.start}px)`,
           },
-          ariaRowIndex: item.index + 2,
         }),
       )}
     </tbody>

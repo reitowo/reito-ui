@@ -14,6 +14,7 @@ import {
 } from '../primitives/dropdown-menu.js';
 import { Separator } from '../primitives/separator.js';
 import { cx } from './shared.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 
 export type ToolbarSize = 'xs' | 'sm';
 export type ToolbarOverflow = 'scroll' | 'menu';
@@ -47,7 +48,7 @@ export interface ToolbarGroup {
 
 export interface ToolbarProps {
   label: string;
-  groups: readonly ToolbarGroup[];
+  groups?: readonly ToolbarGroup[];
   size?: ToolbarSize;
   showLabels?: boolean;
   disabled?: boolean;
@@ -55,6 +56,9 @@ export interface ToolbarProps {
   /** Maximum `auto` items shown in menu mode after space is reserved for `never` items. */
   maxVisibleItems?: number;
   overflowLabel?: string;
+  start?: ReactNode;
+  center?: ReactNode;
+  end?: ReactNode;
   status?: ReactNode;
   onItemSelect?: (item: ToolbarItem) => void;
   className?: string;
@@ -110,13 +114,16 @@ function isUnavailable(item: ToolbarItem, disabled: boolean) {
 /** A compact desktop command bar with groups, toggle state, reachable overflow and roving focus. */
 export function Toolbar({
   label,
-  groups,
+  groups = [],
   size = 'xs',
   showLabels = false,
   disabled = false,
   overflow = 'scroll',
   maxVisibleItems = 4,
   overflowLabel = '更多操作',
+  start,
+  center,
+  end,
   status,
   onItemSelect,
   className,
@@ -217,11 +224,18 @@ export function Toolbar({
       aria-orientation="horizontal"
       aria-disabled={disabled || undefined}
       className={cx(
-        'flex min-w-0 items-center gap-[var(--rui-space-1)] rounded-lg border border-border bg-muted/30 p-[var(--rui-space-1)]',
+        'flex min-w-0 items-center gap-[var(--rui-space-1)] rounded-lg p-[var(--rui-space-1)]',
+        panelSurfaceClassName,
+        center == null && end == null && status == null && 'w-fit max-w-full',
         className,
       )}
       onKeyDown={navigate}
     >
+      {start != null && (
+        <div data-slot="toolbar-start" className="flex shrink-0 items-center gap-1">
+          {start}
+        </div>
+      )}
       <div
         data-slot="toolbar-items"
         className={cx(
@@ -319,6 +333,16 @@ export function Toolbar({
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
+      )}
+      {center != null && (
+        <div data-slot="toolbar-center" className="mx-auto flex min-w-0 items-center gap-1">
+          {center}
+        </div>
+      )}
+      {end != null && (
+        <div data-slot="toolbar-end" className="ms-auto flex shrink-0 items-center gap-1">
+          {end}
+        </div>
       )}
       {status && (
         <div

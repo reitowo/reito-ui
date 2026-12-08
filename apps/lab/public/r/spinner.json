@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "加载指示与按钮组合。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spinner.tsx",
+      "content": "import { cn } from '@/lib/ring-ui/utils';\nimport { Loader2Icon } from 'lucide-react';\n\nfunction Spinner({ className, ...props }: React.ComponentProps<'svg'>) {\n  return (\n    <Loader2Icon\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn('size-4 animate-spin', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Spinner };\n"
+    }
+  ]
+}

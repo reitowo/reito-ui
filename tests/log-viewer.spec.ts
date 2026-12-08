@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-logviewer-日志查看';
 
@@ -12,7 +12,7 @@ async function open(page: Page, story: string, globals = 'theme:dark;density:com
 
 function relativeTop(row: Locator) {
   return row.evaluate(element => {
-    const list = element.closest('[data-slot="virtual-list"]')?.querySelector('[role="list"]');
+    const list = element.closest('[data-slot="virtual-scroller"][data-mode="list"]')?.querySelector('[role="list"]');
     return element.getBoundingClientRect().top - (list?.getBoundingClientRect().top ?? 0);
   });
 }
@@ -143,8 +143,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await page.setViewportSize({ width: 420, height: 760 });
   const viewer = await open(page, 'narrow', `theme:${theme};density:${density}`);
   await expect(viewer.getByRole('listitem').first()).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/log-viewer/${theme}-${density}.png`, fullPage: true });
 });

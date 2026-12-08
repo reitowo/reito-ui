@@ -1,15 +1,49 @@
+import {
+  focusRingBorderlessClassName,
+  popupMotionClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
 import { ThemePortalScope } from '../theme.js';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import * as React from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
-import { popupMotionClassName } from '../lib/state.js';
-import { cn } from '../lib/utils.js';
+import { PreviewCard as PreviewCardPrimitive } from '@base-ui/react/preview-card';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
-function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+export type PopoverTriggerMode = 'click' | 'hover';
+
+const PopoverModeContext = React.createContext<PopoverTriggerMode>('click');
+
+function Popover({
+  mode = 'click',
+  ...props
+}: PopoverPrimitive.Root.Props & {
+  mode?: PopoverTriggerMode;
+}) {
+  return (
+    <PopoverModeContext.Provider value={mode}>
+      {mode === 'hover' ? (
+        <PreviewCardPrimitive.Root
+          data-slot="popover"
+          {...(props as PreviewCardPrimitive.Root.Props)}
+        />
+      ) : (
+        <PopoverPrimitive.Root data-slot="popover" {...props} />
+      )}
+    </PopoverModeContext.Provider>
+  );
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
+  const mode = React.useContext(PopoverModeContext);
+  if (mode === 'hover') {
+    return (
+      <PreviewCardPrimitive.Trigger
+        data-slot="popover-trigger"
+        {...(props as PreviewCardPrimitive.Trigger.Props)}
+      />
+    );
+  }
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
@@ -29,6 +63,50 @@ function PopoverContent({
     PopoverPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset'
   >) {
+  const mode = React.useContext(PopoverModeContext);
+  const popupClassName = mergeStateClassName(className, [
+    // Layout
+    'z-[var(--rui-z-popover)] flex w-72 origin-(--transform-origin) flex-col',
+    // Spacing
+    'gap-[var(--rui-content-gap-sm)]',
+    // Surface
+    'bg-popover',
+    // Spacing
+    variant === 'list'
+      ? 'w-max max-w-[var(--available-width)] max-h-[var(--available-height)] gap-0 rounded-[var(--rui-component-menu-popup-radius)] px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]'
+      : 'rounded-surface px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
+    // Typography
+    'text-sm text-popover-foreground',
+    // Surface
+    popupSurfaceClassName,
+    'outline-hidden',
+    // Motion
+    popupMotionClassName,
+  ]);
+
+  if (mode === 'hover') {
+    return (
+      <PreviewCardPrimitive.Portal>
+        <ThemePortalScope>
+          <PreviewCardPrimitive.Positioner
+            align={align}
+            alignOffset={alignOffset}
+            side={side}
+            sideOffset={sideOffset}
+            className="isolate z-[var(--rui-z-popover)]"
+          >
+            <PreviewCardPrimitive.Popup
+              data-slot="popover-content"
+              data-variant={variant}
+              className={popupClassName as PreviewCardPrimitive.Popup.Props['className']}
+              {...(props as PreviewCardPrimitive.Popup.Props)}
+            />
+          </PreviewCardPrimitive.Positioner>
+        </ThemePortalScope>
+      </PreviewCardPrimitive.Portal>
+    );
+  }
+
   return (
     <PopoverPrimitive.Portal>
       <ThemePortalScope>
@@ -42,27 +120,7 @@ function PopoverContent({
           <PopoverPrimitive.Popup
             data-slot="popover-content"
             data-variant={variant}
-            className={cn(
-              [
-                // Layout
-                'z-[var(--rui-z-popover)] flex w-72 origin-(--transform-origin) flex-col',
-                // Spacing
-                'gap-[var(--rui-content-gap-sm)]',
-                // Surface
-                'rounded-lg bg-popover',
-                // Spacing
-                'px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
-                // Typography
-                'text-sm text-popover-foreground',
-                // Surface
-                'shadow-md ring-1 ring-foreground/10 outline-hidden',
-                // Motion
-                popupMotionClassName,
-              ],
-              variant === 'list' &&
-                'w-max max-w-[var(--available-width)] max-h-[var(--available-height)] gap-0 p-1',
-              className,
-            )}
+            className={popupClassName}
             {...props}
           />
         </PopoverPrimitive.Positioner>
@@ -78,7 +136,8 @@ function PopoverList({ className, tabIndex = 0, ...props }: React.ComponentProps
       data-slot="popover-list"
       tabIndex={tabIndex}
       className={cn(
-        'm-0 min-h-0 min-w-0 list-none overflow-auto overscroll-contain p-0 outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring',
+        'm-0 min-h-0 min-w-0 list-none overflow-auto overscroll-contain p-0 outline-none',
+        focusRingBorderlessClassName,
         className,
       )}
       {...props}
@@ -145,20 +204,43 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+  const mode = React.useContext(PopoverModeContext);
+  if (mode === 'hover') {
+    return (
+      <div
+        data-slot="popover-title"
+        className={cn('font-medium', typeof className === 'string' ? className : undefined)}
+        {...(props as React.ComponentProps<'div'>)}
+      />
+    );
+  }
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn('font-medium', className)}
+      className={mergeStateClassName(className, 'font-medium')}
       {...props}
     />
   );
 }
 
 function PopoverDescription({ className, ...props }: PopoverPrimitive.Description.Props) {
+  const mode = React.useContext(PopoverModeContext);
+  if (mode === 'hover') {
+    return (
+      <p
+        data-slot="popover-description"
+        className={cn(
+          'text-muted-foreground',
+          typeof className === 'string' ? className : undefined,
+        )}
+        {...(props as React.ComponentProps<'p'>)}
+      />
+    );
+  }
   return (
     <PopoverPrimitive.Description
       data-slot="popover-description"
-      className={cn('text-muted-foreground', className)}
+      className={mergeStateClassName(className, 'text-muted-foreground')}
       {...props}
     />
   );

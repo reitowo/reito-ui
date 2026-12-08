@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-label",
+  "type": "registry:ui",
+  "title": "SectionLabel",
+  "description": "高密列表中的轮次、日期等轻量分组标签。",
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/section-label.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/section-label.tsx",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react';\nimport { cn } from '@/lib/ring-ui/utils';\n\nexport interface SectionLabelProps extends HTMLAttributes<HTMLElement> {\n  children: ReactNode;\n  /** Heading level for document structure; `div` when the label is purely visual grouping. */\n  as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div';\n  /** Short trailing content such as a count; stays on the same line. */\n  trailing?: ReactNode;\n  /** Extends a hairline after the label to separate the following group. */\n  divider?: boolean;\n}\n\n/** Quiet group label for dense lists, e.g. a turn or day boundary in an event trace. */\nexport function SectionLabel({\n  children,\n  as: Element = 'h3',\n  trailing,\n  divider = false,\n  className,\n  ...props\n}: SectionLabelProps) {\n  return (\n    <Element\n      data-slot=\"section-label\"\n      className={cn(\n        [\n          // Layout\n          'flex min-w-0 items-center',\n          // Spacing\n          'gap-2 py-1',\n          // Typography\n          'text-2xs font-semibold tracking-wide text-muted-foreground uppercase',\n        ],\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"min-w-0 truncate\">{children}</span>\n      {trailing !== undefined && (\n        <span className=\"shrink-0 font-normal tabular-nums normal-case\">{trailing}</span>\n      )}\n      {divider && <span aria-hidden=\"true\" className=\"h-px min-w-0 flex-1 bg-border\" />}\n    </Element>\n  );\n}\n"
+    }
+  ]
+}

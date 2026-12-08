@@ -1,7 +1,8 @@
+import { isComposingKey } from '../lib/keyboard.js';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Check, LoaderCircle, Pencil, X } from 'lucide-react';
 import { Button } from '../primitives/button.js';
-import { Field, FieldError, FieldLabel } from '../primitives/field.js';
+import { Field, FieldControlRow, FieldError, FieldLabel } from '../primitives/field.js';
 import { Input } from '../primitives/input.js';
 import { cx } from './shared.js';
 
@@ -44,6 +45,7 @@ export interface InlineEditProps {
   editLabel?: string;
   saveLabel?: string;
   cancelLabel?: string;
+  actionMode?: 'buttons' | 'icons';
   validate?: (value: InlineEditValue) => string | undefined;
   renderDisplay?: (value: InlineEditValue) => ReactNode;
   renderEditor?: (args: InlineEditEditorArgs) => ReactNode;
@@ -72,6 +74,7 @@ export function InlineEdit({
   editLabel = `编辑${label}`,
   saveLabel = '保存',
   cancelLabel = '取消',
+  actionMode = 'buttons',
   validate,
   renderDisplay,
   renderEditor,
@@ -183,33 +186,38 @@ export function InlineEdit({
     }
   }
 
+  const iconsOnly = actionMode === 'icons';
   const display = renderDisplay?.(value) ?? (String(value) || emptyLabel);
+  const displayValue = (
+    <span data-slot="inline-edit-display" className="min-w-0 truncate" title={String(value)}>
+      {display}
+    </span>
+  );
   if (!active)
     return (
       <div
         data-slot="inline-edit"
         data-state="display"
         data-readonly={readOnly || undefined}
-        className={cx('min-w-0', className)}
+        className={cx(
+          'inline-flex max-w-full min-w-0 items-center gap-1 align-middle text-sm',
+          className,
+        )}
       >
-        {readOnly ? (
-          <span data-slot="inline-edit-display" className="block min-w-0 break-words text-sm">
-            {display}
-          </span>
-        ) : (
+        {(readOnly || iconsOnly) && displayValue}
+        {!readOnly && (
           <Button
             ref={editButton}
             type="button"
-            size="sm"
+            size={iconsOnly ? 'icon-xs' : 'sm'}
             variant="ghost"
             disabled={disabled}
             aria-label={editLabel}
-            className="max-w-full justify-start px-[var(--rui-space-1)] font-normal"
+            title={iconsOnly ? editLabel : undefined}
+            className={iconsOnly ? 'shrink-0' : 'max-w-full justify-start px-1 font-normal'}
             onClick={open}
           >
-            <span data-slot="inline-edit-display" className="min-w-0 truncate">
-              {display}
-            </span>
+            {!iconsOnly && displayValue}
             <Pencil aria-hidden="true" className="text-muted-foreground" />
           </Button>
         )}
@@ -224,6 +232,38 @@ export function InlineEdit({
     'aria-describedby': error ? errorId : undefined,
     'data-inline-edit-editor': '',
   };
+  const actionSize = iconsOnly ? 'icon-xs' : 'xs';
+  const actions = (
+    <>
+      <Button
+        type="submit"
+        size={actionSize}
+        disabled={disabled || busy}
+        aria-busy={busy || undefined}
+        aria-label={busy ? '正在保存…' : iconsOnly ? saveLabel : undefined}
+        title={iconsOnly ? saveLabel : undefined}
+      >
+        {busy ? (
+          <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
+        ) : (
+          <Check aria-hidden="true" />
+        )}
+        {!iconsOnly && saveLabel}
+      </Button>
+      <Button
+        type="button"
+        size={actionSize}
+        variant="ghost"
+        disabled={disabled}
+        aria-label={iconsOnly ? cancelLabel : undefined}
+        title={iconsOnly ? cancelLabel : undefined}
+        onClick={cancel}
+      >
+        <X aria-hidden="true" />
+        {!iconsOnly && cancelLabel}
+      </Button>
+    </>
+  );
   return (
     <form
       ref={form}
@@ -237,13 +277,10 @@ export function InlineEdit({
           event.preventDefault();
           cancel();
         }
-        if (
-          event.key === 'Enter' &&
-          (composing.current || event.nativeEvent.isComposing || event.keyCode === 229)
-        )
+        if (event.key === 'Enter' && (composing.current || isComposingKey(event.nativeEvent)))
           event.preventDefault();
       }}
-      className={cx('grid min-w-0 gap-[var(--rui-space-1)]', className)}
+      className={cx('inline-grid max-w-full min-w-0 align-middle', className)}
     >
       <Field
         data-invalid={Boolean(error) || undefined}
@@ -252,61 +289,43 @@ export function InlineEdit({
         <FieldLabel htmlFor={id} className="sr-only">
           {label}
         </FieldLabel>
-        {renderEditor?.({
-          draft,
-          onDraftChange: (next) => {
-            setDraft(next);
-            setError('');
-          },
-          inputProps,
-        }) ?? (
-          <Input
-            {...inputProps}
-            type={kind}
-            value={draft}
-            min={min}
-            max={max}
-            step={step}
-            required={required}
-            placeholder={placeholder}
-            onChange={(event) => {
-              setDraft(event.target.value);
+        <FieldControlRow actions={actions} className="gap-1">
+          {renderEditor?.({
+            draft,
+            onDraftChange: (next) => {
+              setDraft(next);
               setError('');
-            }}
-            onCompositionStart={() => {
-              composing.current = true;
-            }}
-            onCompositionEnd={() => {
-              composing.current = false;
-            }}
-          />
-        )}
+            },
+            inputProps,
+          }) ?? (
+            <Input
+              {...inputProps}
+              type={kind}
+              value={draft}
+              min={min}
+              max={max}
+              step={step}
+              required={required}
+              placeholder={placeholder}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                setError('');
+              }}
+              onCompositionStart={() => {
+                composing.current = true;
+              }}
+              onCompositionEnd={() => {
+                composing.current = false;
+              }}
+            />
+          )}
+        </FieldControlRow>
         {error && (
           <FieldError id={errorId} className="text-xs">
             {error}
           </FieldError>
         )}
       </Field>
-      <div className="flex items-center gap-[var(--rui-space-1)]">
-        <Button
-          type="submit"
-          size="xs"
-          disabled={disabled || busy}
-          aria-busy={busy || undefined}
-          aria-label={busy ? '正在保存…' : undefined}
-        >
-          {busy ? (
-            <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
-          ) : (
-            <Check aria-hidden="true" />
-          )}
-          {saveLabel}
-        </Button>
-        <Button type="button" size="xs" variant="ghost" disabled={disabled} onClick={cancel}>
-          <X aria-hidden="true" />
-          {cancelLabel}
-        </Button>
-      </div>
     </form>
   );
 }

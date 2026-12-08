@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "splitter",
+  "type": "registry:ui",
+  "title": "Splitter",
+  "description": "鼠标与键盘可调整的双面板。",
+  "dependencies": [
+    "react-resizable-panels"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/splitter.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/splitter.tsx",
+      "content": "import { focusRingBorderlessClassName } from '@/lib/ring-ui/recipes';\nimport { cn } from '@/lib/ring-ui/utils';\nimport * as SplitterPrimitive from 'react-resizable-panels';\n\nfunction Splitter({ className, ...props }: SplitterPrimitive.GroupProps) {\n  return (\n    <SplitterPrimitive.Group\n      data-slot=\"splitter\"\n      className={cn('flex h-full w-full aria-[orientation=vertical]:flex-col', className)}\n      {...props}\n    />\n  );\n}\n\nfunction SplitterPanel({ ...props }: SplitterPrimitive.PanelProps) {\n  return <SplitterPrimitive.Panel data-slot=\"splitter-panel\" {...props} />;\n}\n\nfunction SplitterHandle({\n  withHandle,\n  className,\n  ...props\n}: SplitterPrimitive.SeparatorProps & {\n  withHandle?: boolean;\n}) {\n  return (\n    <SplitterPrimitive.Separator\n      data-slot=\"splitter-handle\"\n      className={cn(\n        [\n          // Layout\n          'group/splitter-handle relative flex w-px cursor-col-resize items-center justify-center',\n          // Surface\n          'bg-border ring-offset-background',\n          // Motion\n          'transition-[background-color,box-shadow] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',\n          // Layout\n          'after:absolute after:inset-y-0 after:left-1/2 after:w-3 after:-translate-x-1/2',\n          // Pointer interaction\n          'hover:bg-primary/50 active:bg-primary data-[separator=hover]:bg-primary/50 data-[separator=active]:bg-primary',\n          // Keyboard focus\n          focusRingBorderlessClassName,\n          // Component state\n          'aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:cursor-row-resize',\n          'aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-3 aria-[orientation=horizontal]:after:w-full',\n          'aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2',\n          // Child and composition rules\n          '[&[aria-orientation=horizontal]>div]:rotate-90',\n        ],\n        className,\n      )}\n      {...props}\n    >\n      {withHandle && (\n        <div\n          aria-hidden=\"true\"\n          className={cn([\n            'z-10 flex h-7 w-1.5 shrink-0 items-center justify-center rounded-full',\n            'border border-[var(--rui-surface-edge)] bg-[var(--rui-surface-raised)] shadow-[var(--rui-control-elevation)]',\n            'transition-[background-color,border-color,transform] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',\n            'group-hover/splitter-handle:border-primary/50 group-hover/splitter-handle:bg-primary/25',\n            'group-data-[separator=hover]/splitter-handle:border-primary/50 group-data-[separator=hover]/splitter-handle:bg-primary/25',\n            'group-active/splitter-handle:scale-110 group-active/splitter-handle:border-primary group-active/splitter-handle:bg-primary',\n            'group-data-[separator=active]/splitter-handle:scale-110 group-data-[separator=active]/splitter-handle:border-primary group-data-[separator=active]/splitter-handle:bg-primary',\n          ])}\n        />\n      )}\n    </SplitterPrimitive.Separator>\n  );\n}\n\nexport { Splitter, SplitterHandle, SplitterPanel };\n"
+    }
+  ]
+}

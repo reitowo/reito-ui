@@ -14,7 +14,7 @@
 
 18 个 Story × 深浅主题 × 两种密度共 72 次 Storybook 审计：72/72 通过，0 页面错误、0 console 错误、0 axe 违规、0 横向溢出。报告为 `.logs/message-parts/storybook-audit.json`；四种组合截图位于 `.logs/message-parts/all-*.png`。
 
-实际查看 Nuxt UI 4.11.1 当前 ChatMessage 深色桌面文档，视口 1265 × 712。官方示例把角色消息放在 `article`，推荐以稳定 ID 的 parts 渲染；助手正文保持裸露，用户消息用轻量背景，内容之间只留间距。本地 `all-dark-compact` 截图同样保持自然助手正文、轻量边界和紧凑工具行，并在其下顺序组合来源、附件和产物。由于验收 Story 同时覆盖五类 part，本地页面比官方单消息示例更长；Reito 没有采用头像、绿色品牌色、官网导航或营销文档布局。
+实际查看 Nuxt UI 4.11.1 当前 ChatMessage 深色桌面文档，视口 1265 × 712。官方示例把角色消息放在 `article`，推荐以稳定 ID 的 parts 渲染；助手正文保持裸露，用户消息用轻量背景，内容之间只留间距。本地 `all-dark-compact` 截图同样保持自然助手正文、轻量边界和紧凑工具行，并在其下顺序组合来源、附件和产物。由于验收 Story 同时覆盖五类 part，本地页面比官方单消息示例更长；Ring 没有采用头像、绿色品牌色、官网导航或营销文档布局。
 
 ## 仓库检查
 

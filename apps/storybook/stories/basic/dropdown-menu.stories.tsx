@@ -1,5 +1,5 @@
 import { useArgs } from "storybook/preview-api";
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { ChevronDown } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within, waitFor } from "storybook/test";
@@ -48,7 +48,7 @@ function TaskMenu({
   state?: "default" | "disabled" | "destructive" | "checkbox";
 }) {
   return (
-    <P.DropdownMenu defaultOpen>
+    <P.DropdownMenu>
       <P.DropdownMenuTrigger render={<P.Button variant="outline" />}>
         任务操作
         <ChevronDown />

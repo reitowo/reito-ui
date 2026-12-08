@@ -1,4 +1,4 @@
-import { DashboardPanel } from '../../../../packages/ui/src/basic.js';
+import { DashboardNavbar, DashboardPanel } from '../../../../packages/ui/src/basic.js';
 import { useMemo, type ComponentProps } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import { LayoutDashboard, ListTodo, Settings } from 'lucide-react';
@@ -80,7 +80,11 @@ export const Interactive: Story = {
 export const Vertical: Story = {
   name: '纵向工作区与独立滚动',
   render: () => (
-    <DashboardPanel className="h-[420px]" header="本地日志">
+    <DashboardPanel
+      className="h-96 flex-none rounded-xl border border-border"
+      header={<DashboardNavbar title="本地日志" toggle={false} />}
+      scroll={false}
+    >
       <ResizableWorkspace
         orientation="vertical"
         primary={
@@ -108,7 +112,11 @@ export const Vertical: Story = {
 export const Default: Story = {
   name: '横向分栏',
   render: () => (
-    <DashboardPanel className="h-96" header="本地工作区">
+    <DashboardPanel
+      className="h-96 flex-none rounded-xl border border-border"
+      header={<DashboardNavbar title="本地工作区" toggle={false} />}
+      scroll={false}
+    >
       <ResizableWorkspace
         primary={
           <WorkspacePane title="主面板" className="h-full">
@@ -161,7 +169,7 @@ function memoryStorage(initial: string | null): ResizableWorkspaceStorage {
 
 function StatefulWorkspace({
   storage,
-  storageKey = 'reito.story.workspace',
+  storageKey = 'ring.story.workspace',
   defaultPrimaryPercent = 34,
 }: {
   storage?: ResizableWorkspaceStorage | null;
@@ -177,7 +185,8 @@ function StatefulWorkspace({
   });
   return (
     <SidebarProvider
-      className="h-[var(--rui-container-lg)] min-h-0"
+      position="absolute"
+      className="relative h-[var(--rui-container-lg)] min-h-0 overflow-hidden rounded-xl border border-border"
       open={layout.state.sidebarOpen}
       onOpenChange={layout.setSidebarOpen}
       persistOpen={false}
@@ -387,7 +396,7 @@ const inspectorSlot: WorkspaceLayoutSlot = {
 function PresetExample({
   mode = 'wide',
   storage,
-  storageKey = 'reito.story.workspace-layout',
+  storageKey = 'ring.story.workspace-layout',
   defaultActivePanel = 'workspace',
 }: {
   mode?: 'auto' | 'wide' | 'narrow';
@@ -601,7 +610,11 @@ export const Playground: StoryObj<PlaygroundArgs> = {
         onViewChange={(view) => updateArgs(view)}
       />
     ) : (
-      <DashboardPanel header={args.title} className="h-96">
+      <DashboardPanel
+        header={<DashboardNavbar title={args.title} toggle={false} />}
+        className="h-96 flex-none rounded-xl border border-border"
+        scroll={false}
+      >
         <ResizableWorkspace
           key={[args.orientation, args.defaultPrimaryPercent, args.minPanelPercent].join(':')}
           orientation={args.orientation}

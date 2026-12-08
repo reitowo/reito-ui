@@ -23,12 +23,14 @@ export function SchedulerDemo({
   failSave = false,
   loading = false,
   empty = false,
+  thumbnail = false,
 }: {
   initialView?: SchedulerView;
   readOnly?: boolean;
   failSave?: boolean;
   loading?: boolean;
   empty?: boolean;
+  thumbnail?: boolean;
 }) {
   const [view, setView] = useState<SchedulerView>(initialView);
   useEffect(() => setView(initialView), [initialView]);
@@ -39,7 +41,7 @@ export function SchedulerDemo({
       label="本地工作排程"
       events={empty ? [] : events}
       date={date}
-      view={view}
+      view={thumbnail ? 'day' : view}
       onViewChange={setView}
       onDateChange={setDate}
       readOnly={readOnly}

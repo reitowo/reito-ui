@@ -1,0 +1,3 @@
+{
+  "$description": "Component defaults inherit shared roles. Override a component only when its role needs different geometry."
+}

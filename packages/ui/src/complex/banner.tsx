@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { CircleCheck, CircleX, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../primitives/alert.js';
 import { Button } from '../primitives/button.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 import { cx } from './shared.js';
 
 export type BannerTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
@@ -31,7 +32,7 @@ export interface BannerProps {
 }
 
 const toneClass: Record<BannerTone, string> = {
-  neutral: 'border-border bg-card',
+  neutral: panelSurfaceClassName,
   info: 'border-accent/30 bg-accent-soft',
   success: 'border-success/30 bg-success-soft',
   warning: 'border-warning/30 bg-warning-soft',

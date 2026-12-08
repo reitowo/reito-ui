@@ -4,6 +4,11 @@ import { Minus, Plus } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { Label } from '../primitives/label.js';
 import { cn } from '../lib/utils.js';
+import {
+  fieldBorderClassName,
+  fieldElevationClassName,
+  fieldTransitionClassName,
+} from '../recipes/index.js';
 
 export interface NumberFieldProps
   extends Omit<NumberFieldPrimitive.Root.Props, 'children' | 'className'> {
@@ -38,7 +43,7 @@ export function NumberField({
     <NumberFieldPrimitive.Root
       id={id}
       data-slot="number-field"
-      className={cn('grid min-w-0 gap-2 text-sm', className)}
+      className={cn('grid min-w-0 gap-1 text-sm', className)}
       {...props}
     >
       <Label htmlFor={id}>{label}</Label>
@@ -46,11 +51,13 @@ export function NumberField({
         data-slot="number-field-group"
         className={cn([
           // Layout
-          'relative flex h-[var(--rui-control-height)] w-full min-w-0 items-center',
+          'relative flex h-[var(--rui-control-height)] w-full min-w-0 items-center gap-1 px-1',
           // Surface
-          'rounded-[var(--rui-component-input-radius)] border border-input',
+          'rounded-[var(--rui-component-input-radius)] border bg-[var(--rui-component-input-bg-rest)]',
+          fieldBorderClassName,
+          fieldElevationClassName,
           // Motion
-          'transition-colors',
+          fieldTransitionClassName,
           // Surface
           'outline-none',
           // Keyboard focus
@@ -60,28 +67,35 @@ export function NumberField({
           // Validation state
           'rui-validation',
           // Dark theme
-          'dark:bg-input/30',
         ])}
       >
-        <NumberFieldPrimitive.Decrement
-          aria-label={decrementLabel}
-          render={
-            <Button size="icon" variant="ghost" className="rounded-r-none border-r border-border" />
-          }
-        >
-          <Minus aria-hidden="true" />
-        </NumberFieldPrimitive.Decrement>
         <NumberFieldPrimitive.Input
           data-slot="input-group-control"
           placeholder={inputPlaceholder}
           aria-invalid={Boolean(error) || props['aria-invalid']}
           aria-describedby={describedBy}
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-center text-sm tabular-nums outline-none disabled:cursor-not-allowed"
+          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-start text-sm tabular-nums outline-none disabled:cursor-not-allowed"
         />
+        <NumberFieldPrimitive.Decrement
+          aria-label={decrementLabel}
+          render={
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-[var(--rui-control-height-xs)] rounded-sm"
+            />
+          }
+        >
+          <Minus aria-hidden="true" />
+        </NumberFieldPrimitive.Decrement>
         <NumberFieldPrimitive.Increment
           aria-label={incrementLabel}
           render={
-            <Button size="icon" variant="ghost" className="rounded-l-none border-l border-border" />
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-[var(--rui-control-height-xs)] rounded-sm"
+            />
           }
         >
           <Plus aria-hidden="true" />
@@ -100,3 +114,6 @@ export function NumberField({
     </NumberFieldPrimitive.Root>
   );
 }
+
+export { NumberField as InputNumber };
+export type { NumberFieldProps as InputNumberProps };

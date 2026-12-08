@@ -1,6 +1,6 @@
 {
-  "name": "@reito/lab",
-  "version": "0.6.0-next.0",
+  "name": "@ringkits/lab",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,11 +8,16 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit"
   },
+  "devDependencies": {
+    "@storybook/react-vite": "10.6.0",
+    "storybook": "10.6.0"
+  },
   "dependencies": {
-    "@reito/ui": "0.6.0-next.0",
-    "@reito/tokens": "0.6.0-next.0",
+    "@ringkits/tokens": "0.7.0",
+    "@ringkits/ui": "0.7.0",
+    "lucide-react": "1.41.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "lucide-react": "1.41.0"
+    "react-router": "8.5.1"
   }
 }

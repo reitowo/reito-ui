@@ -1,19 +1,20 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import '@reito/tokens/css';
-import '@reito/ui/styles.css';
-import { ReitoThemeProvider, Text, type DensityMode } from '@reito/ui/basic';
-import * as Basic from '@reito/ui/basic';
-import * as Complex from '@reito/ui/complex';
+import '@ringkits/tokens/css';
+import '@ringkits/ui/styles.css';
+import { RingThemeProvider, Text, type DensityMode } from '@ringkits/ui/basic';
+import * as Basic from '@ringkits/ui/basic';
+import * as Complex from '@ringkits/ui/complex';
 import {
   CompositionDemo,
   PageTabsDemo,
   KnowledgePageDemo,
   RegionPageDemo,
   DashboardDemo,
-} from '../../skills/reito-ui/assets/workbench.js';
-import { ThemeApiDemo } from './theme-api.js';
-import { TableControlsDemo } from './table-controls.js';
+} from '../../skills/ring-ui/assets/workbench.js';
+import { AlternatingScopes, ThemeApiDemo } from './theme-api.js';
+import { AsyncOptionsExample, ControlledSearchExample } from './async-options.js';
+import { TableControlsDemo, TwinEditableTables } from './table-controls.js';
 import { InputGroupStatesExample } from '../../apps/storybook/stories/basic/input-group-states-example.js';
 import { TimelineMarkersExample } from '../../apps/storybook/stories/basic/timeline-markers-example.js';
 import { PanelSlotsExample } from '../../apps/storybook/stories/basic/panel-slots-example.js';
@@ -25,15 +26,35 @@ createRoot(document.getElementById('root')!).render(
   query.has('theme-api') ? (
     <ThemeApiDemo />
   ) : (
-    <ReitoThemeProvider
+    <RingThemeProvider
       root
       mode={mode}
       density={density}
+      surfaceStyle={query.get('surface') === 'tactile' ? 'tactile' : 'card'}
       tokens={
-        query.has('pageGap') ? { semantic: { 'section-gap': 'var(--rui-space-6)' } } : undefined
+        query.has('regionTokens')
+          ? {
+              components: {
+                panel: {
+                  'header-padding-x': '20px',
+                  'body-padding-x': '8px',
+                  'footer-padding-x': '14px',
+                },
+                table: { 'cell-padding-x': '10px', 'header-padding-x': '18px' },
+              },
+            }
+          : query.has('pageGap')
+            ? { semantic: { 'section-gap': 'var(--rui-space-6)' } }
+            : undefined
       }
     >
-      {query.get('page') === 'panel-slots' ? (
+      {query.get('page') === 'scopes' ? (
+        <AlternatingScopes />
+      ) : query.get('page') === 'async-options' ? (
+        <AsyncOptionsExample />
+      ) : query.get('page') === 'controlled-search' ? (
+        <ControlledSearchExample />
+      ) : query.get('page') === 'panel-slots' ? (
         <PanelSlotsExample />
       ) : query.get('page') === 'timeline-markers' ? (
         <TimelineMarkersExample />
@@ -41,6 +62,8 @@ createRoot(document.getElementById('root')!).render(
         <InputGroupStatesExample />
       ) : query.get('page') === 'table-controls' ? (
         <TableControlsDemo />
+      ) : query.get('page') === 'table-editing' ? (
+        <TwinEditableTables />
       ) : query.get('page') === 'regions' ? (
         <RegionPageDemo
           page={query.get('kind') === 'admissions' ? 'admissions' : 'requests'}
@@ -76,6 +99,6 @@ createRoot(document.getElementById('root')!).render(
           workspace: 'WorkspaceLayout' in Complex && 'useResizableWorkspaceState' in Complex,
         })}
       </Text>
-    </ReitoThemeProvider>
+    </RingThemeProvider>
   ),
 );

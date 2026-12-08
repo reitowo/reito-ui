@@ -1,7 +1,14 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+
+test('array mode derives its count and renders items in source order', async ({ page }) => {
+  await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-virtualscroller-虚拟滚动--local-items&viewMode=story');
+  const rows = page.getByRole('list', { name: '本地目录' }).getByRole('listitem');
+  await expect(rows).toHaveText(['桌面', '文档', '下载']);
+  await expect(rows.last()).toHaveAttribute('aria-setsize', '3');
+});
 async function open(page: Page, args = '', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtuallist-虚拟列表--playground&viewMode=story&args=${args}&globals=${globals}`);
+  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtualscroller-虚拟滚动--playground&viewMode=story&args=${args}&globals=${globals}`);
   const list = page.getByRole('list', { name: '本地虚拟项目' });
   return { list, rows: page.getByRole('listitem'), middle: page.getByRole('button', { name: '定位中间' }), end: page.getByRole('button', { name: '定位末项' }), start: page.getByRole('button', { name: '回到首项' }) };
 }
@@ -36,13 +43,12 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await f.rows.first().evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 36 : 40);
   await f.list.focus(); await f.list.press('End'); await expect(page.getByText('项目 10000', { exact: true })).toBeVisible();
   await f.list.press('Home'); await expect(page.getByText('项目 1', { exact: true })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/virtual-list/${theme}-${density}.png`, fullPage: true });
 });
 test('Controls adjust count and overscan and recover from empty without leaving the story', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-virtuallist-虚拟列表--playground')}`);
+  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-virtualscroller-虚拟滚动--playground')}`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('listitem').first()).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();

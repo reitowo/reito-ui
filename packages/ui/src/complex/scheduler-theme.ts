@@ -1,5 +1,6 @@
+import { focusRingBorderlessClassName, popupSurfaceClassName } from '../recipes/index.js';
 import type { CalendarOptions } from '@fullcalendar/react';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 
 /** FullCalendar's structural CSS plus original Graphite slot classes. */
 export const schedulerTheme: Partial<CalendarOptions> = {
@@ -22,8 +23,7 @@ export const schedulerTheme: Partial<CalendarOptions> = {
   allDayHeaderClass: 'border border-border',
   allDayHeaderInnerClass: 'p-[var(--rui-cell-padding-y)]',
   allDayDividerClass: 'border-b border-border',
-  eventClass:
-    'rounded-sm border border-border bg-secondary text-secondary-foreground outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring',
+  eventClass: `rounded-sm border border-border bg-secondary text-secondary-foreground outline-none ${focusRingBorderlessClassName}`,
   eventInnerClass: 'px-[var(--rui-space-1)] py-[var(--rui-space-1)]',
   eventTitleClass: 'truncate font-medium',
   eventTimeClass: 'text-xs text-muted-foreground',
@@ -36,7 +36,7 @@ export const schedulerTheme: Partial<CalendarOptions> = {
       ? 'rui-scheduler-resize-end absolute inset-y-0 right-0 w-2 cursor-ew-resize'
       : '',
   moreLinkClass: 'text-xs text-muted-foreground underline',
-  popoverClass: 'border border-border bg-popover text-popover-foreground shadow-md',
+  popoverClass: `bg-popover text-popover-foreground ${popupSurfaceClassName}`,
   highlightClass: 'bg-muted',
   nowIndicatorLineClass: 'border-destructive',
 };

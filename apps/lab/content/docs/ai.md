@@ -27,7 +27,7 @@ description: 让 Cursor、Claude Code 等编码助手读取 llms.txt、整站 Ma
 一段可以直接放进 Cursor Rules、`AGENTS.md` 或 `CLAUDE.md` 的说明：
 
 ```md
-本项目使用 Reito UI（@reito/ui + @reito/tokens，React 19）。
+本项目使用 Ring UI（@ringkits/ui + @ringkits/tokens，React 19）。
 写界面前先读取 {{SITE_URL}}/llms.txt，再打开与任务相关的页面：
 - 页面组合：{{SITE_URL}}/docs/composition.md
 - 设计契约：{{SITE_URL}}/docs/design-contract.md
@@ -37,10 +37,9 @@ description: 让 Cursor、Claude Code 等编码助手读取 llms.txt、整站 Ma
 
 ## 可安装的 Skill
 
-仓库提供一份可携带的 agent skill：[`skills/reito-ui`](https://github.com/reitowo/reito-ui/tree/main/skills/reito-ui)。它包含核心规则、按任务路由的布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与一份只用公开组件的可执行页面 `workbench.tsx`。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/reito-ui` 或 `.claude/skills/reito-ui`）即可。
+仓库提供一份可携带的 agent skill：[`skills/ring-ui`](https://github.com/reitowo/ring-ui/tree/main/skills/ring-ui)。它包含核心规则、按任务路由的布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与一份只用公开组件的可执行页面 `workbench.tsx`。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/ring-ui` 或 `.claude/skills/ring-ui`）即可。
 
 ## 使用边界
 
 - 这些文件是静态文档，不是 API；内容以仓库 `main` 为准，版本说明见 [安装](/docs/installation)。
-- AI 组件只提供界面与本地状态，站内示例不代表真实的模型响应或外部集成。
 - 暂不提供 MCP 服务。如果以后提供，会在此页说明；当前用 `llms.txt` 和 `.md` 地址即可覆盖文档读取。

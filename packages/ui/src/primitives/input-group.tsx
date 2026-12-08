@@ -1,8 +1,13 @@
 'use client';
 
+import {
+  fieldBorderClassName,
+  fieldElevationClassName,
+  fieldTransitionClassName,
+} from '../recipes/index.js';
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
 import { Input } from './input.js';
@@ -18,9 +23,11 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
           // Layout
           'group/input-group relative flex h-[var(--rui-button-height)] w-full min-w-0 items-center',
           // Surface
-          'rounded-[var(--rui-component-input-radius)] border border-input',
+          'rounded-[var(--rui-component-input-radius)] border',
+          fieldBorderClassName,
+          fieldElevationClassName,
           // Motion
-          'transition-colors',
+          fieldTransitionClassName,
           // Surface
           'outline-none',
           // Keyboard focus
@@ -82,7 +89,9 @@ function InputGroupAddon({
         if ((e.target as HTMLElement).closest('button')) {
           return;
         }
-        e.currentTarget.parentElement?.querySelector('input')?.focus();
+        e.currentTarget.parentElement
+          ?.querySelector<HTMLElement>('input:not([type=hidden]), textarea')
+          ?.focus();
       }}
       {...props}
     />
@@ -118,7 +127,7 @@ function InputGroupButton({
       type={type}
       size={size}
       variant={variant}
-      className={cn(inputGroupButtonVariants({ size }), className)}
+      className={mergeStateClassName(className, inputGroupButtonVariants({ size }))}
       {...props}
     />
   );
@@ -136,7 +145,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<'span'>) {
   );
 }
 
-function InputGroupInput({ className, ...props }: React.ComponentProps<'input'>) {
+function InputGroupInput({ className, ...props }: React.ComponentProps<typeof Input>) {
   return (
     <Input
       data-slot="input-group-control"
@@ -149,12 +158,17 @@ function InputGroupInput({ className, ...props }: React.ComponentProps<'input'>)
   );
 }
 
-function InputGroupTextarea({ className, ...props }: React.ComponentProps<'textarea'>) {
+function InputGroupTextarea({
+  className,
+  resizable = false,
+  ...props
+}: React.ComponentProps<typeof Textarea>) {
   return (
     <Textarea
+      resizable={resizable}
       data-slot="input-group-control"
       className={cn(
-        'flex-1 resize-none rounded-none border-0 bg-transparent py-[var(--rui-compact-surface-padding-y)] shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
+        'flex-1 rounded-none border-0 bg-transparent py-[var(--rui-compact-surface-padding-y)] shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent',
         className,
       )}
       {...props}

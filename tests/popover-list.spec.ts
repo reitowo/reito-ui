@@ -3,14 +3,14 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 async function openDemo(page: Page, theme = 'dark', density = 'compact') {
   await page.addInitScript(({ theme, density }) => {
-    localStorage.setItem('reito-theme', theme);
-    localStorage.setItem('reito-density', density);
+    localStorage.setItem('ring-theme', theme);
+    localStorage.setItem('ring-density', density);
   }, { theme, density });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/?layer=basic&component=popover');
+  await page.goto('/docs/components/popover');
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await expect(page.locator('html')).toHaveAttribute('data-density', density);
-  const trigger = page.locator('.lab-demo').getByRole('button', { name: '查看请求路径', exact: true });
+  const trigger = page.getByTestId('site-component-preview').locator('.site-preview-stage').getByRole('button', { name: '查看请求路径', exact: true });
   await expect(trigger).toBeVisible();
   await trigger.scrollIntoViewIfNeeded();
   return trigger;
@@ -42,8 +42,13 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     test(`${theme}/${density} at ${width}px: request paths stay on one line without expanding their host`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       const trigger = await openDemo(page, theme, density);
-      const host = page.locator('.lab-demo');
-      const before = { trigger: await trigger.boundingBox(), host: await host.boundingBox() };
+      const host = page.getByTestId('site-component-preview').locator('.site-preview-stage');
+      const geometry = () => trigger.evaluate((button) => {
+        const { x, y, width, height } = button.closest('.site-preview-stage')!.getBoundingClientRect();
+        const bounds = button.getBoundingClientRect();
+        return { width, height, trigger: [bounds.x - x, bounds.y - y, bounds.width, bounds.height] };
+      });
+      const before = await geometry();
       await trigger.click();
       const popup = page.locator('[data-slot="popover-content"]');
       await expect(popup).toBeVisible();
@@ -55,8 +60,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
       await expectInlineRows(rows, density);
       // An anchored portal must not turn the table/host into an expanded row.
       await expect(host.locator('[data-slot="popover-content"]')).toHaveCount(0);
-      expect(await trigger.boundingBox()).toEqual(before.trigger);
-      expect(await host.boundingBox()).toEqual(before.host);
+      expect(await geometry()).toEqual(before);
       await expect.poll(async () => {
         const rect = (await popup.boundingBox())!;
         return rect.x >= -1 && rect.x + rect.width <= width + 1;
@@ -83,7 +87,7 @@ test('keyboard activation and Escape restore the trigger; outside click dismisse
 
   await trigger.press('Space');
   await expect(popup).toBeVisible();
-  await page.locator('.lab-component-heading h1').click();
+  await page.locator('.docs-article h1').click();
   await expect(popup).toBeHidden();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => { await page.goto('/?layer=basic&component=scroll-top'); });
+test.beforeEach(async ({ page }) => { await page.goto('/docs/components/scroll-top'); });
 test('threshold visibility and keyboard return restore focus to the heading', async ({ page }) => {
   const top = page.getByRole('button', { name: '返回顶部', exact: true });
   await expect(top).toHaveCount(0);

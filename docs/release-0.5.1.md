@@ -1,9 +1,9 @@
-# Reito UI 0.5.1
+# Ring UI 0.5.1
 
 ## 发布内容
 
 - SelectInput：以数据选项组合共享 Select，支持字符串和数字值、受控状态、禁用选项、表单提交及触发器焦点。
-- 表格、表单、PropertyList 和 KeyValueEditor 统一使用主题化选择菜单；原生选择器移到显式 @reito/ui/native 兼容入口。迁移说明见 reuse-guide.md。
+- 表格、表单、PropertyList 和 KeyValueEditor 统一使用主题化选择菜单；原生选择器移到显式 @ringkits/ui/native 兼容入口。迁移说明见 reuse-guide.md。
 - 合并 PR #4：Conversation、WorkspacePane 和 ScrollArea 使用共享键盘焦点标记，保留强制颜色模式下的可见焦点。
 - 所有工作区包与内部依赖同步为 0.5.1。Kanban 等此前暂停项不在本次发布内。
 

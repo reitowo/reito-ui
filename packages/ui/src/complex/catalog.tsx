@@ -1,15 +1,15 @@
+import { Tree } from './tree.js';
+import { TreeDemo, demoNodes } from './tree-demo.js';
+import { VirtualScrollerDemo } from './virtual-scroller-demo.js';
+import { DatePickerDemo } from './date-picker-demo.js';
 import { useId, useMemo, useState, type ComponentType } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
-import type { DateRange } from 'react-day-picker';
 import {
   Bold,
-  Download,
   Eye,
   FilePenLine,
   FileText,
-  FolderOpen,
   Globe,
-  GitBranch,
   Italic,
   Mail,
   MoreHorizontal,
@@ -24,63 +24,42 @@ import {
 import { Button } from '../primitives/button.js';
 import { Badge } from '../primitives/badge.js';
 import { Input } from '../primitives/input.js';
-import { DashboardPanel } from '../basic/dashboard.js';
+import { DashboardNavbar, DashboardPanel } from '../basic/dashboard.js';
 import { Switch } from '../primitives/switch.js';
 import { DiffViewer, type DiffHunk } from './diff-viewer.js';
 import { LogViewer, type LogEntry } from './log-viewer.js';
-import { MiniTimeline, type MiniTimelineEvent } from './mini-timeline.js';
+import { ActivityTimeline, type ActivityTimelineEvent } from './activity-timeline.js';
 import { KeyValueEditor, type KeyValueEntry } from './key-value-editor.js';
-import { ResourceList, type ResourceItem } from './resource-list.js';
-import { ResourceView } from './resource-view.js';
 import { FormDemo } from './form-demo.js';
 import { ChartDemo } from './chart-demo.js';
 import { SchedulerDemo } from './scheduler-demo.js';
 import { KanbanDemo } from './kanban-demo.js';
-import { AsyncFormDemo } from './async-form-demo.js';
-import { VirtualListDemo } from './virtual-list-demo.js';
-import { VirtualGridDemo } from './virtual-grid-demo.js';
-import { TreeView, type TreeViewNode } from './tree-view.js';
-import { AsyncTreeView, type AsyncTreeViewNode } from './async-tree-view.js';
-import { ReorderableTreeView, moveTreeNode } from './reorderable-tree-view.js';
 import { OrganizationChart, type OrganizationChartNode } from './organization-chart.js';
 import { TerminalPrompt, type TerminalPromptEntry } from './terminal-prompt.js';
-import { RichTextEditor } from './rich-text-editor.js';
-import { SplitButton, type SplitButtonItem } from './split-button.js';
+import { TerminalSessionDemo } from './terminal-session-demo.js';
 import { ConfirmPopover } from './confirm-popover.js';
-import { UserInfo } from './user-info.js';
+import { User } from './user.js';
 import { Banner } from './banner.js';
 import { Toolbar, type ToolbarGroup } from './toolbar.js';
 import { InlineEdit } from './inline-edit.js';
 import { OverlayProvider, useOverlay } from './overlay-provider.js';
-import type { LocalDateTimeValue } from '../basic.js';
+import type { CommandGroupDefinition } from '../primitives/command.js';
 export { FormDemo } from './form-demo.js';
 import {
   Cascader,
-  CommandSearch,
-  ContentNavigation,
+  ContentToc,
   DataTable,
-  DateRangePicker,
-  DateTimeRangePicker,
-  DisclosureTree,
   FileUpload,
-  PropertyList,
-  SortableList,
+  OrderList,
   Transfer,
   TreeSelect,
   TreeTable,
   ResizableWorkspace,
-  SearchFilterBar,
   SettingsRow,
   SettingsSection,
   Stepper,
   Timeline,
   WorkspacePane,
-  serializeDateTimeRange,
-  type CommandGroupDefinition,
-  type DateTimeRangeValue,
-  type DisclosureNode,
-  type PropertyItem,
-  type PropertyValue,
   type TimelineEvent,
 } from './index.js';
 
@@ -95,15 +74,15 @@ export const demoRecords: DemoRecord[] = [
   {
     id: 'TASK-01',
     name: '整理设计 tokens',
-    owner: 'Reito',
+    owner: 'Ring',
     status: '已完成',
     updated: '2026-09-01',
   },
   { id: 'TASK-02', name: '实现导航组件', owner: 'Lin', status: '进行中', updated: '2026-09-02' },
-  { id: 'TASK-03', name: '验证键盘操作', owner: 'Reito', status: '待开始', updated: '2026-09-03' },
+  { id: 'TASK-03', name: '验证键盘操作', owner: 'Ring', status: '待开始', updated: '2026-09-03' },
   { id: 'TASK-04', name: '编写使用文档', owner: 'Ming', status: '进行中', updated: '2026-09-04' },
   { id: 'TASK-05', name: '检查深浅主题', owner: 'Lin', status: '已完成', updated: '2026-09-05' },
-  { id: 'TASK-06', name: '完善日期范围', owner: 'Reito', status: '待开始', updated: '2026-09-06' },
+  { id: 'TASK-06', name: '完善日期范围', owner: 'Ring', status: '待开始', updated: '2026-09-06' },
   { id: 'TASK-07', name: '补充表格空态', owner: 'Ming', status: '进行中', updated: '2026-09-07' },
   { id: 'TASK-08', name: '发布本地预览', owner: 'Lin', status: '待开始', updated: '2026-09-08' },
 ];
@@ -132,133 +111,10 @@ export function DataTableDemo() {
   );
 }
 
-export const demoNodes: DisclosureNode[] = [
-  {
-    id: 'src',
-    label: 'src',
-    children: [
-      {
-        id: 'components',
-        label: 'components',
-        children: [
-          { id: 'button', label: 'button.tsx' },
-          { id: 'input', label: 'input.tsx' },
-          { id: 'private', label: 'private.tsx', disabled: true },
-        ],
-      },
-      { id: 'app', label: 'App.tsx' },
-    ],
-  },
-  {
-    id: 'docs',
-    label: 'docs',
-    children: [
-      { id: 'guide', label: '使用指南.md' },
-      { id: 'tokens', label: 'tokens.md' },
-    ],
-  },
-  { id: 'readme', label: 'README.md', description: '项目入口与本地运行说明' },
-];
-export function DisclosureTreeDemo() {
-  const [selected, setSelected] = useState('button');
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <DisclosureTree
-        nodes={demoNodes}
-        defaultExpanded={['src', 'components']}
-        value={selected}
-        onValueChange={setSelected}
-      />
-      <p
-        role="status"
-        className="border-t border-border pt-[var(--rui-content-gap)] text-xs text-muted-foreground"
-      >
-        当前选择：{selected}
-      </p>
-    </div>
-  );
-}
-
-export function TreeViewDemo() {
-  const [selected, setSelected] = useState('button');
-  const [expanded, setExpanded] = useState(['src', 'components']);
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <TreeView
-        nodes={demoNodes}
-        value={selected}
-        onValueChange={setSelected}
-        expanded={expanded}
-        onExpandedChange={setExpanded}
-        label="项目树"
-      />
-      <p
-        role="status"
-        className="border-t border-border pt-[var(--rui-content-gap)] text-xs text-muted-foreground"
-      >
-        当前节点：{selected} · 展开 {expanded.length} 项
-      </p>
-    </div>
-  );
-}
-
-export const asyncTreeNodes: AsyncTreeViewNode[] = [
-  { id: 'workspace', label: 'workspace', loadable: true },
-  { id: 'docs', label: 'docs', loadable: true },
-];
-export function AsyncTreeViewDemo() {
-  return (
-    <AsyncTreeView
-      nodes={asyncTreeNodes}
-      defaultExpanded={['workspace', 'src']}
-      label="异步项目树"
-      loadChildren={(node, { signal }) =>
-        new Promise((resolve, reject) => {
-          const timer = window.setTimeout(
-            () =>
-              resolve(
-                node.id === 'workspace'
-                  ? [{ id: 'src', label: 'src', children: [{ id: 'app', label: 'App.tsx' }] }]
-                  : [],
-              ),
-            320,
-          );
-          signal.addEventListener(
-            'abort',
-            () => {
-              window.clearTimeout(timer);
-              reject(new DOMException('Aborted', 'AbortError'));
-            },
-            { once: true },
-          );
-        })
-      }
-    />
-  );
-}
-export function ReorderableTreeViewDemo() {
-  const [nodes, setNodes] = useState<TreeViewNode[]>(demoNodes);
-  const [selected, setSelected] = useState('button');
-  return (
-    <ReorderableTreeView
-      nodes={nodes}
-      treeId="catalog-tree"
-      defaultExpanded={['src', 'components']}
-      value={selected}
-      onValueChange={setSelected}
-      label="可重排项目树"
-      onMove={(intent) => {
-        const next = moveTreeNode(nodes, intent);
-        if (next) setNodes(next);
-      }}
-    />
-  );
-}
-
 export const organizationDemoNodes: OrganizationChartNode[] = [
   {
     id: 'lead',
-    label: 'Reito',
+    label: 'Ring',
     description: '产品与组件系统',
     children: [
       {
@@ -335,65 +191,6 @@ export function TerminalPromptDemo() {
   );
 }
 
-const richTextDemoValue =
-  '# 组件说明\n\n这是一份由 **Tiptap 文档模型**驱动的本地 Markdown 草稿。\n\n- [ ] 检查任务列表\n- [x] 输出由宿主持有';
-export function RichTextEditorDemo() {
-  const [value, setValue] = useState(richTextDemoValue);
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <RichTextEditor
-        format="markdown"
-        value={value}
-        onValueChange={(next) => setValue(String(next))}
-        label="组件说明"
-        description="本地受控 Markdown；输入 / 或 @，悬停块可重排，也可插入图片地址。"
-        mentionItems={[
-          { id: 'reito', label: 'Reito', description: '设计系统维护者' },
-          { id: 'lin', label: 'Lin', description: '组件工程' },
-        ]}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        宿主值：{value.length} 个字符
-      </p>
-    </div>
-  );
-}
-
-const splitButtonDemoItems: SplitButtonItem[] = [
-  {
-    id: 'save-copy',
-    label: '保存副本',
-    icon: <Download aria-hidden="true" />,
-    shortcut: 'Ctrl+Shift+S',
-  },
-  {
-    id: 'create-branch',
-    label: '保存并创建分支',
-    icon: <GitBranch aria-hidden="true" />,
-    shortcut: 'Ctrl+Alt+S',
-  },
-  { id: 'publish', label: '发布到远端', disabled: true },
-];
-export function SplitButtonDemo() {
-  const [message, setMessage] = useState('选择主操作或展开相关操作。');
-  return (
-    <div className="grid gap-[var(--rui-content-gap-sm)]">
-      <SplitButton
-        label="保存"
-        groupLabel="保存操作"
-        menuLabel="更多保存操作"
-        actionShortcut="Ctrl+S"
-        items={splitButtonDemoItems}
-        onAction={() => setMessage('已运行主操作：保存（本地示例）')}
-        onItemSelect={(item) => setMessage(`已选择：${String(item.label)}（本地示例）`)}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        {message}
-      </p>
-    </div>
-  );
-}
-
 export function ConfirmPopoverDemo() {
   const [message, setMessage] = useState('尚未删除本地草稿。');
   return (
@@ -411,23 +208,26 @@ export function ConfirmPopoverDemo() {
         confirmLabel="删除"
         onConfirm={() => setMessage('已删除本地示例草稿。')}
       />
-      <p role="status" className="text-xs text-muted-foreground">
-        {message}
-      </p>
+      {message && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {message}
+        </p>
+      )}
     </div>
   );
 }
 
-export function UserInfoDemo() {
-  const [message, setMessage] = useState('这是本地示例用户。');
+export function UserDemo() {
+  const [message, setMessage] = useState('');
   return (
     <div className="grid gap-[var(--rui-content-gap-sm)]">
-      <UserInfo
-        name="Reito"
+      <User
+        name="Ring"
         description="组件系统维护者"
         fallback="R"
         status="在线"
         statusTone="success"
+        statusPlacement="avatar"
         variant="muted"
         actions={[
           {
@@ -445,9 +245,11 @@ export function UserInfoDemo() {
           },
         ]}
       />
-      <p role="status" className="text-xs text-muted-foreground">
-        {message}
-      </p>
+      {message && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {message}
+        </p>
+      )}
     </div>
   );
 }
@@ -463,16 +265,19 @@ export function BannerDemo() {
         action={{ label: '查看', onSelect: () => setMessage('已触发查看操作（本地示例）。') }}
         onDismiss={() => setMessage('已关闭本地通知。')}
       />
-      <p role="status" className="text-xs text-muted-foreground">
-        {message}
-      </p>
+      {message && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {message}
+        </p>
+      )}
     </div>
   );
 }
 
 export function ToolbarDemo() {
   const [bold, setBold] = useState(true);
-  const [message, setMessage] = useState('等待本地操作。');
+  const [message, setMessage] = useState('');
+  const [italic, setItalic] = useState(false);
   const groups: ToolbarGroup[] = [
     {
       id: 'history',
@@ -504,8 +309,8 @@ export function ToolbarDemo() {
           label: '斜体',
           icon: <Italic aria-hidden="true" />,
           kind: 'toggle',
-          pressed: false,
-          onPressedChange: (pressed) => setMessage(pressed ? '已打开斜体。' : '已关闭斜体。'),
+          pressed: italic,
+          onPressedChange: setItalic,
         },
       ],
     },
@@ -537,15 +342,16 @@ export function ToolbarDemo() {
         groups={groups}
         overflow="menu"
         maxVisibleItems={3}
-        status="本地草稿"
         onItemSelect={(item) =>
           item.kind === 'toggle' &&
           setMessage(`${String(item.label)}：${item.pressed ? '关闭' : '打开'}`)
         }
       />
-      <p role="status" className="text-xs text-muted-foreground">
-        {message}
-      </p>
+      {message && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {message}
+        </p>
+      )}
     </div>
   );
 }
@@ -575,7 +381,7 @@ function OverlayProviderDemoLauncher() {
     const handle = overlay.open<boolean>({
       title: '应用本地设置？',
       description: '这个示例只更新下方状态，不会写入外部服务。',
-      content: '命令式入口与声明式 Dialog、Sheet、AlertDialog 使用同一套基础组件。',
+      content: '命令式入口与声明式 Dialog、Drawer、AlertDialog 使用同一套基础组件。',
       confirmLabel: '应用',
       confirmValue: true,
     });
@@ -795,7 +601,7 @@ export function TransferDemo() {
   );
 }
 
-export const sortableItems = [
+export const orderListItems = [
   { id: 'context', label: '读取上下文', description: '收集当前工作区文件' },
   { id: 'plan', label: '生成计划', description: '拆分可执行步骤' },
   { id: 'approval', label: '等待批准', description: '锁定的流程边界', disabled: true },
@@ -803,11 +609,11 @@ export const sortableItems = [
   { id: 'report', label: '汇报结果', description: '记录验证证据' },
 ];
 
-export function SortableListDemo() {
-  const [order, setOrder] = useState(sortableItems.map((item) => item.id));
+export function OrderListDemo() {
+  const [order, setOrder] = useState(orderListItems.map((item) => item.id));
   return (
-    <SortableList
-      items={sortableItems}
+    <OrderList
+      items={orderListItems}
       order={order}
       onOrderChange={setOrder}
       defaultSelected={['plan']}
@@ -816,160 +622,8 @@ export function SortableListDemo() {
   );
 }
 
-export function SearchFilterBarDemo() {
-  const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<string[]>([]);
-  const filtered = demoRecords.filter(
-    (row) =>
-      (!selected.length || selected.includes(row.status)) &&
-      `${row.name} ${row.owner}`.toLowerCase().includes(query.toLowerCase()),
-  );
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <SearchFilterBar
-        query={query}
-        onQueryChange={setQuery}
-        selected={selected}
-        onSelectedChange={setSelected}
-        label="筛选本地任务"
-        resultCount={filtered.length}
-        filters={['待开始', '进行中', '已完成'].map((status) => ({
-          value: status,
-          label: status,
-          count: demoRecords.filter((row) => row.status === status).length,
-        }))}
-      />
-      <ul className="divide-y divide-border">
-        {filtered.map((row) => (
-          <li
-            key={row.id}
-            className="flex items-center justify-between gap-[var(--rui-content-gap)] py-[var(--rui-cell-padding-y)] text-sm"
-          >
-            <span>{row.name}</span>
-            <Badge variant="secondary">{row.status}</Badge>
-          </li>
-        ))}
-      </ul>
-      {!filtered.length && (
-        <p className="py-[var(--rui-empty-padding)] text-center text-sm text-muted-foreground">
-          没有符合条件的任务
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function DateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange | undefined>({
-    from: new Date(2026, 8, 1),
-    to: new Date(2026, 8, 7),
-  });
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <DateRangePicker
-        value={range}
-        onValueChange={setRange}
-        minDate={new Date(2026, 0, 1)}
-        maxDate={new Date(2026, 11, 31)}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        {range?.from && range.to
-          ? `已应用 ${range.from.getMonth() + 1} 月 ${range.from.getDate()} 日至 ${range.to.getMonth() + 1} 月 ${range.to.getDate()} 日`
-          : '尚未设置日期范围'}
-      </p>
-      <p className="text-xs text-muted-foreground">
-        可选择 2026 年内的日期，取消会保留上次应用的范围。
-      </p>
-    </div>
-  );
-}
-
-const catalogDateTime = (day: number, hour: number, minute: number): LocalDateTimeValue => ({
-  date: new Date(2026, 8, day),
-  time: { hour, minute },
-});
-export function DateTimeRangePickerDemo() {
-  const [range, setRange] = useState<DateTimeRangeValue>({
-    start: catalogDateTime(7, 17, 30),
-    end: catalogDateTime(8, 9, 30),
-  });
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <DateTimeRangePicker
-        value={range}
-        onValueChange={setRange}
-        min={catalogDateTime(7, 16, 0)}
-        max={catalogDateTime(8, 10, 0)}
-        minuteStep={5}
-        timeZone="Asia/Shanghai"
-        description="本地墙上时间与时区标识分开保存；组件不会隐式换算 UTC 瞬时值。"
-      />
-      <output className="block break-all font-mono text-xs text-muted-foreground">
-        {serializeDateTimeRange(range, { timeZone: 'Asia/Shanghai' }) || '范围尚未完整或有效'}
-      </output>
-    </div>
-  );
-}
 export function FileUploadDemo() {
   return <FileUpload accept=".txt,.md,.json" maxSize={1024 * 1024} maxFiles={3} />;
-}
-
-export function PropertyListDemo() {
-  const [values, setValues] = useState<Record<string, PropertyValue>>({
-    name: 'Graphite 工作区',
-    retention: 30,
-    autosave: true,
-    density: 'compact',
-    id: 'workspace-local-01',
-  });
-  const items: PropertyItem[] = [
-    {
-      key: 'name',
-      path: ['workspace', 'name'],
-      label: '工作区名称',
-      value: values.name,
-      validate: (value) => (String(value).length < 2 ? '名称至少需要 2 个字符' : undefined),
-    },
-    {
-      key: 'retention',
-      path: ['workspace', 'retentionDays'],
-      label: '保留天数',
-      description: '允许 1 至 365 天',
-      kind: 'number',
-      value: values.retention,
-      min: 1,
-      max: 365,
-      step: 1,
-    },
-    {
-      key: 'autosave',
-      path: ['editor', 'autosave'],
-      label: '自动保存',
-      kind: 'boolean',
-      value: values.autosave,
-    },
-    {
-      key: 'density',
-      path: ['appearance', 'density'],
-      label: '界面密度',
-      kind: 'select',
-      value: values.density,
-      options: [
-        { value: 'compact', label: '紧凑' },
-        { value: 'comfortable', label: '舒适' },
-      ],
-    },
-    { key: 'id', label: '工作区 ID', value: values.id, readOnly: true },
-  ];
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <PropertyList
-        items={items}
-        onValueChange={(key, value) => setValues((previous) => ({ ...previous, [key]: value }))}
-      />
-      <p className="text-xs text-muted-foreground">编辑仅保存在此示例的内存中。</p>
-    </div>
-  );
 }
 
 export const demoEvents: TimelineEvent[] = [
@@ -1132,28 +786,30 @@ export function SettingsSectionDemo() {
   );
 }
 
-export function WorkspaceDemo() {
+export function WorkspaceDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [selected, setSelected] = useState('button');
-  const [sizes, setSizes] = useState({ primary: 30, secondary: 70 });
+  const [sizes, setSizes] = useState({ primary: 36, secondary: 64 });
   return (
     <DashboardPanel
-      className="h-[480px]"
-      header={
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-medium">本地工作区</span>
-          <Badge variant="secondary">布局示例</Badge>
-        </div>
+      className={`flex-none rounded-lg border border-border ${thumbnail ? 'h-[var(--rui-container-2xs)]' : 'h-[var(--rui-container-lg)]'}`}
+      scroll={false}
+      header={<DashboardNavbar title="本地工作区" toggle={false} />}
+      footer={
+        thumbnail
+          ? undefined
+          : `拖动分隔线或聚焦后使用方向键调整 · 主面板 ${Math.round(sizes.primary)}%`
       }
-      footer={`拖动分隔线或聚焦后使用方向键调整 · 主面板 ${Math.round(sizes.primary)}%`}
     >
       <ResizableWorkspace
-        defaultPrimaryPercent={30}
+        orientation={thumbnail ? 'horizontal' : 'auto'}
+        defaultPrimaryPercent={thumbnail ? 40 : 36}
         primaryLabel="文件目录"
         secondaryLabel="文件预览"
         onSizesChange={setSizes}
         primary={
           <WorkspacePane title="文件目录" className="h-full">
-            <DisclosureTree
+            <Tree
+              mode="disclosure"
               nodes={demoNodes}
               defaultExpanded={['src', 'components']}
               value={selected}
@@ -1162,13 +818,12 @@ export function WorkspaceDemo() {
           </WorkspacePane>
         }
         secondary={
-          <WorkspacePane title="文件预览" description="选择左侧文件查看本地内容" className="h-full">
-            <div className="space-y-[var(--rui-content-gap)] p-[var(--rui-preview-padding)]">
-              <FileText className="size-6 text-muted-foreground" aria-hidden="true" />
-              <h3 className="text-sm font-medium">{selected}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                面板内容各自滚动。布局不拥有业务状态，也不会读取磁盘文件。
-              </p>
+          <WorkspacePane title="文件预览" className="h-full">
+            <div className="space-y-[var(--rui-content-gap-sm)] p-[var(--rui-content-padding)]">
+              <div className="flex items-center gap-2">
+                <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
+                <h3 className="text-sm font-medium">{selected}</h3>
+              </div>
               <pre className="overflow-auto rounded-lg bg-muted/40 p-[var(--rui-content-padding)] text-xs leading-relaxed">
                 <code>{`// ${selected}\nexport const example = {\n  local: true,\n  theme: 'graphite',\n};`}</code>
               </pre>
@@ -1177,67 +832,6 @@ export function WorkspaceDemo() {
         }
       />
     </DashboardPanel>
-  );
-}
-
-export const demoCommands: CommandGroupDefinition[] = [
-  {
-    id: 'workspace',
-    label: '工作区',
-    commands: [
-      {
-        id: 'open-project',
-        label: '打开项目',
-        description: '选择本地示例项目',
-        keywords: ['open', 'project'],
-        icon: <FolderOpen aria-hidden="true" />,
-        shortcut: '⌘ O',
-        actionLabel: '打开',
-      },
-      {
-        id: 'search-files',
-        label: '搜索文件',
-        description: '查找工作区中的文件',
-        keywords: ['search', 'find'],
-        icon: <Search aria-hidden="true" />,
-        shortcut: '⌘ P',
-        actionLabel: '搜索',
-      },
-    ],
-  },
-  {
-    id: 'tools',
-    label: '工具',
-    commands: [
-      {
-        id: 'settings',
-        label: '偏好设置',
-        keywords: ['settings'],
-        icon: <Settings aria-hidden="true" />,
-      },
-      {
-        id: 'terminal',
-        label: '打开终端',
-        description: '此演示中不可用',
-        disabled: true,
-        icon: <Terminal aria-hidden="true" />,
-      },
-    ],
-  },
-];
-export function CommandSearchDemo() {
-  const [selected, setSelected] = useState('');
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <CommandSearch
-        groups={demoCommands}
-        context="Reito UI / 当前工作区"
-        onSelect={(command) => setSelected(command.label)}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        {selected ? `已选择：${selected}（本地演示）` : '选择命令以预览结果'}
-      </p>
-    </div>
   );
 }
 
@@ -1251,7 +845,7 @@ export const demoContentSections = [
       {
         id: 'keyboard',
         title: '键盘操作',
-        content: <p>目录沿用 TreeView 的方向键、Home、End 与 Enter。</p>,
+        content: <p>目录沿用 Tree 的方向键、Home、End 与 Enter。</p>,
       },
     ],
   },
@@ -1261,12 +855,12 @@ export const demoContentSections = [
     content: <p>路由、Markdown 解析和远程内容仍由宿主提供。</p>,
   },
 ];
-export function ContentNavigationDemo() {
+export function ContentTocDemo({ thumbnail = false }: { thumbnail?: boolean } = {}) {
   const [current, setCurrent] = useState('overview');
   return (
-    <ContentNavigation
-      className="h-[var(--rui-container-lg)]"
-      sections={demoContentSections}
+    <ContentToc
+      className={thumbnail ? 'h-[var(--rui-container-2xs)]' : 'h-[var(--rui-container-lg)]'}
+      sections={thumbnail ? demoContentSections.slice(0, 2) : demoContentSections}
       value={current}
       onValueChange={setCurrent}
       title="组件指南"
@@ -1382,177 +976,49 @@ export function KeyValueEditorDemo() {
   );
 }
 
-export const demoResources: ResourceItem[] = [
-  {
-    id: 'specs',
-    name: 'specs.md',
-    kind: '文档',
-    description: '工作区界面与交互要求',
-    updatedAt: '2026-09-04T10:00:00+08:00',
-  },
-  {
-    id: 'tokens',
-    name: 'tokens.json',
-    kind: '配置',
-    description: '共享语义令牌',
-    updatedAt: '2026-09-06T10:00:00+08:00',
-  },
-  {
-    id: 'preview',
-    name: 'workspace.png',
-    kind: '图片',
-    description: '本地示例预览元数据',
-    updatedAt: '2026-09-05T10:00:00+08:00',
-  },
-  {
-    id: 'archive',
-    name: 'archive.zip',
-    kind: '归档',
-    description: '不可操作状态示例',
-    disabled: true,
-  },
-];
-
-const catalogResources: ResourceItem[] = [
-  ...demoResources,
-  ...Array.from({ length: 56 }, (_, index) => ({
-    id: `catalog-${index + 5}`,
-    name: `component-${String(index + 5).padStart(2, '0')}.tsx`,
-    kind: index % 2 ? '代码' : '文档',
-    description: `增量加载资源 ${index + 5}`,
-    updatedAt: `2026-08-${String((index % 28) + 1).padStart(2, '0')}T10:00:00+08:00`,
-  })),
-];
-
-export function ResourceListDemo() {
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<'name-asc' | 'name-desc' | 'updated-desc'>('name-asc');
-  const [loaded, setLoaded] = useState(16);
-  const [selection, setSelection] = useState<string[]>([]);
-  const [opened, setOpened] = useState('');
-  const matches = useMemo(
-    () =>
-      catalogResources
-        .filter((item) =>
-          `${item.name} ${item.description} ${item.kind}`
-            .toLowerCase()
-            .includes(query.toLowerCase()),
-        )
-        .sort((a, b) => {
-          if (sort === 'updated-desc')
-            return (Date.parse(b.updatedAt ?? '') || 0) - (Date.parse(a.updatedAt ?? '') || 0);
-          return sort === 'name-desc' ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name);
-        }),
-    [query, sort],
-  );
-  const items = matches.slice(0, loaded);
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <ResourceList
-        label="项目资源"
-        items={items}
-        dataMode="remote"
-        totalCount={matches.length}
-        virtualized
-        viewportClassName="h-64"
-        query={query}
-        onQueryChange={(next) => {
-          setQuery(next);
-          setLoaded(16);
-        }}
-        sort={sort}
-        onSortChange={(next) => {
-          setSort(next);
-          setLoaded(16);
-        }}
-        selectionMode="multiple"
-        selectedIds={selection}
-        onSelectionChange={setSelection}
-        hasMore={loaded < matches.length}
-        onLoadMore={() => setLoaded((current) => Math.min(matches.length, current + 16))}
-        actions={[{ id: 'open', label: '打开', onAction: (item) => setOpened(item.name) }]}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        {opened
-          ? `已打开 ${opened}（本地预览）`
-          : '远程数据由本地数组模拟；查询会替换加载窗口，稳定 ID 选择继续保留。'}
-      </p>
-    </div>
-  );
-}
-
-export function ResourceViewDemo() {
-  const [selected, setSelected] = useState(['specs']);
-  const [opened, setOpened] = useState('');
-  return (
-    <div className="space-y-[var(--rui-content-gap)]">
-      <ResourceView
-        items={catalogResources}
-        label="组件资源"
-        pageSize={9}
-        selectionMode="multiple"
-        selectedIds={selected}
-        onSelectionChange={setSelected}
-        actions={[{ id: 'open', label: '打开', onAction: (item) => setOpened(item.name) }]}
-      />
-      <p role="status" className="text-xs text-muted-foreground">
-        {opened ? `已打开 ${opened}（本地预览）` : '列表与网格共享查询、分页、选择和行操作。'}
-      </p>
-    </div>
-  );
-}
-
 export interface ComplexCatalogEntry {
   id: string;
   name: string;
   description: string;
-  component: ComponentType;
+  component: ComponentType | { module: string; exportName: string };
 }
-const miniTimelineLanes = [
-  { id: 'open', label: 'open' },
-  { id: 'read', label: 'read' },
-  { id: 'write', label: 'write' },
+const activityLanes = [
+  { id: 'build', label: '构建' },
+  { id: 'verify', label: '验证' },
+  { id: 'package', label: '打包' },
 ];
-const miniTimelineEvents: MiniTimelineEvent[] = Array.from({ length: 36 }, (_, index) => {
-  const lane = index % 9 === 0 ? 'open' : index % 7 === 3 ? 'write' : 'read';
-  return {
-    id: `event-${index + 1}`,
-    lane,
-    label: `本地事件 ${index + 1} · ${lane}`,
-    tone: index === 21 || index === 22 ? 'danger' : lane === 'open' ? 'info' : 'neutral',
-  };
-});
+const activityEvents: ActivityTimelineEvent[] = [
+  { id: 'index', lane: 'build', label: '读取索引', start: 0, end: 1300, tone: 'info' },
+  { id: 'compile', lane: 'build', label: '编译组件', start: 1300, end: 5600, tone: 'success' },
+  { id: 'types', lane: 'verify', label: '类型检查', start: 1400, end: 3600, tone: 'success' },
+  { id: 'visual', lane: 'verify', label: '截图比对', start: 3100, end: 6900, tone: 'warning' },
+  { id: 'archive', lane: 'package', label: '生成归档', start: 6900, end: 9100, tone: 'success' },
+];
 
-export function MiniTimelineDemo() {
-  const [value, setValue] = useState<string | null>('event-36');
-  const selected = miniTimelineEvents.find((event) => event.id === value);
+export function ActivityTimelineDemo() {
   return (
-    <div className="grid min-w-0 gap-2">
-      <MiniTimeline
-        label="本地编辑轨迹"
-        lanes={miniTimelineLanes}
-        events={miniTimelineEvents}
-        markers={[
-          { index: 2, label: 'T1' },
-          { index: 14, label: 'T2' },
-          { index: 27, label: 'T3' },
-        ]}
-        value={value}
-        onValueChange={setValue}
-      />
-      <output className="text-xs text-muted-foreground">
-        当前事件：{selected ? selected.label : '未选择'}
-      </output>
-    </div>
+    <ActivityTimeline
+      label="本地构建轨迹"
+      lanes={activityLanes}
+      events={activityEvents}
+      range={{ start: 0, end: 10000 }}
+      defaultValue="compile"
+    />
   );
 }
 
 export const complexCatalog: ComplexCatalogEntry[] = [
   {
-    id: 'mini-timeline',
-    name: 'MiniTimeline 迷你时间线',
-    description: '按通道排列的小刻度事件总览与键盘选择',
-    component: MiniTimelineDemo,
+    id: 'date-picker',
+    name: 'DatePicker 日期选择',
+    description: '选择日期、时间和区间，或内联显示日历。',
+    component: DatePickerDemo,
+  },
+  {
+    id: 'activity-timeline',
+    name: 'ActivityTimeline 活动时间线',
+    description: '在同一时间尺度上查看各通道的事件、时长和重叠活动。',
+    component: ActivityTimelineDemo,
   },
   {
     id: 'kanban',
@@ -1575,7 +1041,7 @@ export const complexCatalog: ComplexCatalogEntry[] = [
   {
     id: 'overlay-provider',
     name: 'OverlayProvider 命令式浮层',
-    description: 'Dialog、Sheet 与 AlertDialog 的命令式打开、结果、关闭、并发栈和卸载收口。',
+    description: 'Dialog、Drawer 与 AlertDialog 的命令式打开、结果、关闭、并发栈和卸载收口。',
     component: OverlayProviderDemo,
   },
   {
@@ -1597,10 +1063,10 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: BannerDemo,
   },
   {
-    id: 'user-info',
-    name: 'User 信息行',
+    id: 'user',
+    name: 'User 用户',
     description: '头像、主辅文字、状态和独立宿主操作的紧凑组合。',
-    component: UserInfoDemo,
+    component: UserDemo,
   },
   {
     id: 'confirm-popover',
@@ -1609,52 +1075,22 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: ConfirmPopoverDemo,
   },
   {
-    id: 'split-button',
-    name: 'SplitButton 拆分按钮',
-    description: '主操作与相关菜单共享边缘，独立控制忙碌、禁用、标签和快捷键。',
-    component: SplitButtonDemo,
-  },
-  {
     id: 'form',
     name: 'Form 表单管理',
     description: 'Schema、跨字段与异步校验、提交重置、嵌套字段和数组。',
     component: FormDemo,
   },
   {
-    id: 'async-form',
-    name: 'AsyncForm 异步表单',
-    description: '可取消的异步校验、过期响应隔离、记录切换和提交恢复。',
-    component: AsyncFormDemo,
+    id: 'virtual-scroller',
+    name: 'VirtualScroller 虚拟滚动',
+    description: '按视口渲染长列表与网格。',
+    component: VirtualScrollerDemo,
   },
   {
-    id: 'virtual-list',
-    name: 'VirtualList 虚拟列表',
-    description: '窗口化行、稳定 key、滚动定位、可见范围和按需加载。',
-    component: VirtualListDemo,
-  },
-  {
-    id: 'virtual-grid',
-    name: 'VirtualGrid 虚拟网格',
-    description: '双轴窗口、稳定单元格、行列定位和二维可见范围。',
-    component: VirtualGridDemo,
-  },
-  {
-    id: 'tree-view',
-    name: 'TreeView 树形导航',
-    description: 'ARIA 树、受控展开选择、方向键导航和焦点恢复。',
-    component: TreeViewDemo,
-  },
-  {
-    id: 'async-tree-view',
-    name: 'AsyncTreeView 异步树',
-    description: '按需子节点、加载错误重试、刷新和过期响应隔离。',
-    component: AsyncTreeViewDemo,
-  },
-  {
-    id: 'reorderable-tree-view',
-    name: 'ReorderableTreeView 树重排',
-    description: '受控树内与跨树移动、合法落点和键盘等价操作。',
-    component: ReorderableTreeViewDemo,
+    id: 'tree',
+    name: 'Tree 树',
+    description: '折叠、选择、勾选、按需加载与拖动节点。',
+    component: TreeDemo,
   },
   {
     id: 'tree-select',
@@ -1681,10 +1117,10 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: TransferDemo,
   },
   {
-    id: 'sortable-list',
-    name: 'SortableList 排序列表',
+    id: 'order-list',
+    name: 'OrderList 排序列表',
     description: '受控顺序、批量移动、键盘等价操作与拖放边界。',
-    component: SortableListDemo,
+    component: OrderListDemo,
   },
   {
     id: 'organization-chart',
@@ -1693,17 +1129,18 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: OrganizationChartDemo,
   },
   {
-    id: 'terminal-prompt',
-    name: 'TerminalPrompt 命令交互',
-    description: '宿主响应列表、历史浏览、提交取消与中文输入法保护。',
-    component: TerminalPromptDemo,
+    id: 'terminal',
+    name: 'Terminal 终端',
+    description:
+      '基于 @xterm/xterm（WebGL 加速、Unicode11 宽字符与链接识别）的终端视图与宿主命令交互。',
+    component: TerminalSessionDemo,
   },
   {
     id: 'rich-text-editor',
     name: 'RichTextEditor 富文本编辑',
     description:
       'Tiptap schema 文档模型，支持受控多格式内容、块操作、图片上传、宿主补全审阅、任务列表、建议、链接与历史。',
-    component: RichTextEditorDemo,
+    component: { module: './rich-text-editor-demo.js', exportName: 'RichTextEditorDemo' },
   },
   {
     id: 'data-table',
@@ -1712,40 +1149,10 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: DataTableDemo,
   },
   {
-    id: 'disclosure-tree',
-    name: 'DisclosureTree 目录导航',
-    description: '原生折叠目录，使用 Tab 和 Enter 操作，不冒充 ARIA 树。',
-    component: DisclosureTreeDemo,
-  },
-  {
-    id: 'search-filter-bar',
-    name: 'SearchFilterBar 搜索筛选',
-    description: '受控搜索与多选条件，直接筛选本地数据。',
-    component: SearchFilterBarDemo,
-  },
-  {
-    id: 'date-range-picker',
-    name: 'DateRangePicker 日期范围',
-    description: '日历、日期输入、上下界校验、应用与取消。',
-    component: DateRangePickerDemo,
-  },
-  {
-    id: 'date-time-range-picker',
-    name: 'DateTimeRangePicker 日期时间范围',
-    description: '起止本地日期时间、精度、范围校验、时区元数据与稳定提交。',
-    component: DateTimeRangePickerDemo,
-  },
-  {
     id: 'file-upload',
     name: 'FileUpload 文件上传',
     description: '本地校验、受控上传生命周期，以及会释放资源的图片缩略图和文件回退。',
     component: FileUploadDemo,
-  },
-  {
-    id: 'property-list',
-    name: 'PropertyList 属性编辑',
-    description: '文本、数字、布尔、选项、日期字段，以及嵌套路径、草稿、逐项禁用与只读。',
-    component: PropertyListDemo,
   },
   {
     id: 'timeline',
@@ -1772,16 +1179,10 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     component: WorkspaceDemo,
   },
   {
-    id: 'command-search',
-    name: 'CommandSearch 命令搜索',
-    description: '跨资源分组、应用 Dialog、异步状态、快捷键与上下文。',
-    component: CommandSearchDemo,
-  },
-  {
-    id: 'content-navigation',
-    name: 'ContentNavigation 文档导航',
+    id: 'content-toc',
+    name: 'ContentToc 文档目录',
     description: '目录与阅读位置联动、受控路由、窄布局、长标题和空章节。',
-    component: ContentNavigationDemo,
+    component: ContentTocDemo,
   },
   {
     id: 'diff-viewer',
@@ -1800,17 +1201,5 @@ export const complexCatalog: ComplexCatalogEntry[] = [
     name: 'KeyValueEditor 键值编辑',
     description: '稳定 ID 的受控草稿，支持富类型值、嵌套路径、逐项状态、校验、遮罩与提交。',
     component: KeyValueEditorDemo,
-  },
-  {
-    id: 'resource-list',
-    name: 'ResourceList 资源列表',
-    description: '本地/远程查询、虚拟窗口、增量加载与跨窗口稳定选择。',
-    component: ResourceListDemo,
-  },
-  {
-    id: 'resource-view',
-    name: 'ResourceView 资源视图',
-    description: '同一集合状态的列表/网格切换、搜索、分页、选择与动作。',
-    component: ResourceViewDemo,
   },
 ];

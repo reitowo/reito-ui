@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { ScrollTopDemo, WindowScrollTopDemo } from '../../../../packages/ui/src/basic/scroll-top-demo';
 const meta = { id: "基础-scrolltop",
   title: "基础/ScrollTop 返回顶部", component: ScrollTopDemo,

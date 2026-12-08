@@ -1,7 +1,9 @@
 import * as React from 'react';
 import { useGroupRef } from 'react-resizable-panels';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { Button } from '../primitives/button.js';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '../primitives/resizable.js';
+import { Splitter, SplitterHandle, SplitterPanel } from '../primitives/splitter.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 import { cx } from './shared.js';
 
 export const RESIZABLE_WORKSPACE_VERSION = 1 as const;
@@ -274,7 +276,7 @@ export interface UseWorkspaceLayoutStateResult {
 
 /** Persists visibility and the narrow-layout panel independently from split percentages. */
 export function useWorkspaceLayoutState({
-  storageKey = 'reito.workspace.preset',
+  storageKey = 'ring.workspace.preset',
   storage,
   defaultNavigationOpen = true,
   defaultInspectorOpen = true,
@@ -362,7 +364,7 @@ export function useWorkspaceLayoutState({
 
 /** Restores, migrates and persists the shared Sidebar/ResizableWorkspace state. */
 export function useResizableWorkspaceState({
-  storageKey = 'reito.workspace.layout',
+  storageKey = 'ring.workspace.layout',
   storage,
   defaultSidebarOpen = true,
   defaultPrimaryPercent = 60,
@@ -467,9 +469,9 @@ export function WorkspacePane({
       data-slot="workspace-pane"
       className={cx('flex min-h-0 min-w-0 flex-col bg-background text-foreground', className)}
     >
-      {(title || actions) && (
-        <header className="flex shrink-0 items-center justify-between gap-[var(--rui-content-gap)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
-          <div className="min-w-0">
+      {(title || description || actions) && (
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
+          <div className="min-w-0 flex-1">
             {title && (
               <h2 id={titleId} className="truncate text-sm font-medium">
                 {title}
@@ -477,7 +479,7 @@ export function WorkspacePane({
             )}
             {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
           </div>
-          {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+          {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       <div
@@ -625,16 +627,17 @@ export function WorkspaceLayout({
       data-mode={mode}
       data-active-panel={view.activePanel}
       className={cx(
-        '@container flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-background font-sans text-sm text-foreground',
+        '@container flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[var(--rui-radius-surface)] font-sans text-sm text-foreground',
+        panelSurfaceClassName,
         className,
       )}
     >
       {(title || toolbar || wideControls || narrowControls) && (
-        <header className="flex shrink-0 items-center gap-[var(--rui-content-gap-sm)] border-b border-border bg-muted/30 px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
+        <header className="flex shrink-0 flex-wrap items-center gap-[var(--rui-content-gap-sm)] border-b border-border bg-muted/30 px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
           {title && <div className="min-w-0 flex-1 truncate font-medium">{title}</div>}
           {!title && <div className="min-w-0 flex-1" />}
           {toolbar && (
-            <div className="flex min-w-0 items-center gap-[var(--rui-content-gap-sm)]">
+            <div className="flex min-w-0 flex-wrap items-center gap-[var(--rui-content-gap-sm)]">
               {toolbar}
             </div>
           )}
@@ -675,7 +678,7 @@ export function WorkspaceLayout({
               role="group"
               aria-label={narrowControlsLabel}
               className={cx(
-                'min-w-0 shrink-0 items-center gap-[var(--rui-space-1)]',
+                'min-w-0 flex-wrap items-center gap-[var(--rui-space-1)]',
                 autoNarrowClass,
               )}
             >
@@ -762,7 +765,8 @@ export interface ResizableWorkspaceProps {
   secondary: React.ReactNode;
   primaryLabel?: string;
   secondaryLabel?: string;
-  orientation?: 'horizontal' | 'vertical';
+  /** Auto stacks the panes when their container is narrower than container-sm. */
+  orientation?: 'horizontal' | 'vertical' | 'auto';
   defaultPrimaryPercent?: number;
   primaryPercent?: number;
   minPanelPercent?: number;
@@ -805,18 +809,32 @@ export function ResizableWorkspace({
         : fallback;
   const initial = controlled ?? fallback;
   const groupRef = useGroupRef();
+  const groupElement = React.useRef<HTMLDivElement>(null);
+  const [stacked, setStacked] = React.useState(false);
+  const direction = orientation === 'auto' ? (stacked ? 'vertical' : 'horizontal') : orientation;
   const controlledRef = React.useRef(controlled);
   controlledRef.current = controlled;
+
+  React.useLayoutEffect(() => {
+    const element = groupElement.current;
+    if (orientation !== 'auto' || !element) return;
+    const update = () => setStacked(element.clientWidth < tokenMetrics['container-sm']);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => observer.disconnect();
+  }, [orientation]);
 
   React.useEffect(() => {
     if (controlled === undefined) return;
     groupRef.current?.setLayout({ primary: controlled, secondary: 100 - controlled });
-  }, [controlled, groupRef, orientation]);
+  }, [controlled, groupRef, direction]);
 
   return (
-    <ResizablePanelGroup
+    <Splitter
       groupRef={groupRef}
-      orientation={orientation}
+      elementRef={groupElement}
+      orientation={direction}
       defaultLayout={{ primary: initial, secondary: 100 - initial }}
       className={cx('min-h-0 min-w-0', className)}
       onLayoutChanged={(layout, meta) => {
@@ -832,23 +850,23 @@ export function ResizableWorkspace({
           });
       }}
     >
-      <ResizablePanel
+      <SplitterPanel
         id="primary"
         aria-label={primaryLabel}
         defaultSize={`${initial}%`}
         minSize={`${minimum}%`}
       >
         {primary}
-      </ResizablePanel>
-      <ResizableHandle withHandle aria-label={`调整${primaryLabel}与${secondaryLabel}的大小`} />
-      <ResizablePanel
+      </SplitterPanel>
+      <SplitterHandle withHandle aria-label={`调整${primaryLabel}与${secondaryLabel}的大小`} />
+      <SplitterPanel
         id="secondary"
         aria-label={secondaryLabel}
         defaultSize={`${100 - initial}%`}
         minSize={`${minimum}%`}
       >
         {secondary}
-      </ResizablePanel>
-    </ResizablePanelGroup>
+      </SplitterPanel>
+    </Splitter>
   );
 }

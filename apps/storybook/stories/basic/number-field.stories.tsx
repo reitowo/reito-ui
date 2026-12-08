@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { NumberFieldDemo } from '../../../../packages/ui/src/basic/catalog.js';
 
-const meta = { id: "基础-numberfield", title: "基础/NumberField 数字输入", component: NumberFieldDemo, tags: ['autodocs'], parameters: { docs: { description: { component: '本地 Base UI NumberField 组合，使用公共 Button、Label 与语义输入样式。Group 仅在整个字段 disabled 时降低权重。保留 number|null、locale/format、min/max/step 和 onValueCommitted；不另造数字解析或键盘步进。' } } } } satisfies Meta<typeof NumberFieldDemo>;
+const meta = { id: "基础-numberfield", title: "基础/InputNumber 数字输入", component: NumberFieldDemo, tags: ['autodocs'], parameters: { docs: { description: { component: '本地 Base UI NumberField 组合，使用公共 Button、Label 与语义输入样式。Group 仅在整个字段 disabled 时降低权重。保留 number|null、locale/format、min/max/step 和 onValueCommitted；不另造数字解析或键盘步进。' } } } } satisfies Meta<typeof NumberFieldDemo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

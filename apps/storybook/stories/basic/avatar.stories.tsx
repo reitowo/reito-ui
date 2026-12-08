@@ -1,4 +1,4 @@
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { Check } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AvatarDemo } from "../../../../packages/ui/src/basic/catalog.js";
@@ -29,7 +29,7 @@ export const Default: Story = {
   name: "尺寸 · 默认",
   args: {
     role: "img",
-    "aria-label": "Reito",
+    "aria-label": "Ring",
     children: <P.AvatarFallback>R</P.AvatarFallback>,
   },
 };
@@ -38,7 +38,7 @@ export const Small: Story = {
   args: {
     size: "sm",
     role: "img",
-    "aria-label": "Reito",
+    "aria-label": "Ring",
     children: <P.AvatarFallback>R</P.AvatarFallback>,
   },
 };
@@ -47,7 +47,7 @@ export const Large: Story = {
   args: {
     size: "lg",
     role: "img",
-    "aria-label": "Reito",
+    "aria-label": "Ring",
     children: <P.AvatarFallback>R</P.AvatarFallback>,
   },
 };
@@ -55,7 +55,7 @@ export const WithBadge: Story = {
   name: "内容 · 状态标记",
   args: {
     role: "img",
-    "aria-label": "Reito，在线",
+    "aria-label": "Ring，在线",
     children: (
       <>
         <P.AvatarFallback>R</P.AvatarFallback>
@@ -69,24 +69,24 @@ export const WithBadge: Story = {
 export const Group: Story = {
   name: "组合 · 头像组",
   render: () => (
-    <P.AvatarGroup role="group" aria-label="工作区成员">
-      <P.Avatar role="img" aria-label="Reito">
+    <P.Avatar.Group role="group" aria-label="工作区成员">
+      <P.Avatar role="img" aria-label="Ring">
         <P.AvatarFallback>R</P.AvatarFallback>
       </P.Avatar>
       <P.Avatar role="img" aria-label="Ming">
         <P.AvatarFallback>M</P.AvatarFallback>
       </P.Avatar>
-      <P.AvatarGroupCount role="img" aria-label="另外 3 位成员">
+      <P.Avatar.GroupCount role="img" aria-label="另外 3 位成员">
         +3
-      </P.AvatarGroupCount>
-    </P.AvatarGroup>
+      </P.Avatar.GroupCount>
+    </P.Avatar.Group>
   ),
 };
 
 type PlaygroundArgs = { size: "default" | "sm" | "lg"; fallback: string; label: string; showBadge: boolean };
 export const Playground: StoryObj<PlaygroundArgs> = {
   name: "参数调试",
-  args: { size: "default", fallback: "R", label: "Reito", showBadge: false },
+  args: { size: "default", fallback: "R", label: "Ring", showBadge: false },
   argTypes: {
     size: { control: "select", options: ["sm", "default", "lg"] },
     fallback: { control: "text", description: "AvatarFallback.children", table: { category: "组合示例" } },

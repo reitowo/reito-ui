@@ -1,17 +1,18 @@
+import { demoNodes } from '../../../../packages/ui/src/complex/tree-demo.js';
 import { useCallback, useRef, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../../../packages/ui/src/primitives/button.js';
-import { TreeSelect, type AsyncTreeViewNode, type TreeViewCheckPropagation, type TreeViewSelectionMode } from '../../../../packages/ui/src/complex/index.js';
-import { demoNodes, TreeSelectDemo } from '../../../../packages/ui/src/complex/catalog.js';
+import { TreeSelect, type TreeNode, type TreeCheckPropagation, type TreeSelectionMode } from '../../../../packages/ui/src/complex/index.js';
+import { TreeSelectDemo } from '../../../../packages/ui/src/complex/catalog.js';
 import { booleanControl, choiceControl, textControl } from '../feature-controls.js';
 
 const wait = (duration: number, signal?: AbortSignal) => new Promise<void>((resolve, reject) => {
   const timer = window.setTimeout(resolve, duration);
   signal?.addEventListener('abort', () => { window.clearTimeout(timer); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
 });
-const lazyRoots: AsyncTreeViewNode[] = [{ id: 'workspace', label: 'workspace', description: '远程目录', loadable: true }, { id: 'archive', label: 'archive', loadable: true }];
-const loadDemo = async (node: AsyncTreeViewNode, { signal }: { signal: AbortSignal }) => {
+const lazyRoots: TreeNode[] = [{ id: 'workspace', label: 'workspace', description: '远程目录', loadable: true }, { id: 'archive', label: 'archive', loadable: true }];
+const loadDemo = async (node: TreeNode, { signal }: { signal: AbortSignal }) => {
   await wait(220, signal);
   return node.id === 'workspace' ? [{ id: 'remote-src', label: 'src', children: [{ id: 'remote-app', label: 'App.tsx' }, { id: 'remote-token', label: 'tokens.json' }] }] : [];
 };
@@ -21,18 +22,18 @@ const meta = { id: "复杂-treeselect-树选择",
   component: TreeSelect,
   tags: ['autodocs'],
   args: { nodes: demoNodes },
-  parameters: { docs: { description: { component: '将共享 TreeView / AsyncTreeView 放入可搜索 Popover。搜索只改变可见投影，完整树仍参与级联、半选和隐藏选择保持。' } } },
+  parameters: { docs: { description: { component: '将共享 Tree 放入可搜索 Popover。搜索只改变可见投影，完整树仍参与级联、半选和隐藏选择保持。' } } },
 } satisfies Meta<typeof TreeSelect>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 type PlaygroundArgs = {
-  selectionMode: TreeViewSelectionMode;
+  selectionMode: TreeSelectionMode;
   value: string;
   checked: string[];
   expanded: string[];
   query: string;
-  checkPropagation: TreeViewCheckPropagation;
+  checkPropagation: TreeCheckPropagation;
   label: string;
   placeholder: string;
   disabled: boolean;
@@ -65,7 +66,7 @@ export const Lazy: Story = { name: "懒加载节点", render: () => <TreeSelect 
 export const LazyErrorRetry: Story = { name: "懒加载错误与重试", render: function Render() {
   const [attempt, setAttempt] = useState(0);
   const attempts = useRef(0);
-  const loader = useCallback(async (_node: AsyncTreeViewNode, { signal }: { signal: AbortSignal }) => { await wait(160, signal); attempts.current += 1; setAttempt(attempts.current); if (attempts.current === 1) throw new Error('目录暂不可用'); return [{ id: 'recovered', label: 'recovered.ts' }]; }, []);
+  const loader = useCallback(async (_node: TreeNode, { signal }: { signal: AbortSignal }) => { await wait(160, signal); attempts.current += 1; setAttempt(attempts.current); if (attempts.current === 1) throw new Error('目录暂不可用'); return [{ id: 'recovered', label: 'recovered.ts' }]; }, []);
   return <div className="grid gap-[var(--rui-content-gap-sm)]"><TreeSelect nodes={[lazyRoots[0]]} loadChildren={loader} defaultExpanded={['workspace']} label="可重试目录" /><output className="text-xs text-muted-foreground">尝试次数：{attempt}</output></div>;
 } };
 export const FocusReturn: Story = { name: "关闭后焦点恢复", render: () => <div className="grid max-w-sm gap-[var(--rui-content-gap)]"><TreeSelect nodes={demoNodes} value="button" defaultExpanded={['src', 'components']} label="入口文件" /><Button variant="outline">后续操作</Button></div> };

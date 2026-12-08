@@ -6,5 +6,14 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   plugins: [react()],
-  build: { outDir: '../../.dev/consumer-dist', emptyOutDir: true },
+  resolve: { dedupe: ['react', 'react-dom'] },
+  build: {
+    outDir: '../../.dev/consumer-dist',
+    emptyOutDir: true,
+    rolldownOptions: {
+      input: {
+        composition: fileURLToPath(new URL('./index.html', import.meta.url)),
+      },
+    },
+  },
 });

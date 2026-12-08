@@ -5,6 +5,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { Carousel } from '../../../../packages/ui/src/basic/carousel.js';
 import { carouselDemoItems, CarouselDemo } from '../../../../packages/ui/src/basic/catalog.js';
 import { Button } from '../../../../packages/ui/src/primitives/button.js';
+import { panelSurfaceClassName } from '../../../../packages/ui/src/recipes/index.js';
 import { booleanControl, rangeControl, recipeControl, textControl } from '../feature-controls.js';
 
 const meta = { id: "基础-carousel-轮播",
@@ -16,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function Card({ item, action = false }: { item: (typeof carouselDemoItems)[number]; action?: boolean }) {
-  return <article className="min-h-36 rounded-lg border border-border bg-card p-[var(--rui-content-padding)]">
+  return <article className={`min-h-36 rounded-[var(--rui-radius-surface)] p-[var(--rui-content-padding)] ${panelSurfaceClassName}`}>
     <p className="text-xs text-muted-foreground">步骤 {item.eyebrow}</p>
     <h3 className="mt-[var(--rui-space-2)] text-sm font-medium">{item.title}</h3>
     <p className="mt-[var(--rui-space-1)] text-xs leading-relaxed text-muted-foreground">{item.description}</p>

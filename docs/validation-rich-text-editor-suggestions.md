@@ -23,6 +23,6 @@ EDIT-04 在 EDIT-02/03 的同一 Tiptap 文档和历史栈上组合 Suggestion �
 
 ## 视觉检查
 
-重新核对 Tiptap 3.31.3 Mention/Suggestion 官方文档与安装源码，并沿用已记录的 Nuxt UI 4.11.0 Editor 工作面作为能力参考。对照 `.logs/rich-text-editor/suggestions-dark-compact.png` 和 `suggestions-light-comfortable.png`：Reito 菜单使用既有 popover、accent、muted、container、shadow 和 control-height tokens；正文保持 14px，菜单贴近触发文字且不移动编辑焦点，禁用项降低强调。深浅主题和两档密度都没有新增局部颜色或固定像素高度。
+重新核对 Tiptap 3.31.3 Mention/Suggestion 官方文档与安装源码，并沿用已记录的 Nuxt UI 4.11.0 Editor 工作面作为能力参考。对照 `.logs/rich-text-editor/suggestions-dark-compact.png` 和 `suggestions-light-comfortable.png`：Ring 菜单使用既有 popover、accent、muted、container、shadow 和 control-height tokens；正文保持 14px，菜单贴近触发文字且不移动编辑焦点，禁用项降低强调。深浅主题和两档密度都没有新增局部颜色或固定像素高度。
 
-当前差异是斜杠命令集合由组件内置、宿主只能裁剪，尚未公开任意自定义 command/render registry；异步提及没有分页、重试按钮或远程缓存。Reito 没有复制 Nuxt UI 的 Vue 模板、样式、图标或资产。
+当前差异是斜杠命令集合由组件内置、宿主只能裁剪，尚未公开任意自定义 command/render registry；异步提及没有分页、重试按钮或远程缓存。Ring 没有复制 Nuxt UI 的 Vue 模板、样式、图标或资产。

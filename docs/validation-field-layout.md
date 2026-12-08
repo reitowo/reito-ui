@@ -8,7 +8,7 @@
 
 `FieldSet variant="outline"` 统一分组边界、内距及 legend 间距。`FieldGroup` 与 `Field` 分别使用共享 content-gap 和 content-gap-sm tokens；紧凑与舒适密度具有一致的间距层次。
 
-`FieldControlRow` 从 `@reito/ui/basic` 导出：children 放一个控件，actions 放相关操作。标签、说明、错误文字放在行外，按钮只与控件垂直居中。省略 actions 或传入 null、布尔值、空字符串时不保留操作列；数字 0 仍作为有效 React 内容显示。
+`FieldControlRow` 从 `@ringkits/ui/basic` 导出：children 放一个控件，actions 放相关操作。标签、说明、错误文字放在行外，按钮只与控件垂直居中。省略 actions 或传入 null、布尔值、空字符串时不保留操作列；数字 0 仍作为有效 React 内容显示。
 
 ```tsx
 <FieldSet variant="outline">

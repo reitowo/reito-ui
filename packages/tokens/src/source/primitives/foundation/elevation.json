@@ -1,0 +1,191 @@
+{
+  "color-space-black": {
+    "$type": "color",
+    "$value": "{palette.black}"
+  },
+  "color-space-white": {
+    "$type": "color",
+    "$value": "{palette.white}"
+  },
+  "color-picker-hue-gradient": {
+    "$type": "string",
+    "$value": "linear-gradient(to right, #ff0000 0%, #ffff00 16.6667%, #00ff00 33.3333%, #00ffff 50%, #0000ff 66.6667%, #ff00ff 83.3333%, #ff0000 100%)"
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "outline-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "shadow-popover": {
+    "$type": "shadow",
+    "$value": {
+      "color": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.22
+      },
+      "offsetX": {
+        "value": 0,
+        "unit": "px"
+      },
+      "offsetY": {
+        "value": 8,
+        "unit": "px"
+      },
+      "blur": {
+        "value": 24,
+        "unit": "px"
+      },
+      "spread": {
+        "value": 0,
+        "unit": "px"
+      }
+    }
+  },
+  "shadow-dialog": {
+    "$type": "shadow",
+    "$value": {
+      "color": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.4
+      },
+      "offsetX": {
+        "value": 0,
+        "unit": "px"
+      },
+      "offsetY": {
+        "value": 20,
+        "unit": "px"
+      },
+      "blur": {
+        "value": 64,
+        "unit": "px"
+      },
+      "spread": {
+        "value": 0,
+        "unit": "px"
+      }
+    }
+  },
+  "z-popover": {
+    "$type": "number",
+    "$value": 80
+  },
+  "z-dialog": {
+    "$type": "number",
+    "$value": 60
+  },
+  "z-toast": {
+    "$type": "number",
+    "$value": 100
+  },
+  "blur-overlay": {
+    "$type": "dimension",
+    "$value": {
+      "value": 4,
+      "unit": "px"
+    }
+  },
+  "opacity-disabled": {
+    "$type": "number",
+    "$value": 0.5
+  },
+  "z-navigation": {
+    "$type": "number",
+    "$value": 30
+  },
+  "z-sticky": {
+    "$type": "number",
+    "$description": "Sticky rows and columns above the content of their own scroll surface.",
+    "$value": 1
+  },
+  "shadow-subtle": {
+    "$type": "shadow",
+    "$value": {
+      "color": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.1
+      },
+      "offsetX": {
+        "value": 0,
+        "unit": "px"
+      },
+      "offsetY": {
+        "value": 1,
+        "unit": "px"
+      },
+      "blur": {
+        "value": 3,
+        "unit": "px"
+      },
+      "spread": {
+        "value": 0,
+        "unit": "px"
+      }
+    }
+  },
+  "focus-width": {
+    "$type": "dimension",
+    "$description": "Neutral keyboard focus outline width; separate from error and structural outline roles.",
+    "$value": "{foundation.border-width}"
+  },
+  "validation-glow-blur": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$description": "Soft validation glow fades inward from the control edge."
+  },
+  "validation-glow-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.0625,
+      "unit": "rem"
+    },
+    "$description": "Inset spread of validation glow; does not change control geometry."
+  },
+  "validation-glow-opacity": {
+    "$type": "number",
+    "$value": 0.28
+  },
+  "validation-border-opacity": {
+    "$type": "number",
+    "$value": 0.5
+  },
+  "hairline-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Component page proportions and SegmentedControl contract
+
+Local validation on 2026-10-30.
+
+## Scope
+
+The shared documentation shell previously split a 1,112px container into a sidebar, preview/article and contents column. The preview was about 560px wide at the inspected desktop size. The documentation width token is now 96rem; component pages use a two-column shell and a separate preview canvas, while prose keeps its reading width. The preview toolbar is outside the canvas and provides responsive/narrow width, reset and source copy. Controls use a bounded natural width; working surfaces can fill the canvas. The minimum canvas height is an explicit foundation token. Narrow preview mode preserves the selected demo's state.
+
+Repeated component-description/metadata tables were removed from the web rendering, while Markdown output retains its metadata. Component resources are disclosed on demand. A Composition usage guide now documents its actual public components. The homepage and directory share decorative workflow previews drawn from the library's AgentTree, AgentLanes and AgentGraph components. The six existing interactive examples remain available.
+
+The SegmentedControl review then found implementation defects beyond presentation: the radio mode used a toggle group; underline styling forced tabs semantics; the tabs branch ignored size; and aria-labelledby was not forwarded. The replacement uses Base UI RadioGroup/Radio and Tabs independently from the tray/underline visual choice. It provides a moving measured indicator, stable label weight, sizes for both modes, disabled navigation, labels/controls, controlled and uncontrolled selection, horizontal overflow, pointer dragging and reduced-motion handling.
+
+The shared task demo now filters real local records, updates counts and reserves its result-region height to prevent selection moving the control during a drag. Explicit Storybook variants cover default, underline radio, tabs/panels, disabled, full width and icons/counts. The public documentation includes intended use, alternatives, package setup, controlled/uncontrolled examples, associated panels, component/option tables, keyboard rules, motion/responsiveness, interactive variants and related controls.
+
+## Evidence
+
+- `.logs/preview-layout-regressions.log`: 46 passed, covering documentation layout, home, route/history, templates, accessibility and palette inheritance.
+- `.logs/preview-natural-width.log`: 8 passed after bounding small controls separately from full working surfaces, covering light/dark, compact/comfortable and 390/1440px.
+- `.logs/segmented-verified-tests.log`: 6 passed in a clean final run. The four theme/density cases check selection, Home/End, disabled options, changing counts, indicator geometry, real tab panels, full-width sizing and axe. Separate cases verify dragging and a touch/reduced-motion viewport.
+- Early pointer tests exposed that changing the result height recentered the preview while dragging. Reserving the result region fixed the actual geometry issue; the final drag run passed. Reduced-motion assertions respect the existing global 0.01ms transition-event compatibility rule rather than demanding an exact 0s serialization.
+- `.logs/segmented-final-check.log` and `.logs/segmented-final-build.log` record the complete final check/build. The earlier Storybook typing failure was repaired by giving the demo a normal component props signature.
+- A subsequent visual review found nested vertical scrolling in documentation code examples. CodeBlock now exposes `maxHeight="none"` through its public API, and documentation uses it to grow with the page. Other CodeBlock uses retain their bounded default. The additional document-flow Storybook example exposes the behavior. The latest complete checks/build passed in `.logs/component-contract-final-check.log` and `.logs/component-contract-final-build.log`.
+- After the code-height change, all 6 segmented cases passed in `.logs/segmented-code-stable-tests.log`, including the full-document code-height assertion. The earlier run timed out before the lazy demo appeared, so the test now explicitly waits for the demo group before checking its selection. The combined run also exposed 4 outdated code-copy test locators: the new documentation example introduced a second copy button. Scoping those locators to the component preview repaired the test ambiguity; all 4 syntax/copy cases then passed in `.logs/code-highlight-scoped-tests.log`. No failures are being counted as passes.
+- The final catalog check passed in `.logs/component-contract-catalog-check.log`: 267 component families and 1,636 explicitly named Storybook examples. `git diff --check` passed. The existing untracked Storybook debug log was not modified.
+
+Visual references were the user-provided dark affectUI screenshots and the live public Segmented Control page. Actual Ring dark Composition and homepage/workflow previews were inspected in-browser; light and dark SegmentedControl captures were inspected as well. Evidence includes `.logs/docs-proportions-before.png`, `.logs/docs-proportions-after.png`, `.logs/home-workflow-previews.png`, `.logs/segmented-browser-final.png` and the light/dark/density screenshot sets. Ring retains its own Chinese content, component sizes, primary palette and package APIs; this is not a pixel-parity claim or an upstream source transplant.
+
+The shared page structure benefits the full directory, but this round does not establish that all 267 component definitions have complete bespoke guides or have undergone the same semantic audit as SegmentedControl. No remote CI run, publishing, deployment or Git push was performed. Existing bundle-size advisories remain.

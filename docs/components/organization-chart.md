@@ -1,6 +1,8 @@
 # OrganizationChart 组织结构图
 
-`OrganizationChart` 将稳定的层级数据排成由上到下的关系图。它适合团队、服务、权限或模块关系的只读浏览与节点选择；普通文件导航继续使用 `TreeView`。
+`renderNode` 替换节点信息，可由宿主组合成员头像、代理状态或工具列表。`renderNodeActions` 放节点自己的操作按钮，操作时维持当前节点选择。`renderDetails` 用选中的可见节点渲染图表下方的详情。
+
+`OrganizationChart` 将稳定的层级数据排成由上到下的关系图。它适合团队、服务、权限或模块关系的只读浏览与节点选择；普通文件导航继续使用 `Tree`。
 
 ```tsx
 <OrganizationChart

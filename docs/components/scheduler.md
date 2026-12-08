@@ -1,5 +1,9 @@
 # Scheduler 工作面范围（APP-SCHEDULER-01）
 
+`defaultDate` 和 `defaultView` 可由组件维护浏览状态，传 `date` 或 `view` 时可通过对应回调共享状态。`views` 限定可切换视图，`firstDay`、`weekends`、`locale` 和 `labels` 适配日历与控件文案。
+
+`timeGrid` 接收时间范围、步长、吸附步长、全天行与工作时间。`onSlotSelect` 交给宿主创建事件，`onVisibleRangeChange` 提供当前可见起止时间。事件可用 `renderEvent` 显示自定义字段，并通过 `onEventOpen` 或 `renderEditor` 交给宿主编辑。
+
 面向个人工作台的日/周/月排程，采用 FullCalendar Standard 7.1.0（MIT）日网格、时间网格和交互模块，不使用 Premium 资源时间线。首次实现必须同时覆盖三种视图、事件选择与编辑、拖动和调整时长、键盘等价编辑、只读、加载、空、宿主保存失败恢复。
 
 ## 数据协议

@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback } from '@reito/ui/basic';
-import { Timeline } from '@reito/ui/complex';
+import { Avatar, AvatarFallback } from '@ringkits/ui/basic';
+import { Timeline } from '@ringkits/ui/complex';
 
 export function TimelineMarkersExample() {
   return (

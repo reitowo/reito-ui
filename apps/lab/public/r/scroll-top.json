@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-top",
+  "type": "registry:ui",
+  "title": "ScrollTop",
+  "description": "独立滚动目标、阈值、返回顶部与焦点恢复。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/button",
+    "@ringkits/ring-styles"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/scroll-top.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-top.tsx",
+      "content": "import { useEffect, useState, type ComponentProps } from 'react';\nimport { ArrowUp } from 'lucide-react';\nimport { Button } from '@/components/ui/button';\n\nexport interface ScrollTopProps extends Omit<ComponentProps<typeof Button>, 'onClick'> {\n  /** Actual scrolling surface. null means it has not mounted yet. */\n  target: HTMLElement | Window | null;\n  /** Defaults to one viewport height; independent of a particular page size. */\n  threshold?: number;\n  behavior?: ScrollBehavior;\n  /** Focus destination at the top. Defaults to the scrolling surface. */\n  focusTarget?: HTMLElement | null;\n}\n\n/** A flow-positioned control: the host chooses its location, never a global overlay. */\nexport function ScrollTop({\n  target,\n  threshold,\n  behavior = 'smooth',\n  focusTarget,\n  disabled,\n  children,\n  'aria-label': label = '返回顶部',\n  variant = 'outline',\n  size = 'sm',\n  ...props\n}: ScrollTopProps) {\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    if (!target) {\n      setVisible(false);\n      return;\n    }\n    const win = 'document' in target ? target : target.ownerDocument.defaultView!;\n    const surface = 'document' in target ? target.document.documentElement : target;\n    const measure = () => {\n      const height = 'document' in target ? target.innerHeight : target.clientHeight;\n      const top = 'document' in target ? target.scrollY : target.scrollTop;\n      const limit =\n        threshold === undefined || !Number.isFinite(threshold) ? height : Math.max(0, threshold);\n      setVisible(top > limit && surface.scrollHeight > height);\n    };\n    measure();\n    target.addEventListener('scroll', measure, { passive: true });\n    win.addEventListener('resize', measure);\n    const resize = new ResizeObserver(measure);\n    resize.observe(surface);\n    for (const child of surface.children) resize.observe(child);\n    const mutation = new MutationObserver(() => {\n      resize.disconnect();\n      resize.observe(surface);\n      for (const child of surface.children) resize.observe(child);\n      measure();\n    });\n    mutation.observe(surface, { childList: true, subtree: true, characterData: true });\n    return () => {\n      target.removeEventListener('scroll', measure);\n      win.removeEventListener('resize', measure);\n      resize.disconnect();\n      mutation.disconnect();\n    };\n  }, [target, threshold]);\n\n  function activate() {\n    if (!target || disabled) return;\n    const win = 'document' in target ? target : target.ownerDocument.defaultView!;\n    const destination =\n      focusTarget ?? ('document' in target ? target.document.documentElement : target);\n    const hadTabIndex = destination.hasAttribute('tabindex');\n    if (!hadTabIndex) destination.setAttribute('tabindex', '-1');\n    destination.focus({ preventScroll: true });\n    if (!hadTabIndex)\n      destination.addEventListener('blur', () => destination.removeAttribute('tabindex'), {\n        once: true,\n      });\n    target.scrollTo({\n      top: 0,\n      behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior,\n    });\n  }\n  if (!visible) return null;\n  return (\n    <Button\n      {...props}\n      variant={variant}\n      size={size}\n      disabled={disabled}\n      aria-label={label}\n      onClick={activate}\n    >\n      {children ?? (\n        <>\n          <ArrowUp aria-hidden=\"true\" />\n          {label}\n        </>\n      )}\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # FORM-03 嵌套与数组验收
 
-2026-09-06，FORM-03 已完成。公开入口沿用 `@reito/ui/complex` 的 `useFieldArray`、`Form` 和 `FormField`；增强共享 FormArrayDemo 配方及同页参数，不新增重复的数组状态引擎。
+2026-09-06，FORM-03 已完成。公开入口沿用 `@ringkits/ui/complex` 的 `useFieldArray`、`Form` 和 `FormField`；增强共享 FormArrayDemo 配方及同页参数，不新增重复的数组状态引擎。
 
 ## 行为
 

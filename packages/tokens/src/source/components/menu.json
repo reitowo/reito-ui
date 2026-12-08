@@ -1,0 +1,150 @@
+{
+  "item-height": {
+    "$type": "dimension",
+    "$description": "Single-line menu row. Follows the default control track so compact lands at 32px like Base UI v1.9 Menu items.",
+    "$value": "{density.compact.control-height}"
+  },
+  "item-line-height": {
+    "$type": "dimension",
+    "$description": "Tight 16px line box so (item-height − line) / 2 yields Base UI’s 0.5rem item padding-block at compact.",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "$value": "{foundation.menu-font-size}"
+  },
+  "item-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.popup-item-padding-x}"
+  },
+  "item-padding-y": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    },
+    "$description": "Value is the compact fallback; the Ring CSS expression derives single-line inset from target height. Multi-line items grow naturally.",
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0rem, ({components.menu.item-height} - {components.menu.item-line-height}) / 2))"
+      }
+    }
+  },
+  "popup-radius": {
+    "$type": "dimension",
+    "$description": "Popup corner radius.",
+    "$value": "{foundation.radius-surface}"
+  },
+  "popup-padding": {
+    "$type": "dimension",
+    "$description": "Shared inset around the rows of a popup.",
+    "$value": "{foundation.space-1}"
+  },
+  "item-radius": {
+    "$type": "dimension",
+    "$description": "Row corners follow the popup curve at the shared inset.",
+    "$value": "{foundation.radius}",
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {components.menu.popup-radius} - max({components.menu.popup-padding-x}, {components.menu.popup-padding-y})))"
+      }
+    }
+  },
+  "bar-item-radius": {
+    "$type": "dimension",
+    "$description": "Inner radius of the bordered menu bar at its control inset.",
+    "$value": { "value": 5, "unit": "px" },
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {components.menu.popup-radius} - {foundation.control-inset} - {foundation.border-width}))"
+      }
+    }
+  },
+  "item-gap": {
+    "$type": "dimension",
+    "$description": "Gap between an item icon, label and trailing content.",
+    "$value": "{foundation.space-2}"
+  },
+  "icon-size": {
+    "$type": "dimension",
+    "$description": "Item icon size.",
+    "$value": "{density.compact.icon-size}"
+  },
+  "inset-padding-x": {
+    "$type": "dimension",
+    "$description": "Label start inset for inset items and check/radio indicator columns: item padding + icon + gap.",
+    "$value": {
+      "value": 2,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({components.menu.item-padding-x} + {components.menu.icon-size} + {components.menu.item-gap})"
+      }
+    }
+  },
+  "separator-inset": {
+    "$type": "dimension",
+    "$description": "Horizontal inset of separators from the popup padding edge.",
+    "$value": {
+      "value": 0,
+      "unit": "rem"
+    }
+  },
+  "separator-margin-y": {
+    "$type": "dimension",
+    "$description": "Vertical space around separators.",
+    "$value": "{foundation.space-1}"
+  },
+  "item-bg-rest": {
+    "$type": "color",
+    "$description": "Menu item fill at rest.",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0
+    }
+  },
+  "item-bg-highlighted": {
+    "$type": "color",
+    "$description": "Menu item fill when hovered, focused, or highlighted.",
+    "$value": "{themes.dark.hover}"
+  },
+  "item-fg-highlighted": {
+    "$type": "color",
+    "$description": "Menu item text when highlighted.",
+    "$value": "{themes.dark.text}"
+  },
+  "item-bg-highlighted-destructive": {
+    "$type": "color",
+    "$description": "Destructive menu item fill when highlighted.",
+    "$value": "{themes.dark.button-destructive-bg-rest}"
+  },
+  "item-fg-destructive": {
+    "$type": "color",
+    "$description": "Destructive menu item text.",
+    "$value": "{themes.dark.danger}"
+  },
+  "item-opacity-disabled": {
+    "$type": "number",
+    "$description": "Disabled menu item opacity. Row height stays on the density baseline.",
+    "$value": "{foundation.opacity-disabled}"
+  },
+  "popup-padding-x": {
+    "$type": "dimension",
+    "$description": "Horizontal popup inset.",
+    "$value": "{components.menu.popup-padding}"
+  },
+  "popup-padding-y": {
+    "$type": "dimension",
+    "$description": "Vertical popup inset.",
+    "$value": "{components.menu.popup-padding}"
+  }
+}

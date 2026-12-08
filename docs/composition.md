@@ -9,13 +9,13 @@ InputGroup 的整组禁用视觉只由 InputGroupInput／InputGroupTextarea 的 
 工具栏中的保存、发送等 Button 独立禁用；一个动作暂不可用时，其余输入与操作保持正常视觉。
 应用通过各控件的 disabled 表达权限和可用性，不覆盖输入容器的 opacity。
 
-当前候选为 0.6.0-next.0，包含有意的默认视觉变化。应用只选择组件、内容和公开属性；
+当前版本为 0.7.0，包含有意的默认视觉变化。应用只选择组件、内容和公开属性；
 普通表单、列表、空状态、标题和内容面板不需要应用 CSS。
 
 ## 一次接入
 
-同时安装匹配的 UI 与 tokens 版本。入口依次导入 @reito/tokens/css 和 @reito/ui/styles.css，
-用 ReitoThemeProvider root 包住应用并选择 mode。默认 compact，不要求产品提供密度切换。
+同时安装匹配的 UI 与 tokens 版本。入口依次导入 @ringkits/tokens/css 和 @ringkits/ui/styles.css，
+用 RingThemeProvider root 包住应用并选择 mode。默认 compact，不要求产品提供密度切换。
 全局主题可以写成 createTheme 预设传给 theme；局部变化用 Theme 包住子树，详见 docs/theme-guide.md。
 样式已经编译，消费工程不需要 Tailwind、扫描 node_modules 或复制字体规则。
 

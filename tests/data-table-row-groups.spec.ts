@@ -1,10 +1,11 @@
+import { storybookUrl } from './select-option';
 import { test, expect, type Page } from '@playwright/test';
 import { axeViolations } from './axe-scan';
 import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-datatable-数据表格';
 async function open(page: Page, story: 'row-expansion' | 'row-grouping', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
   const table = page.getByRole('region', { name: story === 'row-expansion' ? '层级任务' : '分组任务' });
   await expect(table).toBeVisible();
   return table;
@@ -40,33 +41,33 @@ test('selection survives parent collapse and restore', async ({ page }) => {
 test('row grouping renders group labels, summaries and aggregated cells', async ({ page }) => {
   const table = await open(page, 'row-grouping');
   await expect(table.getByText('1 层分组', { exact: false })).toBeVisible();
-  await expect(table.getByText(/Reito · 4 项/)).toBeVisible();
+  await expect(table.getByText(/Ring · 4 项/)).toBeVisible();
   await expect(table.getByText('分组汇总：4 项任务').first()).toBeVisible();
   await expect(table.getByText(/平均 \d+/).first()).toBeVisible();
 });
 
 test('group expansion hides descendants while retaining summary', async ({ page }) => {
   const table = await open(page, 'row-grouping');
-  const toggle = table.getByRole('button', { name: /折叠分组 owner:Reito/ });
+  const toggle = table.getByRole('button', { name: /折叠分组 owner:Ring/ });
   await toggle.click();
   await expect(table.getByText('远程任务 1', { exact: true })).toHaveCount(0);
   await expect(table.getByText('分组汇总：4 项任务').first()).toBeVisible();
-  await expect(table.getByRole('button', { name: /展开分组 owner:Reito/ })).toHaveAttribute('aria-expanded', 'false');
+  await expect(table.getByRole('button', { name: /展开分组 owner:Ring/ })).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('group selection selects only stable leaf IDs and survives collapse', async ({ page }) => {
   const table = await open(page, 'row-grouping');
-  await table.getByRole('checkbox', { name: /选择分组 owner:Reito/ }).click();
+  await table.getByRole('checkbox', { name: /选择分组 owner:Ring/ }).click();
   await expect(table.getByText('共 12 条 · 已选 4 条')).toBeVisible();
   await expect(table.getByRole('checkbox', { name: '选择记录 REMOTE-01' })).toBeChecked();
-  await table.getByRole('button', { name: /折叠分组 owner:Reito/ }).click();
-  await expect(table.getByRole('checkbox', { name: /选择分组 owner:Reito/ })).toBeChecked();
+  await table.getByRole('button', { name: /折叠分组 owner:Ring/ }).click();
+  await expect(table.getByRole('checkbox', { name: /选择分组 owner:Ring/ })).toBeChecked();
 });
 
 test('leaf-first filtering keeps only matching grouped descendants', async ({ page }) => {
   const table = await open(page, 'row-grouping');
   await userFilter(table, '远程任务 1');
-  await expect(table.getByText(/Reito · 2 项/)).toBeVisible();
+  await expect(table.getByText(/Ring · 2 项/)).toBeVisible();
   await expect(table.getByText(/Lin · 1 项/)).toBeVisible();
   await expect(table.getByText(/Ming · 1 项/)).toBeVisible();
   await expect(table.getByText('共 4 条', { exact: false })).toBeVisible();
@@ -98,7 +99,7 @@ test('grouping can be cleared without changing the current story', async ({ page
 });
 
 test('Playground exposes grouping and expansion props in the same tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('region', { name: '本地任务' })).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();

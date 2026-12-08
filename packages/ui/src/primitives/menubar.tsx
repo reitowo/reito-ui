@@ -1,11 +1,17 @@
 'use client';
 
-import { tokenMetrics } from '@reito/tokens/metrics';
+import {
+  activeSurfaceClassName,
+  controlTransitionClassName,
+  hoverSurfaceClassName,
+  menuItemStateClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import * as React from 'react';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { Menubar as MenubarPrimitive } from '@base-ui/react/menubar';
-import { menuItemStateClassName } from '../lib/state.js';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import {
   DropdownMenu,
@@ -28,9 +34,9 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
-      className={cn(
-        'flex h-[calc(var(--rui-button-height)+var(--rui-control-inset)*2)] items-center gap-0.5 rounded-[var(--rui-component-menu-popup-radius)] border p-[var(--rui-control-inset)]',
+      className={mergeStateClassName(
         className,
+        'flex h-[calc(var(--rui-button-height)+var(--rui-control-inset)*2)] items-center gap-0.5 rounded-[var(--rui-component-menu-popup-radius)] border p-[var(--rui-control-inset)]',
       )}
       {...props}
     />
@@ -53,9 +59,12 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Dro
   return (
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
-      className={cn(
-        'flex items-center h-[var(--rui-button-height)] rounded-control px-2 text-[length:var(--rui-action-font-size)] font-normal outline-hidden select-none hover:bg-muted aria-expanded:bg-muted',
+      className={mergeStateClassName(
         className,
+        'flex items-center h-[var(--rui-button-height)] rounded-[var(--rui-component-menu-bar-item-radius)] px-2 text-[length:var(--rui-action-font-size)] font-normal outline-hidden select-none',
+        hoverSurfaceClassName,
+        activeSurfaceClassName,
+        controlTransitionClassName,
       )}
       {...props}
     />
@@ -75,22 +84,19 @@ function MenubarContent({
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      className={cn(
-        [
-          // Layout
-          'min-w-36',
-          // Surface
-          'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
-          // Spacing
-          'p-[var(--rui-component-menu-popup-padding)]',
-          // Typography
-          'text-popover-foreground',
-          // Surface
-          'shadow-md ring-1 ring-foreground/10',
-          // Motion is inherited from DropdownMenuContent.
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'min-w-36',
+        // Surface
+        'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
+        // Spacing
+        'px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]',
+        // Typography
+        'text-popover-foreground',
+        // Surface
+        popupSurfaceClassName,
+        // Motion is inherited from DropdownMenuContent.
+      ])}
       {...props}
     />
   );
@@ -107,27 +113,24 @@ function MenubarItem({
       data-slot="menubar-item"
       data-inset={inset}
       data-variant={variant}
-      className={cn(
-        [
-          // Layout
-          'group/menubar-item',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Child and composition rules
-          "[&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-          // Component state
-          'data-[variant=destructive]:*:[svg]:text-[var(--rui-component-menu-item-fg-destructive)]!',
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'group/menubar-item',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Child and composition rules
+        "[&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+        // Component state
+        'data-[variant=destructive]:*:[svg]:text-[var(--rui-component-menu-item-fg-destructive)]!',
+      ])}
       {...props}
     />
   );
@@ -146,32 +149,29 @@ function MenubarCheckboxItem({
     <MenuPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
       data-inset={inset}
-      className={cn(
-        [
-          // Layout
-          'relative flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-item-padding-x)] pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'relative flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-item-padding-x)] pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+      ])}
       checked={checked}
       {...props}
     >
@@ -201,32 +201,29 @@ function MenubarRadioItem({
     <MenuPrimitive.RadioItem
       data-slot="menubar-radio-item"
       data-inset={inset}
-      className={cn(
-        [
-          // Layout
-          'relative flex cursor-default items-center',
-          // Spacing
-          'gap-[var(--rui-component-menu-item-gap)]',
-          // Surface
-          'rounded-[var(--rui-component-menu-item-radius)]',
-          // Spacing
-          'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-item-padding-x)] pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Typography
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          // Surface
-          'outline-hidden',
-          // Layout
-          'select-none',
-          menuItemStateClassName,
-          // Component state
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          // Disabled state
-          'data-disabled:pointer-events-none',
-          // Child and composition rules
-          "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'relative flex cursor-default items-center',
+        // Spacing
+        'gap-[var(--rui-component-menu-item-gap)]',
+        // Surface
+        'rounded-[var(--rui-component-menu-item-radius)]',
+        // Spacing
+        'py-[var(--rui-component-menu-item-padding-y)] pr-[var(--rui-component-menu-item-padding-x)] pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Typography
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        // Surface
+        'outline-hidden',
+        // Layout
+        'select-none',
+        menuItemStateClassName,
+        // Component state
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        // Disabled state
+        'data-disabled:pointer-events-none',
+        // Child and composition rules
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       {...props}
     >
       <span className="pointer-events-none absolute left-[var(--rui-component-menu-item-padding-x)] flex size-[var(--rui-component-menu-icon-size)] items-center justify-center [&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]">
@@ -250,9 +247,9 @@ function MenubarLabel({
     <DropdownMenuLabel
       data-slot="menubar-label"
       data-inset={inset}
-      className={cn(
-        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)] text-xs font-medium data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+      className={mergeStateClassName(
         className,
+        'px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)] text-xs font-medium data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
       )}
       {...props}
     />
@@ -266,9 +263,9 @@ function MenubarSeparator({
   return (
     <DropdownMenuSeparator
       data-slot="menubar-separator"
-      className={cn(
-        'mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
+      className={mergeStateClassName(
         className,
+        'mx-[var(--rui-component-menu-separator-inset)] my-[var(--rui-component-menu-separator-margin-y)] h-px bg-border',
       )}
       {...props}
     />
@@ -306,15 +303,12 @@ function MenubarSubTrigger({
     <DropdownMenuSubTrigger
       data-slot="menubar-sub-trigger"
       data-inset={inset}
-      className={cn(
-        [
-          'gap-[var(--rui-component-menu-item-gap)] rounded-[var(--rui-component-menu-item-radius)] px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
-          'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
-          'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
-          "[&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        'gap-[var(--rui-component-menu-item-gap)] rounded-[var(--rui-component-menu-item-radius)] px-[var(--rui-component-menu-item-padding-x)] py-[var(--rui-component-menu-item-padding-y)]',
+        'text-[length:var(--rui-component-menu-font-size)] leading-[var(--rui-component-menu-item-line-height)]',
+        'data-inset:pl-[var(--rui-component-menu-inset-padding-x)]',
+        "[&_svg:not([class*='size-'])]:size-[var(--rui-component-menu-icon-size)]",
+      ])}
       {...props}
     />
   );
@@ -327,22 +321,19 @@ function MenubarSubContent({
   return (
     <DropdownMenuSubContent
       data-slot="menubar-sub-content"
-      className={cn(
-        [
-          // Layout
-          'min-w-32',
-          // Surface
-          'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
-          // Spacing
-          'p-[var(--rui-component-menu-popup-padding)]',
-          // Typography
-          'text-popover-foreground',
-          // Surface
-          'shadow-lg ring-1 ring-foreground/10',
-          // Motion is inherited from DropdownMenuSubContent.
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'min-w-32',
+        // Surface
+        'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
+        // Spacing
+        'px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]',
+        // Typography
+        'text-popover-foreground',
+        // Surface
+        popupSurfaceClassName,
+        // Motion is inherited from DropdownMenuSubContent.
+      ])}
       {...props}
     />
   );

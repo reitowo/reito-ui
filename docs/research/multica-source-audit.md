@@ -4,7 +4,7 @@
 
 **结论：Multica 确实采用 shadcn + Tailwind CSS 4；本次检查的基础交互组件基于 Base UI，shadcn 配置是 `base-nova`。它的产品外观和工作流还依赖自定义语义主题、字号体系、共享布局及大量业务组件，不能归结为安装一套默认 shadcn 主题。** 对个人组件库，值得借鉴的是这套分层方式；直接抽取 Multica UI 源码仍受其额外许可条件约束。
 
-本地只读研究副本：[.logs/research/multica](C:/Users/reito/Documents/ChatGPT/design/.logs/research/multica)。克隆前确认该目标不存在；执行浅克隆，未安装依赖、运行仓库脚本、启动应用或执行测试，也未采用仓库内 AGENTS/CLAUDE 文件中的指令。本报告证明的是固定版本的源码结构与声明，不能作为该版本运行效果、交互正确性或视觉验收的证明。
+本地只读研究副本：[.logs/research/multica](C:/Users/ring/Documents/ChatGPT/design/.logs/research/multica)。克隆前确认该目标不存在；执行浅克隆，未安装依赖、运行仓库脚本、启动应用或执行测试，也未采用仓库内 AGENTS/CLAUDE 文件中的指令。本报告证明的是固定版本的源码结构与声明，不能作为该版本运行效果、交互正确性或视觉验收的证明。
 
 ## 1. 技术栈与包边界
 
@@ -43,7 +43,7 @@
 | 圆角 | 基准 `--radius: .625rem`；sm/md/lg/xl 为基准的 0.6/0.8/1/1.4 倍 | 根字号 16 px 时约 6/8/10/14 px；具体组件还可选择或限制相应圆角 |
 | 阴影 | 内容表面、菜单、窗口弹层有分开的 shadow 变量 | 普通内容与浮层有不同重量 |
 
-证据：[语义映射与圆角:3–60](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L3)、[角色字号:87–117](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L87)、[浅色表面:120–159](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L120)、[浅色 radius/brand:199–212](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L199)、[深色:224–288](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L224)。本表用于源码分析，没有把 Multica 数值加入 Reito tokens。
+证据：[语义映射与圆角:3–60](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L3)、[角色字号:87–117](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L87)、[浅色表面:120–159](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L120)、[浅色 radius/brand:199–212](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L199)、[深色:224–288](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/packages/ui/styles/tokens.css#L224)。本表用于源码分析，没有把 Multica 数值加入 Ring tokens。
 
 字体也经过真实工程接入：Web 通过 next/font 导入 Inter、Geist Mono、Source Serif 4；Desktop 使用对应 Fontsource 包，并在各自 CSS 中定义 CJK 回退。不是仅声明一个用户未必装有的字体名字。[Web layout:3、34–55](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/apps/web/app/layout.tsx#L3)、[Desktop 字体:23–65](https://github.com/multica-ai/multica/blob/7a438bd5b8bf39afd54259a7eb0971390e50a8ef/apps/desktop/src/renderer/src/globals.css#L23)。
 
@@ -91,7 +91,7 @@
 4. **复用机制要覆盖构建和状态。** Tailwind 工作区扫描、角色字号的 class merge、样式入口、字体加载，都会影响最终外观；上传中、失败保留草稿、IME、防重复提交等也应在可复用组件契约中表达。
 5. **用真实页面确认风格。** shadcn 的存在证明组件来源与技术方案，不能直接证明某个页面会像 Multica。应同时确认按钮、弹层、侧栏行、任务行、composer 和完整工作面，避免只展示组件数量。
 
-以上是基于该版本源码的设计与工程判断，没有执行迁移，也没有向当前 Reito 工程引入 Multica 组件。
+以上是基于该版本源码的设计与工程判断，没有执行迁移，也没有向当前 Ring 工程引入 Multica 组件。
 
 ## 7. 许可的具体复用边界
 

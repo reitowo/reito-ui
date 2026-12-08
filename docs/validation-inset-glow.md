@@ -13,7 +13,7 @@
 | validation-glow-opacity | 0.28 | 渐变强度 |
 | validation-border-opacity | 0.5 | 错误色与普通边界的混合比例 |
 
-颜色使用 `--rui-danger`，跟随主题错误色。上述角色也可通过 `ReitoThemeProvider tokens.semantic` 局部调整。尺寸、padding、圆角与控件内容未改变。
+颜色使用 `--rui-danger`，跟随主题错误色。上述角色也可通过 `RingThemeProvider tokens.semantic` 局部调整。尺寸、padding、圆角与控件内容未改变。
 
 Storybook 的 Input →「状态 · 内边缘渐变」并列展示输入框、多行输入、选择器、组合输入和数字输入，支持切换错误状态以检查输入保留和布局稳定。
 

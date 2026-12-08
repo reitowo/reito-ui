@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ScrollTop } from './scroll-top.js';
 import { Button } from '../primitives/button.js';
+import { cn } from '../lib/utils.js';
+import { focusRingBorderlessClassName } from '../recipes/index.js';
 
 export function ScrollTopDemo({
   threshold,
@@ -29,7 +31,10 @@ export function ScrollTopDemo({
         role="region"
         aria-label="文档滚动面板"
         tabIndex={0}
-        className="h-64 space-y-[var(--rui-compact-surface-gap)] overflow-auto rounded-md border border-border px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)] outline-none focus-visible:ring-ring focus-visible:ring-[length:var(--rui-focus-width)]"
+        className={cn(
+          'h-64 space-y-[var(--rui-compact-surface-gap)] overflow-auto rounded-md border border-border px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)] outline-none',
+          focusRingBorderlessClassName,
+        )}
       >
         <h3 ref={setHeading} tabIndex={-1} className="text-sm font-semibold">
           本地文档示例

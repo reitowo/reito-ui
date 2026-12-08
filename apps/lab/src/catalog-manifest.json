@@ -1,12 +1,410 @@
 {
   "counts": {
-    "basic": 76,
-    "complex": 44,
-    "ai": 24,
-    "affect": 123
+    "basic": 63,
+    "complex": 32,
+    "content": 2
   },
-  "total": 267,
-  "stories": 1608,
+  "collections": [
+    {
+      "id": "components",
+      "label": "组件",
+      "description": "按使用目的选择控件与工作流组件。",
+      "count": 97,
+      "categories": [
+        {
+          "id": "actions",
+          "label": "动作与命令",
+          "description": "执行操作、切换状态与命令检索。",
+          "count": 6,
+          "components": [
+            "button",
+            "button-group",
+            "toggle",
+            "toggle-group",
+            "toolbar",
+            "command"
+          ]
+        },
+        {
+          "id": "forms",
+          "label": "表单与输入",
+          "description": "填写文本、数值、文件与校验表单。",
+          "count": 11,
+          "components": [
+            "input",
+            "textarea",
+            "field",
+            "input-group",
+            "password-input",
+            "number-field",
+            "input-mask",
+            "input-tags",
+            "input-otp",
+            "file-upload",
+            "form"
+          ]
+        },
+        {
+          "id": "selection",
+          "label": "选择与调节",
+          "description": "勾选、单选、检索选择与参数调节。",
+          "count": 14,
+          "components": [
+            "checkbox",
+            "radio-group",
+            "switch",
+            "select",
+            "combobox",
+            "listbox",
+            "date-picker",
+            "color-picker",
+            "slider",
+            "rating",
+            "knob",
+            "tree-select",
+            "cascader",
+            "transfer"
+          ]
+        },
+        {
+          "id": "navigation",
+          "label": "导航与菜单",
+          "description": "切换视图、菜单操作与页面定位。",
+          "count": 11,
+          "components": [
+            "breadcrumb",
+            "tabs",
+            "navigation-menu",
+            "dropdown-menu",
+            "context-menu",
+            "menubar",
+            "sidebar",
+            "pagination",
+            "stepper",
+            "content-toc",
+            "scroll-top"
+          ]
+        },
+        {
+          "id": "layout",
+          "label": "布局与展开",
+          "description": "容器、展开收起、分栏与工作区布局。",
+          "count": 13,
+          "components": [
+            "card",
+            "collapsible",
+            "accordion",
+            "separator",
+            "scroll-area",
+            "splitter",
+            "aspect-ratio",
+            "settings-section",
+            "workspace",
+            "composition",
+            "section-label",
+            "dashboard",
+            "item"
+          ]
+        },
+        {
+          "id": "overlays",
+          "label": "浮层与确认",
+          "description": "对话框、抽屉、锚定气泡与确认操作。",
+          "count": 7,
+          "components": [
+            "dialog",
+            "alert-dialog",
+            "drawer",
+            "popover",
+            "tooltip",
+            "confirm-popover",
+            "overlay-provider"
+          ]
+        },
+        {
+          "id": "feedback",
+          "label": "反馈与状态",
+          "description": "提示、通知、占位与进度指示。",
+          "count": 9,
+          "components": [
+            "alert",
+            "banner",
+            "toast",
+            "badge",
+            "empty",
+            "skeleton",
+            "spinner",
+            "progress",
+            "meter"
+          ]
+        },
+        {
+          "id": "data",
+          "label": "数据与集合",
+          "description": "表格、树形结构、时间线、图表与看板。",
+          "count": 11,
+          "components": [
+            "data-table",
+            "tree",
+            "tree-table",
+            "order-list",
+            "virtual-scroller",
+            "chart",
+            "timeline",
+            "activity-timeline",
+            "organization-chart",
+            "kanban",
+            "scheduler"
+          ]
+        },
+        {
+          "id": "content",
+          "label": "内容与媒体",
+          "description": "代码、文档渲染、头像、快捷键与媒体对比。",
+          "count": 9,
+          "components": [
+            "avatar",
+            "user",
+            "kbd",
+            "one-time-code",
+            "code-block",
+            "markdown-content",
+            "image-gallery",
+            "carousel",
+            "compare"
+          ]
+        },
+        {
+          "id": "editors",
+          "label": "编辑与开发工具",
+          "description": "行内编辑、富文本、差异视图、日志与终端。",
+          "count": 6,
+          "components": [
+            "inline-edit",
+            "key-value-editor",
+            "rich-text-editor",
+            "diff-viewer",
+            "log-viewer",
+            "terminal"
+          ]
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "button",
+      "name": "按钮",
+      "examples": [
+        {
+          "id": "button",
+          "name": "按钮"
+        },
+        {
+          "id": "icon-button",
+          "name": "图标按钮",
+          "component": "button"
+        },
+        {
+          "id": "link",
+          "name": "导航链接",
+          "component": "button"
+        }
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "name": "切换组",
+      "examples": [
+        {
+          "id": "toggle-group",
+          "name": "切换组"
+        },
+        {
+          "id": "segmented",
+          "name": "分段选择",
+          "component": "toggle-group"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "name": "表单字段",
+      "examples": [
+        {
+          "id": "field",
+          "name": "表单字段"
+        },
+        {
+          "id": "label",
+          "name": "表单标签",
+          "component": "field"
+        }
+      ]
+    },
+    {
+      "id": "combobox",
+      "name": "可搜索选择",
+      "examples": [
+        {
+          "id": "combobox",
+          "name": "可搜索选择"
+        },
+        {
+          "id": "multi-select",
+          "name": "下拉多选",
+          "component": "combobox"
+        },
+        {
+          "id": "async-combobox",
+          "name": "远程搜索单选",
+          "component": "combobox"
+        },
+        {
+          "id": "async-multi-select",
+          "name": "远程搜索多选",
+          "component": "combobox"
+        }
+      ]
+    },
+    {
+      "id": "date-picker",
+      "name": "日期时间选择",
+      "examples": [
+        {
+          "id": "date-picker",
+          "name": "日期时间选择"
+        },
+        {
+          "id": "calendar",
+          "name": "常驻日历",
+          "component": "date-picker"
+        },
+        {
+          "id": "input-date",
+          "name": "日期输入",
+          "component": "date-picker"
+        },
+        {
+          "id": "input-time",
+          "name": "时间输入",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-time-picker",
+          "name": "日期时间选择",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-range-picker",
+          "name": "日期范围",
+          "component": "date-picker"
+        },
+        {
+          "id": "date-time-range-picker",
+          "name": "日期时间范围",
+          "component": "date-picker"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "name": "通知",
+      "examples": [
+        {
+          "id": "toast",
+          "name": "通知"
+        },
+        {
+          "id": "notice-stack",
+          "name": "可回看的通知堆栈",
+          "component": "toast"
+        }
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "头像",
+      "examples": [
+        {
+          "id": "avatar",
+          "name": "头像"
+        },
+        {
+          "id": "avatar-group",
+          "name": "头像组",
+          "component": "avatar"
+        }
+      ]
+    },
+    {
+      "id": "data-table",
+      "name": "表格",
+      "examples": [
+        {
+          "id": "data-table",
+          "name": "表格"
+        },
+        {
+          "id": "table",
+          "name": "基础表格",
+          "component": "data-table"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "name": "树",
+      "examples": [
+        {
+          "id": "tree",
+          "name": "树"
+        },
+        {
+          "id": "tree-view",
+          "name": "层级树",
+          "component": "tree"
+        },
+        {
+          "id": "async-tree-view",
+          "name": "按需加载树",
+          "component": "tree"
+        },
+        {
+          "id": "reorderable-tree-view",
+          "name": "可重排树",
+          "component": "tree"
+        },
+        {
+          "id": "disclosure-tree",
+          "name": "折叠目录树",
+          "component": "tree"
+        }
+      ]
+    },
+    {
+      "id": "virtual-scroller",
+      "name": "虚拟滚动",
+      "examples": [
+        {
+          "id": "virtual-scroller",
+          "name": "虚拟滚动"
+        },
+        {
+          "id": "virtual-list",
+          "name": "虚拟长列表",
+          "component": "virtual-scroller"
+        },
+        {
+          "id": "virtual-grid",
+          "name": "双轴虚拟网格",
+          "component": "virtual-scroller"
+        }
+      ]
+    }
+  ],
+  "total": 97,
+  "stories": 1216,
   "entries": [
     {
       "layer": "basic",
@@ -16,7 +414,11 @@
       "storyId": "基础-dashboard--default",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "DashboardDemo",
-      "stories": 2
+      "demoFile": "packages/ui/src/basic/composition-demo.tsx",
+      "demoExport": "DashboardDemo",
+      "stories": 2,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -26,7 +428,11 @@
       "storyId": "基础-composition--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CompositionDemo",
-      "stories": 11
+      "demoFile": "packages/ui/src/basic/composition-demo.tsx",
+      "demoExport": "CompositionDemo",
+      "stories": 11,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -36,17 +442,11 @@
       "storyId": "basic-section-label--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SectionLabelDemo",
-      "stories": 4
-    },
-    {
-      "layer": "basic",
-      "id": "jump-to-latest",
-      "name": "JumpToLatest",
-      "description": "离开底部后出现的浮动“回到最新”胶囊。",
-      "storyId": "basic-jump-to-latest--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "JumpToLatestDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SectionLabelDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -56,7 +456,11 @@
       "storyId": "基础-scrolltop--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ScrollTopDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/scroll-top-demo.tsx",
+      "demoExport": "ScrollTopDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -66,7 +470,11 @@
       "storyId": "基础-onetimecode--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "OneTimeCodeDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/one-time-code-demo.tsx",
+      "demoExport": "OneTimeCodeDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
@@ -76,7 +484,11 @@
       "storyId": "基础-button--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ButtonDemo",
-      "stories": 23
+      "demoFile": "packages/ui/src/basic/button-demo.tsx",
+      "demoExport": "ButtonDemo",
+      "stories": 24,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "basic",
@@ -86,7 +498,11 @@
       "storyId": "基础-button-group--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ButtonGroupDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ButtonGroupDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "basic",
@@ -96,7 +512,11 @@
       "storyId": "基础-badge--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "BadgeDemo",
-      "stories": 10
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "BadgeDemo",
+      "stories": 10,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -106,7 +526,11 @@
       "storyId": "基础-input--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "InputDemo",
-      "stories": 9
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "InputDemo",
+      "stories": 9,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -116,7 +540,11 @@
       "storyId": "基础-inputtags--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "InputTagsDemo",
-      "stories": 23
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "InputTagsDemo",
+      "stories": 23,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -126,47 +554,25 @@
       "storyId": "基础-colorpicker--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ColorPickerDemo",
-      "stories": 15
-    },
-    {
-      "layer": "basic",
-      "id": "input-date",
-      "name": "InputDate",
-      "description": "日期分段、locale 顺序、范围、日历与表单值。",
-      "storyId": "基础-inputdate--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "InputDateDemo",
-      "stories": 15
-    },
-    {
-      "layer": "basic",
-      "id": "input-time",
-      "name": "InputTime",
-      "description": "时间分段、小时制、精度、步进、范围与表单值。",
-      "storyId": "基础-inputtime--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "InputTimeDemo",
-      "stories": 16
-    },
-    {
-      "layer": "basic",
-      "id": "date-time-picker",
-      "name": "DateTimePicker",
-      "description": "本地日期时间、跨日范围、一致提交与序列化。",
-      "storyId": "基础-datetimepicker--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "DateTimePickerDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ColorPickerDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
       "id": "password-input",
-      "name": "PasswordInput",
+      "name": "InputPassword",
       "description": "显隐、规则、强度反馈与宿主校验接点。",
       "storyId": "基础-passwordinput--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "PasswordInputDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "PasswordInputDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -176,7 +582,11 @@
       "storyId": "基础-inputmask--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "InputMaskDemo",
-      "stories": 17
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "InputMaskDemo",
+      "stories": 17,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -186,7 +596,11 @@
       "storyId": "基础-listbox--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ListboxDemo",
-      "stories": 26
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ListboxDemo",
+      "stories": 26,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -196,17 +610,11 @@
       "storyId": "基础-textarea--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "TextareaDemo",
-      "stories": 6
-    },
-    {
-      "layer": "basic",
-      "id": "label",
-      "name": "Label",
-      "description": "与控件显式关联的表单标签。",
-      "storyId": "基础-label--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "LabelDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "TextareaDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -216,7 +624,11 @@
       "storyId": "基础-field--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "FieldDemo",
-      "stories": 10
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "FieldDemo",
+      "stories": 14,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -226,7 +638,11 @@
       "storyId": "基础-input-group--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "InputGroupDemo",
-      "stories": 8
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "InputGroupDemo",
+      "stories": 8,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -236,7 +652,11 @@
       "storyId": "基础-checkbox--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CheckboxDemo",
-      "stories": 8
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "CheckboxDemo",
+      "stories": 8,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -246,7 +666,11 @@
       "storyId": "基础-switch--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SwitchDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SwitchDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -256,7 +680,11 @@
       "storyId": "基础-radio-group--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "RadioGroupDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "RadioGroupDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -266,7 +694,11 @@
       "storyId": "基础-slider--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SliderDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SliderDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -276,7 +708,11 @@
       "storyId": "基础-toggle--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ToggleDemo",
-      "stories": 9
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ToggleDemo",
+      "stories": 9,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "basic",
@@ -286,7 +722,11 @@
       "storyId": "基础-toggle-group--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ToggleGroupDemo",
-      "stories": 10
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ToggleGroupDemo",
+      "stories": 10,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "basic",
@@ -296,7 +736,11 @@
       "storyId": "基础-select--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SelectDemo",
-      "stories": 12
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SelectDemo",
+      "stories": 12,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -306,27 +750,11 @@
       "storyId": "基础-combobox--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ComboboxDemo",
-      "stories": 7
-    },
-    {
-      "layer": "basic",
-      "id": "async-combobox",
-      "name": "AsyncCombobox",
-      "description": "宿主异步查询、取消过期请求、重试与选中项缓存。",
-      "storyId": "基础-asynccombobox--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "AsyncComboboxDemo",
-      "stories": 11
-    },
-    {
-      "layer": "basic",
-      "id": "async-multi-select",
-      "name": "AsyncMultiSelect",
-      "description": "宿主异步多选、过期请求保护与跨结果页标签缓存。",
-      "storyId": "基础-asyncmultiselect--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "AsyncMultiSelectDemo",
-      "stories": 20
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ComboboxDemo",
+      "stories": 53,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -336,7 +764,11 @@
       "storyId": "基础-accordion--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "AccordionDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "AccordionDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -346,7 +778,11 @@
       "storyId": "基础-collapsible--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CollapsibleDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "CollapsibleDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -356,7 +792,11 @@
       "storyId": "基础-tabs--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "TabsDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "TabsDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -366,7 +806,11 @@
       "storyId": "基础-dialog--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "DialogDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "DialogDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "basic",
@@ -376,7 +820,11 @@
       "storyId": "基础-alert-dialog--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "AlertDialogDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "AlertDialogDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "basic",
@@ -386,7 +834,11 @@
       "storyId": "基础-dropdown-menu--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "DropdownMenuDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "DropdownMenuDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -396,7 +848,11 @@
       "storyId": "基础-context-menu--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ContextMenuDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ContextMenuDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -406,7 +862,11 @@
       "storyId": "基础-popover--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "PopoverDemo",
-      "stories": 9
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "PopoverDemo",
+      "stories": 10,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "basic",
@@ -416,27 +876,25 @@
       "storyId": "基础-tooltip--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "TooltipDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "TooltipDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "basic",
-      "id": "hover-card",
-      "name": "Hover Card",
-      "description": "链接预览卡片。",
-      "storyId": "基础-hover-card--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "HoverCardDemo",
-      "stories": 4
-    },
-    {
-      "layer": "basic",
-      "id": "sheet",
-      "name": "Sheet",
+      "id": "drawer",
+      "name": "Drawer",
       "description": "按需打开的任务详情抽屉。",
-      "storyId": "基础-sheet--playground",
+      "storyId": "基础-drawer--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "SheetDemo",
-      "stories": 6
+      "demo": "DrawerDemo",
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "DrawerDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "basic",
@@ -446,7 +904,11 @@
       "storyId": "基础-card--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CardDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "CardDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -456,7 +918,11 @@
       "storyId": "基础-alert--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "AlertDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "AlertDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -466,7 +932,11 @@
       "storyId": "基础-empty--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "EmptyDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "EmptyDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -476,7 +946,11 @@
       "storyId": "基础-avatar--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "AvatarDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "AvatarDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
@@ -486,7 +960,11 @@
       "storyId": "基础-skeleton--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SkeletonDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SkeletonDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -496,7 +974,11 @@
       "storyId": "基础-spinner--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SpinnerDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SpinnerDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -506,7 +988,11 @@
       "storyId": "基础-separator--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SeparatorDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SeparatorDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -516,7 +1002,11 @@
       "storyId": "基础-scroll-area--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ScrollAreaDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ScrollAreaDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -526,17 +1016,11 @@
       "storyId": "基础-progress--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ProgressDemo",
-      "stories": 6
-    },
-    {
-      "layer": "basic",
-      "id": "table",
-      "name": "Table",
-      "description": "表格标题、列头、行与状态。",
-      "storyId": "基础-table--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "TableDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ProgressDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -546,7 +1030,11 @@
       "storyId": "基础-pagination--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "PaginationDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "PaginationDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -556,7 +1044,11 @@
       "storyId": "基础-breadcrumb--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "BreadcrumbDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "BreadcrumbDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -566,27 +1058,25 @@
       "storyId": "基础-command--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CommandDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "CommandDemo",
+      "stories": 12,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "basic",
-      "id": "resizable",
-      "name": "Resizable",
+      "id": "splitter",
+      "name": "Splitter",
       "description": "鼠标与键盘可调整的双面板。",
-      "storyId": "基础-resizable--playground",
+      "storyId": "基础-splitter--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "ResizableDemo",
-      "stories": 5
-    },
-    {
-      "layer": "basic",
-      "id": "calendar",
-      "name": "Calendar",
-      "description": "固定月份的可控单日选择与禁用日期。",
-      "storyId": "基础-calendar--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "CalendarDemo",
-      "stories": 7
+      "demo": "SplitterDemo",
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SplitterDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -596,7 +1086,11 @@
       "storyId": "基础-sidebar--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "SidebarDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "SidebarDemo",
+      "stories": 6,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -606,7 +1100,11 @@
       "storyId": "基础-aspect-ratio--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "AspectRatioDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "AspectRatioDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -616,7 +1114,11 @@
       "storyId": "基础-imagegallery-图片画廊--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ImageGalleryDemo",
-      "stories": 13
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ImageGalleryDemo",
+      "stories": 13,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
@@ -626,27 +1128,39 @@
       "storyId": "基础-carousel-轮播--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "CarouselDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "CarouselDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
-      "id": "image-compare",
-      "name": "ImageCompare",
-      "description": "横纵图像重叠、受控比例与键盘范围。",
-      "storyId": "基础-imagecompare-图像对比--playground",
+      "id": "compare",
+      "name": "Compare",
+      "description": "横纵图像或内容重叠对比、受控比例与键盘范围。",
+      "storyId": "基础-compare-前后对比--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "ImageCompareDemo",
-      "stories": 15
+      "demo": "CompareDemo",
+      "demoFile": "packages/ui/src/basic/compare-demo.tsx",
+      "demoExport": "CompareDemo",
+      "stories": 16,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
       "id": "input-otp",
-      "name": "Input OTP",
+      "name": "InputOtp",
       "description": "分组验证码输入与完成反馈。",
       "storyId": "基础-input-otp--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "InputOTPDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "InputOTPDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
@@ -656,7 +1170,11 @@
       "storyId": "基础-item--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ItemDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ItemDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "basic",
@@ -666,17 +1184,11 @@
       "storyId": "基础-kbd--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "KbdDemo",
-      "stories": 5
-    },
-    {
-      "layer": "basic",
-      "id": "native-select",
-      "name": "Native Select",
-      "description": "平台兼容入口；产品界面请使用 SelectInput / Select。",
-      "storyId": "基础-native-select--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "NativeSelectDemo",
-      "stories": 6
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "KbdDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "basic",
@@ -686,7 +1198,11 @@
       "storyId": "基础-navigation-menu--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "NavigationMenuDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "NavigationMenuDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -696,7 +1212,11 @@
       "storyId": "基础-menubar--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "MenubarDemo",
-      "stories": 4
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "MenubarDemo",
+      "stories": 4,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "basic",
@@ -706,47 +1226,39 @@
       "storyId": "基础-toast--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "ToastDemo",
-      "stories": 7
-    },
-    {
-      "layer": "basic",
-      "id": "multi-select",
-      "name": "MultiSelect",
-      "description": "可搜索多选、标签移除与空/加载/禁用状态。",
-      "storyId": "基础-multiselect--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "MultiSelectDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "ToastDemo",
+      "stories": 8,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
       "id": "number-field",
-      "name": "NumberField",
+      "name": "InputNumber",
       "description": "本地化数值输入、步进、边界与空值。",
       "storyId": "基础-numberfield--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "NumberFieldDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "NumberFieldDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "basic",
       "id": "meter",
       "name": "Meter",
-      "description": "容量、预算与质量的有界测量值。",
+      "description": "单值与多段构成测量。",
       "storyId": "基础-meter--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "MeterDemo",
-      "stories": 6
-    },
-    {
-      "layer": "basic",
-      "id": "meter-group",
-      "name": "MeterGroup / ProgressGroup",
-      "description": "多段容量构成与任务进度。",
-      "storyId": "基础-metergroup--playground",
-      "sourceFile": "packages/ui/src/basic/catalog.tsx",
-      "demo": "MeterGroupDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "MeterDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "basic",
@@ -756,7 +1268,11 @@
       "storyId": "基础-rating--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "RatingDemo",
-      "stories": 16
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "RatingDemo",
+      "stories": 16,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "basic",
@@ -766,17 +1282,39 @@
       "storyId": "基础-knob--playground",
       "sourceFile": "packages/ui/src/basic/catalog.tsx",
       "demo": "KnobDemo",
-      "stories": 16
+      "demoFile": "packages/ui/src/basic/catalog.tsx",
+      "demoExport": "KnobDemo",
+      "stories": 16,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "complex",
-      "id": "mini-timeline",
-      "name": "MiniTimeline 迷你时间线",
-      "description": "按通道排列的小刻度事件总览与键盘选择",
-      "storyId": "complex-mini-timeline--playground",
+      "id": "date-picker",
+      "name": "DatePicker 日期选择",
+      "description": "选择日期、时间和区间，或内联显示日历。",
+      "storyId": "datepicker--overview",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "MiniTimelineDemo",
-      "stories": 3
+      "demo": "DatePickerDemo",
+      "demoFile": "packages/ui/src/complex/date-picker-demo.tsx",
+      "demoExport": "DatePickerDemo",
+      "stories": 76,
+      "collection": "components",
+      "category": "selection"
+    },
+    {
+      "layer": "complex",
+      "id": "activity-timeline",
+      "name": "ActivityTimeline 活动时间线",
+      "description": "在同一时间尺度上查看各通道的事件、时长和重叠活动。",
+      "storyId": "complex-activity-timeline--default",
+      "sourceFile": "packages/ui/src/complex/catalog.tsx",
+      "demo": "ActivityTimelineDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "ActivityTimelineDemo",
+      "stories": 5,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -786,7 +1324,11 @@
       "storyId": "复杂-kanban-看板--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "KanbanDemo",
-      "stories": 5
+      "demoFile": "packages/ui/src/complex/kanban-demo.tsx",
+      "demoExport": "KanbanDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -796,7 +1338,11 @@
       "storyId": "复杂-scheduler-排程--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "SchedulerDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/complex/scheduler-demo.tsx",
+      "demoExport": "SchedulerDemo",
+      "stories": 8,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -806,17 +1352,25 @@
       "storyId": "复杂-chart-图表--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "ChartDemo",
-      "stories": 12
+      "demoFile": "packages/ui/src/complex/chart-demo.tsx",
+      "demoExport": "ChartDemo",
+      "stories": 12,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
       "id": "overlay-provider",
       "name": "OverlayProvider 命令式浮层",
-      "description": "Dialog、Sheet 与 AlertDialog 的命令式打开、结果、关闭、并发栈和卸载收口。",
+      "description": "Dialog、Drawer 与 AlertDialog 的命令式打开、结果、关闭、并发栈和卸载收口。",
       "storyId": "复杂-overlayprovider-命令式浮层--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "OverlayProviderDemo",
-      "stories": 13
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "OverlayProviderDemo",
+      "stories": 13,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "complex",
@@ -826,7 +1380,11 @@
       "storyId": "复杂-inlineedit-行内编辑--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "InlineEditDemo",
-      "stories": 12
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "InlineEditDemo",
+      "stories": 13,
+      "collection": "components",
+      "category": "editors"
     },
     {
       "layer": "complex",
@@ -836,7 +1394,11 @@
       "storyId": "复杂-toolbar-工具栏--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "ToolbarDemo",
-      "stories": 11
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "ToolbarDemo",
+      "stories": 11,
+      "collection": "components",
+      "category": "actions"
     },
     {
       "layer": "complex",
@@ -846,17 +1408,25 @@
       "storyId": "复杂-banner-通知条--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "BannerDemo",
-      "stories": 11
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "BannerDemo",
+      "stories": 11,
+      "collection": "components",
+      "category": "feedback"
     },
     {
       "layer": "complex",
-      "id": "user-info",
-      "name": "User 信息行",
+      "id": "user",
+      "name": "User 用户",
       "description": "头像、主辅文字、状态和独立宿主操作的紧凑组合。",
-      "storyId": "复杂-user-信息行--playground",
+      "storyId": "复杂-user-用户信息--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "UserInfoDemo",
-      "stories": 10
+      "demo": "UserDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "UserDemo",
+      "stories": 13,
+      "collection": "components",
+      "category": "content"
     },
     {
       "layer": "complex",
@@ -866,17 +1436,11 @@
       "storyId": "复杂-confirmpopover-锚点确认--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "ConfirmPopoverDemo",
-      "stories": 10
-    },
-    {
-      "layer": "complex",
-      "id": "split-button",
-      "name": "SplitButton 拆分按钮",
-      "description": "主操作与相关菜单共享边缘，独立控制忙碌、禁用、标签和快捷键。",
-      "storyId": "复杂-splitbutton-拆分按钮--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "SplitButtonDemo",
-      "stories": 9
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "ConfirmPopoverDemo",
+      "stories": 10,
+      "collection": "components",
+      "category": "overlays"
     },
     {
       "layer": "complex",
@@ -886,67 +1450,39 @@
       "storyId": "复杂-form-表单管理--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "FormDemo",
-      "stories": 19
+      "demoFile": "packages/ui/src/complex/form-demo.tsx",
+      "demoExport": "FormDemo",
+      "stories": 24,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "complex",
-      "id": "async-form",
-      "name": "AsyncForm 异步表单",
-      "description": "可取消的异步校验、过期响应隔离、记录切换和提交恢复。",
-      "storyId": "复杂-asyncform-异步表单--playground",
+      "id": "virtual-scroller",
+      "name": "VirtualScroller 虚拟滚动",
+      "description": "按视口渲染长列表与网格。",
+      "storyId": "复杂-virtualscroller-虚拟滚动--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "AsyncFormDemo",
-      "stories": 5
+      "demo": "VirtualScrollerDemo",
+      "demoFile": "packages/ui/src/complex/virtual-scroller-demo.tsx",
+      "demoExport": "VirtualScrollerDemo",
+      "stories": 12,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
-      "id": "virtual-list",
-      "name": "VirtualList 虚拟列表",
-      "description": "窗口化行、稳定 key、滚动定位、可见范围和按需加载。",
-      "storyId": "复杂-virtuallist-虚拟列表--playground",
+      "id": "tree",
+      "name": "Tree 树",
+      "description": "折叠、选择、勾选、按需加载与拖动节点。",
+      "storyId": "复杂-tree-树--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "VirtualListDemo",
-      "stories": 6
-    },
-    {
-      "layer": "complex",
-      "id": "virtual-grid",
-      "name": "VirtualGrid 虚拟网格",
-      "description": "双轴窗口、稳定单元格、行列定位和二维可见范围。",
-      "storyId": "复杂-virtualgrid-虚拟网格--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "VirtualGridDemo",
-      "stories": 5
-    },
-    {
-      "layer": "complex",
-      "id": "tree-view",
-      "name": "TreeView 树形导航",
-      "description": "ARIA 树、受控展开选择、方向键导航和焦点恢复。",
-      "storyId": "复杂-treeview-树形导航--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "TreeViewDemo",
-      "stories": 10
-    },
-    {
-      "layer": "complex",
-      "id": "async-tree-view",
-      "name": "AsyncTreeView 异步树",
-      "description": "按需子节点、加载错误重试、刷新和过期响应隔离。",
-      "storyId": "复杂-asynctreeview-异步树--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "AsyncTreeViewDemo",
-      "stories": 7
-    },
-    {
-      "layer": "complex",
-      "id": "reorderable-tree-view",
-      "name": "ReorderableTreeView 树重排",
-      "description": "受控树内与跨树移动、合法落点和键盘等价操作。",
-      "storyId": "复杂-reorderabletreeview-树重排--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "ReorderableTreeViewDemo",
-      "stories": 6
+      "demo": "TreeDemo",
+      "demoFile": "packages/ui/src/complex/tree-demo.tsx",
+      "demoExport": "TreeDemo",
+      "stories": 25,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -956,7 +1492,11 @@
       "storyId": "复杂-treeselect-树选择--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "TreeSelectDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "TreeSelectDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "complex",
@@ -966,7 +1506,11 @@
       "storyId": "复杂-cascader-级联选择--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "CascaderDemo",
-      "stories": 15
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "CascaderDemo",
+      "stories": 15,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "complex",
@@ -976,7 +1520,11 @@
       "storyId": "复杂-treetable-树表格--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "TreeTableDemo",
-      "stories": 25
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "TreeTableDemo",
+      "stories": 25,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -986,17 +1534,25 @@
       "storyId": "复杂-transfer-穿梭选择--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "TransferDemo",
-      "stories": 17
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "TransferDemo",
+      "stories": 17,
+      "collection": "components",
+      "category": "selection"
     },
     {
       "layer": "complex",
-      "id": "sortable-list",
-      "name": "SortableList 排序列表",
+      "id": "order-list",
+      "name": "OrderList 排序列表",
       "description": "受控顺序、批量移动、键盘等价操作与拖放边界。",
-      "storyId": "复杂-sortablelist-排序列表--playground",
+      "storyId": "复杂-orderlist-排序列表--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "SortableListDemo",
-      "stories": 13
+      "demo": "OrderListDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "OrderListDemo",
+      "stories": 14,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -1006,17 +1562,25 @@
       "storyId": "复杂-organizationchart-组织结构图--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "OrganizationChartDemo",
-      "stories": 12
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "OrganizationChartDemo",
+      "stories": 13,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
-      "id": "terminal-prompt",
-      "name": "TerminalPrompt 命令交互",
-      "description": "宿主响应列表、历史浏览、提交取消与中文输入法保护。",
+      "id": "terminal",
+      "name": "Terminal 终端",
+      "description": "基于 @xterm/xterm（WebGL 加速、Unicode11 宽字符与链接识别）的终端视图与宿主命令交互。",
       "storyId": "复杂-terminalprompt-命令交互--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "TerminalPromptDemo",
-      "stories": 18
+      "demo": "TerminalSessionDemo",
+      "demoFile": "packages/ui/src/complex/terminal-session-demo.tsx",
+      "demoExport": "TerminalSessionDemo",
+      "stories": 19,
+      "collection": "components",
+      "category": "editors"
     },
     {
       "layer": "complex",
@@ -1026,7 +1590,11 @@
       "storyId": "复杂-richtexteditor-富文本编辑--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "RichTextEditorDemo",
-      "stories": 52
+      "demoFile": "packages/ui/src/complex/rich-text-editor-demo.tsx",
+      "demoExport": "RichTextEditorDemo",
+      "stories": 52,
+      "collection": "components",
+      "category": "editors"
     },
     {
       "layer": "complex",
@@ -1036,47 +1604,11 @@
       "storyId": "复杂-datatable-数据表格--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "DataTableDemo",
-      "stories": 23
-    },
-    {
-      "layer": "complex",
-      "id": "disclosure-tree",
-      "name": "DisclosureTree 目录导航",
-      "description": "原生折叠目录，使用 Tab 和 Enter 操作，不冒充 ARIA 树。",
-      "storyId": "复杂-disclosuretree-目录导航--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "DisclosureTreeDemo",
-      "stories": 8
-    },
-    {
-      "layer": "complex",
-      "id": "search-filter-bar",
-      "name": "SearchFilterBar 搜索筛选",
-      "description": "受控搜索与多选条件，直接筛选本地数据。",
-      "storyId": "复杂-searchfilterbar-搜索筛选--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "SearchFilterBarDemo",
-      "stories": 6
-    },
-    {
-      "layer": "complex",
-      "id": "date-range-picker",
-      "name": "DateRangePicker 日期范围",
-      "description": "日历、日期输入、上下界校验、应用与取消。",
-      "storyId": "复杂-daterangepicker-日期范围--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "DateRangePickerDemo",
-      "stories": 11
-    },
-    {
-      "layer": "complex",
-      "id": "date-time-range-picker",
-      "name": "DateTimeRangePicker 日期时间范围",
-      "description": "起止本地日期时间、精度、范围校验、时区元数据与稳定提交。",
-      "storyId": "复杂-datetimerangepicker-日期时间范围--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "DateTimeRangePickerDemo",
-      "stories": 16
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "DataTableDemo",
+      "stories": 27,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -1086,17 +1618,11 @@
       "storyId": "复杂-fileupload-文件上传--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "FileUploadDemo",
-      "stories": 18
-    },
-    {
-      "layer": "complex",
-      "id": "property-list",
-      "name": "PropertyList 属性编辑",
-      "description": "文本、数字、布尔、选项、日期字段，以及嵌套路径、草稿、逐项禁用与只读。",
-      "storyId": "复杂-propertylist-属性编辑--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "PropertyListDemo",
-      "stories": 14
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "FileUploadDemo",
+      "stories": 18,
+      "collection": "components",
+      "category": "forms"
     },
     {
       "layer": "complex",
@@ -1106,7 +1632,11 @@
       "storyId": "复杂-timeline-时间线--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "TimelineDemo",
-      "stories": 8
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "TimelineDemo",
+      "stories": 8,
+      "collection": "components",
+      "category": "data"
     },
     {
       "layer": "complex",
@@ -1116,7 +1646,11 @@
       "storyId": "复杂-stepper-分步流程--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "StepperDemo",
-      "stories": 7
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "StepperDemo",
+      "stories": 7,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "complex",
@@ -1126,7 +1660,11 @@
       "storyId": "复杂-settingssection-设置分组--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "SettingsSectionDemo",
-      "stories": 10
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "SettingsSectionDemo",
+      "stories": 11,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "complex",
@@ -1136,27 +1674,25 @@
       "storyId": "复杂-workspace-工作区布局--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "WorkspaceDemo",
-      "stories": 18
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "WorkspaceDemo",
+      "stories": 18,
+      "collection": "components",
+      "category": "layout"
     },
     {
       "layer": "complex",
-      "id": "command-search",
-      "name": "CommandSearch 命令搜索",
-      "description": "跨资源分组、应用 Dialog、异步状态、快捷键与上下文。",
-      "storyId": "复杂-commandsearch-命令搜索--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "CommandSearchDemo",
-      "stories": 13
-    },
-    {
-      "layer": "complex",
-      "id": "content-navigation",
-      "name": "ContentNavigation 文档导航",
+      "id": "content-toc",
+      "name": "ContentToc 文档目录",
       "description": "目录与阅读位置联动、受控路由、窄布局、长标题和空章节。",
-      "storyId": "复杂-contentnavigation-文档导航--playground",
+      "storyId": "复杂-contenttoc-文档目录--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "ContentNavigationDemo",
-      "stories": 12
+      "demo": "ContentTocDemo",
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "ContentTocDemo",
+      "stories": 12,
+      "collection": "components",
+      "category": "navigation"
     },
     {
       "layer": "complex",
@@ -1166,7 +1702,11 @@
       "storyId": "复杂-diffviewer-差异查看--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "DiffViewerDemo",
-      "stories": 9
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "DiffViewerDemo",
+      "stories": 10,
+      "collection": "components",
+      "category": "editors"
     },
     {
       "layer": "complex",
@@ -1176,7 +1716,11 @@
       "storyId": "复杂-logviewer-日志查看--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "LogViewerDemo",
-      "stories": 19
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "LogViewerDemo",
+      "stories": 19,
+      "collection": "components",
+      "category": "editors"
     },
     {
       "layer": "complex",
@@ -1186,1497 +1730,39 @@
       "storyId": "复杂-keyvalueeditor-键值编辑--playground",
       "sourceFile": "packages/ui/src/complex/catalog.tsx",
       "demo": "KeyValueEditorDemo",
-      "stories": 16
+      "demoFile": "packages/ui/src/complex/catalog.tsx",
+      "demoExport": "KeyValueEditorDemo",
+      "stories": 16,
+      "collection": "components",
+      "category": "editors"
     },
     {
-      "layer": "complex",
-      "id": "resource-list",
-      "name": "ResourceList 资源列表",
-      "description": "本地/远程查询、虚拟窗口、增量加载与跨窗口稳定选择。",
-      "storyId": "复杂-resourcelist-资源列表--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "ResourceListDemo",
-      "stories": 15
-    },
-    {
-      "layer": "complex",
-      "id": "resource-view",
-      "name": "ResourceView 资源视图",
-      "description": "同一集合状态的列表/网格切换、搜索、分页、选择与动作。",
-      "storyId": "复杂-resourceview-资源视图--playground",
-      "sourceFile": "packages/ui/src/complex/catalog.tsx",
-      "demo": "ResourceViewDemo",
-      "stories": 16
-    },
-    {
-      "layer": "ai",
-      "id": "composer",
-      "name": "Composer",
-      "description": "受控草稿、多行输入、异步提交和停止动作",
-      "storyId": "ai-composer--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ComposerDemo",
-      "stories": 24
-    },
-    {
-      "layer": "ai",
-      "id": "conversation",
-      "name": "Conversation / Message",
-      "description": "可读消息流、角色和滚动跟随",
-      "storyId": "ai-conversation--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ConversationDemo",
-      "stories": 10
-    },
-    {
-      "layer": "ai",
-      "id": "reasoning",
-      "name": "Reasoning",
-      "description": "折叠过程说明与计时状态",
-      "storyId": "ai-reasoning--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ReasoningDemo",
-      "stories": 6
-    },
-    {
-      "layer": "ai",
-      "id": "tool-call",
-      "name": "ToolCall",
-      "description": "行内与卡片式工具状态",
-      "storyId": "ai-toolcall--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ToolCallDemo",
-      "stories": 11
-    },
-    {
-      "layer": "ai",
-      "id": "plan-steps",
-      "name": "PlanSteps",
-      "description": "带状态的步骤与选择回调",
-      "storyId": "ai-plansteps--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "PlanStepsDemo",
-      "stories": 8
-    },
-    {
-      "layer": "ai",
-      "id": "attachments",
-      "name": "AttachmentList",
-      "description": "附件列表、错误、重试与移除",
-      "storyId": "ai-attachmentlist--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "AttachmentListDemo",
-      "stories": 8
-    },
-    {
-      "layer": "ai",
-      "id": "context-pill",
-      "name": "ContextPill",
-      "description": "紧凑上下文与移除动作",
-      "storyId": "ai-contextpill--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ContextPillDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "model-selector",
-      "name": "ModelSelector",
-      "description": "受控模型选项和禁用状态",
-      "storyId": "ai-modelselector--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ModelSelectorDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "suggestions",
-      "name": "PromptSuggestions",
-      "description": "用建议填入可编辑草稿",
-      "storyId": "ai-promptsuggestions--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "PromptSuggestionsDemo",
-      "stories": 5
-    },
-    {
-      "layer": "ai",
-      "id": "sources",
-      "name": "Citation / Sources",
-      "description": "行内引用与可追溯来源列表",
-      "storyId": "ai-sources--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "SourcesDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "permission",
-      "name": "PermissionRequest",
-      "description": "权限请求：由宿主持有允许与拒绝状态",
-      "storyId": "ai-permissionrequest--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "PermissionRequestDemo",
-      "stories": 6
-    },
-    {
-      "layer": "ai",
-      "id": "artifact",
-      "name": "ArtifactPanel",
-      "description": "代码、交互预览与版本切换",
-      "storyId": "ai-artifactpanel--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ArtifactPanelDemo",
-      "stories": 8
-    },
-    {
-      "layer": "ai",
+      "layer": "content",
       "id": "code-block",
       "name": "CodeBlock",
-      "description": "语法高亮、滚动代码与原文复制",
-      "storyId": "ai-codeblock--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
+      "description": "代码高亮、行号与复制。",
+      "storyId": "content-codeblock--playground",
+      "sourceFile": "packages/ui/src/content/catalog.tsx",
       "demo": "CodeBlockDemo",
-      "stories": 31
+      "demoFile": "packages/ui/src/content/catalog.tsx",
+      "demoExport": "CodeBlockDemo",
+      "stories": 32,
+      "collection": "components",
+      "category": "content"
     },
     {
-      "layer": "ai",
+      "layer": "content",
       "id": "markdown-content",
-      "name": "MarkdownContent / RichMessage",
-      "description": "CommonMark/GFM 文档、安全内容策略与消息组合",
-      "storyId": "ai-markdowncontent-richmessage--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
+      "name": "MarkdownContent",
+      "description": "显示 Markdown 文档、GFM 表格与流式内容。",
+      "storyId": "content-markdowncontent--playground",
+      "sourceFile": "packages/ui/src/content/catalog.tsx",
       "demo": "MarkdownContentDemo",
-      "stories": 25
-    },
-    {
-      "layer": "ai",
-      "id": "virtual-conversation",
-      "name": "VirtualConversation",
-      "description": "动态高度长会话、历史加载与底部跟随",
-      "storyId": "ai-virtualconversation--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "VirtualConversationDemo",
-      "stories": 6
-    },
-    {
-      "layer": "ai",
-      "id": "chat-palette",
-      "name": "ChatPalette",
-      "description": "命令、会话选择与对话组合",
-      "storyId": "ai-chatpalette--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ChatPaletteDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "chat-overlay",
-      "name": "ChatOverlay",
-      "description": "保留草稿的对话弹层与焦点恢复",
-      "storyId": "ai-chatoverlay--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "ChatOverlayDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "message-parts",
-      "name": "MessageParts / StructuredMessage",
-      "description": "文本、工具、引用、附件与产物的宿主受控映射",
-      "storyId": "ai-messageparts--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "MessagePartsDemo",
-      "stories": 18
-    },
-    {
-      "layer": "ai",
-      "id": "token-usage",
-      "name": "TokenUsage",
-      "description": "展示调用方提供的用量与来源",
-      "storyId": "ai-tokenusage--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "TokenUsageDemo",
-      "stories": 5
-    },
-    {
-      "layer": "ai",
-      "id": "agent-task",
-      "name": "AgentTaskCard",
-      "description": "任务状态、需处理状态与操作",
-      "storyId": "ai-agenttaskcard--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "AgentTaskCardDemo",
-      "stories": 7
-    },
-    {
-      "layer": "ai",
-      "id": "message-actions",
-      "name": "MessageActions",
-      "description": "消息复制、重试、编辑与反馈操作",
-      "storyId": "ai-messageactions--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "MessageActionsDemo",
-      "stories": 11
-    },
-    {
-      "layer": "ai",
-      "id": "message-branch",
-      "name": "MessageBranch",
-      "description": "受控消息分支与键盘切换",
-      "storyId": "ai-messagebranch--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "MessageBranchDemo",
-      "stories": 8
-    },
-    {
-      "layer": "ai",
-      "id": "task-queue",
-      "name": "TaskQueue",
-      "description": "任务队列、计数、筛选与暂停取消操作",
-      "storyId": "ai-taskqueue--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "TaskQueueDemo",
-      "stories": 12
-    },
-    {
-      "layer": "ai",
-      "id": "checkpoint",
-      "name": "Checkpoint",
-      "description": "恢复点摘要、文件变更与确认恢复",
-      "storyId": "ai-checkpoint--playground",
-      "sourceFile": "packages/ui/src/ai/catalog.tsx",
-      "demo": "CheckpointDemo",
-      "stories": 10
-    },
-    {
-      "layer": "affect",
-      "id": "affect-button",
-      "name": "Button 按钮适配",
-      "description": "公开 MIT Button 表面：32/40/48、软圆角、渐变主色、浅底危险",
-      "storyId": "模式-button--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ButtonDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "change-summary",
-      "name": "ChangeSummary 变化摘要",
-      "description": "一行一个指标与语义趋势",
-      "storyId": "模式-change-summary--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ChangeSummaryDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "comment-thread",
-      "name": "CommentThread 评论串",
-      "description": "评论、折叠详情与本地回复",
-      "storyId": "模式-comment-thread--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CommentThreadDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "decision-inbox",
-      "name": "DecisionInbox 决策收件箱",
-      "description": "两项快速回答，完成后离开列表",
-      "storyId": "模式-decision-inbox--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "DecisionInboxDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "email-draft",
-      "name": "EmailDraft 邮件草稿",
-      "description": "语气、收件人、附件与发送回执",
-      "storyId": "模式-email-draft--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "EmailDraftDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "filter-menu",
-      "name": "FilterMenu 筛选菜单",
-      "description": "分组筛选与可移除芯片",
-      "storyId": "模式-filter-menu--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "FilterMenuDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-message-actions",
-      "name": "MessageActions 消息操作条",
-      "description": "复制、重试、反馈、朗读与版本",
-      "storyId": "模式-message-actions--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "MessageActionsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "notification-stack",
-      "name": "NotificationStack 通知叠卡",
-      "description": "关闭前卡后露出下一张",
-      "storyId": "模式-notification-stack--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "NotificationStackDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "otp-input",
-      "name": "OtpInput 验证码输入",
-      "description": "复用 InputOTP，带状态与重发",
-      "storyId": "模式-otp-input--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "OtpInputDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "profile-menu",
-      "name": "ProfileMenu 账户菜单",
-      "description": "用户、动作与资料进度",
-      "storyId": "模式-profile-menu--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ProfileMenuDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "progress-tracker",
-      "name": "ProgressTracker 进度清单",
-      "description": "清单与进度条",
-      "storyId": "模式-progress-tracker--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ProgressTrackerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "reaction-bar",
-      "name": "ReactionBar 反应条",
-      "description": "点赞等动作与翻滚计数",
-      "storyId": "模式-reaction-bar--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ReactionBarDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "segmented-control",
-      "name": "SegmentedControl 分段控件",
-      "description": "托盘或下划线分段",
-      "storyId": "模式-segmented-control--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "SegmentedControlDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "smart-recommendation",
-      "name": "SmartRecommendation 智能建议",
-      "description": "信号、备选、采用与撤销",
-      "storyId": "模式-smart-recommendation--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "SmartRecommendationDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "thinking-loader",
-      "name": "ThinkingLoader 思考加载",
-      "description": "阶段标签与完成态",
-      "storyId": "模式-thinking-loader--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ThinkingLoaderDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "tips-panel",
-      "name": "TipsPanel 提示面板",
-      "description": "短提示与完成状态",
-      "storyId": "模式-tips-panel--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TipsPanelDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "tool-call-card",
-      "name": "ToolCallCard 工具调用卡",
-      "description": "参数、结果、重试与分组",
-      "storyId": "模式-tool-call-card--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ToolCallCardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "logo-marquee",
-      "name": "LogoMarquee 标志滚动",
-      "description": "信任条循环，减少动效时静止",
-      "storyId": "模式-logo-marquee--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "LogoMarqueeDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "testimonial-wall",
-      "name": "TestimonialWall 评价墙",
-      "description": "多列评价循环",
-      "storyId": "模式-testimonial-wall--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TestimonialWallDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "grid-background",
-      "name": "GridBackground 网格背景",
-      "description": "内容后的细线网格",
-      "storyId": "模式-grid-background--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GridBackgroundDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "number-ticker",
-      "name": "NumberTicker 数字翻滚",
-      "description": "格式化数字滚入",
-      "storyId": "模式-number-ticker--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "NumberTickerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "shimmer-loader",
-      "name": "ShimmerLoader 微光加载",
-      "description": "骨架与微光文字",
-      "storyId": "模式-shimmer-loader--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ShimmerLoaderDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "text-reveal",
-      "name": "TextReveal 文字显现",
-      "description": "进入视口后逐词显现",
-      "storyId": "模式-text-reveal--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TextRevealDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-team",
-      "name": "AgentTeam 代理团队",
-      "description": "提示分出三个角色",
-      "storyId": "模式-agent-team--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentTeamDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "cover-flow",
-      "name": "CoverFlow 封面流",
-      "description": "封面浏览",
-      "storyId": "模式-cover-flow--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CoverFlowDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "empty-calendar",
-      "name": "EmptyCalendar 空日历",
-      "description": "空闲日历卡片",
-      "storyId": "模式-empty-calendar--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "EmptyCalendarDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "enrichment-orbit",
-      "name": "EnrichmentOrbit 富集轨道",
-      "description": "中心节点与环绕标记",
-      "storyId": "模式-enrichment-orbit--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "EnrichmentOrbitDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "frost-cloud",
-      "name": "FrostCloud 霜云",
-      "description": "可点击的霜云示意",
-      "storyId": "模式-frost-cloud--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "FrostCloudDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "ghosted-chat",
-      "name": "GhostedChat 已读未回",
-      "description": "已读未回的对话示意",
-      "storyId": "模式-ghosted-chat--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GhostedChatDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "glow-cloud",
-      "name": "GlowCloud 光云",
-      "description": "发光云示意",
-      "storyId": "模式-glow-cloud--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GlowCloudDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integration-beam",
-      "name": "IntegrationBeam 集成光束",
-      "description": "工具与产品之间的连接",
-      "storyId": "模式-integration-beam--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationBeamDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integration-grid",
-      "name": "IntegrationGrid 集成蜂窝",
-      "description": "中心产品与周围工具",
-      "storyId": "模式-integration-grid--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationGridDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "layer-stack",
-      "name": "LayerStack 层叠",
-      "description": "选中层抬起",
-      "storyId": "模式-layer-stack--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "LayerStackDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "lead-sourcing",
-      "name": "LeadSourcing 线索来源",
-      "description": "来源与助手连接",
-      "storyId": "模式-lead-sourcing--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "LeadSourcingDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "logo-cluster",
-      "name": "LogoCluster 标志簇",
-      "description": "中心标志与周围标记",
-      "storyId": "模式-logo-cluster--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "LogoClusterDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "model-wheel",
-      "name": "ModelWheel 模型轮",
-      "description": "模型名单",
-      "storyId": "模式-model-wheel--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ModelWheelDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "region-dach",
-      "name": "RegionDach 区域地图",
-      "description": "可切换区域的示意地图",
-      "storyId": "模式-region-dach--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "RegionDachDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "side-folder",
-      "name": "SideFolder 侧向文件夹",
-      "description": "悬停滑出的文件夹",
-      "storyId": "模式-side-folder--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "SideFolderDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "tab-overload",
-      "name": "TabOverload 标签过载",
-      "description": "重叠标签跟随悬停",
-      "storyId": "模式-tab-overload--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TabOverloadDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "team-invite",
-      "name": "TeamInvite 邀请队友",
-      "description": "把新成员拖进空位",
-      "storyId": "模式-team-invite--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TeamInviteDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "thinking-state",
-      "name": "ThinkingState 思考状态",
-      "description": "公开文档重建：计时、来源与步骤",
-      "storyId": "模式-thinking-state--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ThinkingStateDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "chat-composer",
-      "name": "ChatComposer 对话输入",
-      "description": "公开文档重建：模型、语音与批准",
-      "storyId": "模式-chat-composer--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ChatComposerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-plan",
-      "name": "AgentPlan 代理计划",
-      "description": "公开文档重建：可编辑步骤与运行",
-      "storyId": "模式-agent-plan--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentPlanDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "approval-card",
-      "name": "ApprovalCard 审批卡",
-      "description": "公开文档重建：风险、倒计时与批准",
-      "storyId": "模式-approval-card--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ApprovalCardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "command-menu",
-      "name": "CommandMenu 命令菜单",
-      "description": "公开文档重建：搜索并运行命令",
-      "storyId": "模式-command-menu--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CommandMenuDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "model-picker",
-      "name": "ModelPicker 模型选择",
-      "description": "公开文档重建：速度质量成本与思考",
-      "storyId": "模式-model-picker--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ModelPickerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "review-center",
-      "name": "ReviewCenter 审查中心",
-      "description": "公开文档重建：按风险审查队列",
-      "storyId": "模式-review-center--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ReviewCenterDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-inbox",
-      "name": "AgentInbox 代理收件箱",
-      "description": "公开文档重建：后台任务看板",
-      "storyId": "模式-agent-inbox--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentInboxDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "ai-answer",
-      "name": "AIAnswer 带出处回答",
-      "description": "公开文档重建：来源卡、引用与追问",
-      "storyId": "模式-ai-answer--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AIAnswerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "cited-answer",
-      "name": "CitedAnswer 引用对照",
-      "description": "公开文档重建：句子与来源互亮",
-      "storyId": "模式-cited-answer--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CitedAnswerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "writing-assistant",
-      "name": "WritingAssistant 写作助手",
-      "description": "公开文档重建：建议、流式回复与口述",
-      "storyId": "模式-writing-assistant--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "WritingAssistantDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-permission-request",
-      "name": "PermissionRequest 权限请求",
-      "description": "公开文档重建：一次、限时或始终授权",
-      "storyId": "模式-permission-request--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "PermissionRequestDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-steering",
-      "name": "AgentSteering 运行中引导",
-      "description": "公开文档重建：排队便条或立即打断",
-      "storyId": "模式-agent-steering--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentSteeringDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-tree",
-      "name": "AgentTree 代理树",
-      "description": "公开文档重建：编排与子代理成本",
-      "storyId": "模式-agent-tree--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentTreeDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-lanes",
-      "name": "AgentLanes 代理泳道",
-      "description": "公开文档重建：并行时间线与交接",
-      "storyId": "模式-agent-lanes--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentLanesDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "autonomy-dial",
-      "name": "AutonomyDial 自主程度",
-      "description": "公开文档重建：三级权限与锁定",
-      "storyId": "模式-autonomy-dial--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AutonomyDialDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "inline-diff",
-      "name": "InlineDiff 行内改写",
-      "description": "公开文档重建：逐处接受或拒绝",
-      "storyId": "模式-inline-diff--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "InlineDiffDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "memory-panel",
-      "name": "MemoryPanel 记忆面板",
-      "description": "公开文档重建：分组编辑、暂停与忘记",
-      "storyId": "模式-memory-panel--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "MemoryPanelDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "parallel-attempts",
-      "name": "ParallelAttempts 并行尝试",
-      "description": "公开文档重建：多路竞赛与择优",
-      "storyId": "模式-parallel-attempts--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ParallelAttemptsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "trace-waterfall",
-      "name": "TraceWaterfall 轨迹瀑布",
-      "description": "公开文档重建：耗时、费用与最慢调用",
-      "storyId": "模式-trace-waterfall--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TraceWaterfallDemo",
-      "stories": 2
-    },
-    {
-      "layer": "affect",
-      "id": "comments-panel",
-      "name": "CommentsPanel 评论面板",
-      "description": "公开文档重建：筛选、/edit 与解决",
-      "storyId": "模式-comments-panel--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CommentsPanelDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "prompt-library",
-      "name": "PromptLibrary 提示库",
-      "description": "公开文档重建：模板变量与预览",
-      "storyId": "模式-prompt-library--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "PromptLibraryDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-cursors",
-      "name": "AgentCursors 代理光标",
-      "description": "公开文档重建：文档内指针、建议与评论",
-      "storyId": "模式-agent-cursors--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentCursorsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-graph",
-      "name": "AgentGraph 代理图",
-      "description": "公开文档重建：代理、工具与调用热度",
-      "storyId": "模式-agent-graph--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentGraphDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-ledger",
-      "name": "AgentLedger 代理账本",
-      "description": "公开文档重建：改动、依赖与撤销链",
-      "storyId": "模式-agent-ledger--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentLedgerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-queue",
-      "name": "AgentQueue 代理队列",
-      "description": "公开文档重建：等待、工作者与限流",
-      "storyId": "模式-agent-queue--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentQueueDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "conflict-radar",
-      "name": "ConflictRadar 冲突雷达",
-      "description": "公开文档重建：并行改动与合并选择",
-      "storyId": "模式-conflict-radar--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ConflictRadarDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "context-map",
-      "name": "ContextMap 上下文地图",
-      "description": "公开文档重建：窗口占用与压缩前后",
-      "storyId": "模式-context-map--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ContextMapDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "context-window",
-      "name": "ContextWindow 上下文窗口",
-      "description": "公开文档重建：单元格子、移除与压缩",
-      "storyId": "模式-context-window--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ContextWindowDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "decision-tree",
-      "name": "DecisionTree 决策树",
-      "description": "公开文档重建：分支后果与自写指示",
-      "storyId": "模式-decision-tree--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "DecisionTreeDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "delegate-board",
-      "name": "DelegateBoard 委派看板",
-      "description": "公开文档重建：把任务交给空闲代理",
-      "storyId": "模式-delegate-board--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "DelegateBoardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "fan-out-grid",
-      "name": "FanoutGrid 分发网格",
-      "description": "公开文档重建：批量任务格子与重试",
-      "storyId": "模式-fan-out-grid--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "FanoutGridDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "project-card",
-      "name": "ProjectCard 项目卡",
-      "description": "公开文档重建：展开子任务、状态与成员",
-      "storyId": "模式-project-card--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ProjectCardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integration-picker",
-      "name": "IntegrationPicker 集成选择",
-      "description": "公开文档重建：搜索服务并开关连接",
-      "storyId": "模式-integration-picker--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationPickerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "setup-guide",
-      "name": "SetupGuide 设置指南",
-      "description": "公开文档重建：分组清单与顺序解锁",
-      "storyId": "模式-setup-guide--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "SetupGuideDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "billing-schedule",
-      "name": "BillingSchedule 账单计划",
-      "description": "公开文档重建：阶段、产品行与合计",
-      "storyId": "模式-billing-schedule--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "BillingScheduleDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "breakdown-chart",
-      "name": "BreakdownChart 分解图",
-      "description": "公开文档重建：切片、分段与堆叠条",
-      "storyId": "模式-breakdown-chart--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "BreakdownChartDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-combobox",
-      "name": "Combobox 组合框",
-      "description": "公开文档重建：多选、分组与可创建。模式层兄弟。",
-      "storyId": "模式-combobox--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AffectComboboxDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "compact-breakdown",
-      "name": "CompactBreakdown 紧凑构成",
-      "description": "公开文档重建：周期与排名条",
-      "storyId": "模式-compact-breakdown--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CompactBreakdownDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-data-table",
-      "name": "DataTable 数据表",
-      "description": "公开文档重建：勾选、排序与格内编辑。模式层兄弟。",
-      "storyId": "模式-data-table--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AffectDataTableDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-date-range-picker",
-      "name": "DateRangePicker 日期范围",
-      "description": "公开文档重建：预设与对比周期。模式层兄弟。",
-      "storyId": "模式-date-range-picker--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AffectDateRangePickerDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-dropzone",
-      "name": "Dropzone 拖放上传",
-      "description": "公开文档重建：拖入、进度与重试。模式层兄弟。",
-      "storyId": "模式-dropzone--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AffectDropzoneDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "experiment-card",
-      "name": "ExperimentCard 实验卡",
-      "description": "公开文档重建：方案对比与选赢家",
-      "storyId": "模式-experiment-card--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ExperimentCardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integration-settings",
-      "name": "IntegrationSettings 集成设置",
-      "description": "公开文档重建：开关、密钥与脏保存条",
-      "storyId": "模式-integration-settings--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationSettingsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "kpi-chart",
-      "name": "KpiChart 指标图",
-      "description": "公开文档重建：折线、键盘与礼貌提示",
-      "storyId": "模式-kpi-chart--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "KpiChartDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "stepper-form",
-      "name": "StepperForm 分步表单",
-      "description": "公开文档重建：步骤、校验与核对",
-      "storyId": "模式-stepper-form--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "StepperFormDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-toaster",
-      "name": "Toaster 轻提示",
-      "description": "公开文档重建：模块级 toast。模式层兄弟。",
-      "storyId": "模式-toaster--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AffectToasterDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "usage-meter",
-      "name": "UsageMeter 用量条",
-      "description": "公开文档重建：堆叠额度、日线和限额",
-      "storyId": "模式-usage-meter--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "UsageMeterDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-chat",
-      "name": "AgentChat 代理对话",
-      "description": "公开文档重建：编排对话、在场代理与简报",
-      "storyId": "模式-agent-chat--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentChatDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-run",
-      "name": "AgentRun 代理运行",
-      "description": "公开文档重建：计划、工具、审批与草稿",
-      "storyId": "模式-agent-run--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentRunDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "analytics",
-      "name": "Analytics 分析",
-      "description": "公开文档重建：指标、渠道与产品表",
-      "storyId": "模式-analytics--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AnalyticsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-app-shell-flat",
-      "name": "AppShellFlat 扁平壳",
-      "description": "公开文档重建：发丝分割的边缘铺满壳。模式层兄弟。",
-      "storyId": "模式-app-shell-flat--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AppShellFlatDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-app-shell-inset",
-      "name": "AppShell 嵌套壳",
-      "description": "公开文档重建：侧栏、项目与账户框。模式层兄弟。",
-      "storyId": "模式-app-shell-inset--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AppShellInsetDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-app-shell-workspace-flat",
-      "name": "AppShellWorkspaceFlat 扁平工作区",
-      "description": "公开文档重建：扁平壳加右侧工作区。模式层兄弟。",
-      "storyId": "模式-app-shell-workspace-flat--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AppShellWorkspaceFlatDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "affect-app-shell-workspace-inset",
-      "name": "AppShellWorkspace 嵌套工作区",
-      "description": "公开文档重建：嵌套壳加工具与建议。模式层兄弟。",
-      "storyId": "模式-app-shell-workspace-inset--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AppShellWorkspaceInsetDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "assistant-home",
-      "name": "AssistantHome 助手首页",
-      "description": "公开文档重建：问候、提示与已连接应用",
-      "storyId": "模式-assistant-home--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AssistantHomeDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "crm",
-      "name": "CRM 客户",
-      "description": "公开文档重建：管道标签与可编辑表",
-      "storyId": "模式-crm--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "CrmDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "evals",
-      "name": "Evals 评测",
-      "description": "公开文档重建：通过率、提示差与用例",
-      "storyId": "模式-evals--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "EvalsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "folder",
-      "name": "Folder 文件夹详情",
-      "description": "公开文档重建：面包屑与文件预览卡",
-      "storyId": "模式-folder--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "FolderDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "folders",
-      "name": "Folders 文件夹总览",
-      "description": "公开文档重建：搜索、排序与网格/列表",
-      "storyId": "模式-folders--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "FoldersDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integrations",
-      "name": "Integrations 集成目录",
-      "description": "公开文档重建：分类、搜索与连接状态",
-      "storyId": "模式-integrations--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationsDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "onboarding",
-      "name": "Onboarding 新手引导",
-      "description": "公开文档重建：四步设置与清单",
-      "storyId": "模式-onboarding--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "OnboardingDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "settings-billing",
-      "name": "SettingsBilling 设置与账单",
-      "description": "公开文档重建：方案、用量、发票与密钥",
-      "storyId": "模式-settings-billing--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "SettingsBillingDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "agent-gallery",
-      "name": "AgentGallery 代理画廊",
-      "description": "公开文档重建：轮播展开代理步骤与护栏",
-      "storyId": "模式-agent-gallery--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AgentGalleryDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "ai-workspace",
-      "name": "AiWorkspace 助手工作区",
-      "description": "公开文档重建：侧栏、对话与项目，组合 ChatComposer",
-      "storyId": "模式-ai-workspace--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AiWorkspaceDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "app-directory",
-      "name": "AppDirectory 应用目录",
-      "description": "公开文档重建：分类、搜索与连接流程",
-      "storyId": "模式-app-directory--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "AppDirectoryDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "client-context",
-      "name": "ClientContext 客户上下文",
-      "description": "公开文档重建：客户切换、KPI 与时间线",
-      "storyId": "模式-client-context--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ClientContextDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "invoice-credit",
-      "name": "InvoiceCredit 发票与贷记",
-      "description": "公开文档重建：发票/贷记单叠放与开具",
-      "storyId": "模式-invoice-credit--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "InvoiceCreditDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "kpi-board",
-      "name": "KpiBoard 指标板",
-      "description": "公开文档重建：趋势卡、总览图与焦点卡",
-      "storyId": "模式-kpi-board--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "KpiBoardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "metrics-dashboard",
-      "name": "MetricsDashboard 指标仪表",
-      "description": "公开文档重建：KPI 选度量、折线或柱状",
-      "storyId": "模式-metrics-dashboard--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "MetricsDashboardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "pricing-plans",
-      "name": "PricingPlans 定价方案",
-      "description": "公开文档重建：月/年切换与方案卡",
-      "storyId": "模式-pricing-plans--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "PricingPlansDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "task-board",
-      "name": "TaskBoard 任务板",
-      "description": "公开文档重建：看板、筛选与详情改状态",
-      "storyId": "模式-task-board--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TaskBoardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "glass-folder",
-      "name": "GlassFolder 磨砂文件夹",
-      "description": "公开文档重建：悬停掀起示意文档",
-      "storyId": "模式-glass-folder--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GlassFolderDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "glow-keyboard",
-      "name": "GlowKeyboard 光键盘",
-      "description": "公开文档重建：示例输入自打字，聚焦即停",
-      "storyId": "模式-glow-keyboard--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GlowKeyboardDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "integration-flow",
-      "name": "IntegrationFlow 集成流",
-      "description": "公开文档重建：通用标记沿弧线轮转",
-      "storyId": "模式-integration-flow--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "IntegrationFlowDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "outreach-branches",
-      "name": "OutreachBranches 外展支线",
-      "description": "公开文档重建：一条动作分出三条通道",
-      "storyId": "模式-outreach-branches--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "OutreachBranchesDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "project-flow",
-      "name": "ProjectFlow 项目流",
-      "description": "公开文档重建：客户任务分出卡片",
-      "storyId": "模式-project-flow--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "ProjectFlowDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "voice-orb",
-      "name": "VoiceOrb 语音球",
-      "description": "公开文档重建：听/想/说状态的语义球体",
-      "storyId": "模式-voice-orb--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "VoiceOrbDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "world-map",
-      "name": "WorldMap 世界地图",
-      "description": "公开文档重建：简化大洲形状与切换",
-      "storyId": "模式-world-map--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "WorldMapDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "blur-crossfade",
-      "name": "BlurCrossfade 模糊交叉淡入",
-      "description": "公开文档重建：内容替换时模糊过渡",
-      "storyId": "模式-blur-crossfade--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "BlurCrossfadeDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "gradient-floor",
-      "name": "GradientFloor 渐变地面",
-      "description": "公开文档重建：底边语义光晕",
-      "storyId": "模式-gradient-floor--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GradientFloorDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "gradient-text",
-      "name": "GradientText 渐变文字",
-      "description": "公开文档重建：短词扫过语义渐变",
-      "storyId": "模式-gradient-text--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "GradientTextDemo",
-      "stories": 1
-    },
-    {
-      "layer": "affect",
-      "id": "tilt-card",
-      "name": "TiltCard 倾斜卡",
-      "description": "公开文档重建：指针倾斜，减少动效时静止",
-      "storyId": "模式-tilt-card--default",
-      "sourceFile": "packages/ui/src/affect/catalog.tsx",
-      "demo": "TiltCardDemo",
-      "stories": 1
+      "demoFile": "packages/ui/src/content/catalog.tsx",
+      "demoExport": "MarkdownContentDemo",
+      "stories": 23,
+      "collection": "components",
+      "category": "content"
     }
   ]
 }

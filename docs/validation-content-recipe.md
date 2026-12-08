@@ -12,7 +12,7 @@
 
 配方的 11 个 Story × 深浅主题 × 两种密度共 44 次 Storybook 审计：44/44 通过，0 页面错误、0 可访问性违规、0 横向溢出。审计报告为 `.logs/content-recipe/storybook-audit.json`；实际检查 `.logs/content-recipe/dark-compact.png`、`.logs/content-recipe/light-comfortable.png` 与 `.logs/content-recipe/narrow-dark-compact.png`。ContentNavigation、ResourceView、ResourceList 与 MarkdownContent 的 82 项相关回归全部通过。
 
-实际查看 Nuxt UI 4.11.1 当前 ContentNavigation、ContentToc、ContentSearch 和 ContentSurround。官方内容页用全局文档树、主要阅读栏、右侧页内目录和正文后的上一篇/下一篇建立层级；ContentSurround 默认以两块较宽链接卡承载标题和说明。Reito UI 面向紧凑桌面工作面，把文档集合放入可切换左槽、目录放入阅读器内槽，相邻文档使用固定的轻量底栏。与官网相比，本配方保留更多本地集合控制和双层窄屏切换，不复制 Nuxt Content 数据接口或营销站布局。
+实际查看 Nuxt UI 4.11.1 当前 ContentNavigation、ContentToc、ContentSearch 和 ContentSurround。官方内容页用全局文档树、主要阅读栏、右侧页内目录和正文后的上一篇/下一篇建立层级；ContentSurround 默认以两块较宽链接卡承载标题和说明。Ring UI 面向紧凑桌面工作面，把文档集合放入可切换左槽、目录放入阅读器内槽，相邻文档使用固定的轻量底栏。与官网相比，本配方保留更多本地集合控制和双层窄屏切换，不复制 Nuxt Content 数据接口或营销站布局。
 
 ## 仓库检查
 

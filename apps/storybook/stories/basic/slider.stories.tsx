@@ -25,6 +25,7 @@ export const Overview: Story = {
 };
 
 export const Default: Story = { name: "单值", args: { 'aria-label': '上下文预算', defaultValue: [60], className: 'max-w-sm' } };
+export const Filled: Story = { name: "粗轨道", args: { variant: 'filled', 'aria-label': '界面密度', defaultValue: 0.5, min: 0, max: 1, step: 0.01, className: 'max-w-sm' } };
 export const Range: Story = { name: "范围", args: { 'aria-label': '允许的预算范围', defaultValue: [20, 80], className: 'max-w-sm' } };
 export const Disabled: Story = { name: "状态 · 禁用", args: { 'aria-label': '禁用范围', defaultValue: [20, 80], disabled: true, className: 'max-w-sm' } };
 export const Vertical: Story = { name: "纵向", args: { 'aria-label': '缩放比例', orientation: 'vertical', defaultValue: [60] }, render: args => <div className="h-48 w-12"><Slider {...args} /></div> };

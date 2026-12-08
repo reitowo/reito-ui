@@ -177,8 +177,8 @@ test('Playground Controls update props and component callbacks without changing 
   await expect(frame.locator('[data-slot="terminal-prompt"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
-  await page.locator('[id="control-prompt"]').fill('reito ›');
-  await expect(frame.getByText('reito ›', { exact: true })).toHaveCount(3);
+  await page.locator('[id="control-prompt"]').fill('ring ›');
+  await expect(frame.getByText('ring ›', { exact: true })).toHaveCount(3);
   await page.locator('[id="control-value"]').fill('status');
   await expect(frame.getByRole('textbox', { name: '本地命令' })).toHaveValue('status');
   await frame.getByRole('textbox', { name: '本地命令' }).press('Enter');

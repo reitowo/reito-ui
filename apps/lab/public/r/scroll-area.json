@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "可滚动文件列表与细滚动条。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/scroll-area.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-area.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';\nimport { mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction ScrollArea({\n  className,\n  children,\n  variant = 'default',\n  horizontal = false,\n  viewportProps,\n  ...props\n}: ScrollAreaPrimitive.Root.Props & {\n  variant?: 'default' | 'inset';\n  horizontal?: boolean;\n  viewportProps?: React.ComponentProps<typeof ScrollAreaPrimitive.Viewport>;\n}) {\n  return (\n    <ScrollAreaPrimitive.Root\n      data-slot=\"scroll-area\"\n      data-variant={variant}\n      className={mergeStateClassName(\n        className,\n        'relative isolate',\n        variant === 'inset' &&\n          'px-[var(--rui-component-scroll-area-padding-x)] py-[var(--rui-component-scroll-area-padding-y)]',\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        data-overlay-viewport=\"\"\n        {...viewportProps}\n        className={mergeStateClassName(\n          viewportProps?.className,\n          'rui-scroll-focus size-full rounded-[inherit]',\n        )}\n      >\n        <ScrollAreaPrimitive.Content style={horizontal ? undefined : { minWidth: 0 }}>\n          {children}\n        </ScrollAreaPrimitive.Content>\n      </ScrollAreaPrimitive.Viewport>\n      <ScrollBar />\n      {horizontal && <ScrollBar orientation=\"horizontal\" />}\n      <ScrollAreaPrimitive.Corner />\n    </ScrollAreaPrimitive.Root>\n  );\n}\n\nfunction ScrollBar({\n  className,\n  orientation = 'vertical',\n  ...props\n}: ScrollAreaPrimitive.Scrollbar.Props) {\n  return (\n    <ScrollAreaPrimitive.Scrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      data-orientation={orientation}\n      orientation={orientation}\n      className={mergeStateClassName(\n        className,\n        'rui-overlay-scrollbar flex touch-none select-none data-horizontal:flex-col',\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Thumb\n        data-slot=\"scroll-area-thumb\"\n        className=\"rui-overlay-scrollbar-thumb relative flex-1 rounded-full\"\n      />\n    </ScrollAreaPrimitive.Scrollbar>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n"
+    }
+  ]
+}

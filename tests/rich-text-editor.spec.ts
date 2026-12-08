@@ -278,6 +278,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     const frame = surface.locator('[data-slot="rich-text-editor-surface"]');
     const before = await frame.boundingBox();
     const ordinaryBorder = await frame.evaluate(node => getComputedStyle(node).borderColor);
+    const ordinaryShadow = await frame.evaluate(node => getComputedStyle(node).boxShadow);
     for (const item of await editor.locator('li[data-type="taskItem"]').all()) {
       const alignment = await item.evaluate(node => {
         const input = node.querySelector('input')!;
@@ -290,7 +291,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     }
     await editor.click();
     await expect(editor).toBeFocused();
-    await expect(frame).toHaveCSS('box-shadow', 'none');
+    await expect(frame).toHaveCSS('box-shadow', ordinaryShadow);
     expect(await frame.boundingBox()).toEqual(before);
     await surface.getByRole('button', { name: '任务列表', exact: true }).focus();
     await expect(frame).toHaveCSS('border-color', ordinaryBorder);
@@ -437,7 +438,7 @@ test('local mention selection skips disabled items and serializes the mention no
   await editor.press('End');
   await expect(menu.getByRole('option', { name: /Graphite Bot/ })).toHaveAttribute('aria-selected', 'true');
   await editor.press('ArrowDown');
-  await expect(menu.getByRole('option', { name: /Reito/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(menu.getByRole('option', { name: /Ring/ })).toHaveAttribute('aria-selected', 'true');
   await editor.pressSequentially('lin');
   await expect(menu.getByRole('option', { name: /Lin/ })).toHaveAttribute('aria-selected', 'true');
   await editor.press('Tab');
@@ -486,7 +487,7 @@ test('mention trigger excludes email-like text and reports empty and disabled co
   await expect(page.getByRole('listbox', { name: '提及建议' })).toContainText('没有匹配项');
   surface = await open(page, 'suggestions-off');
   editor = await editorOf(surface);
-  await editor.fill('@reito');
+  await editor.fill('@ring');
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await editor.fill('/h1');
   await expect(page.getByRole('listbox')).toHaveCount(0);
@@ -836,7 +837,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await page.setViewportSize({ width: 390, height: 720 });
   const surface = await open(page, 'narrow', `theme:${theme};density:${density}`);
   const editor = await editorOf(surface);
-  expect(await editor.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(224);
+  await expect.poll(() => editor.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(224);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await axeViolations(page)).toEqual([]);
   await page.screenshot({ path: `.logs/rich-text-editor/${theme}-${density}.png`, fullPage: true });

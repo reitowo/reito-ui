@@ -93,6 +93,24 @@ export const CustomTemplate: Story = {
 };
 
 export const InitiallyCollapsed: Story = { name: "初始折叠", args: { nodes: organizationDemoNodes, defaultCollapsedIds: ['design', 'engineering'], defaultSelectedId: 'lead', label: '初始折叠团队结构' } };
+export const NodeActions: Story = {
+  name: '独立节点操作与选中详情',
+  args: { nodes: organizationDemoNodes },
+  render: function ActionsStory() {
+    const [receipt, setReceipt] = useState('');
+    return <>
+      <OrganizationChart
+        nodes={organizationDemoNodes}
+        defaultSelectedId="lead"
+        renderNodeActions={(node) => node.id === 'engineering' ? (
+          <Button type="button" variant="outline" size="xs" onClick={() => setReceipt('已查看工程职责')}>查看职责</Button>
+        ) : null}
+        renderDetails={(node) => <p>已选节点：{node.label}</p>}
+      />
+      <output>{receipt}</output>
+    </>;
+  },
+};
 export const NonCollapsible: Story = { name: "固定展开", args: { nodes: organizationDemoNodes, collapsible: false, defaultSelectedId: 'lead', label: '固定展开团队结构' } };
 export const Disabled: Story = { name: "整体禁用", args: { nodes: organizationDemoNodes, disabled: true, defaultSelectedId: 'lead', label: '禁用团队结构' } };
 export const DisabledNode: Story = { name: "禁用节点", args: { nodes: [{ id: 'root', label: '工作区', children: [{ id: 'public', label: '公开组件' }, { id: 'private', label: '受保护模块', description: '可浏览但不可选择或折叠', disabled: true, children: [{ id: 'secret', label: '内部实现' }] }] }], defaultSelectedId: 'public', label: '包含禁用节点的结构' } };

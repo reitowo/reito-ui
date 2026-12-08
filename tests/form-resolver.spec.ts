@@ -6,7 +6,7 @@ import { schemaResolver } from '../packages/ui/src/complex/form-resolver';
 function schema<Input, Output = Input>(
   validate: StandardSchemaV1.Props<Input, Output>['validate'],
 ): StandardSchemaV1<Input, Output> {
-  return { '~standard': { version: 1, vendor: 'reito-ui-test', validate } };
+  return { '~standard': { version: 1, vendor: 'ring-ui-test', validate } };
 }
 
 test('schema-wide issues prevent submission instead of disappearing with RHF root errors', async () => {

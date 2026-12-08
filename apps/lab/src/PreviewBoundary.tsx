@@ -4,6 +4,6 @@ export class PreviewBoundary extends Component<{ children: ReactNode }, { failed
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
-    return this.state.failed ? <p role="alert">预览未能显示，请重置或在组件详情中打开。</p> : this.props.children;
+    return this.state.failed ? <p role="alert" className="site-preview-error">预览未能显示，请重置后重试。</p> : this.props.children;
   }
 }

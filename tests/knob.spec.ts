@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-knob';
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
@@ -95,7 +95,9 @@ test('Playground changes size, stroke and tone without leaving the Story', async
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
   await page.getByRole('radio', { name: 'lg' }).click();
+  await expect(frame.locator('[data-slot="knob-field"]')).toHaveAttribute('data-size', 'lg');
   await page.getByRole('radio', { name: 'thick' }).click();
+  await expect(frame.locator('[data-slot="knob"] path').first()).toHaveAttribute('stroke-width', '8');
   await page.getByRole('combobox', { name: 'tone' }).selectOption('success');
   await expect(frame.locator('[data-slot="knob-field"]')).toHaveAttribute('data-size', 'lg');
   await expect(frame.locator('[data-slot="knob-field"]')).toHaveAttribute('data-tone', 'success');
@@ -106,8 +108,7 @@ test('Playground changes size, stroke and tone without leaving the Story', async
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: compact knob fits narrow screens and passes axe`, async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 620 });
   await open(page, 'default', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/knob/${theme}-${density}.png`, fullPage: true });
 });

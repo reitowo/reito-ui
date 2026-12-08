@@ -16,7 +16,7 @@ GALLERY-02 在 GALLERY-01 的受控图片集合上增加查看器操作：有界
 
 ## 视觉检查
 
-检查 `viewer-tools` 的深色/紧凑与浅色/舒适截图。查看工具保持单行、图像舞台占主要空间，底部导航在两种密度下不被挤压；Dialog 边界、遮罩和焦点环沿用 Graphite tokens。与 PrimeVue Galleria / Image 仅对照交互能力，Reito UI 仍使用紧凑桌面工作区布局、自己的图标顺序和宿主回调边界。
+检查 `viewer-tools` 的深色/紧凑与浅色/舒适截图。查看工具保持单行、图像舞台占主要空间，底部导航在两种密度下不被挤压；Dialog 边界、遮罩和焦点环沿用 Graphite tokens。与 PrimeVue Galleria / Image 仅对照交互能力，Ring UI 仍使用紧凑桌面工作区布局、自己的图标顺序和宿主回调边界。
 
 ## 支持边界
 

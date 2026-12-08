@@ -1,17 +1,20 @@
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../primitives/collapsible.js';
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 import {
   Form,
   FormError,
   FormField,
   schemaResolver,
+  useAsyncForm,
   useFieldArray,
   useForm,
+  type AsyncValidationMode,
   type UseFormProps,
 } from './form.js';
 import { Button } from '../primitives/button.js';
 import { Input } from '../primitives/input.js';
-import { Checkbox } from '../primitives/checkbox.js';
 import { Spinner } from '../primitives/spinner.js';
 import { SelectInput } from '../basic/select-input.js';
 import { Field, FieldError, FieldLabel } from '../primitives/field.js';
@@ -28,8 +31,8 @@ import { Switch } from '../primitives/switch.js';
 const localWork = () => new Promise<void>((resolve) => setTimeout(resolve, 300));
 const initialValues = {
   name: 'Graphite 工作区',
-  email: 'reito@example.com',
-  confirmEmail: 'reito@example.com',
+  email: 'ring@example.com',
+  confirmEmail: 'ring@example.com',
   notifications: true,
 };
 type SettingsValues = typeof initialValues;
@@ -80,32 +83,6 @@ export function FormDemo({
   const { isSubmitting, isValidating, isDirty } = form.formState;
   return (
     <div className="grid min-w-0 gap-[var(--rui-content-gap)]">
-      {showScenarioControl && (
-        <Field>
-          <FieldLabel htmlFor={scenarioId}>提交结果</FieldLabel>
-          <SelectInput
-            id={scenarioId}
-            aria-label="提交结果"
-            value={behavior}
-            disabled={disabled || isSubmitting}
-            onValueChange={(nextValue) => setBehavior(nextValue as typeof behavior)}
-            options={[
-              {
-                value: 'success',
-                label: '本地成功',
-              },
-              {
-                value: 'error',
-                label: '本地保存失败',
-              },
-              {
-                value: 'field-error',
-                label: '字段错误',
-              },
-            ]}
-          />
-        </Field>
-      )}
       <Form
         form={form}
         aria-label="工作区设置"
@@ -139,7 +116,6 @@ export function FormDemo({
           name="email"
           label="通知邮箱"
           required
-          description={showDescriptions ? '用于当前工作区的通知配置。' : undefined}
           render={({ field, controlProps }) => <Input {...field} {...controlProps} type="email" />}
         />
         <FormField
@@ -152,9 +128,10 @@ export function FormDemo({
         <FormField
           control={form.control}
           name="notifications"
+          orientation="horizontal"
           label="启用通知"
           render={({ field, controlProps }) => (
-            <Checkbox
+            <Switch
               {...controlProps}
               name={field.name}
               ref={field.ref}
@@ -179,7 +156,8 @@ export function FormDemo({
         </div>
       </Form>
       <p role="status" className="text-xs text-muted-foreground">
-        {receipt ? '已保存本地设置' : '本地示例，不发送请求'} · 提交次数={attempts}
+        {receipt ? '已保存本地设置' : ''}
+        <span className="sr-only">提交次数={attempts}</span>
       </p>
       {receipt && (
         <pre
@@ -188,6 +166,39 @@ export function FormDemo({
         >
           {JSON.stringify(receipt, null, 2)}
         </pre>
+      )}
+      {showScenarioControl && (
+        <Collapsible>
+          <CollapsibleTrigger render={<Button size="sm" variant="ghost" />}>
+            测试提交结果
+          </CollapsibleTrigger>
+          <CollapsibleContent className="pt-2">
+            <Field>
+              <FieldLabel htmlFor={scenarioId}>提交结果</FieldLabel>
+              <SelectInput
+                id={scenarioId}
+                aria-label="提交结果"
+                value={behavior}
+                disabled={disabled || isSubmitting}
+                onValueChange={(nextValue) => setBehavior(nextValue as typeof behavior)}
+                options={[
+                  {
+                    value: 'success',
+                    label: '本地成功',
+                  },
+                  {
+                    value: 'error',
+                    label: '本地保存失败',
+                  },
+                  {
+                    value: 'field-error',
+                    label: '字段错误',
+                  },
+                ]}
+              />
+            </Field>
+          </CollapsibleContent>
+        </Collapsible>
       )}
     </div>
   );
@@ -224,7 +235,7 @@ export function FormArrayDemo({
     () => ({
       workspace: { name: '研究工作区' },
       contacts: Array.from({ length: Math.max(0, Math.min(5, initialCount)) }, (_, index) => ({
-        email: index === 0 ? 'reito@example.com' : `contact${index + 1}@example.com`,
+        email: index === 0 ? 'ring@example.com' : `contact${index + 1}@example.com`,
       })),
     }),
     [initialCount],
@@ -421,6 +432,7 @@ export function FormControlsDemo() {
       <FormField
         control={form.control}
         name="enabled"
+        orientation="horizontal"
         label="启用归档"
         render={({ field, controlProps }) => (
           <Switch
@@ -443,8 +455,181 @@ export function FormControlsDemo() {
         </Button>
       </div>
       <p role="status" className="text-xs text-muted-foreground">
-        {receipt || '选择、开关和 schema 输出转换使用同一 Form。'}
+        {receipt}
       </p>
     </Form>
+  );
+}
+
+const asyncDefaults = {
+  name: 'Graphite',
+  email: 'ring@example.com',
+  confirmEmail: 'ring@example.com',
+};
+type AsyncValues = typeof asyncDefaults;
+interface AsyncRequest {
+  id: number;
+  name: string;
+  finish: () => void;
+}
+export interface AsyncFormDemoProps {
+  disabled?: boolean;
+  validationMode?: AsyncValidationMode;
+  manualResolution?: boolean;
+  submitBehavior?: 'success' | 'error' | 'field-error';
+}
+export function AsyncFormDemo({
+  disabled = false,
+  validationMode = 'onBlur',
+  manualResolution = false,
+  submitBehavior = 'success',
+}: AsyncFormDemoProps) {
+  const [record, setRecord] = useState({ id: 1, values: asyncDefaults });
+  const [requests, setRequests] = useState<AsyncRequest[]>([]);
+  const serial = useRef(0);
+  const [receipt, setReceipt] = useState<AsyncValues>();
+  const handle = useAsyncForm<AsyncValues>({
+    defaultValues: asyncDefaults,
+    values: record.values,
+    mode: validationMode,
+    validate: async (values) => {
+      const result = (): StandardSchemaV1.Result<AsyncValues> => {
+        const issues: StandardSchemaV1.Issue[] = [];
+        if (values.name.trim().length < 2)
+          issues.push({ path: ['name'], message: '名称至少需要 2 个字符' });
+        if (values.name === '已占用') issues.push({ path: ['name'], message: '名称已被占用' });
+        if (!values.email.includes('@'))
+          issues.push({ path: ['email'], message: '请输入有效邮箱' });
+        if (values.email !== values.confirmEmail)
+          issues.push({ path: ['confirmEmail'], message: '两次邮箱不一致' });
+        return issues.length ? { issues } : { value: { ...values, name: values.name.trim() } };
+      };
+      if (manualResolution)
+        return new Promise((resolve) => {
+          const id = ++serial.current;
+          setRequests((current) => [
+            ...current,
+            {
+              id,
+              name: values.name,
+              finish: () => {
+                resolve(result());
+                setRequests((current) => current.filter((request) => request.id !== id));
+              },
+            },
+          ]);
+        });
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return result();
+    },
+  });
+  const { form, state } = handle;
+  return (
+    <div className="grid min-w-0 gap-[var(--rui-content-gap)]">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-muted-foreground">本地记录 {record.id}</span>
+        <Button
+          variant="outline"
+          disabled={disabled}
+          onClick={() => {
+            handle.reset();
+            setReceipt(undefined);
+          }}
+        >
+          重置当前记录
+        </Button>
+        <Button
+          variant="outline"
+          disabled={disabled}
+          onClick={() => {
+            setRecord((current) => ({ id: current.id + 1, values: { ...asyncDefaults } }));
+            setReceipt(undefined);
+          }}
+        >
+          切换同值记录
+        </Button>
+      </div>
+      <Form
+        handle={handle}
+        disabled={disabled}
+        aria-label="异步工作区设置"
+        onSubmit={async (values, context) => {
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          if (!context.isCurrent()) return;
+          if (submitBehavior === 'error') throw new Error('本地保存失败');
+          if (submitBehavior === 'field-error') {
+            context.setFieldError('email', '邮箱暂不可用');
+            return;
+          }
+          setReceipt(values);
+        }}
+      >
+        <FormField
+          control={form.control}
+          name="name"
+          label="工作区名称"
+          description="输入“已占用”检查异步错误。"
+          render={({ field, controlProps }) => <Input {...field} {...controlProps} />}
+        />
+        <FormField
+          control={form.control}
+          name="email"
+          label="通知邮箱"
+          render={({ field, controlProps }) => <Input {...field} {...controlProps} />}
+        />
+        <FormField
+          control={form.control}
+          name="confirmEmail"
+          label="确认邮箱"
+          render={({ field, controlProps }) => <Input {...field} {...controlProps} />}
+        />
+        <FormError />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit">保存设置</Button>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              void handle.validate('manual');
+            }}
+          >
+            校验当前值
+          </Button>
+        </div>
+      </Form>
+      <div role="status" className="text-sm text-muted-foreground">
+        {state.isSubmitting
+          ? '提交中'
+          : state.isValidating
+            ? '校验中'
+            : state.validationStatus === 'invalid'
+              ? '校验失败'
+              : state.validationStatus === 'valid'
+                ? '校验通过'
+                : '就绪'}{' '}
+        · 提交次数 {state.submitCount} · {form.formState.isDirty ? '已修改' : '未修改'}
+      </div>
+      {manualResolution && (
+        <div role="group" className="grid gap-2" aria-label="待返回的本地请求">
+          {requests.map((request) => (
+            <div key={request.id} className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-muted-foreground">
+                请求 {request.id} · {request.name || '空名称'}
+              </span>
+              <Button variant="outline" onClick={request.finish}>
+                返回请求 {request.id}
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
+      {receipt && (
+        <pre
+          aria-label="提交数据"
+          className="overflow-auto rounded-md bg-muted p-[var(--rui-content-padding)] text-xs"
+        >
+          {JSON.stringify(receipt, null, 2)}
+        </pre>
+      )}
+    </div>
   );
 }

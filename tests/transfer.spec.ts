@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-transfer-穿梭选择';
 
@@ -125,12 +125,11 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   });
   expect(shortRow.dy).toBeLessThan(2);
   expect(shortRow.gap).toBeGreaterThanOrEqual(density === 'compact' ? 12 : 16);
-  const sideTops=await page.locator('[data-slot="transfer"] > div > [data-slot="listbox-field"]').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().top));
+  const sideTops=await page.locator('[data-slot="transfer"] [data-slot="listbox-field"]').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().top));
   expect(sideTops).toHaveLength(2);expect(sideTops[0]).toBe(sideTops[1]);
   await page.locator('[data-slot="transfer"]').screenshot({path:'.logs/transfer-inline-' + theme + '-' + density + '.png'});
   await page.setViewportSize({width:560,height:820});
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/transfer/${theme}-${density}.png`, fullPage: true });
 });

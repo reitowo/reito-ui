@@ -4,7 +4,7 @@
 
 ```tsx
 import { useState } from 'react';
-import { Rating } from '@reito/ui/basic';
+import { Rating } from '@ringkits/ui/basic';
 
 export function QualityRating() {
   const [value, setValue] = useState<number | null>(3.5);
@@ -18,7 +18,7 @@ export function QualityRating() {
 }
 ```
 
-`value / onValueChange` 可受控，未受控时使用 `defaultValue`；未评分是 `null`。`max` 取 1–20 的整数，`step` 支持 `1 / 0.5 / 0.25`。组件按步长生成原生 radio 选项，因此方向键、空格和 `name` 表单值沿用浏览器语义；视觉星形不承担单独的可访问名称。
+`value / onValueChange` 可受控，未受控时使用 `defaultValue`；未评分是 `null`。`max` 取 1–20 的整数，`step` 支持 `1 / 0.5 / 0.25`。组件按步长生成 Base UI Radio 选项，由 RadioGroup 管理方向键、空格、焦点和 `name` 表单值；视觉星形不承担单独的可访问名称。
 
 `allowClear` 默认开启，在已有可选评分时显示清除按钮；`required` 会移除清除入口。`hoverable` 只改变指针预览，不提前提交值。`readOnly` 保留正常视觉并关闭输入，`disabled` 同时降低整个字段权重。
 

@@ -2,7 +2,8 @@ import * as React from 'react';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
+import { focusRingClassName, interactiveItemTransitionClassName } from '../recipes/index.js';
 
 import { Separator } from './separator.js';
 
@@ -22,7 +23,7 @@ function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Sepa
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
-      className={cn('my-0', className)}
+      className={mergeStateClassName(className, 'my-0')}
       {...props}
     />
   );
@@ -31,9 +32,10 @@ function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Sepa
 const itemVariants = cva(
   [
     'group/item flex w-full min-w-0 flex-wrap items-center rounded-[var(--rui-radius-surface)] border text-sm',
-    'transition-colors duration-[var(--rui-duration-fast)] outline-none',
-    'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
-    '[a]:transition-colors [a]:hover:bg-muted',
+    interactiveItemTransitionClassName,
+    'outline-none',
+    focusRingClassName,
+    '[a]:hover:bg-[var(--rui-hover)]',
   ],
   {
     variants: {

@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 
 test('selected color presets retain live palette references in nested scopes', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('reito-theme', 'dark');
-    localStorage.setItem('reito-colors', JSON.stringify({ primary: 'blue', neutral: 'zinc' }));
+    localStorage.setItem('ring-theme', 'dark');
+    localStorage.setItem('ring-colors', JSON.stringify({ primary: 'blue', neutral: 'zinc' }));
   });
-  await page.goto('/?view=theme-guide');
+  await page.goto('/docs/theming');
   const preview = page.getByLabel('主题效果预览');
   const save = preview.getByRole('button', { name: '保存工作区', exact: true });
   const green = page.getByRole('button', { name: '单独配色的操作', exact: true });
@@ -28,7 +28,7 @@ for (const mode of ['dark', 'light']) for (const density of ['compact', 'comfort
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(`${process.env.REITO_STORYBOOK_URL || 'http://127.0.0.1:6007'}/iframe.html?id=基础-theme--component-tokens&viewMode=story&args=mode:${mode}&globals=theme:${mode};density:${density}`);
+    await page.goto(`${process.env.RING_STORYBOOK_URL || 'http://127.0.0.1:6007'}/iframe.html?id=基础-theme--component-tokens&viewMode=story&args=mode:${mode}&globals=theme:${mode};density:${density}`);
     const example = page.getByRole('region', { name: '组件 token 继承示例' });
     const save = example.getByRole('button', { name: 'Token 示例保存', exact: true });
     const trigger = example.getByRole('button', { name: 'Token 示例菜单', exact: true });
@@ -44,10 +44,12 @@ for (const mode of ['dark', 'light']) for (const density of ['compact', 'comfort
     await page.getByRole('option', { name: '增加一级', exact: true }).click();
     await expect(save).toHaveCSS('height', `${largerHeight}px`);
     await expect(nested).toHaveCSS('height', `${largerHeight}px`);
+    await expect(input).toHaveCSS('height', `${initialHeight}px`);
     await trigger.click();
     const open = page.getByRole('menuitem', { name: '打开工作区', exact: true });
     await expect(open).toHaveCSS('height', `${largerHeight}px`);
-    await expect(open).toHaveCSS('padding-top', `${(largerHeight - 20) / 2}px`);
+    await expect(open).toHaveCSS('line-height', '16px');
+    await expect(open).toHaveCSS('padding-top', `${(largerHeight - 16) / 2}px`);
     expect(await page.getByRole('menuitem', { name: /带说明的操作/ }).evaluate(n => n.getBoundingClientRect().height)).toBeGreaterThan(largerHeight);
     await expect(page.getByRole('menuitem', { name: '暂不可用', exact: true })).toBeDisabled();
     await open.focus();
@@ -79,37 +81,43 @@ for (const mode of ['dark', 'light']) for (const density of ['compact', 'comfort
 
 for (const mode of ['dark', 'light']) test(`one radius base scales control, surface and menu radii together: ${mode}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${process.env.REITO_STORYBOOK_URL || 'http://127.0.0.1:6007'}/iframe.html?id=基础-theme--component-tokens&viewMode=story&args=mode:${mode}&globals=theme:${mode}`);
+  await page.goto(`${process.env.RING_STORYBOOK_URL || 'http://127.0.0.1:6007'}/iframe.html?id=基础-theme--component-tokens&viewMode=story&args=mode:${mode}&globals=theme:${mode}`);
   const example = page.getByRole('region', { name: '组件 token 继承示例' });
   const save = example.getByRole('button', { name: 'Token 示例保存', exact: true });
   const input = example.getByRole('textbox', { name: 'Token 示例工作区' });
   const card = example.getByLabel('局部 token 卡片');
   const outside = example.getByRole('button', { name: '重置尺寸示例' });
   const trigger = example.getByRole('button', { name: 'Token 示例菜单', exact: true });
-  const expectRadii = async (control: string, surface: string, item: string) => {
+  const expectRadii = async (control: string, surface: string) => {
     await expect(save).toHaveCSS('border-radius', control);
     await expect(input).toHaveCSS('border-radius', control);
     await expect(card).toHaveCSS('border-radius', surface);
     await trigger.click();
-    await expect(page.locator('[data-slot=dropdown-menu-content]')).toHaveCSS('border-radius', surface);
-    await expect(page.getByRole('menuitem', { name: '打开工作区', exact: true })).toHaveCSS('border-radius', item);
+    const menu = page.locator('[data-slot=dropdown-menu-content]');
+    await expect(menu).toHaveCSS('border-radius', surface);
+    const itemRadius = await menu.evaluate(element => {
+      const style = getComputedStyle(element);
+      const inset = Math.max(parseFloat(style.paddingTop), parseFloat(style.paddingLeft));
+      return Math.max(0, parseFloat(style.borderTopLeftRadius) - inset);
+    });
+    await expect(page.getByRole('menuitem', { name: '打开工作区', exact: true })).toHaveCSS('border-radius', `${itemRadius}px`);
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
   };
-  await expectRadii('6px', '8px', '4px');
+  await expectRadii('6px', '8px');
   await example.getByRole('combobox', { name: '全局圆角' }).click();
   await page.getByRole('option', { name: '柔和 0.375rem', exact: true }).click();
-  await expectRadii('9px', '12px', '6px');
+  await expectRadii('9px', '12px');
   await expect(outside).toHaveCSS('border-radius', '6px');
   await example.getByRole('combobox', { name: '全局圆角' }).click();
   await page.getByRole('option', { name: '方正 0.125rem', exact: true }).click();
-  await expectRadii('3px', '4px', '2px');
+  await expectRadii('3px', '4px');
   await outside.click();
-  await expectRadii('6px', '8px', '4px');
+  await expectRadii('6px', '8px');
 });
 
 test('raw --rui-radius on the document rescales control and surface roles', async ({ page }) => {
-  await page.goto('/?layer=basic&component=card');
+  await page.goto('/docs/components/card');
   const card = page.locator('[data-slot=card]').first();
   const button = card.locator('[data-slot=button]').first();
   await expect(card).toHaveCSS('border-radius', '8px');
@@ -120,19 +128,22 @@ test('raw --rui-radius on the document rescales control and surface roles', asyn
 });
 
 test('raw CSS base aliases remain live at the document and density scopes', async ({ page }) => {
-  await page.goto('/?layer=basic&component=button');
-  const save = page.getByRole('button', { name: '保存更改', exact: true });
-  await page.evaluate(() => { document.documentElement.style.setProperty('--rui-control-height', '34px'); document.documentElement.style.setProperty('--rui-control-height-sm', '34px'); });
+  await page.goto('/docs/components/button');
+  const save = page.getByTestId('site-component-preview').getByRole('button', { name: '保存更改', exact: true });
+  await expect(save).toBeVisible();
+  await page.evaluate(() => { document.documentElement.style.setProperty('--rui-action-height-md', '34px'); document.documentElement.style.setProperty('--rui-control-height', '34px'); document.documentElement.style.setProperty('--rui-control-height-sm', '34px'); });
   await expect(save).toHaveCSS('height', '34px');
-  await page.goto('/?layer=basic&component=dropdown-menu');
+  await page.goto('/docs/components/dropdown-menu');
+  const menu = page.getByTestId('site-component-preview').getByRole('button', { name: '任务操作', exact: true });
+  await expect(menu).toBeVisible();
   await page.evaluate(() => { document.documentElement.style.setProperty('--rui-control-height', '34px'); document.documentElement.style.setProperty('--rui-control-height-sm', '34px'); });
-  await page.getByRole('button', { name: '任务操作', exact: true }).click();
+  await menu.click();
   await expect(page.getByRole('menuitemcheckbox', { name: '置顶任务' })).toHaveCSS('height', '34px');
-  await page.evaluate(() => document.documentElement.style.setProperty('--rui-line-interface', '22px'));
+  await page.evaluate(() => document.documentElement.style.setProperty('--rui-component-menu-item-line-height', '22px'));
   await expect(page.getByRole('menuitemcheckbox', { name: '置顶任务' })).toHaveCSS('height', '34px');
   await expect(page.getByRole('menuitemcheckbox', { name: '置顶任务' })).toHaveCSS('padding-top', '6px');
-  await page.goto('/?layer=basic&component=select');
-  const select = page.getByRole('combobox', { name: '选择执行位置', exact: true });
+  await page.goto('/docs/components/select');
+  const select = page.getByTestId('site-component-preview').getByRole('combobox', { name: '选择执行位置', exact: true });
   await expect(select).toBeVisible();
   await page.evaluate(() => document.documentElement.style.setProperty('--rui-component-menu-item-height', '24px'));
   await select.click();

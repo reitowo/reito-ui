@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ReitoThemeProvider, type ThemeTokenOverrides } from '../theme.js';
+import { RingThemeProvider, type ThemeTokenOverrides } from '../theme.js';
 import { Button } from '../primitives/button.js';
 import { Input } from '../primitives/input.js';
 import { Label } from '../primitives/label.js';
@@ -29,14 +29,13 @@ export function ThemeTokenDemo() {
   const [draft, setDraft] = useState('保留当前工作区');
   const [selected, setSelected] = useState('尚未操作');
   const tokens: ThemeTokenOverrides = {
-    semantic: larger
-      ? {
-          'button-height': 'var(--rui-control-height-lg)',
-          'control-height-sm': 'var(--rui-control-height-lg)',
-        }
-      : {},
     components: {
-      button: buttonOnly ? { height: 'var(--rui-control-height-xs)' } : {},
+      button: buttonOnly
+        ? { height: 'var(--rui-control-height-xs)' }
+        : larger
+          ? { height: 'var(--rui-control-height-lg)' }
+          : {},
+      menu: larger ? { 'item-height': 'var(--rui-control-height-lg)' } : {},
       card: compactCard
         ? {
             'padding-x': 'var(--rui-compact-surface-padding-x)',
@@ -97,7 +96,7 @@ export function ThemeTokenDemo() {
           卡片使用紧凑面板内距
         </label>
       </div>
-      <ReitoThemeProvider radius={radius === 'default' ? undefined : radius} tokens={tokens}>
+      <RingThemeProvider radius={radius === 'default' ? undefined : radius} tokens={tokens}>
         <Card aria-label="局部 token 卡片">
           <CardHeader className="border-b">
             <CardTitle>继承同一套规则</CardTitle>
@@ -138,14 +137,14 @@ export function ThemeTokenDemo() {
                 <DropdownMenuItem disabled>暂不可用</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <ReitoThemeProvider>
+            <RingThemeProvider>
               <Button variant="ghost" onClick={() => setSelected('嵌套作用域继承成功')}>
                 嵌套继承操作
               </Button>
-            </ReitoThemeProvider>
+            </RingThemeProvider>
           </CardFooter>
         </Card>
-      </ReitoThemeProvider>
+      </RingThemeProvider>
       <div className="flex flex-wrap items-center gap-3">
         <Button
           variant="outline"

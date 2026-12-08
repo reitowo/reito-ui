@@ -13,7 +13,7 @@
 | PrimeVue Forms / ValidateOn | 官方浅色；1440×1000 CSS px；表单 224×210 px；输入高 35 px、字体 14 px | [整页](../.logs/form/reference-primevue-validateon-light.png)、[表单](../.logs/form/reference-primevue-validateon-light-form.png) |
 | PrimeVue Forms / ValidateOn | 官方深色，通过 `Toggle Dark Mode` 切换，html=`p-dark`；相同视口/表单尺寸 | [整页](../.logs/form/reference-primevue-validateon-dark.png)、[表单](../.logs/form/reference-primevue-validateon-dark-form.png) |
 
-截图已通过图像查看工具逐张检查。参考示例在宽文档区居中放置窄表单，以占位文字作为主要字段提示；错误以输入边框和紧邻下方文字同时呈现，提交按钮与输入同宽。官方截图没有对应 Reito 的 compact/comfortable 密度开关，不能把两套密度当作官方已有同名模式。[采集数据](../.logs/form/reference-form.json)、[采集脚本](../.logs/form/reference-form.mjs)。
+截图已通过图像查看工具逐张检查。参考示例在宽文档区居中放置窄表单，以占位文字作为主要字段提示；错误以输入边框和紧邻下方文字同时呈现，提交按钮与输入同宽。官方截图没有对应 Ring 的 compact/comfortable 密度开关，不能把两套密度当作官方已有同名模式。[采集数据](../.logs/form/reference-form.json)、[采集脚本](../.logs/form/reference-form.mjs)。
 
 ## 同页 Controls 结果
 
@@ -60,9 +60,9 @@
 
 - 信息结构对齐：两者都保持竖向字段次序、紧邻字段的错误文本和明确提交动作；本地另外展示持久标签、描述、重置、草稿状态和服务器字段错误，适用于设置工作上下文。
 - 尺度明显不同：PrimeVue 示例表单宽 224 px、输入高 35 px；本地 Lab 在桌面横向延伸到 982–998 px，输入高为 32 / 40 px。当前输入中的短文本与右侧留下较多空白。若以后做实际设置页面，应在共享布局层选择合适的内容宽度；本次不把宽度差异判作像素相似，也不改造 Lab。
-- 主题保留 Reito 原有中性 Graphite：本地深色工作面比官方近黑参考更亮，浅色偏暖中性，边界更轻；并非官方配色复刻。
+- 主题保留 Ring 原有中性 Graphite：本地深色工作面比官方近黑参考更亮，浅色偏暖中性，边界更轻；并非官方配色复刻。
 - 官方示例使用与输入同宽的提交按钮，本地使用左侧紧凑“保存设置 / 重置”操作组；本地 Checkbox 在标签下一行，较典型同行选项占用更多竖向空间。两者当前可辨识、可操作，这些仍是组合布局差异。
-- Lab 外框、“提交结果”选择器与提交后 JSON 是组件检查/本地演示环境；不能当作真实后端服务或真实业务页已完成的证据。正式视觉结论是**当前 Form 在 Reito Lab 中结构清晰，四主题密度未发现阻断性视觉问题**，不是与参考的像素一致或所有高级能力的视觉验收。
+- Lab 外框、“提交结果”选择器与提交后 JSON 是组件检查/本地演示环境；不能当作真实后端服务或真实业务页已完成的证据。正式视觉结论是**当前 Form 在 Ring Lab 中结构清晰，四主题密度未发现阻断性视觉问题**，不是与参考的像素一致或所有高级能力的视觉验收。
 
 ## 保留的初轮与脚本问题
 

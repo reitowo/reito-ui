@@ -1,10 +1,10 @@
-import { ReitoThemeProvider, type DensityMode, type ThemeColors, type NeutralPalette } from '@reito/ui/basic';
+import { RingThemeProvider, type DensityMode, type ThemeColors, type NeutralPalette } from '@ringkits/ui/basic';
 import type { Preview } from '@storybook/react-vite';
 import { useLayoutEffect, type ReactNode } from 'react';
 import { TooltipProvider } from '../../../packages/ui/src/primitives/tooltip';
 import { ComponentDocs } from './docs-page';
-import '@reito/tokens/css';
-import '@reito/ui/styles.css';
+import '@ringkits/tokens/css';
+import '@ringkits/ui/styles.css';
 import '../stories/storybook.css';
 
 function ThemeFrame({ theme, density, primary, neutral, docs, children }: { theme: string; density: string; primary: ThemeColors["primary"]; neutral: NeutralPalette; docs: boolean; children: ReactNode }) {
@@ -13,7 +13,7 @@ function ThemeFrame({ theme, density, primary, neutral, docs, children }: { them
     document.documentElement.dataset.density = density;
     document.documentElement.style.colorScheme = theme;
   }, [theme, density]);
-  return <ReitoThemeProvider root mode={theme as "dark" | "light"} density={density as DensityMode} colors={{primary,neutral}}><TooltipProvider><div className={`reito-root sb-theme-frame${docs ? ' sb-docs-frame' : ''}`} data-theme={theme} data-density={density}>{children}</div></TooltipProvider></ReitoThemeProvider>;
+  return <RingThemeProvider root mode={theme as "dark" | "light"} density={density as DensityMode} colors={{primary,neutral}}><TooltipProvider><div className={`ring-root sb-theme-frame${docs ? ' sb-docs-frame' : ''}`} data-theme={theme} data-density={density}>{children}</div></TooltipProvider></RingThemeProvider>;
 }
 
 const preview: Preview = {
@@ -46,7 +46,7 @@ const preview: Preview = {
     a11y: { test: 'error' },
     options: { storySort: (a, b) => {
       if (a.title !== b.title) {
-        const layers = ['基础', '复杂', 'AI', '模式'];
+        const layers = ['基础', '复杂', '内容', '模式'];
         const layer = layers.indexOf(a.title.split('/')[0]) - layers.indexOf(b.title.split('/')[0]);
         return layer || a.title.localeCompare(b.title, 'en', { numeric: true });
       }

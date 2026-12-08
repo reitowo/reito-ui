@@ -1,3 +1,4 @@
+import { storybookUrl } from './select-option';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { axeViolations } from './axe-scan';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ const prefix = '复杂-datatable-数据表格';
 type VirtualStory = 'virtual-rows' | 'virtual-remote-page' | 'virtual-pinned-expansion';
 
 async function open(page: Page, story: VirtualStory, globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
   const names = { 'virtual-rows': '五万行虚拟任务', 'virtual-remote-page': '远程虚拟任务', 'virtual-pinned-expansion': '可展开虚拟任务' };
   const region = page.getByRole('region', { name: names[story] });
   await expect(region).toBeVisible();
@@ -15,13 +16,16 @@ async function open(page: Page, story: VirtualStory, globals = 'theme:dark;densi
 }
 
 function viewport(region: Locator) {
-  return region.locator(':scope > div.overflow-auto');
+  return region.getByRole('region', { name: '表格滚动区域' });
 }
 
 test('50,000 rows keep a bounded DOM window', async ({ page }) => {
   const region = await open(page, 'virtual-rows');
   await expect(region.getByText('共 50000 条', { exact: false })).toBeVisible();
   const rendered = region.locator('tbody[data-virtualized="true"] tr');
+  const headerCount = await region.locator('thead tr').count();
+  await expect(region.getByRole('table')).toHaveAttribute('aria-rowcount', String(50_000 + headerCount));
+  await expect(rendered.first()).toHaveAttribute('aria-rowindex', String(1 + headerCount));
   expect(await rendered.count()).toBeGreaterThan(3);
   expect(await rendered.count()).toBeLessThan(40);
 });
@@ -91,7 +95,7 @@ test('manual page reports its loading boundary and requests the next page', asyn
 });
 
 test('Playground enables virtualization with a prop in the same Storybook tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');

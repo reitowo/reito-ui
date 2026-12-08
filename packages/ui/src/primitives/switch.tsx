@@ -1,6 +1,12 @@
+import {
+  fieldElevationClassName,
+  fieldTransitionClassName,
+  focusRingClassName,
+  thumbElevationClassName,
+} from '../recipes/index.js';
 import { useThemeColor, type ThemeColor } from '../theme.js';
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 function Switch({
   className,
@@ -22,53 +28,49 @@ function Switch({
       }
       data-slot="switch"
       data-size={size}
-      className={cn(
-        [
-          // Layout
-          'peer group/switch relative inline-flex shrink-0 items-center',
-          // Surface
-          'rounded-full border border-transparent',
-          // Motion
-          'transition-all',
-          // Surface
-          'outline-none',
-          // Keyboard focus
-          'group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0',
-          // Layout
-          'after:absolute after:-inset-x-3 after:-inset-y-2',
-          // Keyboard focus
-          'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
-          // Validation state
-          'rui-validation',
-          // Component state
-          'data-[size=default]:h-[var(--rui-switch-height)] data-[size=default]:w-[var(--rui-switch-width)] data-[size=sm]:h-[var(--rui-switch-height-sm)] data-[size=sm]:w-[var(--rui-switch-width-sm)]',
-          // Validation state
-          // Component state
-          'data-checked:bg-primary data-unchecked:bg-input',
-          // Dark theme
-          'dark:data-unchecked:bg-input/80',
-          // Disabled state
-          'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--rui-opacity-disabled)]',
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'peer group/switch relative inline-flex h-[var(--switch-track-height)] w-[var(--switch-track-width)] shrink-0 items-center',
+        'data-[size=default]:[--switch-track-height:var(--rui-switch-height)] data-[size=default]:[--switch-track-width:var(--rui-switch-width)] data-[size=default]:[--switch-thumb-size:var(--rui-switch-thumb)]',
+        'data-[size=sm]:[--switch-track-height:var(--rui-switch-height-sm)] data-[size=sm]:[--switch-track-width:var(--rui-switch-width-sm)] data-[size=sm]:[--switch-thumb-size:var(--rui-switch-thumb-sm)]',
+        // Surface
+        'rounded-full border border-transparent ps-[calc((var(--switch-track-height)-var(--switch-thumb-size))/2-var(--rui-border-width))]',
+        fieldElevationClassName,
+        // Motion
+        fieldTransitionClassName,
+        // Surface
+        'outline-none',
+        // Keyboard focus
+        'group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0',
+        // Layout
+        'after:absolute after:-inset-x-3 after:-inset-y-2',
+        // Keyboard focus
+        focusRingClassName,
+        // Validation state
+        'rui-validation',
+        // Component state
+        'data-checked:bg-primary data-unchecked:border-[var(--rui-border-strong)] data-unchecked:bg-[var(--rui-switch-groove)]',
+        'forced-colors:forced-color-adjust-none forced-colors:border-[ButtonText] forced-colors:bg-[Canvas] forced-colors:data-checked:border-[Highlight] forced-colors:data-checked:bg-[Highlight] forced-colors:data-unchecked:border-[ButtonText] forced-colors:data-unchecked:bg-[Canvas]',
+        // Disabled state
+        'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--rui-opacity-disabled)]',
+      ])}
       {...props}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn([
           // Layout
-          'pointer-events-none block',
+          'pointer-events-none relative block size-[var(--switch-thumb-size)] shrink-0',
+          'top-[calc((var(--switch-thumb-size)-var(--switch-track-height))*var(--rui-switch-thumb-rise)/2)]',
+          'forced-colors:top-0',
           // Surface
-          'rounded-full bg-background ring-0',
+          'rounded-full bg-[var(--rui-control-thumb)] data-checked:bg-[var(--rui-on-primary)]',
+          thumbElevationClassName,
           // Motion
-          'transition-transform',
+          'transition-[translate,background-color] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing-emphasized)] motion-reduce:transition-none',
           // Component state
-          'group-data-[size=default]/switch:size-[var(--rui-switch-thumb)] group-data-[size=sm]/switch:size-[var(--rui-switch-thumb-sm)] group-data-[size=default]/switch:data-checked:translate-x-[calc(var(--rui-switch-width)-var(--rui-switch-thumb)-2*var(--rui-border-width))]',
-          'group-data-[size=sm]/switch:data-checked:translate-x-[calc(var(--rui-switch-width-sm)-var(--rui-switch-thumb-sm)-2*var(--rui-border-width))] data-checked:bg-primary-foreground',
-          'group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0',
-          // Dark theme
-          'dark:data-unchecked:bg-foreground',
+          'data-checked:translate-x-[calc(var(--switch-track-width)-var(--switch-track-height))] rtl:data-checked:translate-x-[calc(var(--switch-track-height)-var(--switch-track-width))]',
+          'forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]',
         ])}
       />
     </SwitchPrimitive.Root>

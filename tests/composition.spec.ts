@@ -1,49 +1,70 @@
 import { expect, test } from '@playwright/test';
 
-for (const theme of ['light', 'dark']) for (const density of ['compact', 'comfortable', 'dense']) {
-  test(`compiled consumer needs no application CSS: ${theme}/${density}`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
-    await page.goto(`/?theme=${theme}&density=${density}`);
-    const height = { compact: 32, comfortable: 36, dense: 24 }[density]!;
-    const inset = { compact: 12, comfortable: 16, dense: 8 }[density]!;
-    const empty = { compact: 24, comfortable: 32, dense: 16 }[density]!;
-    const input = page.getByLabel('消息内容', { exact: true });
-    const select = page.getByRole('combobox', { name: '范围' });
-    const action = page.getByRole('button', { name: '查询', exact: true });
-    for (const control of [input, select, action]) {
-      await expect(control).toHaveCSS('height', `${height}px`);
-      await expect(control).toHaveCSS('border-radius', '6px');
-      await expect(control).toHaveCSS('font-size', density === 'dense' ? '12px' : '13px');
-    }
-    await expect(select).toContainText('全部会话');
-    await input.fill('输入草稿');
-    await select.click();
-    const mine = page.getByRole('option', { name: '我的会话', exact: true });
-    await expect(mine).toBeVisible();
-    const portal = mine.locator('xpath=ancestor::*[@data-rui-theme="portal"]');
-    await expect(portal).toHaveAttribute('data-theme', theme);
-    await mine.click();
-    await expect(select).toContainText('我的会话');
-    await select.click();
-    await page.getByRole('option', { name: '全部会话', exact: true }).click();
-    await expect(select).toContainText('全部会话');
-    await expect(input).toHaveValue('输入草稿');
-    await action.click();
-    await expect(page.getByText('已应用本地查询：输入草稿')).toBeVisible();
-    await expect(page.locator('[data-slot=panel-body]').first()).toHaveCSS('padding', `${inset}px`);
-    await expect(page.locator('[data-slot=panel-body][data-flush]').first()).toHaveCSS('padding', '0px');
-    await expect(page.locator('[data-slot=empty]')).toHaveCSS('padding', `${empty}px`);
-    await expect(page.getByTestId('mono')).toHaveCSS('font-family', /Cascadia Code/);
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: `.dev/composition-${theme}-${density}.png` });
-    await page.setViewportSize({ width: 390, height: 900 });
-    await expect(input).toHaveValue('输入草稿');
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: `.dev/composition-${theme}-${density}-narrow.png`, fullPage: true });
-    expect(errors).toEqual([]);
-  });
-}
+for (const theme of ['light', 'dark'])
+  for (const density of ['compact', 'comfortable', 'dense']) {
+    test(`compiled consumer needs no application CSS: ${theme}/${density}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.goto(`/?theme=${theme}&density=${density}`);
+      const height = { compact: 32, comfortable: 36, dense: 24 }[density]!;
+      const inset = { compact: 12, comfortable: 16, dense: 8 }[density]!;
+      const empty = { compact: 24, comfortable: 32, dense: 16 }[density]!;
+      const input = page.getByLabel('消息内容', { exact: true });
+      const select = page.getByRole('combobox', { name: '范围' });
+      const action = page.getByRole('button', { name: '查询', exact: true });
+      for (const control of [input, select]) {
+        await expect(control).toHaveCSS('height', `${height}px`);
+        await expect(control).toHaveCSS('border-radius', '6px');
+        await expect(control).toHaveCSS('font-size', density === 'dense' ? '12px' : '13px');
+      }
+      await expect(action).toHaveCSS(
+        'height',
+        `${{ compact: 32, comfortable: 36, dense: 24 }[density]}px`,
+      );
+      const inputBox = (await input.boundingBox())!,
+        actionBox = (await action.boundingBox())!;
+      expect(actionBox.y + actionBox.height).toBeCloseTo(inputBox.y + inputBox.height, 1);
+      await expect(select).toContainText('全部会话');
+      await input.fill('输入草稿');
+      await select.click();
+      const mine = page.getByRole('option', { name: '我的会话', exact: true });
+      await expect(mine).toBeVisible();
+      const portal = mine.locator('xpath=ancestor::*[@data-rui-theme="portal"]');
+      await expect(portal).toHaveAttribute('data-theme', theme);
+      await mine.click();
+      await expect(select).toContainText('我的会话');
+      await select.click();
+      await page.getByRole('option', { name: '全部会话', exact: true }).click();
+      await expect(select).toContainText('全部会话');
+      await expect(input).toHaveValue('输入草稿');
+      await action.click();
+      await expect(page.getByText('已应用本地查询：输入草稿')).toBeVisible();
+      await expect(page.locator('[data-slot=panel-body]').first()).toHaveCSS(
+        'padding',
+        `${inset}px`,
+      );
+      await expect(page.locator('[data-slot=panel-body][data-flush]').first()).toHaveCSS(
+        'padding',
+        '0px',
+      );
+      await expect(page.locator('[data-slot=empty]')).toHaveCSS('padding', `${empty}px`);
+      await expect(page.getByTestId('mono')).toHaveCSS('font-family', /Cascadia Code/);
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        .toBe(true);
+      await page.screenshot({ path: `.dev/composition-${theme}-${density}.png` });
+      await page.setViewportSize({ width: 390, height: 900 });
+      await expect(input).toHaveValue('输入草稿');
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        .toBe(true);
+      await page.screenshot({
+        path: `.dev/composition-${theme}-${density}-narrow.png`,
+        fullPage: true,
+      });
+      expect(errors).toEqual([]);
+    });
+  }
 
 test('theme overrides reach composition slots and do not double inset lists', async ({ page }) => {
   await page.goto('/?theme=light&customized');
@@ -51,18 +72,107 @@ test('theme overrides reach composition slots and do not double inset lists', as
   await expect(page.locator('[data-slot=panel-body]').first()).toHaveCSS('padding', '20px');
   await expect(page.locator('[data-slot=item]').first()).toHaveCSS('padding', '20px');
   await expect(page.locator('[data-slot=item-group]')).toHaveCSS('row-gap', '0px');
-  await expect(page.locator('[data-slot=panel-body][data-flush]').first()).toHaveCSS('padding', '0px');
+  await expect(page.locator('[data-slot=panel-body][data-flush]').first()).toHaveCSS(
+    'padding',
+    '0px',
+  );
+});
+
+test('compiled primitives merge consumer classes using live interaction state', async ({
+  page,
+}) => {
+  await page.goto('/?theme-api');
+  const action = page.getByTestId('root-default');
+  const lock = page.getByRole('switch', { name: '锁定操作' });
+  await expect(action).toHaveCSS('padding-inline-start', '0px');
+  await expect(lock).not.toHaveClass(/consumer-checked/);
+  await lock.press('Space');
+  await expect(lock).toHaveClass(/consumer-checked/);
+  await expect(action).toBeDisabled();
+  await expect(action).toHaveClass(/consumer-locked/);
+  await lock.press('Space');
+  await expect(lock).not.toHaveClass(/consumer-checked/);
+  await expect(action).toBeEnabled();
+  await expect(action).not.toHaveClass(/consumer-locked/);
+
+  const trigger = page.getByRole('button', { name: '打开设置' });
+  await trigger.click();
+  await expect(page.getByRole('dialog', { name: '工作区设置' })).toHaveClass(
+    /consumer-dialog-open/,
+  );
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('nested themes and portalled controls use their nearest scheme and density', async ({
+  page,
+}) => {
+  await page.goto('/?page=scopes');
+  await page.getByRole('button', { name: '打开预览' }).click();
+  for (const [name, dark] of [
+    ['outer-dark', true],
+    ['inner-light', false],
+    ['inner-dark', true],
+    ['deep-light', false],
+    ['portal-light', false],
+  ] as const) {
+    const sample = page.getByTestId(name);
+    await expect(sample.locator('[data-slot=card-title]')).toHaveCSS(
+      'font-size',
+      dark ? '12px' : '16px',
+    );
+    const blend = await sample
+      .locator('[data-slot=avatar]')
+      .evaluate((el) => getComputedStyle(el, '::after').mixBlendMode);
+    expect(blend, name).toBe(dark ? 'lighten' : 'darken');
+  }
+});
+
+test('async selectors recover from a loader that throws before returning a promise', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?page=async-options');
+  for (const label of ['单选目录', '多选目录']) {
+    const input = page.getByRole('combobox', { name: label });
+    await input.fill(label);
+    await expect(page.getByRole('alert')).toHaveText('目录暂不可用');
+    await page.getByRole('button', { name: '重试', exact: true }).click();
+    await expect(page.getByRole('option', { name: label, exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+  }
+  expect(errors).toEqual([]);
+});
+
+test('finishing a command from a closed search leaves the reopened session usable', async ({ page }) => {
+  await page.goto('/?page=controlled-search');
+  const trigger = page.getByRole('button', {name: '打开搜索'});
+  await trigger.click();
+  const dialog = page.getByRole('dialog');
+  const command = dialog.getByRole('option', {name: '保存任务'});
+  await command.click();
+  await expect(dialog.getByRole('status')).toContainText('正在执行');
+  await dialog.getByRole('button', {name: '切换工作区'}).click();
+  await expect(dialog).toBeHidden();
+  await trigger.click();
+  await expect(command).toBeVisible();
+  await dialog.getByRole('button', {name: '完成先前的请求'}).click();
+  await expect(command).toBeVisible();
+  await expect(dialog.getByRole('combobox')).toBeEnabled();
 });
 
 test('createTheme presets, nested Theme scopes and component defaults', async ({ page }) => {
   const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/?theme-api');
   const html = page.locator('html');
   await expect(html).toHaveAttribute('data-theme', 'light');
   await expect(html).toHaveAttribute('data-density', 'comfortable');
   const primary = (testId: string) =>
-    page.getByTestId(testId).evaluate(node => getComputedStyle(node).getPropertyValue('--rui-primary').trim());
+    page
+      .getByTestId(testId)
+      .evaluate((node) => getComputedStyle(node).getPropertyValue('--rui-primary').trim());
 
   const rootDefault = page.getByTestId('root-default');
   await expect(rootDefault).toHaveAttribute('data-variant', 'outline');
@@ -70,7 +180,10 @@ test('createTheme presets, nested Theme scopes and component defaults', async ({
   await expect(rootDefault).toHaveCSS('border-radius', '10px');
   await expect(page.getByTestId('root-explicit')).toHaveAttribute('data-variant', 'default');
 
-  const local = page.locator('[data-rui-theme=""]').filter({ has: page.getByTestId('local-scope') }).last();
+  const local = page
+    .locator('[data-rui-theme=""]')
+    .filter({ has: page.getByTestId('local-scope') })
+    .last();
   await expect(local).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByTestId('local-default')).toHaveAttribute('data-variant', 'secondary');
   await expect(page.getByTestId('local-default')).toHaveAttribute('data-size', 'sm');
@@ -89,8 +202,35 @@ test('createTheme presets, nested Theme scopes and component defaults', async ({
   await select.click();
   const option = page.getByRole('option', { name: '我的会话', exact: true });
   await expect(option).toBeVisible();
-  await expect(option.locator('xpath=ancestor::*[@data-rui-theme="portal"]')).toHaveAttribute('data-theme', 'dark');
-  expect(await option.evaluate(node => getComputedStyle(node).getPropertyValue('--rui-primary').trim())).toBe(localPrimary);
+  const portal = option.locator('xpath=ancestor::*[@data-rui-theme="portal"]');
+  await expect(portal).toHaveAttribute(
+    'data-theme',
+    'dark',
+  );
+  expect(
+    await option.evaluate((node) =>
+      getComputedStyle(node).getPropertyValue('--rui-primary').trim(),
+    ),
+  ).toBe(localPrimary);
+  await expect(portal).toHaveAttribute('data-surface-style', 'tactile');
+  const popup = portal.locator('[data-slot="select-content"]');
+  const { localShadow, documentShadow, renderedShadow, resolvedShadow } = await popup.evaluate((node) => {
+    const elevation = '--rui-floating-elevation';
+    const probe = document.createElement('div');
+    probe.style.boxShadow = `var(${elevation})`;
+    const popupStyle = getComputedStyle(node);
+    node.append(probe);
+    const resolvedShadow = getComputedStyle(probe).boxShadow;
+    probe.remove();
+    return {
+      localShadow: popupStyle.getPropertyValue(elevation),
+      documentShadow: getComputedStyle(document.documentElement).getPropertyValue(elevation),
+      renderedShadow: popupStyle.boxShadow,
+      resolvedShadow,
+    };
+  });
+  expect(localShadow).not.toBe(documentShadow);
+  expect(renderedShadow).toContain(resolvedShadow);
   await option.click();
   await expect(select).toContainText('我的会话');
   await page.screenshot({ path: '.dev/composition-theme-api.png', fullPage: true });

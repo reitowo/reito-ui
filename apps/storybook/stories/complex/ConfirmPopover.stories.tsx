@@ -125,7 +125,7 @@ export const WithDetails: Story = {
     trigger: <Button type="button" variant="outline" size="sm">移除连接</Button>,
     title: '移除本地连接？',
     description: '后续任务将不能再使用此连接。',
-    details: <span className="block rounded-md bg-muted px-[var(--rui-space-2)] py-[var(--rui-space-1)]">Local workspace · reito-ui</span>,
+    details: <span className="block rounded-md bg-muted px-[var(--rui-space-2)] py-[var(--rui-space-1)]">Local workspace · ring-ui</span>,
     destructive: true,
     confirmLabel: '移除',
     defaultOpen: true,

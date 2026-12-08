@@ -12,7 +12,7 @@ Storybook 的 CommandSearch 族共 13 个 Story。Playground 在同一页面公�
 
 实际查看 Nuxt UI 4.11.1 当前 [DashboardSearch](https://ui.nuxt.com/docs/components/dashboard-search) 与 [CommandPalette](https://ui.nuxt.com/docs/components/command-palette)。截图为 `.logs/references/nuxt-ui-dashboard-search-4.11.1-2026-09-08.png`、`.logs/references/nuxt-ui-command-palette-4.11.1-2026-09-08.png` 和 `.logs/references/nuxt-ui-dashboard-search-open-4.11.1-2026-09-08.png`。
 
-参考用于核对顶部居中的搜索 Dialog、输入、分组结果、描述、行尾快捷键、受控状态和全局入口。Reito UI 保留更窄、更紧凑的 Graphite 工作面，增加当前范围行和显式动作标签；Dialog 使用柔和圆角与语义边界。实现没有复制 Vue API、源码、CSS、品牌色、字体、图标或资源。
+参考用于核对顶部居中的搜索 Dialog、输入、分组结果、描述、行尾快捷键、受控状态和全局入口。Ring UI 保留更窄、更紧凑的 Graphite 工作面，增加当前范围行和显式动作标签；Dialog 使用柔和圆角与语义边界。实现没有复制 Vue API、源码、CSS、品牌色、字体、图标或资源。
 
 在 1440 × 1000 实际比较 dark/compact 与 light/comfortable：搜索面维持单层结构，输入和上下文行较短，文件、任务与动作在同一个滚动列表中，长说明截断且不产生横向滚动。浅色和舒适密度只改变 token 映射，不改变信息层级。Nuxt UI 的文档示例更宽并更靠近视口顶部；本组件为桌面工作区保留紧凑宽度，因此只对齐交互结构与密度方向，不声明产品视觉等同。
 

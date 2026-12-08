@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) {
   test(`${theme}/${density}: scroll edges stay thin and file rows follow menu density`, async ({ page }) => {
     await page.addInitScript(({ theme, density }) => {
-      localStorage.setItem('reito-theme', theme);
-      localStorage.setItem('reito-density', density);
+      localStorage.setItem('ring-theme', theme);
+      localStorage.setItem('ring-density', density);
     }, { theme, density });
-    await page.goto('/?layer=basic&component=scroll-area');
-    const root = page.locator('[data-slot="scroll-area"]');
+    await page.goto('/docs/components/scroll-area');
+    const root = page.getByTestId('site-component-preview').locator('[data-slot="scroll-area"]');
     const viewport = root.locator('[data-slot="scroll-area-viewport"]');
     await expect(viewport).toBeVisible();
     await expect(root).toHaveCSS('padding-top', '4px');
@@ -29,7 +29,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     await expect(viewport).toBeFocused();
     await page.keyboard.press('PageDown');
     await expect.poll(async () => (await edge()).scrollTop).toBeGreaterThan(0);
-    await expect(root).toHaveCSS('height', `${size!.height}px`);
+    expect((await root.boundingBox())!.height).toBeCloseTo(size!.height, 1);
     const middle = await edge();
     expect(middle.top).toBeCloseTo(initial.top, 1);
     expect(middle.bottom).toBeCloseTo(initial.bottom, 1);

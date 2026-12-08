@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Copy, LockKeyhole } from 'lucide-react';
+import { Check, Clock3, Copy, LockKeyhole } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { Spinner } from '../primitives/spinner.js';
 import { cn } from '../lib/utils.js';
@@ -87,23 +87,32 @@ export function OneTimeCode({
       role="group"
       aria-label={label}
       data-slot="one-time-code"
-      className={cn('grid gap-1 text-sm', className)}
+      className={cn('grid w-fit max-w-full gap-[var(--rui-space-2)] text-sm', className)}
     >
-      <div className="flex min-h-[var(--rui-control-height-xs)] min-w-0 items-center gap-2">
+      <div className="flex items-center justify-between gap-[var(--rui-space-3)]">
+        <span className="text-sm font-medium text-foreground">{label}</span>
+        {available && hasTime && (
+          <span
+            className="inline-flex items-center gap-[var(--rui-space-1)] rounded-full border border-border bg-[var(--rui-elevated)] px-[var(--rui-space-2)] py-0.5 text-xs tabular-nums text-muted-foreground"
+            aria-label={`剩余 ${Math.ceil(remainingSeconds!)} 秒`}
+          >
+            <Clock3 aria-hidden="true" className="size-3" />
+            {Math.ceil(remainingSeconds!)}s
+          </span>
+        )}
+      </div>
+      <div className="flex min-h-[var(--rui-control-height-lg)] min-w-0 flex-wrap items-center justify-between gap-[var(--rui-space-3)] rounded-[var(--rui-radius-control)] border border-border bg-[var(--rui-surface)] px-[var(--rui-space-3)] py-[var(--rui-space-1)] shadow-[var(--rui-field-elevation)]">
         {available ? (
           <>
-            <code className="break-all font-mono text-sm tabular-nums">{code}</code>
-            {hasTime && (
-              <span
-                className="text-xs tabular-nums text-muted-foreground"
-                aria-label={`剩余 ${Math.ceil(remainingSeconds!)} 秒`}
-              >
-                {Math.ceil(remainingSeconds!)}s
-              </span>
-            )}
+            <code
+              dir="ltr"
+              className="break-all font-mono text-base leading-tight font-semibold tracking-widest tabular-nums"
+            >
+              {code}
+            </code>
             {onCopy && (
               <Button
-                variant="ghost"
+                variant="outline"
                 size="icon-xs"
                 aria-label={copyLabel}
                 title={copyLabel}
@@ -111,12 +120,18 @@ export function OneTimeCode({
                 aria-busy={copying || undefined}
                 onClick={() => void copy()}
               >
-                {copying ? <Spinner /> : <Copy aria-hidden="true" />}
+                {copying ? (
+                  <Spinner />
+                ) : feedback === 'copied' ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <Copy aria-hidden="true" />
+                )}
               </Button>
             )}
           </>
         ) : (
-          <span className="inline-flex items-center gap-2 text-muted-foreground">
+          <span className="inline-flex items-center gap-[var(--rui-space-2)] px-[var(--rui-space-1)] text-muted-foreground">
             {locked && <LockKeyhole className="size-3.5" aria-hidden="true" />}
             {locked ? lockedLabel : loading ? loadingLabel : expired ? expiredLabel : emptyLabel}
           </span>
@@ -124,10 +139,7 @@ export function OneTimeCode({
         {available && feedback && (
           <span
             role="status"
-            className={cn(
-              'text-xs',
-              feedback === 'error' ? 'text-destructive' : 'text-muted-foreground',
-            )}
+            className={cn('text-xs', feedback === 'error' ? 'text-destructive' : 'sr-only')}
           >
             {feedback === 'error' ? copyErrorLabel : copiedLabel}
           </span>

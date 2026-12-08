@@ -143,14 +143,16 @@ test('workbench theme persists with compact density and no density switch', asyn
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
-  await expect(page.getByRole('button', { name: '查看任务队列' })).toHaveCSS('height', '32px');
+  const queue = page.getByRole('button', { name: '查看任务队列' });
+  await expect(queue).toHaveAttribute('data-size', 'sm');
+  await expect(queue).toHaveCSS('height', '28px');
   await page.screenshot({ path: '.logs/density-controls/workbench-light-compact.png' });
 });
 
 test('workbench ignores the removed density preference and keeps the saved theme', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('reito-workbench-theme', 'light');
-    localStorage.setItem('reito-workbench-density', 'comfortable');
+    localStorage.setItem('ring-workbench-theme', 'light');
+    localStorage.setItem('ring-workbench-density', 'comfortable');
   });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

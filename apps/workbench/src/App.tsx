@@ -21,46 +21,46 @@ import {
   DashboardNavbar,
   DashboardNavigationMenu,
   Text,
-  ArtifactPanel,
   Button,
-  Checkpoint,
-  Composer,
-  ContextPill,
-  Conversation,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
+  ConfirmPopover,
   DiffViewer,
+  SelectInput,
+  Textarea,
   Input,
   KeyValueEditor,
   LogViewer,
-  MessageActions,
-  ModelSelector,
   NumberField,
-  PromptSuggestions,
-  RichMessage,
-  ResourceList,
   SettingsRow,
   SettingsSection,
   Switch,
-  TaskQueue,
-  ToolCall,
   WorkspacePane,
   type KeyValueEntry,
   type LogEntry,
-  type MessageFeedback,
-  type QueueTask,
-  type QueueTaskStatus,
-} from '@reito/ui';
-import { fileDiff, initialLogs, initialQueue, resources, sampleReply } from './data.js';
+} from '@ringkits/ui';
+import { MarkdownContent } from '@ringkits/ui/content';
+import { QueuedRequests, ReviewFiles, SettingsPreview } from './ReviewPanels.js';
+import {
+  fileDiff,
+  initialLogs,
+  initialQueue,
+  resources,
+  sampleReply,
+  type LocalTask,
+} from './data.js';
 
 type View = 'agent' | 'files' | 'settings';
 type LocalMessage = {
   id: string;
   from: 'user' | 'assistant';
   text: string;
-  feedback?: MessageFeedback;
+  feedback?: 'up' | 'down';
   artifact?: boolean;
 };
 const firstMessages: LocalMessage[] = [
@@ -87,18 +87,21 @@ export function App() {
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1100px)').matches);
   const [messages, setMessages] = useState<LocalMessage[]>(firstMessages);
   const [draft, setDraft] = useState('');
+  const transcript = useRef<HTMLElement>(null);
+  const followsLatest = useRef(true);
+  const [showJump, setShowJump] = useState(false);
   const [stream, setStream] = useState<string | null>(null);
   const [support, setSupport] = useState<'artifact' | 'queue' | null>(null);
   const supportTrigger = useRef<HTMLButtonElement | null>(null);
   const serial = useRef(0);
   const [includeContext, setIncludeContext] = useState(true);
   const [model, setModel] = useState('local');
-  const [tasks, setTasks] = useState<QueueTask[]>(initialQueue);
+  const [tasks, setTasks] = useState<LocalTask[]>(initialQueue);
   const [logs, setLogs] = useState<LogEntry[]>(initialLogs);
   const [notice, setNotice] = useState('所有内容都是本地示例，未连接模型或文件系统。');
   const [selectedFile, setSelectedFile] = useState('settings');
   const [workspaceName, setWorkspaceName] = useState('设计组件工作台');
-  const [previewName, setPreviewName] = useState('设计组件工作台');
+  const [previewName, setPreviewName] = useState(workspaceName);
   const [settingsName, setSettingsName] = useState('设计组件工作台');
   const [parallelLimit, setParallelLimit] = useState<number | null>(2);
   const [saveHistory, setSaveHistory] = useState(true);
@@ -112,7 +115,7 @@ export function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try {
-      localStorage.setItem('reito-workbench-theme', theme);
+      localStorage.setItem('ring-workbench-theme', theme);
     } catch {
       /* In-memory theme remains available. */
     }
@@ -138,6 +141,26 @@ export function App() {
     return () => clearInterval(timer);
   }, [stream]);
 
+  useLayoutEffect(() => {
+    if (followsLatest.current && transcript.current)
+      transcript.current.scrollTop = transcript.current.scrollHeight;
+  }, [messages, view]);
+
+  function setFeedback(id: string, vote: 'up' | 'down') {
+    setMessages((current) =>
+      current.map((item) =>
+        item.id === id ? { ...item, feedback: item.feedback === vote ? undefined : vote } : item,
+      ),
+    );
+  }
+  async function copyMessage(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      record('已复制消息。');
+    } catch {
+      record('复制失败，可选中消息再复制。', 'warning');
+    }
+  }
   function record(message: string, level: LogEntry['level'] = 'info') {
     setNotice(message);
     if (saveHistory)
@@ -174,7 +197,12 @@ export function App() {
       { id, title: text, status: 'queued', description: '本地请求，尚未执行' },
     ]);
   }
-  function submitMessage(text: string) {
+  function submitMessage() {
+    const text = draft.trim();
+    if (!text || stream) return;
+    followsLatest.current = true;
+    setShowJump(false);
+    setDraft('');
     setMessages((current) => [
       ...current,
       { id: `message-${serial.current++}`, from: 'user', text },
@@ -186,7 +214,7 @@ export function App() {
     setDraft(text);
     document.getElementById('workbench-composer')?.querySelector('textarea')?.focus();
   }
-  function changeTask(id: string, status: QueueTaskStatus) {
+  function changeTask(id: string, status: LocalTask['status']) {
     setTasks((current) => current.map((task) => (task.id === id ? { ...task, status } : task)));
     record(`本地队列状态已更新：${status}`);
   }
@@ -205,76 +233,19 @@ export function App() {
 
   const supportContent =
     support === 'artifact' ? (
-      <ArtifactPanel
-        title="WorkspaceSettings.tsx"
-        className="h-full"
+      <SettingsPreview
+        name={workspaceName}
+        draft={previewName}
+        onDraftChange={setPreviewName}
+        onApply={applyName}
         onClose={closeSupport}
-        versions={[
-          {
-            id: 'before',
-            label: '初始版本',
-            status: 'ready',
-            preview: <p className="text-sm">初始名称：个人工作区</p>,
-            code: 'export const workspace = { name: "个人工作区" };',
-            language: 'typescript',
-          },
-          {
-            id: 'current',
-            label: '当前草稿',
-            status: 'draft',
-            preview: (
-              <form
-                className="grid gap-[var(--rui-content-gap)]"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (previewName.trim()) applyName(previewName.trim());
-                }}
-              >
-                <div className="grid gap-2">
-                  <label htmlFor="preview-name" className="text-sm">
-                    预览名称
-                  </label>
-                  <Input
-                    id="preview-name"
-                    value={previewName}
-                    onChange={(event) => setPreviewName(event.target.value)}
-                    required
-                    pattern=".*\S.*"
-                  />
-                </div>
-                <Button type="submit" size="sm" className="justify-self-start">
-                  应用预览名称
-                </Button>
-                <p className="text-xs text-muted-foreground">
-                  此表单只更新当前示例，与文件审查和设置视图共享状态。
-                </p>
-              </form>
-            ),
-            code: `export const workspace = { name: ${JSON.stringify(workspaceName)}, density: "compact" };`,
-            language: 'typescript',
-          },
-        ]}
       />
     ) : (
-      <div className="grid gap-[var(--rui-content-gap)]">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs text-muted-foreground">本地队列 · 不启动后台任务</p>
-          <Button size="icon-sm" variant="ghost" aria-label="关闭任务队列" onClick={closeSupport}>
-            <X aria-hidden="true" />
-          </Button>
-        </div>
-        <TaskQueue
-          tasks={tasks}
-          onPause={(id) => changeTask(id, 'paused')}
-          onResume={(id) => changeTask(id, 'running')}
-          onCancel={(id) => changeTask(id, 'cancelled')}
-          onRetry={(id) => changeTask(id, 'queued')}
-        />
-      </div>
+      <QueuedRequests tasks={tasks} onChange={changeTask} onClose={closeSupport} />
     );
 
   return (
-    <DashboardGroup className="workbench-shell reito-root">
+    <DashboardGroup className="workbench-shell ring-root">
       <DashboardSidebar>
         <DashboardSidebarHeader>
           <Text variant="interface">{workspaceName}</Text>
@@ -312,7 +283,7 @@ export function App() {
       <DashboardPanel
         header={
           <DashboardNavbar
-            title="Reito Workbench"
+            title="Ring Workbench"
             actions={
               <Button
                 variant="ghost"
@@ -362,136 +333,214 @@ export function App() {
           >
             <div className="workbench-agent">
               <div className="workbench-thread">
-                <Conversation
-                  className="flex-1"
-                  label="工作台对话"
-                  empty={
-                    <div className="grid gap-[var(--rui-content-gap)] py-4">
-                      <p className="text-base">从一条本地请求开始。</p>
-                      <PromptSuggestions
-                        items={[
-                          { id: 'layout', label: '检查布局', prompt: '检查工作区布局与共享间距' },
-                          { id: 'focus', label: '检查焦点', prompt: '检查键盘焦点和窄屏显示' },
-                        ]}
-                        onSelect={setDraft}
-                      />
-                    </div>
-                  }
-                >
-                  {messages.map((message) => (
-                    <RichMessage
-                      key={message.id}
-                      from={message.from}
-                      content={message.text || ' '}
-                      local
-                      streaming={stream === message.id}
-                      actions={
-                        <MessageActions
-                          text={message.text}
-                          feedback={message.feedback ?? null}
-                          onEdit={
-                            message.from === 'user' ? () => editMessage(message.text) : undefined
-                          }
-                          onRetry={
-                            message.from === 'assistant'
-                              ? () => {
-                                  queue(`重试示例：${message.text.slice(0, 40)}`);
-                                  record('本地重试请求已加入队列。');
-                                }
-                              : undefined
-                          }
-                          onFeedbackChange={
-                            message.from === 'assistant'
-                              ? (feedback) =>
-                                  setMessages((current) =>
-                                    current.map((item) =>
-                                      item.id === message.id ? { ...item, feedback } : item,
-                                    ),
-                                  )
-                              : undefined
-                          }
-                        />
-                      }
-                    >
-                      {message.artifact && (
-                        <div className="mt-3 grid gap-[var(--rui-content-gap-sm)]">
-                          <ToolCall title="查看共享设计规范" status="success">
-                            <p className="text-xs text-muted-foreground">
-                              固定示例记录：组件使用共享令牌，未读取本机文件。
-                            </p>
-                          </ToolCall>
+                <div className="relative flex min-h-0 flex-1 flex-col">
+                  <section
+                    ref={transcript}
+                    tabIndex={0}
+                    aria-label="工作台对话"
+                    className="min-h-0 flex-1 overflow-y-auto"
+                    onScroll={(event) => {
+                      const el = event.currentTarget;
+                      followsLatest.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+                      setShowJump(!followsLatest.current);
+                    }}
+                  >
+                    <div className="mx-auto grid w-full max-w-[var(--rui-reading-width)] gap-[var(--rui-message-gap)] p-[var(--rui-content-padding)]">
+                      {!messages.length && (
+                        <div className="flex flex-wrap gap-2" aria-label="示例请求">
                           <Button
-                            variant="ghost"
                             size="sm"
-                            className="justify-self-start"
-                            aria-label="打开 WorkspaceSettings.tsx 预览"
-                            onClick={(event) => openSupport('artifact', event.currentTarget)}
+                            variant="outline"
+                            onClick={() => editMessage('检查工作区布局与共享间距')}
                           >
-                            <FileCode2 aria-hidden="true" />
-                            WorkspaceSettings.tsx
+                            检查布局
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => editMessage('检查键盘焦点和窄屏显示')}
+                          >
+                            检查焦点
                           </Button>
                         </div>
                       )}
-                    </RichMessage>
-                  ))}
-                </Conversation>
-                <div id="workbench-composer" className="workbench-composer">
-                  <Composer
-                    value={draft}
-                    onValueChange={setDraft}
-                    onSubmit={submitMessage}
-                    running={stream !== null}
-                    onStop={() => {
-                      setStream(null);
-                      record('本地文本播放已停止。');
-                    }}
-                    context={
-                      includeContext ? (
-                        <ContextPill
-                          label="workspace-settings.ts"
-                          onRemove={() => setIncludeContext(false)}
+                      {messages.map((message) => (
+                        <article
+                          key={message.id}
+                          aria-label={message.from === 'user' ? '你的消息' : '助手的消息'}
+                          className={message.from === 'user' ? 'workbench-user-message' : 'min-w-0'}
                         >
-                          workspace-settings.ts
-                        </ContextPill>
-                      ) : undefined
-                    }
-                    toolbar={
-                      <>
-                        <Button
-                          type="button"
-                          size="icon-sm"
-                          variant="ghost"
-                          aria-label="添加当前文件为上下文"
-                          disabled={includeContext}
-                          onClick={() => setIncludeContext(true)}
-                        >
-                          <Plus aria-hidden="true" />
-                        </Button>
-                        <ModelSelector
-                          label="本地示例模式"
-                          compact
-                          options={[
-                            { id: 'local', name: '本地示例' },
-                            { id: 'draft', name: '仅记录请求' },
-                          ]}
-                          value={model}
-                          onValueChange={setModel}
-                        />
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          disabled={stream !== null || model === 'draft'}
-                          onClick={playSample}
-                        >
-                          <Play aria-hidden="true" />
-                          播放示例
-                        </Button>
-                      </>
-                    }
-                    hint="Enter 记录本地请求 · Shift + Enter 换行 · 未连接模型"
-                  />
+                          <MarkdownContent value={message.text} />
+                          {message.artifact && (
+                            <div className="mt-2">
+                              <Collapsible>
+                                <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+                                  查看共享设计规范
+                                </CollapsibleTrigger>
+                                <CollapsibleContent className="text-sm text-muted-foreground">
+                                  示例使用共享间距和阅读宽度。
+                                </CollapsibleContent>
+                              </Collapsible>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                aria-label="打开 WorkspaceSettings.tsx 预览"
+                                onClick={(event) => openSupport('artifact', event.currentTarget)}
+                              >
+                                <FileCode2 aria-hidden="true" />
+                                WorkspaceSettings.tsx
+                              </Button>
+                            </div>
+                          )}
+                          <div className="mt-1 flex flex-wrap gap-1">
+                            <Button
+                              size="xs"
+                              variant="ghost"
+                              onClick={() => void copyMessage(message.text)}
+                            >
+                              复制消息
+                            </Button>
+                            {message.from === 'user' ? (
+                              <Button
+                                size="xs"
+                                variant="ghost"
+                                onClick={() => editMessage(message.text)}
+                              >
+                                编辑消息
+                              </Button>
+                            ) : (
+                              <>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  onClick={() => {
+                                    queue('重试示例：' + message.text.slice(0, 40));
+                                    record('本地重试请求已加入队列。');
+                                  }}
+                                >
+                                  重试
+                                </Button>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  aria-pressed={message.feedback === 'up'}
+                                  onClick={() => setFeedback(message.id, 'up')}
+                                >
+                                  有帮助
+                                </Button>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  aria-pressed={message.feedback === 'down'}
+                                  onClick={() => setFeedback(message.id, 'down')}
+                                >
+                                  没有帮助
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                  {showJump && (
+                    <Button
+                      size="sm"
+                      className="absolute bottom-2 self-center"
+                      onClick={() => {
+                        if (transcript.current)
+                          transcript.current.scrollTop = transcript.current.scrollHeight;
+                      }}
+                    >
+                      回到最新
+                    </Button>
+                  )}
                 </div>
+                <form
+                  id="workbench-composer"
+                  className="workbench-composer"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    submitMessage();
+                  }}
+                >
+                  <Textarea
+                    aria-label="消息草稿"
+                    placeholder="输入本地请求…"
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (
+                        event.key === 'Enter' &&
+                        !event.shiftKey &&
+                        !event.nativeEvent.isComposing &&
+                        event.nativeEvent.keyCode !== 229
+                      ) {
+                        event.preventDefault();
+                        submitMessage();
+                      }
+                    }}
+                  />
+                  <div className="mt-2 flex flex-wrap items-center gap-1">
+                    {includeContext && (
+                      <Button
+                        size="xs"
+                        variant="secondary"
+                        type="button"
+                        aria-label="移除 workspace-settings.ts"
+                        onClick={() => setIncludeContext(false)}
+                      >
+                        workspace-settings.ts <X aria-hidden="true" />
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="ghost"
+                      aria-label="添加当前文件为上下文"
+                      disabled={includeContext}
+                      onClick={() => setIncludeContext(true)}
+                    >
+                      <Plus aria-hidden="true" />
+                    </Button>
+                    <SelectInput
+                      value={model}
+                      onValueChange={setModel}
+                      aria-label="本地示例模式"
+                      options={[
+                        { value: 'local', label: '本地示例' },
+                        { value: 'draft', label: '仅记录请求' },
+                      ]}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      disabled={stream !== null || model === 'draft'}
+                      onClick={playSample}
+                    >
+                      <Play aria-hidden="true" />
+                      播放示例
+                    </Button>
+                    {stream ? (
+                      <Button
+                        key="stop"
+                        type="button"
+                        size="sm"
+                        onClick={() => {
+                          setStream(null);
+                          record('本地文本播放已停止。');
+                        }}
+                      >
+                        停止生成
+                      </Button>
+                    ) : (
+                      <Button key="send" type="submit" size="sm" disabled={!draft.trim()}>
+                        发送消息
+                      </Button>
+                    )}
+                  </div>
+                </form>
               </div>
               {support && wide && (
                 <aside
@@ -511,19 +560,7 @@ export function App() {
                 由本地数据提供的文件列表与明确行配对；这里不会读取、修改或执行文件。
               </p>
               <div className="workbench-files">
-                <ResourceList
-                  label="示例文件"
-                  items={resources}
-                  selectedIds={selectedFile ? [selectedFile] : []}
-                  onSelectionChange={(ids) => setSelectedFile(ids[0] ?? '')}
-                  actions={[
-                    {
-                      id: 'review',
-                      label: '查看差异',
-                      onAction: (item) => setSelectedFile(item.id),
-                    },
-                  ]}
-                />
+                <ReviewFiles selected={selectedFile} onSelect={setSelectedFile} />
                 <div className="grid min-w-0 gap-[var(--rui-content-gap)]">
                   {selectedFile ? (
                     <>
@@ -550,13 +587,19 @@ export function App() {
                   )}
                 </div>
               </div>
-              <Checkpoint
-                title="名称修改前"
-                description="此恢复点只还原当前示例的工作区名称。"
-                files={[{ path: 'workspace-settings.ts', status: 'modified' }]}
-                confirmDescription="只将本地工作区名称还原为“个人工作区”，不会修改磁盘文件。"
-                onRestore={() => applyName('个人工作区')}
-              />
+              <div>
+                <ConfirmPopover
+                  trigger={
+                    <Button variant="outline" size="sm">
+                      恢复检查点
+                    </Button>
+                  }
+                  title="恢复名称修改前的设置？"
+                  confirmLabel="确认恢复"
+                  description="只将本地工作区名称还原为“个人工作区”，不会修改磁盘文件。"
+                  onConfirm={() => applyName('个人工作区')}
+                />
+              </div>
               <LogViewer
                 label="本地操作日志"
                 entries={logs}

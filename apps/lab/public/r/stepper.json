@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:ui",
+  "title": "Stepper 分步流程",
+  "description": "可导航步骤、必填门槛与本地确认流程。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/button",
+    "@ringkits/ring-styles",
+    "@ringkits/shared"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/stepper.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stepper.tsx",
+      "content": "import { Check, CircleAlert } from 'lucide-react';\nimport { Button } from '@/components/ui/button';\nimport { cx } from '@/components/ui/shared';\n\nexport interface Step {\n  id: string;\n  title: string;\n  description?: string;\n  disabled?: boolean;\n  error?: boolean;\n}\nexport interface StepperProps {\n  steps: Step[];\n  value: string;\n  onValueChange?: (id: string) => void;\n  label?: string;\n  className?: string;\n}\n/** Selection is controlled by the host; whether future steps are enabled is an explicit per-step decision. */\nexport function Stepper({\n  steps,\n  value,\n  onValueChange,\n  label = '操作步骤',\n  className,\n}: StepperProps) {\n  const activeIndex = steps.findIndex((step) => step.id === value);\n  return (\n    <nav aria-label={label} className={cx('font-sans text-sm text-foreground', className)}>\n      <ol className=\"flex flex-col gap-4 sm:flex-row\">\n        {steps.map((step, index) => (\n          <li key={step.id} className=\"relative min-w-0 flex-1\">\n            <Button\n              variant=\"ghost\"\n              disabled={step.disabled || !onValueChange}\n              aria-current={step.id === value ? 'step' : undefined}\n              onClick={() => onValueChange?.(step.id)}\n              className=\"h-auto min-h-[var(--rui-control-height)] w-full justify-start gap-3 px-1 py-1 text-left whitespace-normal disabled:opacity-100\"\n            >\n              <span\n                className={cx(\n                  'flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-xs',\n                  step.error\n                    ? 'border-destructive/50 text-destructive'\n                    : step.id === value\n                      ? 'border-primary bg-primary text-primary-foreground'\n                      : 'bg-muted text-muted-foreground',\n                )}\n              >\n                {step.error ? (\n                  <CircleAlert aria-hidden=\"true\" className=\"size-4\" />\n                ) : index < activeIndex ? (\n                  <Check aria-hidden=\"true\" className=\"size-4\" />\n                ) : (\n                  index + 1\n                )}\n              </span>\n              <span className=\"min-w-0\">\n                <span className=\"block text-sm font-medium\">\n                  {step.title}\n                  {step.error && <span className=\"sr-only\">：需要处理错误</span>}\n                </span>\n                {step.description && (\n                  <span className=\"mt-1 block text-xs font-normal text-muted-foreground\">\n                    {step.description}\n                  </span>\n                )}\n              </span>\n            </Button>\n          </li>\n        ))}\n      </ol>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

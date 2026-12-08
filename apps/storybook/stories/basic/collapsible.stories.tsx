@@ -1,10 +1,9 @@
 import { useArgs } from "storybook/preview-api";
-import * as React from "react";
-import * as P from "@reito/ui/basic";
-import { Folder, ChevronDown, ChevronRight } from "lucide-react";
+import * as P from "@ringkits/ui/basic";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import { CollapsibleDemo } from "../../../../packages/ui/src/basic/catalog.js";
+import FileDisclosure from "../../../lab/src/examples/collapsible/file-list.js";
+import RowDisclosure from "../../../lab/src/examples/collapsible/row-trigger.js";
 
 const meta = { id: "基础-collapsible",
   title: "基础/Collapsible 折叠区域",
@@ -25,34 +24,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   name: "交互演示",
-  render: () => <CollapsibleDemo />,
+  render: () => <FileDisclosure />,
 };
 
-function FileDisclosure(props: React.ComponentProps<typeof P.Collapsible>) {
-  return (
-    <P.Collapsible className="w-full max-w-md" {...props}>
-      <P.CollapsibleTrigger render={<P.Button variant="ghost" />}>
-        <Folder />
-        展开 3 个文件
-        <ChevronDown />
-      </P.CollapsibleTrigger>
-      <P.CollapsibleContent>
-        <div className="mt-2 space-y-2 rounded-lg border p-3 font-mono text-xs">
-          <p>tokens.json</p>
-          <p>theme.css</p>
-          <p>button.tsx</p>
-        </div>
-      </P.CollapsibleContent>
-    </P.Collapsible>
-  );
-}
 export const Default: Story = {
   name: "状态 · 默认收起",
   args: { defaultOpen: false },
   render: (args) => <FileDisclosure {...args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: "展开 3 个文件" });
+    const trigger = canvas.getByRole("button", { name: "变更文件 3" });
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     trigger.focus();
     await userEvent.keyboard("{Enter}");
@@ -71,7 +52,7 @@ export const Expanded: Story = {
 };
 export const Row: Story = {
   name: "行式触发器",
-  render: () => <P.Collapsible className="w-full max-w-md"><P.CollapsibleTrigger variant="row" className="bg-sunken"><ChevronRight data-slot="collapsible-chevron" className="size-3" aria-hidden="true" /><span className="min-w-0 flex-1 truncate font-mono text-foreground">(async () =&gt; {"{"}</span><span className="text-2xs">13 行</span></P.CollapsibleTrigger><P.CollapsibleContent><pre className="mt-px rounded-xs bg-sunken px-2 py-0.5 font-mono text-xs">{"(async () => {\n  return 1;\n})();"}</pre></P.CollapsibleContent></P.Collapsible>,
+  render: () => <RowDisclosure />,
 };
 export const Disabled: Story = {
   name: "状态 · 禁用",

@@ -5,6 +5,8 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   test(`settings ${theme}/${density}: labels, keyboard, cancellation and saved draft`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 700 });
     await page.goto(story('settings-dialog', theme, density));
+    const trigger = page.getByRole('button', { name: '打开提醒设置' });
+    await trigger.click();
     const dialog = page.getByRole('dialog', { name: '提醒设置' });
     const enabled = dialog.getByRole('switch', { name: '桌面提醒' });
     await expect(enabled).toBeChecked();
@@ -13,7 +15,6 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     await expect(dialog.getByRole('switch', { name: '仅新消息' })).toBeDisabled();
     await expect(dialog.getByRole('radio').first()).toBeDisabled();
     await dialog.getByRole('button', { name: '取消', exact: true }).click();
-    const trigger = page.getByRole('button', { name: '打开提醒设置' });
     await expect(trigger).toBeFocused();
     await trigger.click();
     await expect(enabled).toBeChecked();
@@ -34,9 +35,11 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
 }
 test('settings loading prevents saving and a load error can be retried', async ({ page }) => {
   await page.goto(story('loading-dialog'));
+  await page.getByRole('button', { name: '打开提醒设置' }).click();
   await expect(page.getByRole('button', { name: '保存', exact: true })).toBeDisabled();
   await expect(page.getByText('正在读取示例设置…')).toBeVisible();
   await page.goto(story('error-dialog'));
+  await page.getByRole('button', { name: '打开提醒设置' }).click();
   await expect(page.getByRole('alert')).toContainText('示例设置读取失败');
   await page.getByRole('button', { name: '重试', exact: true }).click();
   await expect(page.getByRole('switch', { name: '桌面提醒' })).toBeVisible();

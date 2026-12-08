@@ -1,3 +1,7 @@
+import { isComposingKey } from '../lib/keyboard.js';
+import { HiddenInput } from '../primitives/form-input.js';
+import { Input as InputPrimitive } from '@base-ui/react/input';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import {
   useEffect,
   useId,
@@ -14,6 +18,14 @@ import { Button } from '../primitives/button.js';
 import { Label } from '../primitives/label.js';
 import { Spinner } from '../primitives/spinner.js';
 import { cn } from '../lib/utils.js';
+import {
+  fieldBorderClassName,
+  fieldElevationClassName,
+  fieldTransitionClassName,
+  focusRingBorderlessClassName,
+  hoverSurfaceClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
 import {
   useAsyncOptions,
   type AsyncOptionsLoader,
@@ -362,7 +374,7 @@ export function InputTags({
     }
   }
   function handleEntryKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.nativeEvent.isComposing || composing.current) return;
+    if (isComposingKey(event.nativeEvent) || composing.current) return;
     if (hasSuggestions && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       event.preventDefault();
       setSuggestionsOpen(true);
@@ -448,11 +460,13 @@ export function InputTags({
             // Spacing
             'gap-[var(--rui-space-1)]',
             // Surface
-            'rounded-[var(--rui-component-input-radius)] border border-input bg-transparent',
+            'rounded-[var(--rui-component-input-radius)] border bg-transparent',
+            fieldBorderClassName,
+            fieldElevationClassName,
             // Spacing
-            'px-[var(--rui-cell-padding-x)] py-0',
+            'px-[var(--rui-space-1)] py-[calc((var(--rui-control-height)-var(--rui-control-height-xs))/2-var(--rui-border-width))]',
             // Motion
-            'transition-colors',
+            fieldTransitionClassName,
             // Keyboard focus
             'focus-within:border-ring focus-within:ring-[length:var(--rui-focus-width)] focus-within:ring-ring/50',
             // Validation state
@@ -476,11 +490,11 @@ export function InputTags({
                   data-tag-index={index}
                   aria-invalid={Boolean(tagError) || undefined}
                   aria-describedby={tagError ? `${id}-tag-error-${index}` : undefined}
-                  className="inline-flex min-h-[var(--rui-control-height-xs)] min-w-0 max-w-full items-center rounded-[calc(var(--rui-component-input-radius)-var(--rui-space-1))] border border-border bg-muted text-xs text-foreground rui-validation"
+                  className="inline-flex min-h-[var(--rui-control-height-xs)] min-w-0 max-w-full items-center rounded-[var(--rui-component-input-chip-radius)] bg-muted text-xs text-foreground rui-validation"
                 >
                   {editing?.index === index ? (
                     <>
-                      <input
+                      <InputPrimitive
                         autoFocus
                         aria-label={`编辑标签 ${tag}`}
                         value={editing.draft}
@@ -491,7 +505,7 @@ export function InputTags({
                           setNotice(undefined);
                         }}
                         onKeyDown={(event) => {
-                          if (event.nativeEvent.isComposing) return;
+                          if (isComposingKey(event.nativeEvent)) return;
                           if (event.key === 'Enter') {
                             event.preventDefault();
                             commitEdit();
@@ -517,9 +531,9 @@ export function InputTags({
                   ) : (
                     <>
                       {editable && !readOnly && !tagDisabled ? (
-                        <button
+                        <ButtonPrimitive
                           ref={(node) => {
-                            tagRefs.current[index] = node;
+                            tagRefs.current[index] = node as HTMLButtonElement | null;
                           }}
                           type="button"
                           aria-label={`编辑标签 ${tag}`}
@@ -529,14 +543,16 @@ export function InputTags({
                             setNotice(undefined);
                           }}
                           onKeyDown={(event) => handleTagKeyDown(index, event)}
-                          className="min-w-0 truncate rounded-[inherit] px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-left outline-none hover:bg-muted-foreground/10 focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50"
+                          className={cn(
+                            'min-w-0 truncate rounded-[inherit] ps-2 pe-1 py-0.5 text-left outline-none',
+                            hoverSurfaceClassName,
+                            focusRingBorderlessClassName,
+                          )}
                         >
                           {tag}
-                        </button>
+                        </ButtonPrimitive>
                       ) : (
-                        <span className="min-w-0 truncate px-[var(--rui-space-2)] py-[var(--rui-space-1)]">
-                          {tag}
-                        </span>
+                        <span className="min-w-0 truncate ps-2 pe-1 py-0.5">{tag}</span>
                       )}
                       {!readOnly && !tagDisabled && (
                         <Button
@@ -569,7 +585,7 @@ export function InputTags({
               );
             })}
           </ul>
-          <input
+          <InputPrimitive
             ref={inputRef}
             id={id}
             data-slot="input-tags-input"
@@ -604,12 +620,12 @@ export function InputTags({
               applyEntryChange(event.currentTarget.value);
             }}
             onKeyDown={handleEntryKeyDown}
-            className="h-[var(--rui-control-height-xs)] min-w-[var(--rui-control-height-lg)] flex-1 bg-transparent px-[var(--rui-space-1)] text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+            className="h-[var(--rui-control-height-xs)] min-w-[var(--rui-control-height-lg)] flex-1 bg-transparent px-[var(--rui-space-2)] text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
           />
           {creatingValue && <Spinner aria-label={`正在创建标签：${creatingValue}`} />}
           {name &&
             tags.map((tag, index) => (
-              <input key={`${name}:${tag}:${index}`} type="hidden" name={name} value={tag} />
+              <HiddenInput key={`${name}:${tag}:${index}`} name={name} value={tag} />
             ))}
         </div>
         {popupVisible && (
@@ -618,7 +634,10 @@ export function InputTags({
             data-slot="input-tags-suggestions"
             role={suggestionState.status === 'ready' ? 'listbox' : undefined}
             aria-label={`${label}建议`}
-            className="absolute z-[var(--rui-z-popover)] mt-[var(--rui-space-1)] max-h-64 w-full overflow-auto rounded-lg bg-popover p-[var(--rui-space-1)] text-popover-foreground shadow-md ring-1 ring-foreground/10"
+            className={cn(
+              'absolute z-[var(--rui-z-popover)] mt-[var(--rui-space-1)] max-h-64 w-full overflow-auto rounded-lg bg-popover p-[var(--rui-space-1)] text-popover-foreground',
+              popupSurfaceClassName,
+            )}
           >
             {suggestionState.status === 'idle' ? (
               <p className="px-[var(--rui-content-padding)] py-[var(--rui-content-gap-sm)] text-sm text-muted-foreground">
@@ -659,7 +678,7 @@ export function InputTags({
             ) : (
               <>
                 {visibleSuggestions.map((option, index) => (
-                  <button
+                  <ButtonPrimitive
                     id={`${id}-suggestion-${index}`}
                     key={option.value}
                     type="button"
@@ -670,7 +689,11 @@ export function InputTags({
                     onMouseDown={(event) => event.preventDefault()}
                     onMouseEnter={() => setActiveSuggestion(index)}
                     onClick={() => beginAdd([option.value])}
-                    className="flex min-h-[var(--rui-control-height-sm)] w-full items-center rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none data-active:bg-accent data-active:text-accent-foreground disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]"
+                    className={cn([
+                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none',
+                      'rui-material-item data-active:bg-accent data-active:text-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
+                      'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',
+                    ])}
                   >
                     <span className="min-w-0">
                       <span className="block truncate">{option.label}</span>
@@ -680,10 +703,10 @@ export function InputTags({
                         </span>
                       )}
                     </span>
-                  </button>
+                  </ButtonPrimitive>
                 ))}
                 {showCreate && (
-                  <button
+                  <ButtonPrimitive
                     id={`${id}-suggestion-${visibleSuggestions.length}`}
                     type="button"
                     role="option"
@@ -692,11 +715,14 @@ export function InputTags({
                     onMouseDown={(event) => event.preventDefault()}
                     onMouseEnter={() => setActiveSuggestion(visibleSuggestions.length)}
                     onClick={() => beginAdd([draft])}
-                    className="flex min-h-[var(--rui-control-height-sm)] w-full items-center gap-[var(--rui-space-2)] rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none data-active:bg-accent data-active:text-accent-foreground"
+                    className={cn([
+                      'flex min-h-[var(--rui-control-height-sm)] w-full items-center gap-[var(--rui-space-2)] rounded-md px-[var(--rui-space-2)] text-left text-sm outline-none',
+                      'rui-material-item data-active:bg-accent data-active:text-accent-foreground data-active:shadow-[var(--rui-menu-item-elevation)]',
+                    ])}
                   >
                     <Plus aria-hidden="true" className="size-3.5 shrink-0" />
                     {createLabel(normalizedDraft)}
-                  </button>
+                  </ButtonPrimitive>
                 )}
                 {!visibleSuggestions.length && !showCreate && (
                   <div

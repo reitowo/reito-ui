@@ -1,12 +1,13 @@
+import { focusRingClassName, interactiveItemTransitionClassName } from '../recipes/index.js';
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn('flex w-full flex-col', className)}
+      className={mergeStateClassName(className, 'flex w-full flex-col')}
       {...props}
     />
   );
@@ -16,7 +17,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('not-last:border-b', className)}
+      className={mergeStateClassName(className, 'not-last:border-b')}
       {...props}
     />
   );
@@ -27,31 +28,29 @@ function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
-        className={cn(
-          [
-            // Layout
-            'group/accordion-trigger relative flex flex-1 items-start justify-between',
-            // Surface
-            'rounded-lg border border-transparent',
-            // Spacing
-            'py-2.5',
-            // Typography
-            'text-left text-sm font-medium',
-            // Motion
-            'transition-all',
-            // Surface
-            'outline-none',
-            // Pointer interaction
-            'hover:underline',
-            // Keyboard focus
-            'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50 focus-visible:after:border-ring',
-            // Disabled state
-            'aria-disabled:pointer-events-none aria-disabled:opacity-[var(--rui-opacity-disabled)]',
-            // Child and composition rules
-            '**:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground',
-          ],
-          className,
-        )}
+        className={mergeStateClassName(className, [
+          // Layout
+          'group/accordion-trigger relative flex flex-1 items-center justify-between gap-[var(--rui-space-3)]',
+          // Surface
+          'rounded-[var(--rui-radius-sm)] border border-transparent',
+          // Spacing
+          'px-[var(--rui-space-1)] py-[var(--rui-space-3)]',
+          // Typography
+          'text-left text-sm font-medium text-foreground',
+          // Motion
+          interactiveItemTransitionClassName,
+          // Surface
+          'outline-none',
+          // Pointer interaction
+          'hover:text-foreground/80',
+          // Keyboard focus
+          focusRingClassName,
+          'focus-visible:after:border-ring',
+          // Disabled state
+          'aria-disabled:pointer-events-none aria-disabled:opacity-[var(--rui-opacity-disabled)]',
+          // Child and composition rules
+          '**:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground',
+        ])}
         {...props}
       >
         {children}
@@ -72,13 +71,17 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className={mergeStateClassName(
+        typeof className === 'function' ? className : undefined,
+        'overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up',
+      )}
       {...props}
     >
       <div
         className={cn(
-          'h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
-          className,
+          'h-(--accordion-panel-height) px-[var(--rui-space-1)] pt-0 pb-[var(--rui-space-3)] text-muted-foreground data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-3',
+          // Static classes have always styled the padded content.
+          typeof className === 'string' ? className : undefined,
         )}
       >
         {children}

@@ -41,6 +41,22 @@ export const Playground: StoryObj<PlaygroundArgs> = {
 };
 
 export const Default: Story = { name: "默认本地示例", render: () => <InlineEditDemo /> };
+export const IconActions: Story = {
+  name: '图标操作与同排编辑',
+  render: function IconActionsStory() {
+    const [{ value }, update] = useArgs();
+    return (
+      <InlineEdit
+        label="工作区名称"
+        value={value}
+        onValueChange={(next) => update({ value: next })}
+        actionMode="icons"
+        required
+        className="w-[var(--rui-container-2xs)]"
+      />
+    );
+  },
+};
 export const NumberValue: Story = { name: "数字范围", args: { label: '保留天数', value: 30, kind: 'number', min: 1, max: 365, defaultEditing: true } };
 export const RequiredError: Story = { name: "必填校验", args: { label: '工作区名称', value: '', required: true, defaultEditing: true } };
 export const AsyncFailure: Story = { name: "异步失败保留草稿", args: { defaultEditing: true, onSubmit: async () => { await new Promise(resolve => setTimeout(resolve, 120)); throw new Error('名称已被本地记录使用。'); } } };

@@ -9,7 +9,7 @@
 - `npm run check`、`npm run build`：通过。[检查日志](../.logs/task-queue-layout/check.log)、[构建日志](../.logs/task-queue-layout/build.log)。构建保留已有大于 500kB chunk 提示，未提高阈值。
 - TaskQueue 6 stories × dark/light × compact/comfortable，24/24 通过；3 个 play 覆盖主行几何对齐、暂停/继续/取消/重试/筛选、回调错误、256px 长标题、窄容器图标动作及错误换行。[报告](../.logs/task-queue-layout/storybook.json)。结束状态无 page/console error、axe 违规或页面水平溢出，扫描期间源码指纹一致。
 - Workbench 既有本地请求入队、暂停/恢复、新建会话测试 1/1 通过。[日志](../.logs/task-queue-layout/interaction.log)。
-- Lab 与 Workbench 的 8 组主题/密度量度：标题与动作垂直中心偏差均为 0，按钮位于队列边界内，无页面溢出；[实际根主题与尺寸](../.logs/task-queue-layout/metrics.json)。Workbench 使用独立的 `reito-workbench-theme/density` 偏好键，量度同时断言实际根 data-theme / data-density。
+- Lab 与 Workbench 的 8 组主题/密度量度：标题与动作垂直中心偏差均为 0，按钮位于队列边界内，无页面溢出；[实际根主题与尺寸](../.logs/task-queue-layout/metrics.json)。Workbench 使用独立的 `ring-workbench-theme/density` 偏好键，量度同时断言实际根 data-theme / data-density。
 
 ## 视觉对照
 

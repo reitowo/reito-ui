@@ -1,10 +1,23 @@
-import { themeTokens } from '@reito/tokens/themes';
-import type { ThemeColors, ThemeMode } from '@reito/ui/basic';
-export type ThemeDensity = 'compact' | 'comfortable' | 'dense';
+import { themeTokens } from '@ringkits/tokens/themes';
+import type { ThemeColors, ThemeMode } from '@ringkits/ui/basic';
+export type { ThemeDensity } from '@ringkits/ui/basic';
+import type { ThemeDensity } from '@ringkits/ui/basic';
+
+export function densityPosition(density: ThemeDensity): number {
+  return typeof density === 'number'
+    ? density
+    : density === 'dense'
+      ? 0
+      : density === 'comfortable'
+        ? 1
+        : 0.5;
+}
 
 export function readThemeDensity(): ThemeDensity {
   try {
-    const density = localStorage.getItem('reito-density');
+    const density = localStorage.getItem('ring-density');
+    if (density !== null && density.trim() !== '' && Number.isFinite(Number(density)))
+      return Math.max(0, Math.min(1, Number(density)));
     return density === 'comfortable' || density === 'dense' ? density : 'compact';
   } catch {
     return 'compact';
@@ -12,7 +25,7 @@ export function readThemeDensity(): ThemeDensity {
 }
 export function readThemeColors(): Partial<ThemeColors> {
   try {
-    const value = JSON.parse(localStorage.getItem('reito-colors') || '{}');
+    const value = JSON.parse(localStorage.getItem('ring-colors') || '{}');
     if (!value || typeof value !== 'object') return {};
     return {
       ...(value.primary === 'neutral' || Object.hasOwn(themeTokens.colors, value.primary)
@@ -29,7 +42,7 @@ export function readThemeColors(): Partial<ThemeColors> {
 
 export function readThemeMode(): ThemeMode {
   try {
-    const mode = localStorage.getItem('reito-theme');
+    const mode = localStorage.getItem('ring-theme');
     return mode === 'light' || mode === 'system' ? mode : 'dark';
   } catch {
     return 'dark';

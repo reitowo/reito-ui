@@ -1,8 +1,8 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 async function open(page: Page, globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtuallist-虚拟列表--dynamic-rows&viewMode=story&globals=${globals}`);
+  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtualscroller-虚拟滚动--dynamic-rows&viewMode=story&globals=${globals}`);
   const list = page.getByRole('list', { name: '动态本地记录' });
   await expect(list).toBeVisible();
   return { list, locate: page.getByRole('button', { name: '定位记录 81' }), prepend: page.getByRole('button', { name: '在首项前插入' }), append: page.getByRole('button', { name: '追加末项' }) };
@@ -10,7 +10,7 @@ async function open(page: Page, globals = 'theme:dark;density:compact') {
 const row = (text: Locator) => text.locator('xpath=ancestor-or-self::*[@data-index][1]');
 async function relativeTop(element: Locator) {
   return element.evaluate(node => {
-    const list = node.closest('[data-slot="virtual-list"]')?.querySelector('[role="list"]');
+    const list = node.closest('[data-slot="virtual-scroller"][data-mode="list"]')?.querySelector('[role="list"]');
     return node.getBoundingClientRect().top - (list?.getBoundingClientRect().top ?? 0);
   });
 }
@@ -52,7 +52,11 @@ test('append follows only from the end and live density remeasures without dropp
   await f.locate.click();
   const record81 = row(page.getByText('记录 81', { exact: true }));
   const before = await relativeTop(record81);
-  await page.locator('.reito-root').evaluate(element => element.setAttribute('data-density', 'comfortable'));
+  await f.list.evaluate(element => {
+    const scope = element.closest('[data-density]');
+    if (!scope) throw new Error('Virtual list has no density scope');
+    scope.setAttribute('data-density', 'comfortable');
+  });
   await expect.poll(() => record81.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThan(36);
   await expect.poll(async () => Math.abs((await relativeTop(record81)) - before)).toBeLessThanOrEqual(1);
 });
@@ -65,8 +69,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await expect(page.getByText('本地流式明细 1：内容增长后保持当前阅读位置。')).toBeVisible();
   await f.list.focus(); await f.list.press('End'); await expect(page.getByText('记录 160', { exact: true })).toBeVisible();
   await f.list.press('Home'); await expect(page.getByText('记录 1', { exact: true })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/virtual-list-dynamic/${theme}-${density}.png`, fullPage: true });
 });

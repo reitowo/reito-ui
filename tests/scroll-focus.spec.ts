@@ -1,18 +1,17 @@
 import { expect, test } from '@playwright/test';
 
 const surfaces = [
-  { name: 'Conversation', url: '/?layer=ai&component=conversation', selector: '[role="region"][aria-label="本地示例对话"]' },
-  { name: 'WorkspacePane', url: '/?layer=complex&component=workspace', selector: '[data-slot="workspace-pane-body"]', index: 1 },
-  { name: 'ScrollArea', url: '/?layer=basic&component=scroll-area', selector: '[data-slot="scroll-area-viewport"]' },
+  { name: 'WorkspacePane', url: '/docs/components/workspace', selector: '[data-slot="workspace-pane-body"]', index: 1 },
+  { name: 'ScrollArea', url: '/docs/components/scroll-area', selector: '[data-slot="scroll-area-viewport"]' },
 ];
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) {
   for (const surface of surfaces) test(`${surface.name}: quiet pointer and visible keyboard focus (${theme}/${density})`, async ({ page }, testInfo) => {
-    await page.addInitScript(({ theme, density }) => { localStorage.setItem('reito-theme', theme); localStorage.setItem('reito-density', density); }, { theme, density });
+    await page.addInitScript(({ theme, density }) => { localStorage.setItem('ring-theme', theme); localStorage.setItem('ring-density', density); }, { theme, density });
     await page.goto(surface.url);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(page.locator('html')).toHaveAttribute('data-density', density);
-    const viewport = page.locator(surface.selector).nth(surface.index ?? 0);
+    const viewport = page.getByTestId('site-component-preview').locator(surface.selector).nth(surface.index ?? 0);
     await expect(viewport).toBeVisible();
     await viewport.click({ position: { x: 10, y: 10 } });
     await expect(viewport).toBeFocused();
@@ -38,8 +37,8 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
 }
 
 test('scroll keys and forced-colors keep the viewport accessible', async ({ page }) => {
-  await page.goto('/?layer=basic&component=scroll-area');
-  const viewport = page.locator('[data-slot="scroll-area-viewport"]');
+  await page.goto('/docs/components/scroll-area');
+  const viewport = page.getByTestId('site-component-preview').locator('[data-slot="scroll-area-viewport"]');
   await viewport.click({ position: { x: 10, y: 10 } });
   await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
   await expect(viewport).toBeFocused();

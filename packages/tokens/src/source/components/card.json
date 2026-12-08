@@ -1,0 +1,18 @@
+{
+  "padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.card-padding-x}"
+  },
+  "padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.card-padding-y}"
+  },
+  "text-gap": {
+    "$type": "dimension",
+    "$value": "{density.compact.card-text-gap}"
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "{density.compact.card-radius}"
+  }
+}

@@ -1,9 +1,9 @@
 # Listbox
 
-`Listbox` 是常驻选择面板，适合工具、成员、资源和偏好等需要持续查看选项的场景。弹出式选择继续使用 Select、Combobox 或 MultiSelect。
+`Listbox` 是常驻选择面板，适合工具、成员、资源和偏好等需要持续查看选项的场景。弹出式选择继续使用 Select、Combobox 的多选模式。
 
 ```tsx
-import { Listbox, type ListboxValue } from '@reito/ui/basic';
+import { Listbox, type ListboxValue } from '@ringkits/ui/basic';
 
 export function ToolPicker() {
   const [value, setValue] = useState<ListboxValue>(['react']);

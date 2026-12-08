@@ -1,3 +1,6 @@
+import { panelSurfaceClassName, surfaceTransitionClassName } from '../recipes/index.js';
+import { isComposingKey } from '../lib/keyboard.js';
+import { FileInput } from '../primitives/form-input.js';
 import {
   Fragment,
   useEffect,
@@ -558,7 +561,7 @@ function imageSourceError(value: string) {
   const source = value.trim();
   if (!source) return '请输入图片地址';
   try {
-    const protocol = new URL(source, 'https://reito.invalid').protocol;
+    const protocol = new URL(source, 'https://ring.invalid').protocol;
     return ['http:', 'https:', 'blob:'].includes(protocol)
       ? undefined
       : '仅支持 HTTP、HTTPS、Blob 或相对地址';
@@ -990,14 +993,11 @@ function RichTextEditorToolbar({
                         </div>
                       </div>
                     )}
-                    <input
+                    <FileInput
                       id={imageInputId}
                       ref={imageInputRef}
-                      type="file"
                       accept={imageAccept}
                       aria-label="上传图片文件"
-                      className="sr-only"
-                      tabIndex={-1}
                       onChange={(event) => {
                         const file = event.target.files?.[0];
                         if (file) onChooseImage(file);
@@ -1566,13 +1566,7 @@ export function RichTextEditor({
     editorProps: {
       handleKeyDown: (_view, event) => {
         const interaction = interactionRef.current;
-        if (
-          event.isComposing ||
-          event.keyCode === 229 ||
-          interaction.disabled ||
-          interaction.readOnly
-        )
-          return false;
+        if (isComposingKey(event) || interaction.disabled || interaction.readOnly) return false;
         if (
           interaction.blockControls &&
           event.altKey &&
@@ -1716,21 +1710,25 @@ export function RichTextEditor({
         className,
       )}
     >
-      <div className="mb-[var(--rui-space-2)] flex min-w-0 items-baseline justify-between gap-[var(--rui-content-gap)]">
-        <span className="truncate text-sm font-medium">{label}</span>
-        <span className="shrink-0 font-mono text-xs text-muted-foreground">
+      <div className="mb-[var(--rui-space-2)] flex min-w-0 items-end justify-between gap-[var(--rui-content-gap)]">
+        <div className="min-w-0 space-y-0.5">
+          <span className="block truncate text-sm font-medium">{label}</span>
+          {description && (
+            <div id={descriptionId} className="text-xs text-muted-foreground">
+              {description}
+            </div>
+          )}
+        </div>
+        <span className="shrink-0 rounded-full border border-[var(--rui-surface-edge)] bg-muted/50 px-[var(--rui-space-2)] py-0.5 font-mono text-[length:var(--rui-text-2xs)] text-muted-foreground">
           {format.toUpperCase()}
         </span>
       </div>
-      {description && (
-        <div id={descriptionId} className="mb-[var(--rui-space-2)] text-xs text-muted-foreground">
-          {description}
-        </div>
-      )}
       <div
         data-slot="rich-text-editor-surface"
         className={cn(
-          'rui-editor-surface relative min-w-0 overflow-hidden rounded-lg border border-border bg-background transition-colors',
+          'rui-editor-surface relative min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
+          panelSurfaceClassName,
+          surfaceTransitionClassName,
           visibleError && 'border-destructive',
           (readOnly || disabled) && 'bg-muted/30',
         )}

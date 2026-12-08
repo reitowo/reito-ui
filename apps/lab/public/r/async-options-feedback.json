@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "async-options-feedback",
+  "type": "registry:ui",
+  "title": "async-options-feedback",
+  "description": "Ring UI basic module (async-options-feedback).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/async-options",
+    "@ringkits/button",
+    "@ringkits/ring-styles",
+    "@ringkits/spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/async-options-feedback.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/async-options-feedback.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { AlertCircle, RotateCcw } from 'lucide-react';\nimport { Button } from '@/components/ui/button';\nimport { Spinner } from '@/components/ui/spinner';\nimport type { AsyncOptionsStatus } from '@/components/ui/async-options';\n\ninterface AsyncOptionsFeedbackProps {\n  status: AsyncOptionsStatus;\n  idleMessage: string;\n  loadingMessage: string;\n  error?: string;\n  retryLabel: string;\n  onRetry: () => void;\n  children: ReactNode;\n}\n\n/** Shared query feedback; each selector retains its own option and selection UI. */\nexport function AsyncOptionsFeedback({\n  status,\n  idleMessage: resolvedIdle,\n  loadingMessage,\n  error: loadError,\n  retryLabel,\n  onRetry: retry,\n  children,\n}: AsyncOptionsFeedbackProps) {\n  if (status === 'idle')\n    return (\n      <p className=\"px-[var(--rui-content-padding)] py-[var(--rui-content-gap-sm)] text-sm text-muted-foreground\">\n        {resolvedIdle}\n      </p>\n    );\n  if (status === 'loading')\n    return (\n      <div\n        role=\"status\"\n        className=\"flex items-center gap-[var(--rui-space-2)] px-[var(--rui-content-padding)] py-[var(--rui-content-gap-sm)] text-sm text-muted-foreground\"\n      >\n        <Spinner aria-hidden=\"true\" />\n        {loadingMessage}\n      </div>\n    );\n  if (status === 'error')\n    return (\n      <div className=\"grid gap-[var(--rui-space-2)] px-[var(--rui-content-padding)] py-[var(--rui-content-gap-sm)]\">\n        <p\n          role=\"alert\"\n          className=\"flex items-start gap-[var(--rui-space-2)] text-sm text-destructive\"\n        >\n          <AlertCircle aria-hidden=\"true\" className=\"mt-[var(--rui-space-1)] size-3 shrink-0\" />\n          {loadError}\n        </p>\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"xs\"\n          className=\"justify-self-start\"\n          onClick={retry}\n        >\n          <RotateCcw aria-hidden=\"true\" />\n          {retryLabel}\n        </Button>\n      </div>\n    );\n  return <>{children}</>;\n}\n"
+    }
+  ]
+}

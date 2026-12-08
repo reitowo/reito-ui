@@ -1,50 +1,49 @@
 # 复用与迁移
 
-当前工作分支提供 0.6.0-next.0 本地候选，npm 发布状态需单独核实。
-新应用按 [组合契约](composition.md)接入，portable skill 位于 skills/reito-ui。
+当前工作分支为 0.7.0 版本。
+新应用按 [组合契约](composition.md)接入，portable skill 位于 skills/ring-ui。
 
 执行 npm ci、npm run pack:library，取得匹配的 UI 与 tokens tarball 并一起安装。
-应用只导入 @reito/tokens/css、@reito/ui/styles.css，并设置 ReitoThemeProvider root；
+应用只导入 @ringkits/tokens/css、@ringkits/ui/styles.css，并设置 RingThemeProvider root；
 包内样式已编译，消费应用不需要 Tailwind 插件或额外字体规则。
 
-[工作台示例](../skills/reito-ui/assets/workbench.tsx)只使用公开组件，直接替换数据和操作即可。
+[工作台示例](../skills/ring-ui/assets/workbench.tsx)只使用公开组件，直接替换数据和操作即可。
 主题及密度由 Provider 管理，嵌套 Provider 和浮层保持继承。产品默认 compact，主题遵循产品选择。
 0.5.8 的默认按钮高度、表面圆角及部分固定间距在本候选中有意统一，升级边界见组合契约。
 
-## 0.5：统一产品单选
+## 产品单选
 
 产品界面默认使用 `SelectInput`（options 数据驱动）或 `Select`（分组、自定义内容组合）。触发器和展开菜单共享 Graphite 主题与密度。
 
-`NativeSelect / NativeSelectOption / NativeSelectOptGroup` 不再由默认入口和 `@reito/ui/basic` 导出。兼容场景须显式从 `@reito/ui/native` 导入。迁移时将 `onChange(event)` 改为 `onValueChange(value)`；数字选项保持 number。库内表格、筛选、属性编辑与表单配方均使用 `SelectInput`，默认检查禁止产品源码引入原生选择器。
+从 `NativeSelect` 迁移时使用 `SelectInput`，将 `onChange(event)` 改为 `onValueChange(value)`，数字选项保持 number。
 
 `SelectInput` 接受 `options: { value: string | number; label: ReactNode; disabled?: boolean }[]`、受控 `value` 或 `defaultValue`。`null` 表示未选择；选中时返回该选项的值。`id/ref/aria-*/onBlur` 作用于可聚焦按钮，`name/form/required` 由 Base UI 表单输入处理。
 
 ## 入口分层
 
 ```tsx
-import { Button, Dialog, DialogContent, DialogTitle } from '@reito/ui/basic';
-import { ConfirmPopover, DataTable, SettingsSection, SplitButton, UserInfo, WorkspacePane } from '@reito/ui/complex';
-import { Composer, ToolCall, ArtifactPanel } from '@reito/ui/ai';
-import { ChatComposer, ToolCallCard, LogoMarquee } from '@reito/ui/affect';
+import { Button, ButtonGroup, Dialog, DialogContent, DialogTitle } from '@ringkits/ui/basic';
+import { ConfirmPopover, DataTable, SettingsSection, User, WorkspacePane } from '@ringkits/ui/complex';
+import { CodeBlock, MarkdownContent } from '@ringkits/ui/content';
 ```
 
-根入口 `@reito/ui` 导出基础、复杂与 AI。模式层只从 `@reito/ui/affect` 导入，避免与已有 `Button` / `MessageActions` 撞名。演示 catalog 不从公共入口导出。以实际 `.d.ts`、源码和 Storybook 的组合为准，不能假设每个控件都接受通用 `size`、`tone` 或 `loading`。Affect 表面的许可与免费 / 公开重建边界见 [affect-surface.md](affect-surface.md)。
+根入口 `@ringkits/ui` 汇总基础、复杂和内容组件。每个组件支持的属性以该组件页的 API 为准。用 `ButtonGroup mode="split"` 组合主动作和下拉菜单。
 
-若消费项目本身使用 Tailwind 4，在它的主 CSS 中导入 `@reito/tokens/tailwind` 来扩展应用自己的语义 utility。已经编译的组件 CSS 仍从 `@reito/ui/styles.css` 加载；不需要重新扫描 node_modules 来维持组件基本外观。
+若消费项目本身使用 Tailwind 4，在它的主 CSS 中导入 `@ringkits/tokens/tailwind` 来扩展应用自己的语义 utility。已经编译的组件 CSS 仍从 `@ringkits/ui/styles.css` 加载；不需要重新扫描 node_modules 来维持组件基本外观。
 
 ## 表单分组与行内操作
 
 用 `FieldSet variant="outline"` 管理分组边界和标题间距，以 `FieldControlRow` 将操作按钮与控件对齐。组合契约及密度量度见 [Field 功能组布局](validation-field-layout.md)。
 
-## 工作区增量：代码高亮
+## 代码高亮
 
-共享 `CodeBlock` 已接入 Refractor / Prism 的语法解析，传入 `language="typescript"` 等标识即可着色；不需要应用额外安装主题 CSS、注册语法或连接服务。随包依赖只注册 JavaScript、TypeScript、JSX、TSX、JSON、HTML/XML、CSS、Bash、PowerShell、Python、SQL、YAML、Markdown、Go、Rust，支持常见别名如 js/ts/html/sh/ps1/py/yml/md。语言名称忽略大小写和两端空格。
+`CodeBlock` 使用 Sugar High。传入 `language="tsx"` 等标识启用高亮，配色跟随 Ring UI 主题。语言名称支持常用别名，忽略大小写和两端空格。
 
-`language` 默认 text；未知语言或超过 50,000 个 UTF-16 代码单元的源码保留纯文本，以限制同步分词和 DOM 开销。代码作为 React 文本与 span 渲染，不解析源码中的 HTML；复制仍传递原始 `code`。主题由 `--rui-syntax-*` 控制，`ArtifactPanel` 的代码视图自动复用。该增量目前在工作区源码，已有 0.4.1 tarball 未重打包；重新分发时须更新 UI 与 tokens 版本，不能覆盖同名旧包。
+未知语言和较长的源码以纯文本显示，复制返回原始 `code`。主题由 `--rui-syntax-*` 控制。
 
 ## 0.3 → 0.4：内容密度与组件扩展
 
-0.4 当前提供基础 70、复杂 36、AI 20 个组件族。基础层中的 50 族来自固定 CLI 生成，Toast、MultiSelect、NumberField、Meter、MeterGroup / ProgressGroup、Rating、Knob、InputTags、AsyncCombobox、AsyncMultiSelect、ColorPicker / ColorInput、InputDate、InputTime、DateTimePicker、PasswordInput、InputMask、Listbox、ImageGallery、Carousel 与 ImageCompare 是本库实现的 20 族；复杂层的 SplitButton、ConfirmPopover 与 UserInfo 组合用法见 [拆分按钮指南](components/split-button.md)、[锚点确认指南](components/confirm-popover.md)和[用户信息行指南](components/user-info.md)，AI 层的 MarkdownContent / RichMessage 同时覆盖静态与追加式流，用法见 [阅读渲染指南](components/markdown-content.md)。具体公开契约见 [组件分层](component-layering.md)。
+当前公共入口按基础、复杂与内容展示组织。静态和异步多选使用 Combobox，日期和时间使用 DatePicker，树或虚拟列表分别使用 Tree、VirtualScroller。
 
 这次升级保留原有控件高度，将内容内距、表格单元格和 AI 内容间距改为共享密度角色。compact / comfortable 的内容内距为 12 / 20px、普通内容间距 12 / 16px、小间距 8 / 12px、表格单元格横向内距 10 / 16px、纵向内距 6 / 10px。完整 token 表见 [设计语言](design-language.md#字体密度与尺度)。这些默认值会改变已有页面的排布，升级时应重新检查表格、嵌套面板和消息流；不要在消费页面补回旧固定 padding。
 
@@ -60,9 +59,9 @@ import { ChatComposer, ToolCallCard, LogoMarquee } from '@reito/ui/affect';
 | `IconButton` | `Button size="icon|icon-sm|icon-xs"` 加 `aria-label` |
 | 一体 `Dialog title=...` | `Dialog` + `DialogTrigger` + `DialogContent` + Header/Title/Description/Footer |
 | 一体 `Field label=...` | `Field` + `FieldLabel` + 控件 + `FieldDescription` / `FieldError` |
-| `ChatComposer` | AI 层 `Composer`，`onSubmit` 支持 Promise，失败保留草稿 |
+| 会话输入 | 在消费应用中维护输入、发送与草稿状态 |
 | `Panel` / `NavItem` | `WorkspacePane` / `Sidebar` 组合，按应用需要选择 |
-| `CommandPalette` | 基础 `CommandDialog` 或复杂 `CommandSearch`，两者职责不同 |
+| `CommandPalette` | 用 `CommandDialog` 承载命令搜索和执行 |
 | `asChild` 的 Radix 组合 | 阅读相应 Base UI `render` API，不机械替换 |
 | `rui-*` 组件选择器 | 不从页面依赖内部选择器，使用公开 props、className、语义 tokens |
 
@@ -72,9 +71,9 @@ import { ChatComposer, ToolCallCard, LogoMarquee } from '@reito/ui/affect';
 
 ## 扩展与验收
 
-先选层：可跨业务组合的原语进入基础；有数据/表单/布局契约的组合进入复杂；与 AI 会话、上下文和执行有关的组合进入 AI。新组件需要实际导出类型、共享 Demo、可发现 stories、适用状态和交互验证。保持基础 → 复杂 / AI 的依赖方向；基础不依赖业务层。
+可跨业务组合的原语进入基础，有数据、表单或布局契约的组合进入复杂，代码与 Markdown 等呈现进入内容。新组件需要公开类型、可运行的文档示例、适用状态和交互验证。
 
-新增组件后，将 Demo 注册到对应 `catalog.tsx`，补充该层 stories，再运行 `npm run catalog:build`。生成的 `apps/lab/src/catalog-manifest.json` 连接族、计数和实际 story ID；`npm run check` 包含 `catalog:check`，会发现目录漂移。Lab 深链格式为 `/components/diff-viewer`（旧的 `?layer=complex&component=diff-viewer` 会改写过去），不要另外维护一份手写 Storybook ID 映射。
+新增组件后，将 Demo 注册到对应 `catalog.tsx`，补充该层 stories，再运行 `npm run catalog:build`。生成的 `apps/lab/src/catalog-manifest.json` 关联组件家族和实际 Storybook ID。每个家族只有一个文档地址，例如 `/docs/components/diff-viewer`。
 
 用 `npm run dev` 打开 5173 的 Lab 逐组件确认；用 `npm run dev:workbench` 打开 5175 的 Agent / 文件与差异 / 设置组合例工程，检查组件进入实际工作流后的布局。Workbench 使用本地示例状态；它不是模型客户端或文件系统编辑器。
 
@@ -82,10 +81,10 @@ Storybook 按“基础 / 复杂 / AI → 组件 → 参数调试”浏览。在�
 
 `npm run test:storybook:controls` 检查全部 Playground 的显式参数配置、目录入口与代表组件的真实 Controls 操作。它会验证参数修改后画面更新、组件交互回写参数，以及全过程保持当前 Story；主题与密度覆盖 Button 的四种组合。组件 iframe 的完整四组合无障碍与溢出检查仍由 `test:storybook` 执行。
 
-更新 tokens 后运行 `npm run tokens:build`，同时生成 CSS、Tailwind 桥接与数字 API 的 `@reito/tokens/metrics`。`npm run tokens:audit` 可单独检查所有组件和示例中的视觉硬编码，已纳入 `npm run check`；查看 [全组件审计与允许例外](token-audit.md)。完成 `npm run check`、相关 Playwright / Storybook 检查、`npm run build` 后再打包；根构建包含 UI、Lab、Storybook 和 Workbench。Storybook 四组合扫描包含页面错误、console error、交互 play、完整 iframe body 的 axe（包括仍打开的 portal）和页面溢出；它不等于完整手工无障碍验收。各次实际结果记录在 [validation.md](validation.md)，这些流程说明不代表本次检查已经通过。
+更新 tokens 后运行 `npm run tokens:build`，同时生成 CSS、Tailwind 桥接与数字 API 的 `@ringkits/tokens/metrics`。`npm run tokens:audit` 可单独检查所有组件和示例中的视觉硬编码，已纳入 `npm run check`；查看 [全组件审计与允许例外](token-audit.md)。完成 `npm run check`、相关 Playwright / Storybook 检查、`npm run build` 后再打包；根构建包含 UI、Lab、Storybook 和 Workbench。Storybook 四组合扫描包含页面错误、console error、交互 play、完整 iframe body 的 axe（包括仍打开的 portal）和页面溢出；它不等于完整手工无障碍验收。各次实际结果记录在 [validation.md](validation.md)，这些流程说明不代表本次检查已经通过。
 
 打包时 UI 与 tokens 精确版本必须同步。第三方声明随 UI 包发布，禁止把 Multica 受限源码、产品品牌素材或私有字体夹入包中。
 
 ## 运行时主题
 
-当前工作区的 `@reito/ui` 与 `@reito/ui/basic` 导出 `ReitoThemeProvider`、`useReitoTheme` 及 ThemeMode / ThemeColors / ThemeColor 等类型。使用 `root mode="system" colors={{primary:'violet',neutral:'zinc'}}` 即可主题化整个应用；嵌套 Provider 控制局部内容并传递到共享 Portal。`Button color="green" variant="outline"` 可以独立配色。配色默认灰白 / Graphite，Provider 默认紧凑；存储由应用管理。完整示例、可配色基础组件、色阶来源及未实现项见 [theme-guide.md](theme-guide.md)。这部分尚未随新版本发布。
+当前工作区的 `@ringkits/ui` 与 `@ringkits/ui/basic` 导出 `RingThemeProvider`、`useRingTheme` 及 ThemeMode / ThemeColors / ThemeColor 等类型。使用 `root mode="system" colors={{primary:'violet',neutral:'zinc'}}` 即可主题化整个应用；嵌套 Provider 控制局部内容并传递到共享 Portal。`Button color="green" variant="outline"` 可以独立配色。配色默认灰白 / Graphite，Provider 默认紧凑；存储由应用管理。完整示例、可配色基础组件、色阶来源及未实现项见 [theme-guide.md](theme-guide.md)。这部分尚未随新版本发布。

@@ -17,7 +17,7 @@ function FieldSet({
       className={cn(
         'm-0 flex min-w-0 flex-col gap-[var(--rui-content-gap)] has-[>[data-slot=checkbox-group]]:gap-[var(--rui-content-gap-sm)] has-[>[data-slot=radio-group]]:gap-[var(--rui-content-gap-sm)]',
         variant === 'outline' &&
-          'rounded-lg border p-[var(--rui-content-padding)] [&>[data-slot=field-legend]]:mb-0 [&>[data-slot=field-legend]]:px-1',
+          'rounded-surface border p-[var(--rui-content-padding)] [&>[data-slot=field-legend]]:mb-0 [&>[data-slot=field-legend]]:px-1',
         className,
       )}
       {...props}
@@ -85,8 +85,15 @@ const fieldVariants = cva(
 function Field({
   className,
   orientation = 'vertical',
+  label,
+  htmlFor,
+  children,
   ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<'div'> &
+  VariantProps<typeof fieldVariants> & {
+    label?: React.ReactNode;
+    htmlFor?: string;
+  }) {
   return (
     <div
       role="group"
@@ -94,7 +101,10 @@ function Field({
       data-orientation={orientation}
       className={cn(fieldVariants({ orientation }), className)}
       {...props}
-    />
+    >
+      {label != null && <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>}
+      {children}
+    </div>
   );
 }
 
@@ -150,13 +160,13 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
           // Spacing
           'gap-2',
           // Typography
-          'leading-snug',
+          'leading-[var(--rui-line-interface)]',
           // Disabled state
           'group-data-[disabled=true]/field:opacity-[var(--rui-opacity-disabled)]',
           // Child and composition rules
-          'has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border',
+          'has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-surface has-[>[data-slot=field]]:border',
           // Disabled state
-          'has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50',
+          'has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-[var(--rui-hover)]/50',
           // Keyboard focus
           'has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-[length:var(--rui-focus-width)] has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50',
           // Child and composition rules
@@ -267,7 +277,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn('text-sm font-normal text-destructive', className)}
+      className={cn('rui-motion-blur-down text-sm font-normal text-destructive', className)}
       {...props}
     >
       {content}

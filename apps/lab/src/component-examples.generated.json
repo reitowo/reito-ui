@@ -1,0 +1,6567 @@
+{
+  "dashboard": {
+    "file": "apps/storybook/stories/basic/Dashboard.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "完整导航与页面",
+        "line": 20
+      },
+      {
+        "name": "Bounded",
+        "title": "桌面内窄容器",
+        "line": 21
+      }
+    ]
+  },
+  "composition": {
+    "file": "apps/storybook/stories/basic/composition.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 24
+      },
+      {
+        "name": "ThemeOverride",
+        "title": "局部主题",
+        "line": 25
+      },
+      {
+        "name": "TabbedPage",
+        "title": "带页签的页面",
+        "line": 26
+      },
+      {
+        "name": "ContentPage",
+        "title": "带说明的内容页面",
+        "line": 27
+      },
+      {
+        "name": "VerticalTabs",
+        "title": "纵向页签页面",
+        "line": 28
+      },
+      {
+        "name": "PageRegions",
+        "title": "页面与面板区域",
+        "line": 33
+      },
+      {
+        "name": "AdmissionRegions",
+        "title": "消息接纳区域",
+        "line": 34
+      },
+      {
+        "name": "LoadingRegions",
+        "title": "区域加载态",
+        "line": 38
+      },
+      {
+        "name": "PanelSlots",
+        "title": "表格区域与提示区域的内距",
+        "line": 42
+      },
+      {
+        "name": "ErrorRegions",
+        "title": "区域错误态",
+        "line": 46
+      },
+      {
+        "name": "ShellRegions",
+        "title": "导航与工作台区域",
+        "line": 50
+      }
+    ]
+  },
+  "section-label": {
+    "file": "apps/storybook/stories/basic/section-label.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 24
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 31
+      },
+      {
+        "name": "WithCount",
+        "title": "带计数",
+        "line": 32
+      },
+      {
+        "name": "Divider",
+        "title": "分隔线",
+        "line": 33
+      }
+    ]
+  },
+  "scroll-top": {
+    "file": "apps/storybook/stories/basic/scroll-top.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 11
+      },
+      {
+        "name": "Instant",
+        "title": "行为 · 即时滚动",
+        "line": 12
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 13
+      },
+      {
+        "name": "ShortContent",
+        "title": "内容 · 无需滚动",
+        "line": 14
+      },
+      {
+        "name": "IndependentPanels",
+        "title": "布局 · 独立面板",
+        "line": 15
+      },
+      {
+        "name": "WindowTarget",
+        "title": "目标 · 页面窗口",
+        "line": 16
+      }
+    ]
+  },
+  "one-time-code": {
+    "file": "apps/storybook/stories/basic/one-time-code.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 16
+      },
+      {
+        "name": "Interactive",
+        "title": "交互演示",
+        "line": 17
+      },
+      {
+        "name": "Locked",
+        "title": "状态 · 已锁定",
+        "line": 18
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 19
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 20
+      },
+      {
+        "name": "Expired",
+        "title": "状态 · 已过期",
+        "line": 21
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 22
+      }
+    ]
+  },
+  "button": {
+    "file": "apps/storybook/stories/basic/button.stories.tsx",
+    "examples": [
+      {
+        "name": "Navigation",
+        "title": "导航链接",
+        "line": 35
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 52
+      },
+      {
+        "name": "Default",
+        "title": "样式 · 主要操作",
+        "line": 57
+      },
+      {
+        "name": "Secondary",
+        "title": "样式 · 次要操作",
+        "line": 61
+      },
+      {
+        "name": "Accent",
+        "title": "样式 · 强调操作",
+        "line": 65
+      },
+      {
+        "name": "Outline",
+        "title": "样式 · 描边",
+        "line": 69
+      },
+      {
+        "name": "Ghost",
+        "title": "样式 · 轻量",
+        "line": 73
+      },
+      {
+        "name": "Link",
+        "title": "样式 · 链接",
+        "line": 77
+      },
+      {
+        "name": "Destructive",
+        "title": "样式 · 危险操作",
+        "line": 81
+      },
+      {
+        "name": "ExtraSmall",
+        "title": "尺寸 · 文字 XS",
+        "line": 85
+      },
+      {
+        "name": "Small",
+        "title": "尺寸 · 文字 SM",
+        "line": 89
+      },
+      {
+        "name": "DefaultSize",
+        "title": "尺寸 · 文字默认",
+        "line": 93
+      },
+      {
+        "name": "Large",
+        "title": "尺寸 · 文字 LG",
+        "line": 97
+      },
+      {
+        "name": "ExtraLarge",
+        "title": "尺寸 · 文字 XL",
+        "line": 101
+      },
+      {
+        "name": "IconExtraSmall",
+        "title": "尺寸 · 图标 XS",
+        "line": 105
+      },
+      {
+        "name": "IconSmall",
+        "title": "尺寸 · 图标 SM",
+        "line": 109
+      },
+      {
+        "name": "IconDefault",
+        "title": "尺寸 · 图标默认",
+        "line": 113
+      },
+      {
+        "name": "IconLarge",
+        "title": "尺寸 · 图标 LG",
+        "line": 117
+      },
+      {
+        "name": "IconExtraLarge",
+        "title": "尺寸 · 图标 XL",
+        "line": 121
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 125
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 129
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 143
+      },
+      {
+        "name": "Medium",
+        "title": "尺寸 · 文字 MD",
+        "line": 149
+      },
+      {
+        "name": "IconMedium",
+        "title": "尺寸 · 图标 MD",
+        "line": 150
+      }
+    ]
+  },
+  "button-group": {
+    "file": "apps/storybook/stories/basic/button-group.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 39
+      },
+      {
+        "name": "Default",
+        "title": "方向 · 横向",
+        "line": 44
+      },
+      {
+        "name": "Vertical",
+        "title": "方向 · 纵向",
+        "line": 54
+      },
+      {
+        "name": "WithText",
+        "title": "组合 · 状态文字",
+        "line": 64
+      },
+      {
+        "name": "WithSeparator",
+        "title": "组合 · 分隔操作",
+        "line": 77
+      },
+      {
+        "name": "SplitButtonDefault",
+        "title": "拆分按钮 · 默认",
+        "line": 111
+      },
+      {
+        "name": "SplitButtonMenuWithShortcuts",
+        "title": "拆分按钮 · 图标与快捷键",
+        "line": 116
+      },
+      {
+        "name": "SplitButtonIndependentDisabled",
+        "title": "拆分按钮 · 独立禁用",
+        "line": 136
+      },
+      {
+        "name": "SplitButtonMainLoading",
+        "title": "拆分按钮 · 主操作忙碌",
+        "line": 165
+      },
+      {
+        "name": "SplitButtonMenuLoading",
+        "title": "拆分按钮 · 菜单加载中",
+        "line": 178
+      },
+      {
+        "name": "ButtonGroupActionLoading",
+        "title": "拆分按钮 · 菜单项忙碌",
+        "line": 192
+      },
+      {
+        "name": "SplitButtonEmpty",
+        "title": "拆分按钮 · 空菜单",
+        "line": 205
+      },
+      {
+        "name": "SplitButtonKeyboardNavigation",
+        "title": "拆分按钮 · 键盘与焦点恢复",
+        "line": 237
+      },
+      {
+        "name": "SplitButtonPlayground",
+        "title": "拆分按钮参数调试",
+        "line": 300
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 388
+      }
+    ]
+  },
+  "badge": {
+    "file": "apps/storybook/stories/basic/badge.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 29
+      },
+      {
+        "name": "Default",
+        "title": "样式 · 默认",
+        "line": 34
+      },
+      {
+        "name": "Secondary",
+        "title": "样式 · 次要",
+        "line": 38
+      },
+      {
+        "name": "Outline",
+        "title": "样式 · 描边",
+        "line": 42
+      },
+      {
+        "name": "Destructive",
+        "title": "样式 · 失败",
+        "line": 46
+      },
+      {
+        "name": "Ghost",
+        "title": "样式 · 轻量",
+        "line": 50
+      },
+      {
+        "name": "Link",
+        "title": "样式 · 链接",
+        "line": 54
+      },
+      {
+        "name": "WithIcon",
+        "title": "内容 · 图标标签",
+        "line": 64
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 77
+      },
+      {
+        "name": "ExtraSmall",
+        "title": "尺寸 · XS",
+        "line": 82
+      }
+    ]
+  },
+  "input": {
+    "file": "apps/storybook/stories/basic/input.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "普通输入",
+        "line": 41
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 42
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 错误",
+        "line": 43
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 44
+      },
+      {
+        "name": "Password",
+        "title": "密码输入",
+        "line": 45
+      },
+      {
+        "name": "File",
+        "title": "文件选择",
+        "line": 46
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 48
+      },
+      {
+        "name": "ValidationGlow",
+        "title": "状态 · 内边缘渐变",
+        "line": 56
+      }
+    ]
+  },
+  "input-tags": {
+    "file": "apps/storybook/stories/basic/input-tags.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 39
+      },
+      {
+        "name": "Default",
+        "title": "创建与删除",
+        "line": 40
+      },
+      {
+        "name": "Separators",
+        "title": "中英文分隔键",
+        "line": 48
+      },
+      {
+        "name": "DuplicateIgnored",
+        "title": "重复值忽略",
+        "line": 49
+      },
+      {
+        "name": "DuplicateRejected",
+        "title": "重复值拒绝",
+        "line": 50
+      },
+      {
+        "name": "DuplicateAllowed",
+        "title": "允许重复值",
+        "line": 51
+      },
+      {
+        "name": "LimitReached",
+        "title": "数量上限",
+        "line": 52
+      },
+      {
+        "name": "Editable",
+        "title": "标签编辑",
+        "line": 53
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 54
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 55
+      },
+      {
+        "name": "Invalid",
+        "title": "字段错误",
+        "line": 56
+      },
+      {
+        "name": "FormValue",
+        "title": "原生表单值",
+        "line": 57
+      },
+      {
+        "name": "PasteBatch",
+        "title": "批量粘贴拆分",
+        "line": 62
+      },
+      {
+        "name": "ImeSafe",
+        "title": "中文 IME 组合输入",
+        "line": 63
+      },
+      {
+        "name": "Suggestions",
+        "title": "本地建议与创建项",
+        "line": 64
+      },
+      {
+        "name": "AsyncSuggestions",
+        "title": "异步建议",
+        "line": 65
+      },
+      {
+        "name": "StaleSuggestions",
+        "title": "建议过期结果保护",
+        "line": 66
+      },
+      {
+        "name": "SuggestionErrorRetry",
+        "title": "建议失败与重试",
+        "line": 67
+      },
+      {
+        "name": "AsyncCreate",
+        "title": "异步创建中",
+        "line": 68
+      },
+      {
+        "name": "CreateFailure",
+        "title": "创建失败",
+        "line": 69
+      },
+      {
+        "name": "TagStates",
+        "title": "标签级禁用与错误",
+        "line": 70
+      },
+      {
+        "name": "KeyboardNavigation",
+        "title": "标签与建议键盘导航",
+        "line": 71
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 74
+      }
+    ]
+  },
+  "color-picker": {
+    "file": "apps/storybook/stories/basic/color-picker.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 21
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 32
+      },
+      {
+        "name": "Popup",
+        "title": "弹出色板",
+        "line": 40
+      },
+      {
+        "name": "Inline",
+        "title": "内联色板",
+        "line": 41
+      },
+      {
+        "name": "TextOnly",
+        "title": "仅颜色输入",
+        "line": 42
+      },
+      {
+        "name": "Formats",
+        "title": "格式 · HEX · RGB · HSL",
+        "line": 43
+      },
+      {
+        "name": "Alpha",
+        "title": "透明度边界",
+        "line": 44
+      },
+      {
+        "name": "PresetPalette",
+        "title": "预设色",
+        "line": 45
+      },
+      {
+        "name": "WithoutChannels",
+        "title": "隐藏通道",
+        "line": 46
+      },
+      {
+        "name": "InvalidDraft",
+        "title": "无效输入与恢复",
+        "line": 47
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 48
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 49
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 50
+      },
+      {
+        "name": "KeyboardArea",
+        "title": "键盘调整色板",
+        "line": 51
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 52
+      }
+    ]
+  },
+  "password-input": {
+    "file": "apps/storybook/stories/basic/password-input.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 26
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 37
+      },
+      {
+        "name": "VisibilityToggle",
+        "title": "显隐与焦点",
+        "line": 45
+      },
+      {
+        "name": "WithRules",
+        "title": "规则与强度",
+        "line": 46
+      },
+      {
+        "name": "Controlled",
+        "title": "受控值与提交",
+        "line": 47
+      },
+      {
+        "name": "CustomStrength",
+        "title": "宿主强度算法",
+        "line": 48
+      },
+      {
+        "name": "WithoutFeedback",
+        "title": "关闭反馈",
+        "line": 49
+      },
+      {
+        "name": "Empty",
+        "title": "空值",
+        "line": 50
+      },
+      {
+        "name": "Required",
+        "title": "必填",
+        "line": 51
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 52
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 53
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 54
+      },
+      {
+        "name": "HostValidation",
+        "title": "宿主校验",
+        "line": 55
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 60
+      },
+      {
+        "name": "AutoCompleteModes",
+        "title": "自动填充语义",
+        "line": 64
+      }
+    ]
+  },
+  "input-mask": {
+    "file": "apps/storybook/stories/basic/input-mask.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 19
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 30
+      },
+      {
+        "name": "Phone",
+        "title": "电话号码",
+        "line": 38
+      },
+      {
+        "name": "OptionalExtension",
+        "title": "可选分机",
+        "line": 39
+      },
+      {
+        "name": "Serial",
+        "title": "字母数字编号",
+        "line": 40
+      },
+      {
+        "name": "CustomDefinition",
+        "title": "自定义槽位",
+        "line": 42
+      },
+      {
+        "name": "PasteFormatted",
+        "title": "粘贴格式文本",
+        "line": 43
+      },
+      {
+        "name": "DeleteAcrossLiteral",
+        "title": "跨格式符删除",
+        "line": 44
+      },
+      {
+        "name": "IncompleteAllow",
+        "title": "保留未完成值",
+        "line": 45
+      },
+      {
+        "name": "IncompleteClear",
+        "title": "清空未完成值",
+        "line": 46
+      },
+      {
+        "name": "IncompleteRestore",
+        "title": "恢复上次提交",
+        "line": 47
+      },
+      {
+        "name": "CompositionInput",
+        "title": "输入法组合",
+        "line": 49
+      },
+      {
+        "name": "Empty",
+        "title": "空值",
+        "line": 50
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 51
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 52
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 53
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单 raw 值",
+        "line": 54
+      }
+    ]
+  },
+  "listbox": {
+    "file": "apps/storybook/stories/basic/listbox.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 35
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 48
+      },
+      {
+        "name": "Single",
+        "title": "单选",
+        "line": 56
+      },
+      {
+        "name": "Multiple",
+        "title": "多选",
+        "line": 57
+      },
+      {
+        "name": "Grouped",
+        "title": "分组",
+        "line": 58
+      },
+      {
+        "name": "Searchable",
+        "title": "搜索",
+        "line": 59
+      },
+      {
+        "name": "RichOptions",
+        "title": "富选项",
+        "line": 60
+      },
+      {
+        "name": "DisabledOption",
+        "title": "禁用项",
+        "line": 61
+      },
+      {
+        "name": "RangeSelection",
+        "title": "连续范围",
+        "line": 62
+      },
+      {
+        "name": "ControlledActive",
+        "title": "受控活动项",
+        "line": 68
+      },
+      {
+        "name": "Empty",
+        "title": "空列表",
+        "line": 69
+      },
+      {
+        "name": "NoMatches",
+        "title": "无搜索结果",
+        "line": 70
+      },
+      {
+        "name": "Required",
+        "title": "必填",
+        "line": 71
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 72
+      },
+      {
+        "name": "Disabled",
+        "title": "整体禁用",
+        "line": 73
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 74
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 81
+      },
+      {
+        "name": "VirtualLarge",
+        "title": "五万项虚拟窗口",
+        "line": 83
+      },
+      {
+        "name": "VirtualSelectedPosition",
+        "title": "定位远端选中项",
+        "line": 84
+      },
+      {
+        "name": "VirtualKeyboard",
+        "title": "虚拟键盘导航",
+        "line": 85
+      },
+      {
+        "name": "VirtualSearch",
+        "title": "虚拟筛选焦点",
+        "line": 86
+      },
+      {
+        "name": "LoadingEmpty",
+        "title": "首次加载",
+        "line": 87
+      },
+      {
+        "name": "LoadingWithOptions",
+        "title": "保留旧结果加载",
+        "line": 88
+      },
+      {
+        "name": "LoadError",
+        "title": "加载失败与重试",
+        "line": 94
+      },
+      {
+        "name": "VirtualRange",
+        "title": "可见范围回调",
+        "line": 100
+      },
+      {
+        "name": "StackedDescriptions",
+        "title": "布局 · 双行说明",
+        "line": 102
+      }
+    ]
+  },
+  "textarea": {
+    "file": "apps/storybook/stories/basic/textarea.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "普通多行输入",
+        "line": 27
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 28
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 29
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 错误",
+        "line": 30
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 32
+      }
+    ]
+  },
+  "field": {
+    "file": "apps/storybook/stories/basic/field.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "布局 · 纵向",
+        "line": 68
+      },
+      {
+        "name": "Horizontal",
+        "title": "布局 · 横向",
+        "line": 72
+      },
+      {
+        "name": "Responsive",
+        "title": "布局 · 响应式",
+        "line": 76
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 校验错误",
+        "line": 80
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 84
+      },
+      {
+        "name": "EditableGroupLayout",
+        "title": "组合 · 可编辑功能组",
+        "line": 119
+      },
+      {
+        "name": "EditableGroupInvalid",
+        "title": "组合 · 功能组校验",
+        "line": 120
+      },
+      {
+        "name": "EditableGroupDisabled",
+        "title": "组合 · 功能组禁用",
+        "line": 121
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 124
+      },
+      {
+        "name": "LabelDefault",
+        "title": "标签 · 关联输入框",
+        "line": 142
+      },
+      {
+        "name": "LabelRequired",
+        "title": "标签 · 必填标签",
+        "line": 143
+      },
+      {
+        "name": "LabelDisabled",
+        "title": "标签 · 禁用字段标签",
+        "line": 144
+      },
+      {
+        "name": "LabelPlayground",
+        "title": "标签 · 参数调试",
+        "line": 145
+      }
+    ]
+  },
+  "input-group": {
+    "file": "apps/storybook/stories/basic/input-group.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 23
+      },
+      {
+        "name": "IndependentDisabledActions",
+        "title": "状态 · 输入与操作独立禁用",
+        "line": 28
+      },
+      {
+        "name": "Default",
+        "title": "布局 · 单行前后缀",
+        "line": 33
+      },
+      {
+        "name": "Multiline",
+        "title": "布局 · 多行底部操作",
+        "line": 49
+      },
+      {
+        "name": "TextPrefix",
+        "title": "内容 · 文字前缀",
+        "line": 70
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 校验错误",
+        "line": 86
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 103
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 122
+      }
+    ]
+  },
+  "checkbox": {
+    "file": "apps/storybook/stories/basic/checkbox.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 26
+      },
+      {
+        "name": "Default",
+        "title": "状态 · 未选中",
+        "line": 50
+      },
+      {
+        "name": "Checked",
+        "title": "状态 · 已选中",
+        "line": 55
+      },
+      {
+        "name": "Indeterminate",
+        "title": "状态 · 部分选中",
+        "line": 60
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用未选中",
+        "line": 65
+      },
+      {
+        "name": "DisabledChecked",
+        "title": "状态 · 禁用已选中",
+        "line": 70
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 校验错误",
+        "line": 75
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 82
+      }
+    ]
+  },
+  "switch": {
+    "file": "apps/storybook/stories/basic/switch.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "关闭",
+        "line": 27
+      },
+      {
+        "name": "Checked",
+        "title": "开启",
+        "line": 28
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 29
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 30
+      },
+      {
+        "name": "DisabledChecked",
+        "title": "禁用且开启",
+        "line": 31
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 33
+      }
+    ]
+  },
+  "radio-group": {
+    "file": "apps/storybook/stories/basic/radio-group.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "默认单选",
+        "line": 31
+      },
+      {
+        "name": "Disabled",
+        "title": "整组禁用",
+        "line": 32
+      },
+      {
+        "name": "DisabledOption",
+        "title": "含禁用选项",
+        "line": 33
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 错误",
+        "line": 34
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 36
+      }
+    ]
+  },
+  "slider": {
+    "file": "apps/storybook/stories/basic/slider.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "单值",
+        "line": 27
+      },
+      {
+        "name": "Filled",
+        "title": "粗轨道",
+        "line": 28
+      },
+      {
+        "name": "Range",
+        "title": "范围",
+        "line": 29
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 30
+      },
+      {
+        "name": "Vertical",
+        "title": "纵向",
+        "line": 31
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 33
+      }
+    ]
+  },
+  "toggle": {
+    "file": "apps/storybook/stories/basic/toggle.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "默认示例",
+        "line": 28
+      },
+      {
+        "name": "Outline",
+        "title": "描边",
+        "line": 29
+      },
+      {
+        "name": "Pressed",
+        "title": "已按下",
+        "line": 30
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 31
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 32
+      },
+      {
+        "name": "Large",
+        "title": "大尺寸",
+        "line": 33
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 35
+      },
+      {
+        "name": "Medium",
+        "title": "尺寸 · MD",
+        "line": 42
+      }
+    ]
+  },
+  "toggle-group": {
+    "file": "apps/storybook/stories/basic/toggle-group.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "默认单选",
+        "line": 31
+      },
+      {
+        "name": "Outline",
+        "title": "描边",
+        "line": 32
+      },
+      {
+        "name": "Multiple",
+        "title": "多选",
+        "line": 33
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 34
+      },
+      {
+        "name": "ExtraSmall",
+        "title": "尺寸 · XS",
+        "line": 35
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 36
+      },
+      {
+        "name": "Large",
+        "title": "大尺寸",
+        "line": 37
+      },
+      {
+        "name": "Vertical",
+        "title": "纵向",
+        "line": 38
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 41
+      }
+    ]
+  },
+  "select": {
+    "file": "apps/storybook/stories/basic/select.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "默认示例",
+        "line": 45
+      },
+      {
+        "name": "Placeholder",
+        "title": "未选择",
+        "line": 46
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 47
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 48
+      },
+      {
+        "name": "DisabledOption",
+        "title": "含禁用选项",
+        "line": 49
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 错误",
+        "line": 50
+      },
+      {
+        "name": "Input",
+        "title": "应用单选 · SelectInput",
+        "line": 52
+      },
+      {
+        "name": "InputStates",
+        "title": "应用单选 · 未选择与禁用",
+        "line": 57
+      },
+      {
+        "name": "NumericForm",
+        "title": "应用单选 · 数值与表单",
+        "line": 67
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 85
+      },
+      {
+        "name": "ToolbarSize",
+        "title": "尺寸 · 工具栏",
+        "line": 92
+      }
+    ]
+  },
+  "combobox": {
+    "file": "apps/storybook/stories/basic/combobox.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 28
+      },
+      {
+        "name": "Default",
+        "title": "状态 · 未选择",
+        "line": 88
+      },
+      {
+        "name": "Selected",
+        "title": "状态 · 已选择可清除",
+        "line": 117
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 121
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 无可选项",
+        "line": 125
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 校验错误",
+        "line": 129
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 135
+      },
+      {
+        "name": "MultipleDefault",
+        "title": "多选 · 搜索、选择与移除",
+        "line": 155
+      },
+      {
+        "name": "MultipleDisabled",
+        "title": "多选 · 状态 · 禁用",
+        "line": 156
+      },
+      {
+        "name": "MultipleLoading",
+        "title": "多选 · 加载选项",
+        "line": 157
+      },
+      {
+        "name": "MultipleEmpty",
+        "title": "多选 · 无可选项",
+        "line": 158
+      },
+      {
+        "name": "MultipleInvalid",
+        "title": "多选 · 字段错误",
+        "line": 159
+      },
+      {
+        "name": "MultipleUnselected",
+        "title": "多选 · 尚未选择",
+        "line": 160
+      },
+      {
+        "name": "MultipleGrouped",
+        "title": "多选 · 分组选项",
+        "line": 161
+      },
+      {
+        "name": "MultiplePartialSelection",
+        "title": "多选 · 局部全选与半选",
+        "line": 162
+      },
+      {
+        "name": "MultipleDisabledBoundary",
+        "title": "多选 · 禁用项批量边界",
+        "line": 163
+      },
+      {
+        "name": "MultipleCreateOption",
+        "title": "多选 · 创建新项",
+        "line": 164
+      },
+      {
+        "name": "MultipleFilteredBulk",
+        "title": "多选 · 筛选范围批量操作",
+        "line": 165
+      },
+      {
+        "name": "MultipleVirtualLarge",
+        "title": "多选 · 五万项虚拟弹层",
+        "line": 166
+      },
+      {
+        "name": "MultipleVirtualVariableRows",
+        "title": "多选 · 可变选项高度",
+        "line": 167
+      },
+      {
+        "name": "MultipleVirtualRange",
+        "title": "多选 · 虚拟范围回调",
+        "line": 168
+      },
+      {
+        "name": "MultiplePlayground",
+        "title": "多选 · 参数调试",
+        "line": 169
+      },
+      {
+        "name": "RemoteOverview",
+        "title": "异步单选 · 总览对比",
+        "line": 171
+      },
+      {
+        "name": "RemoteDefault",
+        "title": "异步单选 · 查询与选择",
+        "line": 172
+      },
+      {
+        "name": "RemoteMinimumQuery",
+        "title": "异步单选 · 最少查询字符",
+        "line": 173
+      },
+      {
+        "name": "RemoteLoading",
+        "title": "异步单选 · 状态 · 加载中",
+        "line": 174
+      },
+      {
+        "name": "RemoteEmpty",
+        "title": "异步单选 · 无结果",
+        "line": 175
+      },
+      {
+        "name": "RemoteErrorRetry",
+        "title": "异步单选 · 失败与重试",
+        "line": 176
+      },
+      {
+        "name": "RemoteStaleResults",
+        "title": "异步单选 · 过期结果保护",
+        "line": 177
+      },
+      {
+        "name": "RemoteSelectedCache",
+        "title": "异步单选 · 选中项缓存",
+        "line": 178
+      },
+      {
+        "name": "RemoteDisabled",
+        "title": "异步单选 · 状态 · 禁用",
+        "line": 179
+      },
+      {
+        "name": "RemoteInvalid",
+        "title": "异步单选 · 字段错误",
+        "line": 180
+      },
+      {
+        "name": "RemotePlayground",
+        "title": "异步单选 · 参数调试",
+        "line": 181
+      },
+      {
+        "name": "RemoteMultipleOverview",
+        "title": "异步多选 · 总览对比",
+        "line": 183
+      },
+      {
+        "name": "RemoteMultipleDefault",
+        "title": "异步多选 · 查询、选择与移除",
+        "line": 184
+      },
+      {
+        "name": "RemoteMultipleMinimumQuery",
+        "title": "异步多选 · 最少查询字符",
+        "line": 185
+      },
+      {
+        "name": "RemoteMultipleLoading",
+        "title": "异步多选 · 状态 · 加载中",
+        "line": 186
+      },
+      {
+        "name": "RemoteMultipleEmpty",
+        "title": "异步多选 · 无结果",
+        "line": 187
+      },
+      {
+        "name": "RemoteMultipleErrorRetry",
+        "title": "异步多选 · 失败与重试",
+        "line": 188
+      },
+      {
+        "name": "RemoteMultipleStaleResults",
+        "title": "异步多选 · 过期结果保护",
+        "line": 189
+      },
+      {
+        "name": "RemoteMultipleSelectedCache",
+        "title": "异步多选 · 已选标签跨结果保留",
+        "line": 190
+      },
+      {
+        "name": "RemoteMultipleGroupedResults",
+        "title": "异步多选 · 分组结果",
+        "line": 191
+      },
+      {
+        "name": "RemoteMultiplePartialSelection",
+        "title": "异步多选 · 当前结果半选",
+        "line": 192
+      },
+      {
+        "name": "RemoteMultiplePageBulkSelection",
+        "title": "异步多选 · 当前结果批量选择",
+        "line": 193
+      },
+      {
+        "name": "RemoteMultipleCreateOption",
+        "title": "异步多选 · 异步创建新项",
+        "line": 194
+      },
+      {
+        "name": "RemoteMultipleCreateFailure",
+        "title": "异步多选 · 创建失败",
+        "line": 195
+      },
+      {
+        "name": "RemoteMultipleDisabledBoundary",
+        "title": "异步多选 · 禁用项批量边界",
+        "line": 196
+      },
+      {
+        "name": "RemoteMultipleVirtualRemotePages",
+        "title": "异步多选 · 虚拟远程分页",
+        "line": 197
+      },
+      {
+        "name": "RemoteMultipleVirtualLoadFailure",
+        "title": "异步多选 · 远程增量失败",
+        "line": 198
+      },
+      {
+        "name": "RemoteMultipleDisabled",
+        "title": "异步多选 · 状态 · 禁用",
+        "line": 199
+      },
+      {
+        "name": "RemoteMultipleInvalid",
+        "title": "异步多选 · 字段错误",
+        "line": 200
+      },
+      {
+        "name": "RemoteMultipleFormValue",
+        "title": "异步多选 · 原生表单值",
+        "line": 201
+      },
+      {
+        "name": "RemoteMultiplePlayground",
+        "title": "异步多选 · 参数调试",
+        "line": 202
+      }
+    ]
+  },
+  "accordion": {
+    "file": "apps/storybook/stories/basic/accordion.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "状态 · 全部收起",
+        "line": 45
+      },
+      {
+        "name": "Expanded",
+        "title": "状态 · 默认展开",
+        "line": 49
+      },
+      {
+        "name": "Multiple",
+        "title": "行为 · 多项展开",
+        "line": 53
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 57
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 63
+      }
+    ]
+  },
+  "collapsible": {
+    "file": "apps/storybook/stories/basic/collapsible.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "状态 · 默认收起",
+        "line": 30
+      },
+      {
+        "name": "Expanded",
+        "title": "状态 · 默认展开",
+        "line": 48
+      },
+      {
+        "name": "Row",
+        "title": "行式触发器",
+        "line": 53
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 57
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 64
+      }
+    ]
+  },
+  "tabs": {
+    "file": "apps/storybook/stories/basic/tabs.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "默认填充",
+        "line": 30
+      },
+      {
+        "name": "Line",
+        "title": "下划线",
+        "line": 31
+      },
+      {
+        "name": "DisabledTab",
+        "title": "含禁用标签",
+        "line": 32
+      },
+      {
+        "name": "ReadingSurfaces",
+        "title": "阅读面板与宽表焦点",
+        "line": 34
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 66
+      }
+    ]
+  },
+  "dialog": {
+    "file": "apps/storybook/stories/basic/dialog.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 26
+      },
+      {
+        "name": "Default",
+        "title": "状态 · 已打开",
+        "line": 89
+      },
+      {
+        "name": "FooterClose",
+        "title": "布局 · 页脚关闭操作",
+        "line": 93
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 保存中",
+        "line": 97
+      },
+      {
+        "name": "CompactConfirmation",
+        "title": "布局 · 紧凑确认",
+        "line": 103
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 109
+      }
+    ]
+  },
+  "alert-dialog": {
+    "file": "apps/storybook/stories/basic/alert-dialog.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "尺寸 · 默认确认框",
+        "line": 71
+      },
+      {
+        "name": "Small",
+        "title": "尺寸 · 紧凑确认框",
+        "line": 75
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 提交中",
+        "line": 79
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 85
+      }
+    ]
+  },
+  "dropdown-menu": {
+    "file": "apps/storybook/stories/basic/dropdown-menu.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "条目 · 普通操作",
+        "line": 73
+      },
+      {
+        "name": "Disabled",
+        "title": "条目 · 禁用操作",
+        "line": 77
+      },
+      {
+        "name": "Destructive",
+        "title": "条目 · 危险操作",
+        "line": 81
+      },
+      {
+        "name": "Checkbox",
+        "title": "条目 · 复选操作",
+        "line": 85
+      },
+      {
+        "name": "Motion",
+        "title": "动效 · 打开与关闭",
+        "line": 89
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 115
+      }
+    ]
+  },
+  "context-menu": {
+    "file": "apps/storybook/stories/basic/context-menu.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "条目 · 普通操作",
+        "line": 55
+      },
+      {
+        "name": "Disabled",
+        "title": "条目 · 禁用操作",
+        "line": 59
+      },
+      {
+        "name": "Destructive",
+        "title": "条目 · 危险操作",
+        "line": 63
+      },
+      {
+        "name": "Checkbox",
+        "title": "条目 · 复选操作",
+        "line": 67
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 73
+      }
+    ]
+  },
+  "popover": {
+    "file": "apps/storybook/stories/basic/popover.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 22
+      },
+      {
+        "name": "CompactList",
+        "title": "紧凑单行列表",
+        "line": 38
+      },
+      {
+        "name": "LongList",
+        "title": "长路径与滚动",
+        "line": 39
+      },
+      {
+        "name": "StackedList",
+        "title": "显式多行",
+        "line": 40
+      },
+      {
+        "name": "EmptyList",
+        "title": "空列表",
+        "line": 41
+      },
+      {
+        "name": "Default",
+        "title": "打开的浮层",
+        "line": 44
+      },
+      {
+        "name": "HoverMode",
+        "title": "悬停预览模式",
+        "line": 45
+      },
+      {
+        "name": "StartAligned",
+        "title": "起点对齐",
+        "line": 69
+      },
+      {
+        "name": "EndAligned",
+        "title": "终点对齐",
+        "line": 70
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 72
+      }
+    ]
+  },
+  "tooltip": {
+    "file": "apps/storybook/stories/basic/tooltip.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "文字提示",
+        "line": 28
+      },
+      {
+        "name": "WithShortcut",
+        "title": "快捷键提示",
+        "line": 29
+      },
+      {
+        "name": "Right",
+        "title": "右侧提示",
+        "line": 30
+      },
+      {
+        "name": "Bottom",
+        "title": "底部提示",
+        "line": 31
+      },
+      {
+        "name": "Left",
+        "title": "左侧提示",
+        "line": 32
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 34
+      }
+    ]
+  },
+  "drawer": {
+    "file": "apps/storybook/stories/basic/drawer.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 33
+      },
+      {
+        "name": "Right",
+        "title": "右侧抽屉",
+        "line": 55
+      },
+      {
+        "name": "Left",
+        "title": "左侧抽屉",
+        "line": 60
+      },
+      {
+        "name": "Top",
+        "title": "顶部抽屉",
+        "line": 65
+      },
+      {
+        "name": "Bottom",
+        "title": "底部抽屉",
+        "line": 70
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 76
+      }
+    ]
+  },
+  "card": {
+    "file": "apps/storybook/stories/basic/card.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "尺寸 · 默认",
+        "line": 51
+      },
+      {
+        "name": "Small",
+        "title": "尺寸 · 紧凑",
+        "line": 55
+      },
+      {
+        "name": "WithFooter",
+        "title": "组合 · 页脚",
+        "line": 59
+      },
+      {
+        "name": "DividedRegions",
+        "title": "组合 · 分区留白",
+        "line": 64
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 70
+      }
+    ]
+  },
+  "alert": {
+    "file": "apps/storybook/stories/basic/alert.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "样式 · 普通提示",
+        "line": 28
+      },
+      {
+        "name": "Destructive",
+        "title": "样式 · 错误提示",
+        "line": 40
+      },
+      {
+        "name": "TitleOnly",
+        "title": "内容 · 仅标题",
+        "line": 52
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 62
+      }
+    ]
+  },
+  "empty": {
+    "file": "apps/storybook/stories/basic/empty.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 46
+      },
+      {
+        "name": "Default",
+        "title": "内容 · 纯文字",
+        "line": 47
+      },
+      {
+        "name": "WithIcon",
+        "title": "内容 · 图标说明",
+        "line": 48
+      },
+      {
+        "name": "NoResults",
+        "title": "场景 · 无搜索结果",
+        "line": 49
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 50
+      }
+    ]
+  },
+  "avatar": {
+    "file": "apps/storybook/stories/basic/avatar.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "尺寸 · 默认",
+        "line": 28
+      },
+      {
+        "name": "Small",
+        "title": "尺寸 · 小",
+        "line": 36
+      },
+      {
+        "name": "Large",
+        "title": "尺寸 · 大",
+        "line": 45
+      },
+      {
+        "name": "WithBadge",
+        "title": "内容 · 状态标记",
+        "line": 54
+      },
+      {
+        "name": "Group",
+        "title": "组合 · 头像组",
+        "line": 69
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 87
+      }
+    ]
+  },
+  "skeleton": {
+    "file": "apps/storybook/stories/basic/skeleton.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "组合示例",
+        "line": 21
+      },
+      {
+        "name": "Default",
+        "title": "文本占位",
+        "line": 25
+      },
+      {
+        "name": "Avatar",
+        "title": "头像占位",
+        "line": 26
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 28
+      }
+    ]
+  },
+  "spinner": {
+    "file": "apps/storybook/stories/basic/spinner.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 21
+      },
+      {
+        "name": "Default",
+        "title": "独立指示器",
+        "line": 25
+      },
+      {
+        "name": "WithLabel",
+        "title": "带状态文字",
+        "line": 26
+      },
+      {
+        "name": "InButton",
+        "title": "按钮加载",
+        "line": 27
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 29
+      }
+    ]
+  },
+  "separator": {
+    "file": "apps/storybook/stories/basic/separator.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 21
+      },
+      {
+        "name": "Horizontal",
+        "title": "水平",
+        "line": 25
+      },
+      {
+        "name": "Vertical",
+        "title": "垂直",
+        "line": 26
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 28
+      }
+    ]
+  },
+  "scroll-area": {
+    "file": "apps/storybook/stories/basic/scroll-area.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 21
+      },
+      {
+        "name": "Horizontal",
+        "title": "水平滚动",
+        "line": 25
+      },
+      {
+        "name": "ShortContent",
+        "title": "无需滚动的短内容",
+        "line": 26
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 28
+      }
+    ]
+  },
+  "progress": {
+    "file": "apps/storybook/stories/basic/progress.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 21
+      },
+      {
+        "name": "Default",
+        "title": "进行中",
+        "line": 26
+      },
+      {
+        "name": "Empty",
+        "title": "尚未开始",
+        "line": 27
+      },
+      {
+        "name": "Complete",
+        "title": "已完成",
+        "line": 28
+      },
+      {
+        "name": "Indeterminate",
+        "title": "进度未知",
+        "line": 29
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 31
+      }
+    ]
+  },
+  "pagination": {
+    "file": "apps/storybook/stories/basic/pagination.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "页码选择",
+        "line": 28
+      },
+      {
+        "name": "WithEllipsis",
+        "title": "省略中间页码",
+        "line": 29
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 31
+      }
+    ]
+  },
+  "breadcrumb": {
+    "file": "apps/storybook/stories/basic/breadcrumb.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "布局 · 层级路径",
+        "line": 27
+      },
+      {
+        "name": "CurrentPage",
+        "title": "内容 · 仅当前页",
+        "line": 48
+      },
+      {
+        "name": "CustomSeparator",
+        "title": "样式 · 斜线分隔",
+        "line": 60
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 83
+      }
+    ]
+  },
+  "command": {
+    "file": "apps/storybook/stories/basic/command.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 27
+      },
+      {
+        "name": "Default",
+        "title": "内容 · 命令与快捷键",
+        "line": 72
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用命令",
+        "line": 76
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 无匹配命令",
+        "line": 80
+      },
+      {
+        "name": "SearchDefault",
+        "title": "搜索列表 · 默认",
+        "line": 242
+      },
+      {
+        "name": "SearchErrorRetry",
+        "title": "搜索列表 · 失败重试",
+        "line": 246
+      },
+      {
+        "name": "ApplicationDialog",
+        "title": "应用级搜索 Dialog",
+        "line": 258
+      },
+      {
+        "name": "ShortcutAndFocus",
+        "title": "快捷键打开与焦点归还",
+        "line": 262
+      },
+      {
+        "name": "ActionFailure",
+        "title": "异步动作失败恢复",
+        "line": 266
+      },
+      {
+        "name": "AsyncSources",
+        "title": "宿主异步搜索源",
+        "line": 329
+      },
+      {
+        "name": "ApplicationPlayground",
+        "title": "应用搜索参数调试",
+        "line": 346
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 459
+      }
+    ]
+  },
+  "splitter": {
+    "file": "apps/storybook/stories/basic/splitter.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 27
+      },
+      {
+        "name": "Default",
+        "title": "横向分栏",
+        "line": 80
+      },
+      {
+        "name": "Vertical",
+        "title": "纵向分栏",
+        "line": 81
+      },
+      {
+        "name": "PlainDivider",
+        "title": "无把手分隔线",
+        "line": 82
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 87
+      }
+    ]
+  },
+  "sidebar": {
+    "file": "apps/storybook/stories/basic/sidebar.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "默认侧栏",
+        "line": 32
+      },
+      {
+        "name": "Floating",
+        "title": "悬浮侧栏",
+        "line": 33
+      },
+      {
+        "name": "Inset",
+        "title": "内嵌工作面",
+        "line": 34
+      },
+      {
+        "name": "IconCollapsed",
+        "title": "图标折叠",
+        "line": 35
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 37
+      }
+    ]
+  },
+  "aspect-ratio": {
+    "file": "apps/storybook/stories/basic/aspect-ratio.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 23
+      },
+      {
+        "name": "Default",
+        "title": "比例 · 16 比 9",
+        "line": 40
+      },
+      {
+        "name": "Standard",
+        "title": "比例 · 4 比 3",
+        "line": 44
+      },
+      {
+        "name": "Square",
+        "title": "比例 · 正方形",
+        "line": 48
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 54
+      }
+    ]
+  },
+  "image-gallery": {
+    "file": "apps/storybook/stories/basic/image-gallery.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互 · 打开、导航与关闭",
+        "line": 16
+      },
+      {
+        "name": "Single",
+        "title": "单张预览",
+        "line": 33
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 34
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 35
+      },
+      {
+        "name": "ErrorState",
+        "title": "失败与重试",
+        "line": 36
+      },
+      {
+        "name": "WithoutThumbnails",
+        "title": "隐藏缩略图",
+        "line": 37
+      },
+      {
+        "name": "Loop",
+        "title": "循环导航",
+        "line": 38
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用预览",
+        "line": 39
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 40
+      },
+      {
+        "name": "ViewerTools",
+        "title": "查看器变换工具",
+        "line": 46
+      },
+      {
+        "name": "DownloadAction",
+        "title": "显式下载回调",
+        "line": 47
+      },
+      {
+        "name": "ToolsHidden",
+        "title": "隐藏查看工具",
+        "line": 48
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 51
+      }
+    ]
+  },
+  "carousel": {
+    "file": "apps/storybook/stories/basic/carousel.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "默认轮播",
+        "line": 30
+      },
+      {
+        "name": "Overview",
+        "title": "交互 · 按钮与指示器",
+        "line": 32
+      },
+      {
+        "name": "Controlled",
+        "title": "受控活动页",
+        "line": 50
+      },
+      {
+        "name": "MultipleVisible",
+        "title": "同时显示两项",
+        "line": 51
+      },
+      {
+        "name": "Looping",
+        "title": "首尾循环",
+        "line": 52
+      },
+      {
+        "name": "Autoplay",
+        "title": "可暂停自动播放",
+        "line": 53
+      },
+      {
+        "name": "PausedAutoplay",
+        "title": "自动播放初始暂停",
+        "line": 54
+      },
+      {
+        "name": "WithoutControls",
+        "title": "隐藏前后按钮",
+        "line": 55
+      },
+      {
+        "name": "WithoutIndicators",
+        "title": "隐藏页指示器",
+        "line": 56
+      },
+      {
+        "name": "InteractiveContent",
+        "title": "幻灯片交互内容",
+        "line": 57
+      },
+      {
+        "name": "Single",
+        "title": "单项内容",
+        "line": 58
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 59
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用交互",
+        "line": 60
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 61
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 64
+      }
+    ]
+  },
+  "compare": {
+    "file": "apps/storybook/stories/basic/compare.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "图像 · 横向对比",
+        "line": 37
+      },
+      {
+        "name": "Template",
+        "title": "模板 · 可交互内容",
+        "line": 38
+      },
+      {
+        "name": "Overview",
+        "title": "交互 · 范围调整",
+        "line": 39
+      },
+      {
+        "name": "Controlled",
+        "title": "受控比例",
+        "line": 90
+      },
+      {
+        "name": "Vertical",
+        "title": "纵向对比",
+        "line": 91
+      },
+      {
+        "name": "QuarterPosition",
+        "title": "25% 初始比例",
+        "line": 97
+      },
+      {
+        "name": "Contain",
+        "title": "完整适配图像",
+        "line": 101
+      },
+      {
+        "name": "FineStep",
+        "title": "细粒度键盘步进",
+        "line": 105
+      },
+      {
+        "name": "LoadingBefore",
+        "title": "调整前加载中",
+        "line": 109
+      },
+      {
+        "name": "LoadingAfter",
+        "title": "调整后加载中",
+        "line": 113
+      },
+      {
+        "name": "ErrorBefore",
+        "title": "调整前失败",
+        "line": 117
+      },
+      {
+        "name": "ErrorAfter",
+        "title": "调整后失败",
+        "line": 121
+      },
+      {
+        "name": "BothErrors",
+        "title": "两侧均失败",
+        "line": 125
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用调整",
+        "line": 129
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 133
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 153
+      }
+    ]
+  },
+  "input-otp": {
+    "file": "apps/storybook/stories/basic/input-otp.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "布局 · 分组输入",
+        "line": 81
+      },
+      {
+        "name": "Continuous",
+        "title": "布局 · 连续输入",
+        "line": 85
+      },
+      {
+        "name": "Complete",
+        "title": "状态 · 已填满",
+        "line": 89
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 93
+      },
+      {
+        "name": "Invalid",
+        "title": "状态 · 校验错误",
+        "line": 97
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 103
+      }
+    ]
+  },
+  "item": {
+    "file": "apps/storybook/stories/basic/item.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "默认示例",
+        "line": 29
+      },
+      {
+        "name": "Outline",
+        "title": "描边",
+        "line": 30
+      },
+      {
+        "name": "Muted",
+        "title": "柔和背景",
+        "line": 31
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 32
+      },
+      {
+        "name": "ExtraSmall",
+        "title": "更小尺寸",
+        "line": 33
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 35
+      }
+    ]
+  },
+  "kbd": {
+    "file": "apps/storybook/stories/basic/kbd.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 21
+      },
+      {
+        "name": "Default",
+        "title": "单键",
+        "line": 25
+      },
+      {
+        "name": "KeyCombination",
+        "title": "组合快捷键",
+        "line": 26
+      },
+      {
+        "name": "TextKey",
+        "title": "带文字的按键",
+        "line": 27
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 29
+      }
+    ]
+  },
+  "navigation-menu": {
+    "file": "apps/storybook/stories/basic/navigation-menu.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 22
+      },
+      {
+        "name": "Default",
+        "title": "普通链接导航",
+        "line": 26
+      },
+      {
+        "name": "Dropdown",
+        "title": "展开文档导航",
+        "line": 27
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 29
+      }
+    ]
+  },
+  "menubar": {
+    "file": "apps/storybook/stories/basic/menubar.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "交互演示",
+        "line": 22
+      },
+      {
+        "name": "CheckboxItems",
+        "title": "复选菜单项",
+        "line": 26
+      },
+      {
+        "name": "RadioItems",
+        "title": "单选菜单项",
+        "line": 27
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 29
+      }
+    ]
+  },
+  "toast": {
+    "file": "apps/storybook/stories/basic/toast.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "成功与关闭",
+        "line": 11
+      },
+      {
+        "name": "Undo",
+        "title": "撤销操作",
+        "line": 21
+      },
+      {
+        "name": "Async",
+        "title": "异步加载到成功",
+        "line": 28
+      },
+      {
+        "name": "Error",
+        "title": "高优先级错误",
+        "line": 40
+      },
+      {
+        "name": "Information",
+        "title": "普通信息",
+        "line": 43
+      },
+      {
+        "name": "Loading",
+        "title": "持续加载",
+        "line": 44
+      },
+      {
+        "name": "PositionedStack",
+        "title": "局部通知堆叠与操作",
+        "line": 57
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 73
+      }
+    ]
+  },
+  "number-field": {
+    "file": "apps/storybook/stories/basic/number-field.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "步进与边界",
+        "line": 11
+      },
+      {
+        "name": "Currency",
+        "title": "本地化金额",
+        "line": 22
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 23
+      },
+      {
+        "name": "Invalid",
+        "title": "错误说明",
+        "line": 24
+      },
+      {
+        "name": "Empty",
+        "title": "可空数值",
+        "line": 25
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 27
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 29
+      }
+    ]
+  },
+  "meter": {
+    "file": "apps/storybook/stories/basic/meter.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "存储容量",
+        "line": 29
+      },
+      {
+        "name": "Warning",
+        "title": "接近容量上限",
+        "line": 42
+      },
+      {
+        "name": "Zero",
+        "title": "零值容量",
+        "line": 43
+      },
+      {
+        "name": "Quality",
+        "title": "数据质量",
+        "line": 44
+      },
+      {
+        "name": "Danger",
+        "title": "危险阈值",
+        "line": 46
+      },
+      {
+        "name": "SegmentedDefault",
+        "title": "分段 · 存储构成",
+        "line": 62
+      },
+      {
+        "name": "SegmentedLegendFirst",
+        "title": "分段 · 图例在前",
+        "line": 75
+      },
+      {
+        "name": "SegmentedWithoutLegend",
+        "title": "分段 · 隐藏图例",
+        "line": 89
+      },
+      {
+        "name": "SegmentedZero",
+        "title": "分段 · 零值",
+        "line": 103
+      },
+      {
+        "name": "SegmentedOverflow",
+        "title": "分段 · 超额",
+        "line": 116
+      },
+      {
+        "name": "SegmentedLongLabels",
+        "title": "分段 · 长标签",
+        "line": 132
+      },
+      {
+        "name": "SegmentedSanitizedValues",
+        "title": "分段 · 异常输入归零",
+        "line": 159
+      },
+      {
+        "name": "SegmentedProgress",
+        "title": "分段 · 任务进度",
+        "line": 175
+      },
+      {
+        "name": "SegmentedIndeterminateProgress",
+        "title": "分段 · 未知任务进度",
+        "line": 192
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 206
+      }
+    ]
+  },
+  "rating": {
+    "file": "apps/storybook/stories/basic/rating.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "交互评分",
+        "line": 106
+      },
+      {
+        "name": "Empty",
+        "title": "未评分",
+        "line": 111
+      },
+      {
+        "name": "HalfStep",
+        "title": "半星精度",
+        "line": 120
+      },
+      {
+        "name": "QuarterStep",
+        "title": "四分之一精度",
+        "line": 125
+      },
+      {
+        "name": "TenLevels",
+        "title": "十级评分",
+        "line": 129
+      },
+      {
+        "name": "Required",
+        "title": "必填且不可清除",
+        "line": 133
+      },
+      {
+        "name": "ReadOnly",
+        "title": "只读展示",
+        "line": 143
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 154
+      },
+      {
+        "name": "Invalid",
+        "title": "错误反馈",
+        "line": 158
+      },
+      {
+        "name": "WithoutHover",
+        "title": "关闭悬停预览",
+        "line": 168
+      },
+      {
+        "name": "WithoutClear",
+        "title": "关闭清除",
+        "line": 172
+      },
+      {
+        "name": "CustomIcon",
+        "title": "自定义内容",
+        "line": 176
+      },
+      {
+        "name": "Sizes",
+        "title": "尺寸对比",
+        "line": 190
+      },
+      {
+        "name": "Tones",
+        "title": "语义色对比",
+        "line": 201
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 213
+      }
+    ]
+  },
+  "knob": {
+    "file": "apps/storybook/stories/basic/knob.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "交互旋钮",
+        "line": 104
+      },
+      {
+        "name": "MinMax",
+        "title": "自定义范围",
+        "line": 109
+      },
+      {
+        "name": "FineStep",
+        "title": "小数步进",
+        "line": 121
+      },
+      {
+        "name": "Temperature",
+        "title": "温度读数",
+        "line": 133
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 147
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 158
+      },
+      {
+        "name": "Invalid",
+        "title": "错误反馈",
+        "line": 162
+      },
+      {
+        "name": "WithoutRange",
+        "title": "隐藏范围文字",
+        "line": 172
+      },
+      {
+        "name": "Small",
+        "title": "小尺寸",
+        "line": 176
+      },
+      {
+        "name": "Large",
+        "title": "大尺寸",
+        "line": 180
+      },
+      {
+        "name": "ThinStroke",
+        "title": "细轨道",
+        "line": 184
+      },
+      {
+        "name": "ThickStroke",
+        "title": "粗轨道",
+        "line": 194
+      },
+      {
+        "name": "Sizes",
+        "title": "尺寸对比",
+        "line": 204
+      },
+      {
+        "name": "Tones",
+        "title": "语义色对比",
+        "line": 215
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 228
+      }
+    ]
+  },
+  "date-picker": {
+    "file": "apps/storybook/stories/complex/DatePicker.stories.tsx",
+    "examples": [
+      {
+        "name": "Overview",
+        "title": "所有形态",
+        "line": 12
+      },
+      {
+        "name": "DatePlayground",
+        "title": "单日 · 参数调试",
+        "line": 14
+      },
+      {
+        "name": "DateLocalizedOrder",
+        "title": "单日 · Locale 顺序",
+        "line": 15
+      },
+      {
+        "name": "DateEmpty",
+        "title": "单日 · 空值与必填",
+        "line": 16
+      },
+      {
+        "name": "DateRange",
+        "title": "单日 · 日期范围",
+        "line": 17
+      },
+      {
+        "name": "DateDisabledDates",
+        "title": "单日 · 禁用日期",
+        "line": 18
+      },
+      {
+        "name": "DateInvalidDraft",
+        "title": "单日 · 无效日期与恢复",
+        "line": 19
+      },
+      {
+        "name": "DateKeyboardSegments",
+        "title": "单日 · 键盘分段调整",
+        "line": 20
+      },
+      {
+        "name": "DateCalendarSync",
+        "title": "单日 · 日历联动",
+        "line": 21
+      },
+      {
+        "name": "DateClearable",
+        "title": "单日 · 清除日期",
+        "line": 22
+      },
+      {
+        "name": "DateReadOnly",
+        "title": "单日 · 状态 · 只读",
+        "line": 23
+      },
+      {
+        "name": "DateDisabled",
+        "title": "单日 · 状态 · 禁用",
+        "line": 24
+      },
+      {
+        "name": "DateFieldError",
+        "title": "单日 · 字段错误",
+        "line": 25
+      },
+      {
+        "name": "DateControlledCommit",
+        "title": "单日 · 受控提交事件",
+        "line": 26
+      },
+      {
+        "name": "DateNativeForm",
+        "title": "单日 · 原生表单值",
+        "line": 27
+      },
+      {
+        "name": "TimePlayground",
+        "title": "时间 · 参数调试",
+        "line": 28
+      },
+      {
+        "name": "TimeTwentyFourHour",
+        "title": "时间 · 24 小时制",
+        "line": 29
+      },
+      {
+        "name": "TimeTwelveHour",
+        "title": "时间 · 12 小时制",
+        "line": 30
+      },
+      {
+        "name": "TimeWithSeconds",
+        "title": "时间 · 秒精度",
+        "line": 31
+      },
+      {
+        "name": "TimeStepped",
+        "title": "时间 · 分钟与秒步进",
+        "line": 32
+      },
+      {
+        "name": "TimeRange",
+        "title": "时间 · 时间范围",
+        "line": 33
+      },
+      {
+        "name": "TimeInvalidDraft",
+        "title": "时间 · 无效时间与恢复",
+        "line": 34
+      },
+      {
+        "name": "TimeKeyboardSegments",
+        "title": "时间 · 键盘分段调整",
+        "line": 35
+      },
+      {
+        "name": "TimeEmpty",
+        "title": "时间 · 空值与必填",
+        "line": 36
+      },
+      {
+        "name": "TimeClearable",
+        "title": "时间 · 清除时间",
+        "line": 37
+      },
+      {
+        "name": "TimeReadOnly",
+        "title": "时间 · 状态 · 只读",
+        "line": 38
+      },
+      {
+        "name": "TimeDisabled",
+        "title": "时间 · 状态 · 禁用",
+        "line": 39
+      },
+      {
+        "name": "TimeFieldError",
+        "title": "时间 · 字段错误",
+        "line": 40
+      },
+      {
+        "name": "TimeNativeForm",
+        "title": "时间 · 原生表单值",
+        "line": 41
+      },
+      {
+        "name": "TimeNoAvailableTime",
+        "title": "时间 · 状态 · 无可选时间",
+        "line": 42
+      },
+      {
+        "name": "DateTimePlayground",
+        "title": "日期时间 · 参数调试",
+        "line": 43
+      },
+      {
+        "name": "DateTimeLocalDateTime",
+        "title": "日期时间 · 本地日期时间",
+        "line": 44
+      },
+      {
+        "name": "DateTimeWithSeconds",
+        "title": "日期时间 · 秒精度",
+        "line": 45
+      },
+      {
+        "name": "DateTimeTwelveHour",
+        "title": "日期时间 · 12 小时显示",
+        "line": 46
+      },
+      {
+        "name": "DateTimeCrossDayRange",
+        "title": "日期时间 · 跨日范围",
+        "line": 47
+      },
+      {
+        "name": "DateTimeSameDayRange",
+        "title": "日期时间 · 同日范围",
+        "line": 48
+      },
+      {
+        "name": "DateTimeEmpty",
+        "title": "日期时间 · 空值与逐步填写",
+        "line": 49
+      },
+      {
+        "name": "DateTimeDisabledDate",
+        "title": "日期时间 · 禁用日期",
+        "line": 50
+      },
+      {
+        "name": "DateTimeRequired",
+        "title": "日期时间 · 必填",
+        "line": 51
+      },
+      {
+        "name": "DateTimeReadOnly",
+        "title": "日期时间 · 状态 · 只读",
+        "line": 52
+      },
+      {
+        "name": "DateTimeDisabled",
+        "title": "日期时间 · 状态 · 禁用",
+        "line": 53
+      },
+      {
+        "name": "DateTimeFieldError",
+        "title": "日期时间 · 字段错误",
+        "line": 54
+      },
+      {
+        "name": "DateTimeNativeForm",
+        "title": "日期时间 · 原生表单值",
+        "line": 55
+      },
+      {
+        "name": "DateTimeTimezoneBoundary",
+        "title": "日期时间 · 时区边界说明",
+        "line": 56
+      },
+      {
+        "name": "RangeInteractive",
+        "title": "日期范围 · 交互 · 校验、应用与取消",
+        "line": 57
+      },
+      {
+        "name": "RangeDisabled",
+        "title": "日期范围 · 状态 · 禁用",
+        "line": 58
+      },
+      {
+        "name": "RangeDefault",
+        "title": "日期范围 · 已选择日期范围",
+        "line": 59
+      },
+      {
+        "name": "RangeUnselected",
+        "title": "日期范围 · 未选择日期范围",
+        "line": 60
+      },
+      {
+        "name": "RangeBounded",
+        "title": "日期范围 · 限制可选日期",
+        "line": 61
+      },
+      {
+        "name": "RangePresetDraft",
+        "title": "日期范围 · 常用范围草稿",
+        "line": 62
+      },
+      {
+        "name": "RangeEnglishLocale",
+        "title": "日期范围 · 英文 locale 与格式",
+        "line": 63
+      },
+      {
+        "name": "RangePresetBounds",
+        "title": "日期范围 · 预设与上下界",
+        "line": 64
+      },
+      {
+        "name": "RangeCustomPresets",
+        "title": "日期范围 · 自定义预设",
+        "line": 65
+      },
+      {
+        "name": "RangeWithoutPresets",
+        "title": "日期范围 · 隐藏预设",
+        "line": 66
+      },
+      {
+        "name": "RangePlayground",
+        "title": "日期范围 · 参数调试",
+        "line": 67
+      },
+      {
+        "name": "DateTimeRangePlayground",
+        "title": "日期时间范围 · 参数调试",
+        "line": 68
+      },
+      {
+        "name": "DateTimeRangeCrossDay",
+        "title": "日期时间范围 · 跨日范围",
+        "line": 69
+      },
+      {
+        "name": "DateTimeRangeSameDay",
+        "title": "日期时间范围 · 同日范围",
+        "line": 70
+      },
+      {
+        "name": "DateTimeRangeInverted",
+        "title": "日期时间范围 · 倒置范围",
+        "line": 71
+      },
+      {
+        "name": "DateTimeRangeBounded",
+        "title": "日期时间范围 · 全局上下限",
+        "line": 72
+      },
+      {
+        "name": "DateTimeRangeWithSeconds",
+        "title": "日期时间范围 · 秒精度",
+        "line": 73
+      },
+      {
+        "name": "DateTimeRangeTwelveHour",
+        "title": "日期时间范围 · 12 小时显示",
+        "line": 74
+      },
+      {
+        "name": "DateTimeRangeTimeZoneMetadata",
+        "title": "日期时间范围 · IANA 时区元数据",
+        "line": 75
+      },
+      {
+        "name": "DateTimeRangeInvalidTimeZone",
+        "title": "日期时间范围 · 无效时区",
+        "line": 76
+      },
+      {
+        "name": "DateTimeRangePartial",
+        "title": "日期时间范围 · 未完整范围",
+        "line": 77
+      },
+      {
+        "name": "DateTimeRangeRequired",
+        "title": "日期时间范围 · 必填空值",
+        "line": 78
+      },
+      {
+        "name": "DateTimeRangeReadOnly",
+        "title": "日期时间范围 · 状态 · 只读",
+        "line": 79
+      },
+      {
+        "name": "DateTimeRangeDisabled",
+        "title": "日期时间范围 · 状态 · 禁用",
+        "line": 80
+      },
+      {
+        "name": "DateTimeRangeFieldError",
+        "title": "日期时间范围 · 业务错误",
+        "line": 81
+      },
+      {
+        "name": "DateTimeRangeNativeForm",
+        "title": "日期时间范围 · 稳定原生表单值",
+        "line": 82
+      },
+      {
+        "name": "CalendarDefault",
+        "title": "内联日历 · 选择 · 单日",
+        "line": 83
+      },
+      {
+        "name": "CalendarMultiple",
+        "title": "内联日历 · 选择 · 多日",
+        "line": 84
+      },
+      {
+        "name": "CalendarRange",
+        "title": "内联日历 · 选择 · 日期范围",
+        "line": 85
+      },
+      {
+        "name": "CalendarDisabledDates",
+        "title": "内联日历 · 状态 · 禁用周末",
+        "line": 86
+      },
+      {
+        "name": "CalendarDropdownCaption",
+        "title": "内联日历 · 导航 · 月年选择器",
+        "line": 87
+      },
+      {
+        "name": "CalendarPlayground",
+        "title": "内联日历 · 参数调试",
+        "line": 88
+      }
+    ]
+  },
+  "activity-timeline": {
+    "file": "apps/storybook/stories/complex/ActivityTimeline.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "并行活动与重叠时段",
+        "line": 23
+      },
+      {
+        "name": "Empty",
+        "title": "空时间范围",
+        "line": 24
+      },
+      {
+        "name": "Bounded",
+        "title": "裁剪到选定时段",
+        "line": 25
+      },
+      {
+        "name": "Details",
+        "title": "自定义活动详情",
+        "line": 26
+      },
+      {
+        "name": "Keyboard",
+        "title": "键盘选择活动",
+        "line": 30
+      }
+    ]
+  },
+  "kanban": {
+    "file": "apps/storybook/stories/complex/Kanban.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 12
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 23
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 24
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 25
+      },
+      {
+        "name": "SaveFailure",
+        "title": "状态 · 保存失败",
+        "line": 26
+      },
+      {
+        "name": "AtCapacity",
+        "title": "列容量与禁止移动",
+        "line": 28
+      },
+      {
+        "name": "CardContent",
+        "title": "组合 · 卡片内容",
+        "line": 38
+      }
+    ]
+  },
+  "scheduler": {
+    "file": "apps/storybook/stories/complex/Scheduler.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 8
+      },
+      {
+        "name": "Day",
+        "title": "视图 · 日",
+        "line": 9
+      },
+      {
+        "name": "Month",
+        "title": "视图 · 月",
+        "line": 10
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 11
+      },
+      {
+        "name": "SaveFailure",
+        "title": "状态 · 保存失败",
+        "line": 12
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 13
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 14
+      },
+      {
+        "name": "CustomGrid",
+        "title": "本地化、时间范围与事件槽",
+        "line": 15
+      }
+    ]
+  },
+  "chart": {
+    "file": "apps/storybook/stories/complex/Chart.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 7
+      },
+      {
+        "name": "Bar",
+        "title": "图形 · 柱状图",
+        "line": 8
+      },
+      {
+        "name": "Area",
+        "title": "图形 · 面积图",
+        "line": 9
+      },
+      {
+        "name": "Pie",
+        "title": "图形 · 饼图",
+        "line": 10
+      },
+      {
+        "name": "Donut",
+        "title": "图形 · 环形图",
+        "line": 11
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 12
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 13
+      },
+      {
+        "name": "Error",
+        "title": "状态 · 错误",
+        "line": 14
+      },
+      {
+        "name": "NegativeValues",
+        "title": "数据 · 负值",
+        "line": 15
+      },
+      {
+        "name": "InvalidData",
+        "title": "数据 · 无效值",
+        "line": 16
+      },
+      {
+        "name": "Retry",
+        "title": "交互 · 重试",
+        "line": 17
+      },
+      {
+        "name": "LongLabels",
+        "title": "内容 · 长标签",
+        "line": 18
+      }
+    ]
+  },
+  "overlay-provider": {
+    "file": "apps/storybook/stories/complex/OverlayProvider.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 96
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 133
+      },
+      {
+        "name": "DialogResult",
+        "title": "Dialog 返回结果",
+        "line": 135
+      },
+      {
+        "name": "DrawerResult",
+        "title": "Drawer 侧边详情",
+        "line": 146
+      },
+      {
+        "name": "AlertDialogResult",
+        "title": "AlertDialog 危险确认",
+        "line": 157
+      },
+      {
+        "name": "NonDismissible",
+        "title": "阻止 Escape 与外部关闭",
+        "line": 168
+      },
+      {
+        "name": "Nested",
+        "title": "嵌套确认与焦点",
+        "line": 196
+      },
+      {
+        "name": "ConcurrentStack",
+        "title": "并发栈",
+        "line": 213
+      },
+      {
+        "name": "PatchOpenOverlay",
+        "title": "更新已打开浮层",
+        "line": 229
+      },
+      {
+        "name": "CloseAll",
+        "title": "关闭全部",
+        "line": 246
+      },
+      {
+        "name": "AncestorClose",
+        "title": "父层关闭子层收口",
+        "line": 263
+      },
+      {
+        "name": "ProviderUnmount",
+        "title": "卸载收口",
+        "line": 283
+      },
+      {
+        "name": "HandleDismiss",
+        "title": "句柄关闭",
+        "line": 301
+      }
+    ]
+  },
+  "inline-edit": {
+    "file": "apps/storybook/stories/complex/InlineEdit.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 24
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 43
+      },
+      {
+        "name": "IconActions",
+        "title": "图标操作与同排编辑",
+        "line": 44
+      },
+      {
+        "name": "NumberValue",
+        "title": "数字范围",
+        "line": 60
+      },
+      {
+        "name": "RequiredError",
+        "title": "必填校验",
+        "line": 61
+      },
+      {
+        "name": "AsyncFailure",
+        "title": "异步失败保留草稿",
+        "line": 62
+      },
+      {
+        "name": "AsyncPending",
+        "title": "异步保存中可取消",
+        "line": 63
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 64
+      },
+      {
+        "name": "ReadOnly",
+        "title": "只读显示",
+        "line": 65
+      },
+      {
+        "name": "EmptyValue",
+        "title": "空值占位",
+        "line": 66
+      },
+      {
+        "name": "CustomDisplay",
+        "title": "自定义显示槽",
+        "line": 67
+      },
+      {
+        "name": "CustomEditor",
+        "title": "自定义编辑槽",
+        "line": 68
+      },
+      {
+        "name": "KeyboardFlow",
+        "title": "键盘提交与焦点恢复",
+        "line": 69
+      }
+    ]
+  },
+  "toolbar": {
+    "file": "apps/storybook/stories/complex/Toolbar.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 60
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 85
+      },
+      {
+        "name": "ActionGroups",
+        "title": "命令分组",
+        "line": 87
+      },
+      {
+        "name": "ToggleStates",
+        "title": "切换状态",
+        "line": 92
+      },
+      {
+        "name": "MenuOverflow",
+        "title": "溢出菜单",
+        "line": 97
+      },
+      {
+        "name": "ScrollOverflow",
+        "title": "横向滚动保留动作",
+        "line": 102
+      },
+      {
+        "name": "DisabledAndLoading",
+        "title": "禁用与忙碌",
+        "line": 107
+      },
+      {
+        "name": "StatusAndLabels",
+        "title": "文字标签与状态",
+        "line": 112
+      },
+      {
+        "name": "KeyboardNavigation",
+        "title": "方向键漫游焦点",
+        "line": 117
+      },
+      {
+        "name": "EntireToolbarDisabled",
+        "title": "整栏禁用",
+        "line": 133
+      },
+      {
+        "name": "CustomLoadingIcon",
+        "title": "宿主状态内容",
+        "line": 138
+      }
+    ]
+  },
+  "banner": {
+    "file": "apps/storybook/stories/complex/Banner.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 34
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 59
+      },
+      {
+        "name": "Tones",
+        "title": "语义状态",
+        "line": 60
+      },
+      {
+        "name": "TitleOnly",
+        "title": "仅标题",
+        "line": 61
+      },
+      {
+        "name": "LongContent",
+        "title": "长内容",
+        "line": 62
+      },
+      {
+        "name": "Narrow",
+        "title": "窄容器",
+        "line": 63
+      },
+      {
+        "name": "ActionDisabled",
+        "title": "动作禁用",
+        "line": 64
+      },
+      {
+        "name": "ActionLoading",
+        "title": "动作忙碌",
+        "line": 65
+      },
+      {
+        "name": "PoliteLive",
+        "title": "动态礼貌播报",
+        "line": 66
+      },
+      {
+        "name": "AssertiveLive",
+        "title": "动态紧急播报",
+        "line": 67
+      },
+      {
+        "name": "ControlledDismiss",
+        "title": "受控关闭与重新显示",
+        "line": 73
+      }
+    ]
+  },
+  "user": {
+    "file": "apps/storybook/stories/complex/User.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 85
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 122
+      },
+      {
+        "name": "LongContent",
+        "title": "长名称与说明",
+        "line": 131
+      },
+      {
+        "name": "MissingAvatar",
+        "title": "缺少头像与自动缩写",
+        "line": 155
+      },
+      {
+        "name": "TextOnly",
+        "title": "纯文字资料",
+        "line": 160
+      },
+      {
+        "name": "ProfileLink",
+        "title": "资料链接与头像状态",
+        "line": 165
+      },
+      {
+        "name": "StatusTones",
+        "title": "可读状态",
+        "line": 182
+      },
+      {
+        "name": "VisibleActions",
+        "title": "文字操作",
+        "line": 194
+      },
+      {
+        "name": "DisabledAction",
+        "title": "单项操作禁用",
+        "line": 203
+      },
+      {
+        "name": "LoadingAction",
+        "title": "单项操作忙碌",
+        "line": 212
+      },
+      {
+        "name": "DisabledRow",
+        "title": "整行禁用",
+        "line": 221
+      },
+      {
+        "name": "VerticalCard",
+        "title": "纵向资料卡",
+        "line": 230
+      },
+      {
+        "name": "CustomTrailingContent",
+        "title": "独立宿主内容",
+        "line": 248
+      }
+    ]
+  },
+  "confirm-popover": {
+    "file": "apps/storybook/stories/complex/ConfirmPopover.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 52
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 107
+      },
+      {
+        "name": "Destructive",
+        "title": "危险确认",
+        "line": 109
+      },
+      {
+        "name": "WithDetails",
+        "title": "附加详情",
+        "line": 122
+      },
+      {
+        "name": "ExternalPending",
+        "title": "外部忙碌状态",
+        "line": 136
+      },
+      {
+        "name": "HostError",
+        "title": "宿主错误状态",
+        "line": 149
+      },
+      {
+        "name": "AsyncSuccess",
+        "title": "异步成功",
+        "line": 183
+      },
+      {
+        "name": "AsyncFailure",
+        "title": "异步失败与重试",
+        "line": 184
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用触发器",
+        "line": 186
+      },
+      {
+        "name": "KeyboardFocus",
+        "title": "键盘关闭与焦点恢复",
+        "line": 198
+      }
+    ]
+  },
+  "form": {
+    "file": "apps/storybook/stories/complex/Form.stories.tsx",
+    "examples": [
+      {
+        "name": "DynamicPlayground",
+        "title": "动态条件表单参数调试",
+        "line": 14
+      },
+      {
+        "name": "DynamicTeam",
+        "title": "团队条件字段",
+        "line": 20
+      },
+      {
+        "name": "DynamicDiscard",
+        "title": "隐藏时清除",
+        "line": 21
+      },
+      {
+        "name": "DynamicDisabled",
+        "title": "动态表单禁用",
+        "line": 22
+      },
+      {
+        "name": "DynamicFailure",
+        "title": "动态表单保存失败",
+        "line": 23
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 25
+      },
+      {
+        "name": "Default",
+        "title": "工作区设置",
+        "line": 37
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 38
+      },
+      {
+        "name": "WithoutDescriptions",
+        "title": "紧凑字段",
+        "line": 39
+      },
+      {
+        "name": "SubmitFailure",
+        "title": "保存失败保留草稿",
+        "line": 40
+      },
+      {
+        "name": "FieldFailure",
+        "title": "服务端字段错误",
+        "line": 49
+      },
+      {
+        "name": "Validation",
+        "title": "交互 · 校验和重置",
+        "line": 58
+      },
+      {
+        "name": "AsyncValidation",
+        "title": "异步名称校验",
+        "line": 72
+      },
+      {
+        "name": "ArrayPlayground",
+        "title": "嵌套与数组参数调试",
+        "line": 81
+      },
+      {
+        "name": "ArrayEmpty",
+        "title": "数组空态",
+        "line": 87
+      },
+      {
+        "name": "ArrayReadOnly",
+        "title": "数组只读",
+        "line": 88
+      },
+      {
+        "name": "ArrayDisabled",
+        "title": "数组禁用",
+        "line": 89
+      },
+      {
+        "name": "NestedAndArray",
+        "title": "交互 · 数组重复校验与移动",
+        "line": 90
+      },
+      {
+        "name": "ControlsAndTransform",
+        "title": "选择器、开关与值转换",
+        "line": 107
+      },
+      {
+        "name": "AsyncPlayground",
+        "title": "异步校验参数调试",
+        "line": 123
+      },
+      {
+        "name": "AsyncDisabled",
+        "title": "异步 · 禁用",
+        "line": 130
+      },
+      {
+        "name": "AsyncManualResponses",
+        "title": "异步 · 手动响应",
+        "line": 131
+      },
+      {
+        "name": "AsyncSubmitFailure",
+        "title": "异步 · 提交失败",
+        "line": 145
+      },
+      {
+        "name": "AsyncFieldFailure",
+        "title": "异步 · 字段校验失败",
+        "line": 146
+      }
+    ]
+  },
+  "virtual-scroller": {
+    "file": "apps/storybook/stories/complex/VirtualScroller.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 10
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 15
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 16
+      },
+      {
+        "name": "Error",
+        "title": "状态 · 错误",
+        "line": 17
+      },
+      {
+        "name": "Sparse",
+        "title": "数据 · 稀疏",
+        "line": 18
+      },
+      {
+        "name": "LocalItems",
+        "title": "本地数组",
+        "line": 19
+      },
+      {
+        "name": "DynamicRows",
+        "title": "动态高度、锚点与焦点",
+        "line": 29
+      },
+      {
+        "name": "Grid",
+        "title": "双向网格",
+        "line": 31
+      },
+      {
+        "name": "GridEmpty",
+        "title": "网格 · 空内容",
+        "line": 42
+      },
+      {
+        "name": "GridLoading",
+        "title": "网格 · 加载中",
+        "line": 43
+      },
+      {
+        "name": "GridError",
+        "title": "网格 · 错误",
+        "line": 44
+      },
+      {
+        "name": "CompactData",
+        "title": "紧凑大数据",
+        "line": 45
+      }
+    ]
+  },
+  "tree": {
+    "file": "apps/storybook/stories/complex/Tree.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 12
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 24
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 25
+      },
+      {
+        "name": "Collapsed",
+        "title": "状态 · 已收起",
+        "line": 26
+      },
+      {
+        "name": "Narrow",
+        "title": "布局 · 窄屏",
+        "line": 27
+      },
+      {
+        "name": "FocusRecovery",
+        "title": "折叠后的焦点恢复",
+        "line": 28
+      },
+      {
+        "name": "Partial",
+        "title": "部分选中",
+        "line": 29
+      },
+      {
+        "name": "Cascade",
+        "title": "父子级联",
+        "line": 30
+      },
+      {
+        "name": "Independent",
+        "title": "独立复选",
+        "line": 31
+      },
+      {
+        "name": "DisabledBarrier",
+        "title": "禁用传播边界",
+        "line": 32
+      },
+      {
+        "name": "Lazy",
+        "title": "异步加载",
+        "line": 44
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 53
+      },
+      {
+        "name": "EmptyBranch",
+        "title": "已加载的空分支",
+        "line": 54
+      },
+      {
+        "name": "ErrorRetry",
+        "title": "错误与重试",
+        "line": 55
+      },
+      {
+        "name": "RefreshStale",
+        "title": "刷新与过期响应",
+        "line": 60
+      },
+      {
+        "name": "CheckboxAfterLoad",
+        "title": "加载后复选级联",
+        "line": 65
+      },
+      {
+        "name": "CollapseCancellation",
+        "title": "折叠取消请求",
+        "line": 66
+      },
+      {
+        "name": "Reorder",
+        "title": "拖放排序",
+        "line": 76
+      },
+      {
+        "name": "KeyboardMoves",
+        "title": "键盘移动",
+        "line": 81
+      },
+      {
+        "name": "InvalidCycle",
+        "title": "禁止环路",
+        "line": 82
+      },
+      {
+        "name": "DisabledTarget",
+        "title": "禁用落点",
+        "line": 83
+      },
+      {
+        "name": "NarrowReorder",
+        "title": "窄屏重排",
+        "line": 84
+      },
+      {
+        "name": "CrossTree",
+        "title": "允许的跨树移动",
+        "line": 85
+      },
+      {
+        "name": "Disclosure",
+        "title": "折叠目录",
+        "line": 92
+      },
+      {
+        "name": "LoadedOrdering",
+        "title": "异步文件的勾选与排序",
+        "line": 94
+      }
+    ]
+  },
+  "tree-select": {
+    "file": "apps/storybook/stories/complex/TreeSelect.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 44
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 55
+      },
+      {
+        "name": "Single",
+        "title": "受控单选",
+        "line": 56
+      },
+      {
+        "name": "Checkbox",
+        "title": "复选与级联",
+        "line": 57
+      },
+      {
+        "name": "Partial",
+        "title": "半选状态",
+        "line": 58
+      },
+      {
+        "name": "Independent",
+        "title": "独立复选",
+        "line": 59
+      },
+      {
+        "name": "SearchProjection",
+        "title": "搜索保留层级",
+        "line": 60
+      },
+      {
+        "name": "NoResults",
+        "title": "无搜索结果",
+        "line": 61
+      },
+      {
+        "name": "Empty",
+        "title": "空树",
+        "line": 62
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 63
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 64
+      },
+      {
+        "name": "Lazy",
+        "title": "懒加载节点",
+        "line": 65
+      },
+      {
+        "name": "LazyErrorRetry",
+        "title": "懒加载错误与重试",
+        "line": 66
+      },
+      {
+        "name": "FocusReturn",
+        "title": "关闭后焦点恢复",
+        "line": 72
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 73
+      }
+    ]
+  },
+  "cascader": {
+    "file": "apps/storybook/stories/complex/Cascader.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 46
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 57
+      },
+      {
+        "name": "LeafOnly",
+        "title": "仅叶节点",
+        "line": 58
+      },
+      {
+        "name": "AnyLevel",
+        "title": "可选任意层级",
+        "line": 59
+      },
+      {
+        "name": "LabelOnly",
+        "title": "仅显示末级",
+        "line": 60
+      },
+      {
+        "name": "Controlled",
+        "title": "受控路径",
+        "line": 61
+      },
+      {
+        "name": "DisabledOption",
+        "title": "禁用分支",
+        "line": 62
+      },
+      {
+        "name": "Empty",
+        "title": "空选项",
+        "line": 63
+      },
+      {
+        "name": "Loading",
+        "title": "整体加载中",
+        "line": 64
+      },
+      {
+        "name": "LoadError",
+        "title": "整体加载失败",
+        "line": 65
+      },
+      {
+        "name": "Lazy",
+        "title": "懒加载层级",
+        "line": 66
+      },
+      {
+        "name": "LazyErrorRetry",
+        "title": "懒加载错误与重试",
+        "line": 67
+      },
+      {
+        "name": "FieldError",
+        "title": "字段错误",
+        "line": 72
+      },
+      {
+        "name": "NativeForm",
+        "title": "原生表单值",
+        "line": 73
+      },
+      {
+        "name": "RichOption",
+        "title": "自定义选项内容",
+        "line": 77
+      }
+    ]
+  },
+  "tree-table": {
+    "file": "apps/storybook/stories/complex/TreeTable.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 36
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 47
+      },
+      {
+        "name": "Single",
+        "title": "受控单选",
+        "line": 48
+      },
+      {
+        "name": "Checkbox",
+        "title": "级联复选",
+        "line": 49
+      },
+      {
+        "name": "Partial",
+        "title": "父级半选",
+        "line": 50
+      },
+      {
+        "name": "Independent",
+        "title": "独立复选",
+        "line": 51
+      },
+      {
+        "name": "Collapsed",
+        "title": "全部折叠",
+        "line": 52
+      },
+      {
+        "name": "ControlledExpansion",
+        "title": "受控展开",
+        "line": 53
+      },
+      {
+        "name": "DisabledRow",
+        "title": "禁用层级行",
+        "line": 54
+      },
+      {
+        "name": "Empty",
+        "title": "空数据",
+        "line": 55
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 56
+      },
+      {
+        "name": "ErrorRetry",
+        "title": "错误与重试",
+        "line": 57
+      },
+      {
+        "name": "NoSelection",
+        "title": "只读层级数据",
+        "line": 58
+      },
+      {
+        "name": "Narrow",
+        "title": "窄容器",
+        "line": 59
+      },
+      {
+        "name": "LongContent",
+        "title": "长内容",
+        "line": 60
+      },
+      {
+        "name": "SearchAncestors",
+        "title": "搜索保留祖先路径",
+        "line": 62
+      },
+      {
+        "name": "SearchSubtree",
+        "title": "父级匹配保留子树",
+        "line": 63
+      },
+      {
+        "name": "ColumnFilters",
+        "title": "列筛选",
+        "line": 64
+      },
+      {
+        "name": "ColumnManager",
+        "title": "列显隐管理",
+        "line": 65
+      },
+      {
+        "name": "RootPagination",
+        "title": "根节点分页",
+        "line": 73
+      },
+      {
+        "name": "ControlledViews",
+        "title": "受控查询与视图",
+        "line": 77
+      },
+      {
+        "name": "LazyChildren",
+        "title": "按需子节点",
+        "line": 92
+      },
+      {
+        "name": "LazyErrorRetry",
+        "title": "子节点错误重试",
+        "line": 93
+      },
+      {
+        "name": "SelectionAcrossViews",
+        "title": "筛选与更新保持选择",
+        "line": 101
+      },
+      {
+        "name": "LazySelection",
+        "title": "异步子节点继承选择",
+        "line": 105
+      }
+    ]
+  },
+  "transfer": {
+    "file": "apps/storybook/stories/complex/Transfer.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 19
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 44
+      },
+      {
+        "name": "Controlled",
+        "title": "受控值与移动详情",
+        "line": 45
+      },
+      {
+        "name": "CurrentResultBulk",
+        "title": "当前搜索结果批量转移",
+        "line": 50
+      },
+      {
+        "name": "KeyboardTransfer",
+        "title": "键盘转移",
+        "line": 51
+      },
+      {
+        "name": "DisabledItems",
+        "title": "禁用项不可转移",
+        "line": 52
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 53
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 54
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 55
+      },
+      {
+        "name": "EmptySource",
+        "title": "来源为空",
+        "line": 56
+      },
+      {
+        "name": "EmptyTarget",
+        "title": "目标为空",
+        "line": 57
+      },
+      {
+        "name": "NoSearch",
+        "title": "无搜索栏",
+        "line": 58
+      },
+      {
+        "name": "NoBulk",
+        "title": "仅移动所选",
+        "line": 59
+      },
+      {
+        "name": "Narrow",
+        "title": "窄容器",
+        "line": 60
+      },
+      {
+        "name": "LongContent",
+        "title": "长内容",
+        "line": 61
+      },
+      {
+        "name": "MixedIcons",
+        "title": "图标 · 混合选项",
+        "line": 63
+      },
+      {
+        "name": "WithoutIcons",
+        "title": "图标 · 无图标",
+        "line": 64
+      }
+    ]
+  },
+  "order-list": {
+    "file": "apps/storybook/stories/complex/OrderList.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 13
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 20
+      },
+      {
+        "name": "Controlled",
+        "title": "受控顺序",
+        "line": 21
+      },
+      {
+        "name": "Batch",
+        "title": "批量移动",
+        "line": 22
+      },
+      {
+        "name": "Keyboard",
+        "title": "键盘移动",
+        "line": 23
+      },
+      {
+        "name": "LockedBarrier",
+        "title": "禁用项边界",
+        "line": 24
+      },
+      {
+        "name": "SingleSelection",
+        "title": "单选",
+        "line": 25
+      },
+      {
+        "name": "NoDrag",
+        "title": "仅按钮与键盘",
+        "line": 26
+      },
+      {
+        "name": "ReadOnly",
+        "title": "状态 · 只读",
+        "line": 27
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 28
+      },
+      {
+        "name": "Empty",
+        "title": "空列表",
+        "line": 29
+      },
+      {
+        "name": "Narrow",
+        "title": "窄容器",
+        "line": 30
+      },
+      {
+        "name": "Filtered",
+        "title": "筛选、批量拖放与自定义行",
+        "line": 31
+      },
+      {
+        "name": "LongContent",
+        "title": "长内容",
+        "line": 45
+      }
+    ]
+  },
+  "organization-chart": {
+    "file": "apps/storybook/stories/complex/OrganizationChart.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 28
+      },
+      {
+        "name": "Default",
+        "title": "默认结构",
+        "line": 61
+      },
+      {
+        "name": "Controlled",
+        "title": "受控选择与折叠",
+        "line": 76
+      },
+      {
+        "name": "CustomTemplate",
+        "title": "节点内容模板",
+        "line": 78
+      },
+      {
+        "name": "InitiallyCollapsed",
+        "title": "初始折叠",
+        "line": 95
+      },
+      {
+        "name": "NodeActions",
+        "title": "独立节点操作与选中详情",
+        "line": 96
+      },
+      {
+        "name": "NonCollapsible",
+        "title": "固定展开",
+        "line": 114
+      },
+      {
+        "name": "Disabled",
+        "title": "整体禁用",
+        "line": 115
+      },
+      {
+        "name": "DisabledNode",
+        "title": "禁用节点",
+        "line": 116
+      },
+      {
+        "name": "MultipleRoots",
+        "title": "多个根节点",
+        "line": 117
+      },
+      {
+        "name": "LongContent",
+        "title": "长内容与局部滚动",
+        "line": 118
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 119
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 120
+      }
+    ]
+  },
+  "terminal": {
+    "file": "apps/storybook/stories/complex/TerminalPrompt.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 40
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 72
+      },
+      {
+        "name": "TtySession",
+        "title": "TTY 字节流与 ANSI 样式",
+        "line": 73
+      },
+      {
+        "name": "Interactive",
+        "title": "交互 · 提交、历史与 IME",
+        "line": 80
+      },
+      {
+        "name": "AsyncSubmission",
+        "title": "异步提交",
+        "line": 103
+      },
+      {
+        "name": "SubmissionFailure",
+        "title": "提交失败并保留输入",
+        "line": 104
+      },
+      {
+        "name": "Running",
+        "title": "运行中与取消",
+        "line": 114
+      },
+      {
+        "name": "CancelFailure",
+        "title": "取消失败",
+        "line": 115
+      },
+      {
+        "name": "HistoryNavigation",
+        "title": "命令历史浏览",
+        "line": 116
+      },
+      {
+        "name": "MixedResponses",
+        "title": "混合响应状态",
+        "line": 117
+      },
+      {
+        "name": "LongOutput",
+        "title": "长输出与局部滚动",
+        "line": 118
+      },
+      {
+        "name": "FollowPaused",
+        "title": "暂停输出跟随",
+        "line": 119
+      },
+      {
+        "name": "HostError",
+        "title": "宿主错误",
+        "line": 120
+      },
+      {
+        "name": "Empty",
+        "title": "空记录",
+        "line": 121
+      },
+      {
+        "name": "ReadOnly",
+        "title": "只读输入",
+        "line": 122
+      },
+      {
+        "name": "Disabled",
+        "title": "整体禁用",
+        "line": 123
+      },
+      {
+        "name": "CustomPrompt",
+        "title": "自定义提示符",
+        "line": 124
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 125
+      },
+      {
+        "name": "ExternalDraftUpdate",
+        "title": "提交期间宿主更新草稿",
+        "line": 127
+      }
+    ]
+  },
+  "rich-text-editor": {
+    "file": "apps/storybook/stories/complex/RichTextEditor.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 132
+      },
+      {
+        "name": "Default",
+        "title": "默认本地示例",
+        "line": 165
+      },
+      {
+        "name": "MarkdownControlled",
+        "title": "Markdown 受控值",
+        "line": 167
+      },
+      {
+        "name": "HtmlControlled",
+        "title": "HTML 受控值",
+        "line": 168
+      },
+      {
+        "name": "JsonControlled",
+        "title": "JSON 受控值",
+        "line": 169
+      },
+      {
+        "name": "MultiFormatSnapshot",
+        "title": "同一模型多格式输出",
+        "line": 176
+      },
+      {
+        "name": "MarksToolbar",
+        "title": "仅文本格式工具",
+        "line": 178
+      },
+      {
+        "name": "StructureToolbar",
+        "title": "仅结构工具",
+        "line": 179
+      },
+      {
+        "name": "ExtensionToolbar",
+        "title": "仅扩展工具",
+        "line": 180
+      },
+      {
+        "name": "ToolbarHidden",
+        "title": "隐藏工具栏",
+        "line": 181
+      },
+      {
+        "name": "BlockActionsControlled",
+        "title": "块移动转换删除与恢复",
+        "line": 188
+      },
+      {
+        "name": "BlockActionsEmpty",
+        "title": "块操作空能力",
+        "line": 189
+      },
+      {
+        "name": "BlockSingle",
+        "title": "唯一块删除与恢复",
+        "line": 190
+      },
+      {
+        "name": "BlockControlsOff",
+        "title": "关闭块控制",
+        "line": 191
+      },
+      {
+        "name": "BlockReadOnly",
+        "title": "只读块内容",
+        "line": 192
+      },
+      {
+        "name": "BlockNarrow",
+        "title": "窄面板块操作",
+        "line": 193
+      },
+      {
+        "name": "ImageSerialization",
+        "title": "图片地址上传与序列化",
+        "line": 200
+      },
+      {
+        "name": "ImageUploadCancel",
+        "title": "图片上传取消",
+        "line": 207
+      },
+      {
+        "name": "ImageUploadRecovery",
+        "title": "图片上传失败与重试",
+        "line": 218
+      },
+      {
+        "name": "ImageInvalid",
+        "title": "图片校验错误",
+        "line": 219
+      },
+      {
+        "name": "ImageReadOnly",
+        "title": "只读图片内容",
+        "line": 220
+      },
+      {
+        "name": "CompletionReview",
+        "title": "补全预览接受与拒绝",
+        "line": 226
+      },
+      {
+        "name": "CompletionCancel",
+        "title": "补全请求取消",
+        "line": 232
+      },
+      {
+        "name": "CompletionLiteralText",
+        "title": "补全结果按纯文本插入",
+        "line": 233
+      },
+      {
+        "name": "CompletionRecovery",
+        "title": "补全失败与重试",
+        "line": 244
+      },
+      {
+        "name": "CompletionStale",
+        "title": "宿主替换后的过期补全",
+        "line": 250
+      },
+      {
+        "name": "MediaNarrow",
+        "title": "窄面板媒体与补全",
+        "line": 251
+      },
+      {
+        "name": "SlashCommands",
+        "title": "斜杠命令",
+        "line": 253
+      },
+      {
+        "name": "MentionLocal",
+        "title": "本地提及与序列化",
+        "line": 263
+      },
+      {
+        "name": "MentionAsync",
+        "title": "异步提及与加载态",
+        "line": 274
+      },
+      {
+        "name": "MentionEmpty",
+        "title": "提及空结果",
+        "line": 275
+      },
+      {
+        "name": "SuggestionsOff",
+        "title": "关闭建议能力",
+        "line": 276
+      },
+      {
+        "name": "SuggestionNarrow",
+        "title": "窄面板建议菜单",
+        "line": 277
+      },
+      {
+        "name": "TaskListMarkdown",
+        "title": "任务列表与 Markdown",
+        "line": 283
+      },
+      {
+        "name": "AlignmentSerialization",
+        "title": "对齐序列化边界",
+        "line": 290
+      },
+      {
+        "name": "EmojiSerialization",
+        "title": "Emoji 插入与序列化",
+        "line": 297
+      },
+      {
+        "name": "EmojiEmptyPicker",
+        "title": "Emoji 空选项",
+        "line": 298
+      },
+      {
+        "name": "TaskListReadOnly",
+        "title": "只读任务列表",
+        "line": 300
+      },
+      {
+        "name": "HistoryControls",
+        "title": "撤销与重做",
+        "line": 306
+      },
+      {
+        "name": "LinkSelection",
+        "title": "链接与选区保留",
+        "line": 312
+      },
+      {
+        "name": "ActiveFormatState",
+        "title": "当前格式状态",
+        "line": 318
+      },
+      {
+        "name": "ExternalReplacement",
+        "title": "宿主替换与清空",
+        "line": 324
+      },
+      {
+        "name": "RoundTripNormalization",
+        "title": "Markdown 往返规范化",
+        "line": 326
+      },
+      {
+        "name": "FilteredHtml",
+        "title": "HTML schema 过滤",
+        "line": 327
+      },
+      {
+        "name": "Empty",
+        "title": "空内容与占位",
+        "line": 328
+      },
+      {
+        "name": "ReadOnly",
+        "title": "只读内容",
+        "line": 329
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用内容",
+        "line": 330
+      },
+      {
+        "name": "HostError",
+        "title": "宿主错误",
+        "line": 331
+      },
+      {
+        "name": "InvalidJson",
+        "title": "无效 JSON 文档",
+        "line": 332
+      },
+      {
+        "name": "LongDocument",
+        "title": "长文档",
+        "line": 334
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 335
+      },
+      {
+        "name": "ImeInput",
+        "title": "中文输入法与真实文档更新",
+        "line": 337
+      }
+    ]
+  },
+  "data-table": {
+    "file": "apps/storybook/stories/complex/DataTable.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 排序、跨页选中与筛选",
+        "line": 15
+      },
+      {
+        "name": "Empty",
+        "title": "空数据",
+        "line": 34
+      },
+      {
+        "name": "Loading",
+        "title": "状态 · 加载中",
+        "line": 35
+      },
+      {
+        "name": "Error",
+        "title": "错误与已缓存记录",
+        "line": 36
+      },
+      {
+        "name": "Default",
+        "title": "默认可选表格",
+        "line": 38
+      },
+      {
+        "name": "WithoutSelection",
+        "title": "隐藏行选择",
+        "line": 39
+      },
+      {
+        "name": "RemoteControlled",
+        "title": "受控远程分页",
+        "line": 62
+      },
+      {
+        "name": "ColumnFilters",
+        "title": "文本、枚举、数值与日期列筛选",
+        "line": 70
+      },
+      {
+        "name": "RemoteColumnFilters",
+        "title": "远程列筛选与查询序列化",
+        "line": 72
+      },
+      {
+        "name": "ColumnManagement",
+        "title": "列显隐、排序、宽度与固定",
+        "line": 80
+      },
+      {
+        "name": "RowExpansion",
+        "title": "层级子行与详情展开",
+        "line": 93
+      },
+      {
+        "name": "RowGrouping",
+        "title": "数据行分组与聚合",
+        "line": 102
+      },
+      {
+        "name": "RowEditing",
+        "title": "行编辑与宿主更新",
+        "line": 125
+      },
+      {
+        "name": "CellEditing",
+        "title": "单元格编辑",
+        "line": 126
+      },
+      {
+        "name": "EditingFailure",
+        "title": "异步失败、草稿保留与重试",
+        "line": 127
+      },
+      {
+        "name": "ControlledEditing",
+        "title": "受控编辑草稿",
+        "line": 128
+      },
+      {
+        "name": "ExportScopes",
+        "title": "本地导出范围与格式",
+        "line": 137
+      },
+      {
+        "name": "RemoteExport",
+        "title": "远程导出委托宿主",
+        "line": 138
+      },
+      {
+        "name": "SavedViews",
+        "title": "视图保存、恢复与失效",
+        "line": 143
+      },
+      {
+        "name": "VirtualRows",
+        "title": "五万行窗口与滚动定位",
+        "line": 152
+      },
+      {
+        "name": "VirtualRemotePage",
+        "title": "远程分页与加载边界",
+        "line": 159
+      },
+      {
+        "name": "VirtualPinnedExpansion",
+        "title": "固定列、选择与展开兼容",
+        "line": 166
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 172
+      },
+      {
+        "name": "BasicRowActions",
+        "title": "SVG 排序、行内操作与设置弹层",
+        "line": 179
+      },
+      {
+        "name": "BasicEmpty",
+        "title": "基础表格 · 空数据",
+        "line": 184
+      },
+      {
+        "name": "BasicWithFooter",
+        "title": "汇总页脚",
+        "line": 205
+      },
+      {
+        "name": "BasicPlayground",
+        "title": "基础表格 · 参数调试",
+        "line": 236
+      }
+    ]
+  },
+  "file-upload": {
+    "file": "apps/storybook/stories/complex/FileUpload.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 添加、上传与完成",
+        "line": 27
+      },
+      {
+        "name": "Validation",
+        "title": "类型、大小、重复与数量校验",
+        "line": 41
+      },
+      {
+        "name": "Queued",
+        "title": "等待开始",
+        "line": 99
+      },
+      {
+        "name": "ControlledProgress",
+        "title": "受控上传进度",
+        "line": 100
+      },
+      {
+        "name": "Success",
+        "title": "上传成功",
+        "line": 101
+      },
+      {
+        "name": "UploadError",
+        "title": "单文件上传错误",
+        "line": 102
+      },
+      {
+        "name": "Canceled",
+        "title": "已取消",
+        "line": 103
+      },
+      {
+        "name": "CancelAction",
+        "title": "取消上传",
+        "line": 104
+      },
+      {
+        "name": "RetryAction",
+        "title": "失败后重试",
+        "line": 105
+      },
+      {
+        "name": "ImagePreview",
+        "title": "图片缩略图与移除",
+        "line": 106
+      },
+      {
+        "name": "PreviewFallback",
+        "title": "图片预览失败回退",
+        "line": 107
+      },
+      {
+        "name": "MixedFiles",
+        "title": "图片与非图片文件",
+        "line": 108
+      },
+      {
+        "name": "PreviewDisabled",
+        "title": "关闭图片预览",
+        "line": 109
+      },
+      {
+        "name": "PreviewLifecycle",
+        "title": "替换文件并释放预览",
+        "line": 110
+      },
+      {
+        "name": "Empty",
+        "title": "空队列",
+        "line": 111
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 112
+      },
+      {
+        "name": "Narrow",
+        "title": "窄宽度",
+        "line": 113
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 116
+      }
+    ]
+  },
+  "timeline": {
+    "file": "apps/storybook/stories/complex/Timeline.stories.tsx",
+    "examples": [
+      {
+        "name": "States",
+        "title": "状态对比 · 完成、进行中与等待",
+        "line": 9
+      },
+      {
+        "name": "AvatarMarkers",
+        "title": "标记 · 用户头像与系统状态",
+        "line": 10
+      },
+      {
+        "name": "Error",
+        "title": "失败与说明",
+        "line": 11
+      },
+      {
+        "name": "Empty",
+        "title": "无事件",
+        "line": 12
+      },
+      {
+        "name": "Default",
+        "title": "已完成",
+        "line": 14
+      },
+      {
+        "name": "Current",
+        "title": "进行中",
+        "line": 15
+      },
+      {
+        "name": "Pending",
+        "title": "等待开始",
+        "line": 16
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 19
+      }
+    ]
+  },
+  "stepper": {
+    "file": "apps/storybook/stories/complex/Stepper.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 有状态的配置流程",
+        "line": 10
+      },
+      {
+        "name": "ErrorAndDisabled",
+        "title": "状态对比 · 错误与不可进入步骤",
+        "line": 11
+      },
+      {
+        "name": "Default",
+        "title": "第一步",
+        "line": 15
+      },
+      {
+        "name": "InProgress",
+        "title": "中间步骤",
+        "line": 16
+      },
+      {
+        "name": "Error",
+        "title": "步骤错误",
+        "line": 17
+      },
+      {
+        "name": "Disabled",
+        "title": "不可进入的步骤",
+        "line": 18
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 21
+      }
+    ]
+  },
+  "settings-section": {
+    "file": "apps/storybook/stories/complex/SettingsSection.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 偏好设置与本地保存",
+        "line": 14
+      },
+      {
+        "name": "Default",
+        "title": "默认设置分组",
+        "line": 16
+      },
+      {
+        "name": "WithDescription",
+        "title": "带分组与行说明",
+        "line": 17
+      },
+      {
+        "name": "DisabledSetting",
+        "title": "禁用设置项",
+        "line": 18
+      },
+      {
+        "name": "InlineIconValue",
+        "title": "行内图标与文字",
+        "line": 19
+      },
+      {
+        "name": "Plain",
+        "title": "平铺分组",
+        "line": 24
+      },
+      {
+        "name": "SectionFooter",
+        "title": "窄容器与分区操作",
+        "line": 25
+      },
+      {
+        "name": "SettingsDialog",
+        "title": "交互 · 设置弹窗与展开选项",
+        "line": 38
+      },
+      {
+        "name": "LoadingDialog",
+        "title": "设置弹窗 · 加载中",
+        "line": 39
+      },
+      {
+        "name": "ErrorDialog",
+        "title": "设置弹窗 · 失败与重试",
+        "line": 40
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 43
+      }
+    ]
+  },
+  "workspace": {
+    "file": "apps/storybook/stories/complex/Workspace.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 文件目录与可调整预览",
+        "line": 55
+      },
+      {
+        "name": "Vertical",
+        "title": "纵向工作区与独立滚动",
+        "line": 80
+      },
+      {
+        "name": "Default",
+        "title": "横向分栏",
+        "line": 112
+      },
+      {
+        "name": "SinglePane",
+        "title": "单个工作面板",
+        "line": 137
+      },
+      {
+        "name": "WithInspector",
+        "title": "工作区与检查器",
+        "line": 145
+      },
+      {
+        "name": "PersistedLayout",
+        "title": "持久化侧栏与分栏",
+        "line": 278
+      },
+      {
+        "name": "LegacyLayout",
+        "title": "旧配置迁移",
+        "line": 287
+      },
+      {
+        "name": "InvalidLayoutFallback",
+        "title": "非法尺寸回退",
+        "line": 303
+      },
+      {
+        "name": "StorageUnavailable",
+        "title": "存储不可用",
+        "line": 320
+      },
+      {
+        "name": "PresetDesktop",
+        "title": "布局预设 · 宽工作面",
+        "line": 423
+      },
+      {
+        "name": "PresetNarrow",
+        "title": "布局预设 · 窄屏面板切换",
+        "line": 427
+      },
+      {
+        "name": "PresetAuto",
+        "title": "布局预设 · 容器自适应",
+        "line": 435
+      },
+      {
+        "name": "PresetIndependentScroll",
+        "title": "布局预设 · 槽位独立滚动",
+        "line": 439
+      },
+      {
+        "name": "PresetOptionalPanels",
+        "title": "布局预设 · 可选辅助面板",
+        "line": 443
+      },
+      {
+        "name": "PresetPersisted",
+        "title": "布局预设 · 持久化视图",
+        "line": 460
+      },
+      {
+        "name": "PresetLegacy",
+        "title": "布局预设 · 旧状态迁移",
+        "line": 479
+      },
+      {
+        "name": "PresetStorageUnavailable",
+        "title": "布局预设 · 存储不可用",
+        "line": 491
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 526
+      }
+    ]
+  },
+  "content-toc": {
+    "file": "apps/storybook/stories/complex/ContentToc.stories.tsx",
+    "examples": [
+      {
+        "name": "Default",
+        "title": "默认文档工作面",
+        "line": 127
+      },
+      {
+        "name": "Nested",
+        "title": "嵌套目录",
+        "line": 128
+      },
+      {
+        "name": "ControlledRoute",
+        "title": "受控路由定位",
+        "line": 132
+      },
+      {
+        "name": "ScrollSynchronization",
+        "title": "正文滚动同步目录",
+        "line": 136
+      },
+      {
+        "name": "LongTitle",
+        "title": "长标题与截断",
+        "line": 140
+      },
+      {
+        "name": "EmptySection",
+        "title": "空章节",
+        "line": 156
+      },
+      {
+        "name": "EmptyDocument",
+        "title": "空文档",
+        "line": 165
+      },
+      {
+        "name": "DisabledSection",
+        "title": "禁用目录项",
+        "line": 169
+      },
+      {
+        "name": "NarrowLayout",
+        "title": "窄屏目录与正文切换",
+        "line": 175
+      },
+      {
+        "name": "NavigationHidden",
+        "title": "宽布局隐藏目录",
+        "line": 183
+      },
+      {
+        "name": "Interactive",
+        "title": "交互 · 键盘选择与滚动联动",
+        "line": 188
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 222
+      }
+    ]
+  },
+  "diff-viewer": {
+    "file": "apps/storybook/stories/complex/DiffViewer.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 单列、并排与换行",
+        "line": 16
+      },
+      {
+        "name": "Empty",
+        "title": "无文本差异",
+        "line": 33
+      },
+      {
+        "name": "Binary",
+        "title": "二进制文件",
+        "line": 34
+      },
+      {
+        "name": "Error",
+        "title": "加载错误",
+        "line": 35
+      },
+      {
+        "name": "LongLines",
+        "title": "长行局部滚动",
+        "line": 36
+      },
+      {
+        "name": "Default",
+        "title": "单列视图",
+        "line": 45
+      },
+      {
+        "name": "Split",
+        "title": "并排视图",
+        "line": 46
+      },
+      {
+        "name": "FoldedContext",
+        "title": "折叠重复上下文",
+        "line": 47
+      },
+      {
+        "name": "Wrapped",
+        "title": "自动换行",
+        "line": 57
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 60
+      }
+    ]
+  },
+  "log-viewer": {
+    "file": "apps/storybook/stories/complex/LogViewer.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 44
+      },
+      {
+        "name": "Overview",
+        "title": "总览对比",
+        "line": 72
+      },
+      {
+        "name": "Interactive",
+        "title": "交互 · 查询、级别、跟随与清除",
+        "line": 83
+      },
+      {
+        "name": "VirtualLarge",
+        "title": "一万条动态虚拟日志",
+        "line": 119
+      },
+      {
+        "name": "AppendFollowing",
+        "title": "跟随时增量追加",
+        "line": 120
+      },
+      {
+        "name": "AppendPaused",
+        "title": "暂停时增量追加",
+        "line": 121
+      },
+      {
+        "name": "LoadOlder",
+        "title": "前插加载更早日志",
+        "line": 122
+      },
+      {
+        "name": "LoadOlderPending",
+        "title": "正在加载更早日志",
+        "line": 123
+      },
+      {
+        "name": "LoadOlderError",
+        "title": "更早日志失败与重试",
+        "line": 124
+      },
+      {
+        "name": "LongWrapped",
+        "title": "动态长行换行",
+        "line": 125
+      },
+      {
+        "name": "LongUnwrapped",
+        "title": "长行横向滚动",
+        "line": 126
+      },
+      {
+        "name": "MinimalView",
+        "title": "精简视图偏好",
+        "line": 127
+      },
+      {
+        "name": "Filtered",
+        "title": "等级与来源查询",
+        "line": 128
+      },
+      {
+        "name": "InitialLoading",
+        "title": "首次加载",
+        "line": 129
+      },
+      {
+        "name": "ErrorWithCache",
+        "title": "错误与已缓存日志",
+        "line": 130
+      },
+      {
+        "name": "Empty",
+        "title": "空日志",
+        "line": 131
+      },
+      {
+        "name": "Disabled",
+        "title": "禁用操作",
+        "line": 132
+      },
+      {
+        "name": "NonVirtual",
+        "title": "小集合非虚拟模式",
+        "line": 133
+      },
+      {
+        "name": "Narrow",
+        "title": "窄宽度",
+        "line": 134
+      }
+    ]
+  },
+  "key-value-editor": {
+    "file": "apps/storybook/stories/complex/KeyValueEditor.stories.tsx",
+    "examples": [
+      {
+        "name": "Interactive",
+        "title": "交互 · 增删、校验、遮罩与应用",
+        "line": 16
+      },
+      {
+        "name": "Empty",
+        "title": "从空配置开始",
+        "line": 37
+      },
+      {
+        "name": "Invalid",
+        "title": "状态对比 · 重复键与必填错误",
+        "line": 44
+      },
+      {
+        "name": "Disabled",
+        "title": "状态 · 禁用",
+        "line": 51
+      },
+      {
+        "name": "Default",
+        "title": "默认键值",
+        "line": 54
+      },
+      {
+        "name": "Secret",
+        "title": "敏感值遮罩",
+        "line": 55
+      },
+      {
+        "name": "ReadOnly",
+        "title": "只读条目",
+        "line": 56
+      },
+      {
+        "name": "RequiredValue",
+        "title": "必填值错误",
+        "line": 57
+      },
+      {
+        "name": "DuplicateKeys",
+        "title": "重复键错误",
+        "line": 58
+      },
+      {
+        "name": "TypedValues",
+        "title": "富类型值编辑",
+        "line": 66
+      },
+      {
+        "name": "NestedPaths",
+        "title": "嵌套路径与草稿",
+        "line": 67
+      },
+      {
+        "name": "PerEntryDisabled",
+        "title": "逐项禁用与只读",
+        "line": 68
+      },
+      {
+        "name": "Narrow",
+        "title": "窄宽度",
+        "line": 69
+      },
+      {
+        "name": "Transactional",
+        "title": "批量事务与跨行校验",
+        "line": 105
+      },
+      {
+        "name": "SubmitFailure",
+        "title": "提交失败并保留草稿",
+        "line": 106
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 114
+      }
+    ]
+  },
+  "code-block": {
+    "file": "apps/storybook/stories/content/CodeBlock.stories.tsx",
+    "examples": [
+      {
+        "name": "Guidelines",
+        "title": "交互 · 高亮与复制",
+        "line": 38
+      },
+      {
+        "name": "Clipboard",
+        "title": "系统剪贴板",
+        "line": 52
+      },
+      {
+        "name": "CopyError",
+        "title": "复制失败",
+        "line": 53
+      },
+      {
+        "name": "ReadOnly",
+        "title": "隐藏复制操作",
+        "line": 68
+      },
+      {
+        "name": "MarkedLines",
+        "title": "行号、长行换行与指定行高亮",
+        "line": 69
+      },
+      {
+        "name": "Embedded",
+        "title": "嵌入容器",
+        "line": 78
+      },
+      {
+        "name": "Empty",
+        "title": "空代码",
+        "line": 96
+      },
+      {
+        "name": "Inline",
+        "title": "行内高密",
+        "line": 97
+      },
+      {
+        "name": "LongLines",
+        "title": "长行局部滚动",
+        "line": 105
+      },
+      {
+        "name": "Languages",
+        "title": "交互 · 切换语言",
+        "line": 200
+      },
+      {
+        "name": "PlainTextFallbacks",
+        "title": "交互 · 纯文本回退",
+        "line": 245
+      },
+      {
+        "name": "MarkupEscaping",
+        "title": "HTML 安全文本",
+        "line": 264
+      },
+      {
+        "name": "LiveUpdates",
+        "title": "交互 · 更新源码与语言",
+        "line": 300
+      },
+      {
+        "name": "Default",
+        "title": "默认 TypeScript",
+        "line": 321
+      },
+      {
+        "name": "JavaScript",
+        "title": "语言 · JavaScript",
+        "line": 322
+      },
+      {
+        "name": "TSX",
+        "title": "语言 · TSX",
+        "line": 330
+      },
+      {
+        "name": "JSX",
+        "title": "语言 · JSX",
+        "line": 338
+      },
+      {
+        "name": "JSON",
+        "title": "语言 · JSON",
+        "line": 346
+      },
+      {
+        "name": "HTML",
+        "title": "语言 · HTML",
+        "line": 354
+      },
+      {
+        "name": "CSS",
+        "title": "语言 · CSS",
+        "line": 362
+      },
+      {
+        "name": "Bash",
+        "title": "语言 · Bash",
+        "line": 370
+      },
+      {
+        "name": "PowerShell",
+        "title": "语言 · PowerShell",
+        "line": 378
+      },
+      {
+        "name": "Python",
+        "title": "语言 · Python",
+        "line": 386
+      },
+      {
+        "name": "SQL",
+        "title": "语言 · SQL",
+        "line": 394
+      },
+      {
+        "name": "YAML",
+        "title": "语言 · YAML",
+        "line": 402
+      },
+      {
+        "name": "Markdown",
+        "title": "语言 · Markdown",
+        "line": 410
+      },
+      {
+        "name": "Go",
+        "title": "语言 · Go",
+        "line": 418
+      },
+      {
+        "name": "Rust",
+        "title": "语言 · Rust",
+        "line": 426
+      },
+      {
+        "name": "PlainText",
+        "title": "纯文本",
+        "line": 434
+      },
+      {
+        "name": "UnknownLanguage",
+        "title": "未知语言回退",
+        "line": 438
+      },
+      {
+        "name": "OversizedSource",
+        "title": "超长源码回退",
+        "line": 446
+      },
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 451
+      }
+    ]
+  },
+  "markdown-content": {
+    "file": "apps/storybook/stories/content/MarkdownContent.stories.tsx",
+    "examples": [
+      {
+        "name": "Playground",
+        "title": "参数调试",
+        "line": 104
+      },
+      {
+        "name": "StreamingPlayground",
+        "title": "流式参数调试",
+        "line": 121
+      },
+      {
+        "name": "IncompleteInline",
+        "title": "未闭合行内语法",
+        "line": 135
+      },
+      {
+        "name": "IncompleteLink",
+        "title": "未闭合链接",
+        "line": 136
+      },
+      {
+        "name": "IncompleteFence",
+        "title": "未闭合 fenced code",
+        "line": 137
+      },
+      {
+        "name": "CompletionDisabled",
+        "title": "关闭未闭合语法补全",
+        "line": 138
+      },
+      {
+        "name": "StreamingTable",
+        "title": "表格增量变形",
+        "line": 152
+      },
+      {
+        "name": "StreamReplacementKey",
+        "title": "新流节点替换",
+        "line": 159
+      },
+      {
+        "name": "Default",
+        "title": "完整 GFM 文档",
+        "line": 162
+      },
+      {
+        "name": "Table",
+        "title": "GFM 表格",
+        "line": 163
+      },
+      {
+        "name": "TaskList",
+        "title": "GFM 任务列表",
+        "line": 164
+      },
+      {
+        "name": "FencedCode",
+        "title": "高亮代码与原文复制",
+        "line": 165
+      },
+      {
+        "name": "InlineCode",
+        "title": "行内代码",
+        "line": 166
+      },
+      {
+        "name": "Links",
+        "title": "外部与相对链接",
+        "line": 167
+      },
+      {
+        "name": "HtmlEscaped",
+        "title": "原始 HTML 转义",
+        "line": 168
+      },
+      {
+        "name": "HtmlRemoved",
+        "title": "原始 HTML 标签移除",
+        "line": 169
+      },
+      {
+        "name": "UnsafeUrl",
+        "title": "危险 URL 过滤",
+        "line": 170
+      },
+      {
+        "name": "FilteredElements",
+        "title": "元素白名单与解包",
+        "line": 171
+      },
+      {
+        "name": "CustomRenderers",
+        "title": "自定义节点与代码块",
+        "line": 172
+      },
+      {
+        "name": "Empty",
+        "title": "状态 · 空内容",
+        "line": 180
+      },
+      {
+        "name": "LongDocument",
+        "title": "长文档",
+        "line": 181
+      },
+      {
+        "name": "Narrow",
+        "title": "窄工作面",
+        "line": 182
+      },
+      {
+        "name": "ReferencesAndFences",
+        "title": "来源链接与围栏代码元数据",
+        "line": 184
+      }
+    ]
+  }
+}

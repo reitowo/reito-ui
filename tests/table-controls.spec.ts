@@ -1,5 +1,21 @@
 import { expect, test } from '@playwright/test';
 
+test('two editable tables give identical row keys independent error names and focus', async ({ page }) => {
+  await page.goto('/?page=table-editing');
+  const ids: string[] = [];
+  for (const name of ['待办', '归档']) {
+    const table = page.getByRole('region', { name, exact: true });
+    await table.getByRole('button', { name: '编辑记录 条目:1/%' }).click();
+    const input = table.getByRole('textbox', { name: '编辑名称' });
+    await input.fill('');
+    await table.getByRole('button', { name: '保存记录 条目:1/%' }).click();
+    await expect(input).toBeFocused();
+    await expect(input).toHaveAccessibleDescription('名称不能为空');
+    ids.push((await input.getAttribute('aria-describedby'))!);
+  }
+  expect(new Set(ids).size).toBe(2);
+});
+
 for (const theme of ['light', 'dark']) {
   for (const density of ['compact', 'comfortable', 'dense']) {
     test(`table actions and portal boundaries: ${theme}/${density}`, async ({ page }, info) => {
@@ -40,6 +56,7 @@ for (const theme of ['light', 'dark']) {
       await expect(page.getByTestId('row-disabled')).toBeDisabled();
       for (const name of ['toolbar-button', 'row-explicit']) {
         await expect(page.getByTestId(name)).toHaveCSS('height', `${normal}px`);
+        await expect(page.getByTestId(name)).toHaveCSS('line-height', density === 'dense' ? '16px' : '20px');
       }
       await expect(page.getByTestId('row-themed')).toHaveCSS('height', `${large}px`);
       await expect(page.getByTestId('row-button')).toHaveCSS('padding-left', '8px');

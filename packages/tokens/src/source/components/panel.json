@@ -1,0 +1,26 @@
+{
+  "header-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "header-padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "body-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "body-padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "footer-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  },
+  "footer-padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.content-padding}"
+  }
+}

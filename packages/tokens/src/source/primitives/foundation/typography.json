@@ -1,0 +1,301 @@
+{
+  "font-sans": {
+    "$type": "fontFamily",
+    "$value": [
+      "Inter Variable",
+      "Segoe UI",
+      "PingFang SC",
+      "Microsoft YaHei UI",
+      "Noto Sans SC",
+      "Microsoft YaHei",
+      "system-ui",
+      "sans-serif"
+    ]
+  },
+  "font-mono": {
+    "$type": "fontFamily",
+    "$value": [
+      "JetBrains Mono",
+      "Cascadia Code",
+      "Fira Code",
+      "ui-monospace",
+      "SFMono-Regular",
+      "Menlo",
+      "Consolas",
+      "PingFang SC",
+      "Microsoft YaHei UI",
+      "Noto Sans SC",
+      "monospace"
+    ]
+  },
+  "font-code": {
+    "$type": "fontFamily",
+    "$description": "System monospace stack for documentation and source code.",
+    "$value": [
+      "JetBrains Mono",
+      "Cascadia Code",
+      "ui-monospace",
+      "SFMono-Regular",
+      "SF Mono",
+      "Menlo",
+      "Consolas",
+      "Liberation Mono",
+      "PingFang SC",
+      "Microsoft YaHei UI",
+      "Noto Sans SC",
+      "monospace"
+    ]
+  },
+  "text-xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-2xs": {
+    "$type": "dimension",
+    "$description": "Micro text step (11px) for tags, counts and dense captions.",
+    "$value": {
+      "value": 0.6875,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-3xs": {
+    "$type": "dimension",
+    "$description": "Smallest text step (10px); dense micro labels only.",
+    "$value": {
+      "value": 0.625,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.8125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-md": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.875,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-lg": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "text-2xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "$value": 1.5
+  },
+  "font-weight-regular": {
+    "$type": "fontWeight",
+    "$value": 400
+  },
+  "font-weight-medium": {
+    "$type": "fontWeight",
+    "$value": 500
+  },
+  "font-weight-semibold": {
+    "$type": "fontWeight",
+    "$value": 600
+  },
+  "font-reading": {
+    "$type": "dimension",
+    "$value": "{foundation.text-lg}"
+  },
+  "font-subheading": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.125,
+      "unit": "rem"
+    }
+  },
+  "font-heading": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "rem"
+    }
+  },
+  "font-display": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.875,
+      "unit": "rem"
+    }
+  },
+  "font-weight-bold": {
+    "$type": "fontWeight",
+    "$value": 700
+  },
+  "line-reading": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-heading": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-display": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "leading-none": {
+    "$type": "number",
+    "$value": 1
+  },
+  "leading-tight": {
+    "$type": "number",
+    "$value": 1.25
+  },
+  "leading-snug": {
+    "$type": "number",
+    "$value": 1.375
+  },
+  "leading-normal": {
+    "$type": "number",
+    "$value": "{foundation.line-height}"
+  },
+  "leading-relaxed": {
+    "$type": "number",
+    "$value": 1.625
+  },
+  "leading-loose": {
+    "$type": "number",
+    "$value": 2
+  },
+  "tracking-tight": {
+    "$type": "dimension",
+    "$value": {
+      "value": -0.025,
+      "unit": "em"
+    }
+  },
+  "tracking-wide": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.025,
+      "unit": "em"
+    }
+  },
+  "tracking-widest": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.1,
+      "unit": "em"
+    }
+  },
+  "menu-font-size": {
+    "$type": "dimension",
+    "$description": "Main text in popup choices and action menus; 14px matches Base UI v1.9 Menu item type.",
+    "$value": "{foundation.text-md}"
+  },
+  "scale-font": {
+    "$type": "number",
+    "$value": 1,
+    "$description": "Continuous font multiplier; 1 preserves the preset."
+  },
+  "touch-font-size": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$description": "Stepper responsive/touch boundary; touch minimums remain readable independently of density."
+  },
+  "icon-stroke-width": {
+    "$type": "number",
+    "$description": "Default line weight in a 24-unit interface glyph; SVG viewBox scaling handles rendered icon sizes.",
+    "$value": 1.6
+  },
+  "icon-dot-stroke-width": {
+    "$type": "number",
+    "$description": "Round point weight in a 24-unit compact overflow glyph.",
+    "$value": 2.5
+  }
+}

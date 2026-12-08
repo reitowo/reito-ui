@@ -1,3 +1,4 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import {
   useEffect,
   useMemo,
@@ -10,6 +11,7 @@ import {
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { cn } from '../lib/utils.js';
+import { focusRingBorderlessClassName } from '../recipes/index.js';
 
 export interface CarouselProps<T> {
   items: T[];
@@ -91,7 +93,7 @@ export function Carousel<T>({
   const autoplayEnabled = autoplayInterval > 0 && items.length > visibleCount;
   const viewport = useRef<HTMLDivElement>(null);
   const slides = useRef(new Map<number, HTMLDivElement>());
-  const indicators = useRef(new Map<number, HTMLButtonElement>());
+  const indicators = useRef(new Map<number, HTMLElement>());
   const drag = useRef<
     { pointerId: number; startX: number; startScroll: number; moved: boolean } | undefined
   >(undefined);
@@ -246,7 +248,8 @@ export function Carousel<T>({
         if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
       }}
       className={cn(
-        'min-w-0 space-y-[var(--rui-content-gap-sm)] outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+        'min-w-0 space-y-[var(--rui-content-gap-sm)] outline-none',
+        focusRingBorderlessClassName,
         className,
       )}
     >
@@ -336,7 +339,7 @@ export function Carousel<T>({
               className="flex min-w-0 items-center justify-center gap-[var(--rui-space-1)]"
             >
               {pages.map((start, page) => (
-                <button
+                <ButtonPrimitive
                   ref={(node) => {
                     if (node) indicators.current.set(page, node);
                     else indicators.current.delete(page);
@@ -359,7 +362,7 @@ export function Carousel<T>({
                     // Component state
                     'aria-current:w-5 aria-current:bg-foreground',
                     // Keyboard focus
-                    'focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring',
+                    focusRingBorderlessClassName,
                     // Disabled state
                     'disabled:opacity-[var(--rui-opacity-disabled)]',
                     // Motion

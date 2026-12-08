@@ -1,3 +1,4 @@
+import { TableControlsDemo } from '../../../../tests/consumer/table-controls.js';
 import { textControl, booleanControl, choiceControl, recipeControl } from '../feature-controls.js';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useMemo, useRef, useState } from 'react';
@@ -38,7 +39,7 @@ export const Default: Story = { name: "默认可选表格", render: () => <DataT
 export const WithoutSelection: Story = { name: "隐藏行选择", render: () => <DataTable data={demoRecords} columns={demoColumns} getRowId={row => row.id} caption="本地任务" selectable={false} /> };
 
 type FilterRecord = DemoRecord & { score: number };
-const remoteRecords: FilterRecord[] = Array.from({ length: 23 }, (_, index) => ({ id: `REMOTE-${String(index + 1).padStart(2, '0')}`, name: `远程任务 ${index + 1}`, owner: ['Reito', 'Lin', 'Ming'][index % 3], status: index % 2 ? '进行中' : '待开始', updated: `2026-09-${String(index + 1).padStart(2, '0')}`, score: (index * 17 + 12) % 101 }));
+const remoteRecords: FilterRecord[] = Array.from({ length: 23 }, (_, index) => ({ id: `REMOTE-${String(index + 1).padStart(2, '0')}`, name: `远程任务 ${index + 1}`, owner: ['Ring', 'Lin', 'Ming'][index % 3], status: index % 2 ? '进行中' : '待开始', updated: `2026-09-${String(index + 1).padStart(2, '0')}`, score: (index * 17 + 12) % 101 }));
 const filterColumns: ColumnDef<FilterRecord>[] = [
   { accessorKey: 'name', header: '任务', cell: info => <span className="font-medium">{String(info.getValue())}</span> },
   { accessorKey: 'owner', header: '负责人' },
@@ -48,7 +49,7 @@ const filterColumns: ColumnDef<FilterRecord>[] = [
 ];
 const filterDefinitions: DataTableColumnFilterDefinition[] = [
   { id: 'name', label: '任务', kind: 'text', placeholder: '任务名称' },
-  { id: 'owner', label: '负责人', kind: 'select', options: ['Reito', 'Lin', 'Ming'].map(value => ({ value, label: value })) },
+  { id: 'owner', label: '负责人', kind: 'select', options: ['Ring', 'Lin', 'Ming'].map(value => ({ value, label: value })) },
   { id: 'score', label: '评分', kind: 'number' },
   { id: 'updated', label: '更新日期', kind: 'date' },
 ];
@@ -69,7 +70,7 @@ export const RemoteControlled: Story = { name: "受控远程分页", render: fun
 export const ColumnFilters: Story = { name: "文本、枚举、数值与日期列筛选", render: () => <DataTable data={remoteRecords} columns={filterColumns} filterDefinitions={filterDefinitions} getRowId={row => row.id} caption="可筛选任务" pageSize={10} /> };
 
 export const RemoteColumnFilters: Story = { name: "远程列筛选与查询序列化", render: function Render() {
-  const [filters, setFilters] = useState<DataTableColumnFiltersState>([{ id: 'owner', value: { kind: 'select', operator: 'in', values: ['Reito'] } }]);
+  const [filters, setFilters] = useState<DataTableColumnFiltersState>([{ id: 'owner', value: { kind: 'select', operator: 'in', values: ['Ring'] } }]);
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 });
   const filtered = useMemo(() => remoteRecords.filter(row => filters.every(filter => matchesDataTableColumnFilter(row[filter.id as keyof FilterRecord], filter.value))), [filters]);
   const page = filtered.slice(pagination.pageIndex * pagination.pageSize, (pagination.pageIndex + 1) * pagination.pageSize);
@@ -80,9 +81,9 @@ export const ColumnManagement: Story = { name: "列显隐、排序、宽度与�
 
 type TaskNode = DemoRecord & { detail?: string; children?: TaskNode[] };
 const nestedRecords: TaskNode[] = [
-  { id: 'EPIC-01', name: '桌面工作区', owner: 'Reito', status: '进行中', updated: '2026-09-07', children: [
+  { id: 'EPIC-01', name: '桌面工作区', owner: 'Ring', status: '进行中', updated: '2026-09-07', children: [
     { id: 'TASK-101', name: '压缩表格密度', owner: 'Lin', status: '已完成', updated: '2026-09-06', detail: '统一使用 cell padding tokens，并完成四种主题密度检查。' },
-    { id: 'TASK-102', name: '补齐分组交互', owner: 'Reito', status: '进行中', updated: '2026-09-07', detail: '展开状态由宿主管理，折叠后保留子行选择。' },
+    { id: 'TASK-102', name: '补齐分组交互', owner: 'Ring', status: '进行中', updated: '2026-09-07', detail: '展开状态由宿主管理，折叠后保留子行选择。' },
   ] },
   { id: 'EPIC-02', name: 'AI 工作面', owner: 'Ming', status: '待开始', updated: '2026-09-08', children: [
     { id: 'TASK-201', name: '消息布局复核', owner: 'Ming', status: '待开始', updated: '2026-09-08', detail: '检查长内容、工具调用和代码块的窄工作面表现。' },
@@ -102,7 +103,7 @@ export const RowGrouping: Story = { name: "数据行分组与聚合", render: ()
 
 const editableColumns: DataTableEditableColumn<DemoRecord>[] = [
   { id: 'name', label: '任务', required: true, placeholder: '任务名称', validate: value => String(value).trim().length < 3 ? '任务名称至少需要 3 个字符' : undefined },
-  { id: 'owner', label: '负责人', kind: 'select', required: true, options: ['Reito', 'Lin', 'Ming'].map(value => ({ value, label: value })) },
+  { id: 'owner', label: '负责人', kind: 'select', required: true, options: ['Ring', 'Lin', 'Ming'].map(value => ({ value, label: value })) },
   { id: 'status', label: '状态', kind: 'select', required: true, options: ['待开始', '进行中', '已完成'].map(value => ({ value, label: value })) },
   { id: 'updated', label: '更新日期', kind: 'date', required: true },
 ];
@@ -146,7 +147,7 @@ export const SavedViews: Story = { name: "视图保存、恢复与失效", rende
   return <DataTable data={remoteRecords} columns={filterColumns} filterDefinitions={filterDefinitions} getRowId={row => row.id} caption="偏好视图任务" manageColumns columnLabels={{ name: '任务', owner: '负责人', status: '状态', score: '评分', updated: '更新日期' }} viewVersion="tasks-v2" savedViews={views} activeViewId={active} onActiveViewChange={setActive} onSaveView={({ label, snapshot }) => setViews(current => [...current, { id: `saved-${nextId.current++}`, label, snapshot }])} onDeleteView={view => setViews(current => current.filter(item => item.id !== view.id))} pageSize={5} />;
 } };
 
-function virtualRecords(offset: number, count: number): FilterRecord[] { return Array.from({ length: count }, (_, index) => { const value = offset + index + 1; return { id: `VIRTUAL-${String(value).padStart(6, '0')}`, name: `虚拟任务 ${value}`, owner: ['Reito', 'Lin', 'Ming'][value % 3], status: value % 3 === 0 ? '已完成' : value % 2 ? '进行中' : '待开始', score: value % 101, updated: `2026-09-${String(value % 28 + 1).padStart(2, '0')}` }; }); }
+function virtualRecords(offset: number, count: number): FilterRecord[] { return Array.from({ length: count }, (_, index) => { const value = offset + index + 1; return { id: `VIRTUAL-${String(value).padStart(6, '0')}`, name: `虚拟任务 ${value}`, owner: ['Ring', 'Lin', 'Ming'][value % 3], status: value % 3 === 0 ? '已完成' : value % 2 ? '进行中' : '待开始', score: value % 101, updated: `2026-09-${String(value % 28 + 1).padStart(2, '0')}` }; }); }
 
 export const VirtualRows: Story = { name: "五万行窗口与滚动定位", render: function Render() {
   const rows = useMemo(() => virtualRecords(0, 50000), []);
@@ -170,7 +171,134 @@ export const VirtualPinnedExpansion: Story = { name: "固定列、选择与展�
 type PlaygroundArgs = { manual: boolean; rowCount: number; pageIndex: number; query: string; columnFiltersEnabled: boolean; ownerFilter: string; manageColumns: boolean; resizableColumns: boolean; groupByOwner: boolean; expandableRows: boolean; editing: 'off' | DataTableEditMode; saveBehavior: 'success' | 'error'; toolbarActions: boolean; virtualized: boolean; loading: boolean; selectable: boolean; pageSize: number; caption: string; searchPlaceholder: string; error: string; empty: boolean };
 export const Playground: StoryObj<PlaygroundArgs> = {
  name: "参数调试", args: { manual: false, rowCount: 23, pageIndex: 0, query: '', columnFiltersEnabled: true, ownerFilter: '', manageColumns: false, resizableColumns: false, groupByOwner: false, expandableRows: false, editing: 'off', saveBehavior: 'success', toolbarActions: false, virtualized: false, loading: false, selectable: true, pageSize: 5, caption: '本地任务', searchPlaceholder: '筛选所有列…', error: '', empty: false },
- argTypes: { manual: booleanControl, rowCount: { control: { type: 'number', min: 0 } }, pageIndex: { control: { type: 'number', min: 0 } }, query: textControl, columnFiltersEnabled: booleanControl, ownerFilter: choiceControl(['', 'Reito', 'Lin', 'Ming']), manageColumns: booleanControl, resizableColumns: booleanControl, groupByOwner: booleanControl, expandableRows: booleanControl, editing: choiceControl(['off', 'cell', 'row']), saveBehavior: choiceControl(['success', 'error']), toolbarActions: booleanControl, virtualized: booleanControl, loading: booleanControl, selectable: booleanControl, pageSize: choiceControl([3, 5, 10, 20]), caption: textControl, searchPlaceholder: textControl, error: textControl, empty: recipeControl(booleanControl, '传入空 data；列定义仍由调用方提供。') },
+ argTypes: { manual: booleanControl, rowCount: { control: { type: 'number', min: 0 } }, pageIndex: { control: { type: 'number', min: 0 } }, query: textControl, columnFiltersEnabled: booleanControl, ownerFilter: choiceControl(['', 'Ring', 'Lin', 'Ming']), manageColumns: booleanControl, resizableColumns: booleanControl, groupByOwner: booleanControl, expandableRows: booleanControl, editing: choiceControl(['off', 'cell', 'row']), saveBehavior: choiceControl(['success', 'error']), toolbarActions: booleanControl, virtualized: booleanControl, loading: booleanControl, selectable: booleanControl, pageSize: choiceControl([3, 5, 10, 20]), caption: textControl, searchPlaceholder: textControl, error: textControl, empty: recipeControl(booleanControl, '传入空 data；列定义仍由调用方提供。') },
  parameters: { controls: { include: ['manual', 'rowCount', 'pageIndex', 'query', 'columnFiltersEnabled', 'ownerFilter', 'manageColumns', 'resizableColumns', 'groupByOwner', 'expandableRows', 'editing', 'saveBehavior', 'toolbarActions', 'virtualized', 'loading', 'selectable', 'pageSize', 'caption', 'searchPlaceholder', 'error', 'empty'] } },
  render: function Render(args) { const [, update] = useArgs(); const [localRecords, setLocalRecords] = useState<DemoRecord[]>(demoRecords); const [remoteDraft, setRemoteDraft] = useState<DemoRecord[]>(remoteRecords); const [toolbarResult, setToolbarResult] = useState(''); const records = args.manual ? remoteDraft.slice(args.pageIndex * args.pageSize, (args.pageIndex + 1) * args.pageSize) : localRecords; const filters: DataTableColumnFiltersState = args.ownerFilter ? [{ id: 'owner', value: { kind: 'select', operator: 'in', values: [args.ownerFilter] } }] : []; const groupingProps = args.groupByOwner ? { groupingDefinitions: ownerGroupingDefinitions, grouping: ownerGrouping, expanded: true as const } : {}; const expansionProps = args.expandableRows ? { expanded: true as const, getRowCanExpand: () => true, renderExpandedRow: (row: { original: DemoRecord }) => <span className="text-sm text-muted-foreground">{row.original.name} 的本地详情预览。</span> } : {}; const toolbarProps = args.toolbarActions ? { onExport: (request: DataTableExportRequest<DemoRecord>) => setToolbarResult(`export=${request.scope}; host=${request.requiresHostData}`), viewVersion: 'playground-v1', onSaveView: ({ label }: { label: string }) => setToolbarResult(`view=${label}`) } : {}; async function save(change: DataTableEditCommit<DemoRecord>) { await new Promise(resolve => setTimeout(resolve, 120)); if (args.saveBehavior === 'error') throw new globalThis.Error('本地保存模拟失败，草稿已保留。'); const apply = (items: DemoRecord[]) => items.map(record => record.id === change.rowId ? { ...record, ...change.changedValues } as DemoRecord : record); if (args.manual) setRemoteDraft(apply); else setLocalRecords(apply); } return <div className="grid gap-[var(--rui-content-gap-sm)]"><DataTable data={args.empty ? [] : records} columns={demoColumns} getRowId={row => row.id} manual={args.manual} rowCount={args.manual ? args.rowCount : undefined} globalFilter={args.query} onGlobalFilterChange={query => update({ query })} filterDefinitions={args.columnFiltersEnabled ? [filterDefinitions[1]] : []} columnFilters={filters} onColumnFiltersChange={next => update({ ownerFilter: next[0]?.value.kind === 'select' ? next[0].value.values[0] ?? '' : '' })} manageColumns={args.manageColumns} resizableColumns={args.resizableColumns} columnLabels={{ name: '任务', owner: '负责人', status: '状态', updated: '更新日期' }} {...groupingProps} {...expansionProps} {...toolbarProps} editMode={args.editing === 'off' ? undefined : args.editing} editableColumns={args.editing === 'off' ? [] : editableColumns} onEditCommit={save} virtualRows={args.virtualized ? { viewportHeight: 320, overscan: 4 } : undefined} pagination={{ pageIndex: args.pageIndex, pageSize: args.pageSize }} onPaginationChange={pagination => update({ pageIndex: pagination.pageIndex, pageSize: pagination.pageSize })} loading={args.loading} selectable={args.selectable} caption={args.caption} searchPlaceholder={args.searchPlaceholder} error={args.error} />{toolbarResult && <output className="text-xs text-muted-foreground">{toolbarResult}</output>}</div>; },
+};
+
+export const BasicRowActions: Story = {
+  name: 'SVG 排序、行内操作与设置弹层',
+  render: () => <TableControlsDemo />,
+};
+
+export const BasicEmpty: Story = {
+  name: '基础表格 · 空数据',
+  render: () => (
+    <DataTable mode="basic">
+      <DataTable.Caption>本地任务清单</DataTable.Caption>
+      <DataTable.Header>
+        <DataTable.Row>
+          <DataTable.Head>任务</DataTable.Head>
+          <DataTable.Head>状态</DataTable.Head>
+        </DataTable.Row>
+      </DataTable.Header>
+      <DataTable.Body>
+        <DataTable.Row>
+          <DataTable.Cell colSpan={2} className="text-center text-muted-foreground">
+            还没有任务
+          </DataTable.Cell>
+        </DataTable.Row>
+      </DataTable.Body>
+    </DataTable>
+  ),
+};
+export const BasicWithFooter: Story = {
+  name: '汇总页脚',
+  render: () => (
+    <DataTable mode="basic">
+      <DataTable.Caption>本地组件数量示例</DataTable.Caption>
+      <DataTable.Header>
+        <DataTable.Row>
+          <DataTable.Head>分类</DataTable.Head>
+          <DataTable.Head className="text-right">数量</DataTable.Head>
+        </DataTable.Row>
+      </DataTable.Header>
+      <DataTable.Body>
+        <DataTable.Row>
+          <DataTable.Cell>基础</DataTable.Cell>
+          <DataTable.Cell className="text-right">54</DataTable.Cell>
+        </DataTable.Row>
+        <DataTable.Row>
+          <DataTable.Cell>复杂</DataTable.Cell>
+          <DataTable.Cell className="text-right">15</DataTable.Cell>
+        </DataTable.Row>
+      </DataTable.Body>
+      <DataTable.Footer>
+        <DataTable.Row>
+          <DataTable.Cell>合计</DataTable.Cell>
+          <DataTable.Cell className="text-right">69</DataTable.Cell>
+        </DataTable.Row>
+      </DataTable.Footer>
+    </DataTable>
+  ),
+};
+
+export const BasicPlayground: StoryObj<{
+  caption: string;
+  rowCount: number;
+  showFooter: boolean;
+  selected: boolean;
+}> = {
+  name: '基础表格 · 参数调试',
+  args: { caption: '本地任务清单', rowCount: 3, showFooter: false, selected: false },
+  argTypes: {
+    caption: {
+      control: 'text',
+      table: { category: '组合示例' },
+      description: 'DataTable.Caption 的 children。',
+    },
+    rowCount: { control: { type: 'number', min: 0, max: 10 }, table: { category: '组合示例' } },
+    showFooter: {
+      control: 'boolean',
+      table: { category: '组合示例' },
+      description: '是否组合 TableFooter。',
+    },
+    selected: {
+      control: 'boolean',
+      table: { category: '组合示例' },
+      description: '首行的 data-state=selected；与表格业务选中状态由消费方关联。',
+    },
+  },
+  parameters: { controls: { include: ['caption', 'rowCount', 'showFooter', 'selected'] } },
+  render: (args) => {
+    const rowCount = Math.max(0, Math.min(10, Math.floor(args.rowCount)));
+    return (
+      <DataTable mode="basic">
+        <DataTable.Caption>{args.caption}</DataTable.Caption>
+        <DataTable.Header>
+          <DataTable.Row>
+            <DataTable.Head>任务</DataTable.Head>
+            <DataTable.Head>状态</DataTable.Head>
+          </DataTable.Row>
+        </DataTable.Header>
+        <DataTable.Body>
+          {rowCount ? (
+            Array.from({ length: rowCount }, (_, index) => (
+              <DataTable.Row
+                key={index}
+                data-state={args.selected && index === 0 ? 'selected' : undefined}
+              >
+                <DataTable.Cell>组件检查 {index + 1}</DataTable.Cell>
+                <DataTable.Cell>{index === 0 ? '运行中' : '排队中'}</DataTable.Cell>
+              </DataTable.Row>
+            ))
+          ) : (
+            <DataTable.Row>
+              <DataTable.Cell colSpan={2} className="text-center text-muted-foreground">
+                还没有任务
+              </DataTable.Cell>
+            </DataTable.Row>
+          )}
+        </DataTable.Body>
+        {args.showFooter && (
+          <DataTable.Footer>
+            <DataTable.Row>
+              <DataTable.Cell>合计</DataTable.Cell>
+              <DataTable.Cell>{rowCount} 项任务</DataTable.Cell>
+            </DataTable.Row>
+          </DataTable.Footer>
+        )}
+      </DataTable>
+    );
+  },
 };

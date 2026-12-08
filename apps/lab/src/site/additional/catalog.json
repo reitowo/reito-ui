@@ -1,0 +1,3117 @@
+[
+  {
+    "id": "button",
+    "name": "按钮",
+    "category": "动作与命令",
+    "purpose": "执行一次操作，包含文字、图标、禁用和提交中状态。",
+    "preview": "button",
+    "ring": "有 Button",
+    "sources": {
+      "base": {
+        "label": "有 Button",
+        "url": "https://base-ui.com/react/components/button"
+      },
+      "affect": {
+        "label": "有 Button",
+        "url": "https://www.affectui.com/components/button"
+      },
+      "nuxt": {
+        "label": "有 Button",
+        "url": "https://ui.nuxt.com/docs/components/button"
+      },
+      "react": {
+        "label": "有 Button",
+        "url": "https://primereact.dev/docs/styled/components/button"
+      },
+      "vue": {
+        "label": "有 Button",
+        "url": "https://primevue.dev/button/"
+      }
+    },
+    "variants": [
+      {
+        "id": "icon-button",
+        "name": "图标按钮",
+        "category": "动作与命令",
+        "purpose": "工具栏空间有限时只显示图标，同时给按钮一个可读的操作名称。",
+        "preview": "button",
+        "ring": "Button · 纯图标",
+        "sources": {
+          "base": {
+            "label": "内含 Button 图标用法",
+            "url": "https://base-ui.com/react/components/button"
+          },
+          "affect": {
+            "label": "有 Icon Button",
+            "url": "https://www.affectui.com/components/icon-button"
+          },
+          "nuxt": {
+            "label": "内含 Button",
+            "url": "https://ui.nuxt.com/docs/components/button"
+          },
+          "react": {
+            "label": "内含 Button",
+            "url": "https://primereact.dev/docs/styled/components/button"
+          },
+          "vue": {
+            "label": "内含 Button",
+            "url": "https://primevue.dev/button/"
+          }
+        }
+      },
+      {
+        "id": "link",
+        "name": "导航链接",
+        "category": "导航与查找",
+        "purpose": "跳转到页面或外部地址，处理当前项和链接语义。",
+        "preview": "button",
+        "ring": "Button · 导航链接",
+        "sources": {
+          "base": {
+            "label": "内含 NavigationMenu.Link",
+            "url": "https://base-ui.com/react/components/navigation-menu#custom-links"
+          },
+          "nuxt": {
+            "label": "有 Link",
+            "url": "https://ui.nuxt.com/docs/components/link"
+          },
+          "react": {
+            "label": "内含 Button",
+            "url": "https://primereact.dev/docs/styled/components/button"
+          },
+          "vue": {
+            "label": "内含 Button",
+            "url": "https://primevue.dev/button/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "button-group",
+    "formerIds": [
+      "split-button"
+    ],
+    "name": "按钮组",
+    "category": "动作与命令",
+    "purpose": "横向或纵向排列相关操作，支持页码和带下拉菜单的拆分按钮。",
+    "preview": "button-group",
+    "ring": "ButtonGroup · 横向、纵向与拆分菜单",
+    "sources": {
+      "base": {
+        "label": "内含 Toolbar.Group",
+        "url": "https://base-ui.com/react/components/toolbar#group"
+      },
+      "affect": {
+        "label": "相近 Toggle Group",
+        "url": "https://www.affectui.com/components/toggle-group"
+      },
+      "nuxt": {
+        "label": "有 FieldGroup",
+        "url": "https://ui.nuxt.com/docs/components/field-group"
+      },
+      "react": {
+        "label": "有 ButtonGroup",
+        "url": "https://primereact.dev/docs/styled/components/buttongroup"
+      },
+      "vue": {
+        "label": "内含 Button",
+        "url": "https://primevue.dev/button/"
+      }
+    }
+  },
+  {
+    "id": "toggle",
+    "name": "状态按钮",
+    "category": "动作与命令",
+    "purpose": "例如加粗，按一次开启，再按一次关闭并保留按下状态。",
+    "preview": "toggle",
+    "ring": "有 Toggle",
+    "sources": {
+      "base": {
+        "label": "有 Toggle",
+        "url": "https://base-ui.com/react/components/toggle"
+      },
+      "affect": {
+        "label": "内含 Toggle Group",
+        "url": "https://www.affectui.com/components/toggle-group"
+      },
+      "nuxt": {
+        "label": "有 Toggle",
+        "url": "https://ui.nuxt.com/docs/components/toggle"
+      },
+      "react": {
+        "label": "有 ToggleButton",
+        "url": "https://primereact.dev/docs/styled/components/togglebutton"
+      },
+      "vue": {
+        "label": "有 ToggleButton",
+        "url": "https://primevue.dev/togglebutton/"
+      }
+    }
+  },
+  {
+    "id": "toggle-group",
+    "name": "切换组",
+    "category": "动作与命令",
+    "purpose": "一组有按下状态的动作，可按场景选一个或多个。",
+    "preview": "toggle-group",
+    "ring": "有 Toggle Group",
+    "sources": {
+      "base": {
+        "label": "有 Toggle Group",
+        "url": "https://base-ui.com/react/components/toggle-group"
+      },
+      "affect": {
+        "label": "有 Toggle Group",
+        "url": "https://www.affectui.com/components/toggle-group"
+      },
+      "nuxt": {
+        "label": "有 ToggleGroup",
+        "url": "https://ui.nuxt.com/docs/components/toggle-group"
+      },
+      "react": {
+        "label": "有 ToggleButtonGroup",
+        "url": "https://primereact.dev/docs/styled/components/togglebuttongroup"
+      },
+      "vue": {
+        "label": "有 SelectButton",
+        "url": "https://primevue.dev/selectbutton/"
+      }
+    },
+    "variants": [
+      {
+        "id": "segmented",
+        "name": "分段选择",
+        "category": "动作与命令",
+        "purpose": "让少量互斥选项同时可见，例如列表和网格两种视图。",
+        "preview": "toggle-group",
+        "ring": "ToggleGroup · 分段选择",
+        "sources": {
+          "base": {
+            "label": "相近 Toggle Group 单选",
+            "url": "https://base-ui.com/react/components/toggle-group"
+          },
+          "affect": {
+            "label": "有 Segmented Control",
+            "url": "https://www.affectui.com/components/segmented-control"
+          },
+          "nuxt": {
+            "label": "内含 ToggleGroup",
+            "url": "https://ui.nuxt.com/docs/components/toggle-group"
+          },
+          "react": {
+            "label": "内含 ToggleButtonGroup",
+            "url": "https://primereact.dev/docs/styled/components/togglebuttongroup"
+          },
+          "vue": {
+            "label": "内含 SelectButton",
+            "url": "https://primevue.dev/selectbutton/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "toolbar",
+    "name": "工具栏",
+    "category": "动作与命令",
+    "purpose": "在一个区域排列常用动作，处理分组、键盘访问和宽度不足。",
+    "preview": "toolbar",
+    "ring": "有 Toolbar",
+    "sources": {
+      "base": {
+        "label": "有 Toolbar",
+        "url": "https://base-ui.com/react/components/toolbar"
+      },
+      "affect": {
+        "label": "相近 Run Controls [Pro]",
+        "url": "https://www.affectui.com/components/run-controls"
+      },
+      "nuxt": {
+        "label": "有 DashboardToolbar",
+        "url": "https://ui.nuxt.com/docs/components/dashboard-toolbar"
+      },
+      "react": {
+        "label": "有 Toolbar",
+        "url": "https://primereact.dev/docs/styled/components/toolbar"
+      },
+      "vue": {
+        "label": "有 Toolbar",
+        "url": "https://primevue.dev/toolbar/"
+      }
+    }
+  },
+  {
+    "id": "command",
+    "formerIds": [
+      "command-search"
+    ],
+    "name": "命令列表",
+    "category": "动作与命令",
+    "purpose": "根据输入过滤动作，按方向键选择并执行当前命令。",
+    "preview": "command",
+    "ring": "有 Command / CommandSearch",
+    "sources": {
+      "base": {
+        "label": "相近 Autocomplete 过滤与高亮",
+        "url": "https://base-ui.com/react/components/autocomplete#auto-highlight"
+      },
+      "affect": {
+        "label": "有 Command Menu [Pro]",
+        "url": "https://www.affectui.com/components/command-menu"
+      },
+      "nuxt": {
+        "label": "有 CommandPalette",
+        "url": "https://ui.nuxt.com/docs/components/command-palette"
+      },
+      "react": {
+        "label": "相近 Menu",
+        "url": "https://primereact.dev/docs/styled/components/menu"
+      },
+      "vue": {
+        "label": "有 CommandMenu",
+        "url": "https://primevue.dev/commandmenu/"
+      }
+    }
+  },
+  {
+    "id": "field",
+    "name": "表单字段",
+    "category": "文本与表单",
+    "purpose": "把名称、控件、提示和错误关联成一个可访问字段。",
+    "preview": "field",
+    "ring": "有 Field",
+    "sources": {
+      "base": {
+        "label": "有 Field",
+        "url": "https://base-ui.com/react/components/field"
+      },
+      "affect": {
+        "label": "有 Form Field",
+        "url": "https://www.affectui.com/components/form-field"
+      },
+      "nuxt": {
+        "label": "有 FormField",
+        "url": "https://ui.nuxt.com/docs/components/form-field"
+      },
+      "react": {
+        "label": "相近 IftaLabel",
+        "url": "https://primereact.dev/docs/styled/components/iftalabel"
+      },
+      "vue": {
+        "label": "相近 IftaLabel",
+        "url": "https://primevue.dev/iftalabel/"
+      }
+    },
+    "variants": [
+      {
+        "id": "label",
+        "name": "表单标签",
+        "category": "文本与表单",
+        "purpose": "点击字段名称即可聚焦或操作对应控件。",
+        "preview": "field",
+        "ring": "Field · 标签",
+        "sources": {
+          "base": {
+            "label": "内含 Field.Label",
+            "url": "https://base-ui.com/react/components/field#label"
+          },
+          "affect": {
+            "label": "内含 Form Field",
+            "url": "https://www.affectui.com/components/form-field"
+          },
+          "nuxt": {
+            "label": "内含 FormField",
+            "url": "https://ui.nuxt.com/docs/components/form-field"
+          },
+          "react": {
+            "label": "有 Label",
+            "url": "https://primereact.dev/docs/styled/components/label"
+          },
+          "vue": {
+            "label": "有 Label",
+            "url": "https://primevue.dev/label/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "input",
+    "name": "单行输入",
+    "category": "文本与表单",
+    "purpose": "输入姓名、网址等单行文本，支持聚焦、禁用和只读。",
+    "preview": "input",
+    "ring": "有 Input",
+    "sources": {
+      "base": {
+        "label": "有 Input",
+        "url": "https://base-ui.com/react/components/input"
+      },
+      "affect": {
+        "label": "有 Text Field",
+        "url": "https://www.affectui.com/components/text-field"
+      },
+      "nuxt": {
+        "label": "有 Input",
+        "url": "https://ui.nuxt.com/docs/components/input"
+      },
+      "react": {
+        "label": "有 InputText",
+        "url": "https://primereact.dev/docs/styled/components/inputtext"
+      },
+      "vue": {
+        "label": "有 InputText",
+        "url": "https://primevue.dev/inputtext/"
+      }
+    }
+  },
+  {
+    "id": "textarea",
+    "name": "多行输入",
+    "category": "文本与表单",
+    "purpose": "输入可以换行的说明、备注或长文本。",
+    "preview": "textarea",
+    "ring": "有 Textarea",
+    "sources": {
+      "affect": {
+        "label": "有 Text Area",
+        "url": "https://www.affectui.com/components/text-area"
+      },
+      "nuxt": {
+        "label": "有 Textarea",
+        "url": "https://ui.nuxt.com/docs/components/textarea"
+      },
+      "react": {
+        "label": "有 Textarea",
+        "url": "https://primereact.dev/docs/styled/components/textarea"
+      },
+      "vue": {
+        "label": "有 Textarea",
+        "url": "https://primevue.dev/textarea/"
+      }
+    }
+  },
+  {
+    "id": "input-group",
+    "name": "输入组合",
+    "category": "文本与表单",
+    "purpose": "把单位、前后缀、按钮与输入框组合在同一边界内。",
+    "preview": "input-group",
+    "ring": "有 Input Group",
+    "sources": {
+      "base": {
+        "label": "相近 Combobox.InputGroup",
+        "url": "https://base-ui.com/react/components/combobox#inputgroup"
+      },
+      "affect": {
+        "label": "内含 Text Field",
+        "url": "https://www.affectui.com/components/text-field"
+      },
+      "nuxt": {
+        "label": "内含 FieldGroup",
+        "url": "https://ui.nuxt.com/docs/components/field-group"
+      },
+      "react": {
+        "label": "有 InputGroup",
+        "url": "https://primereact.dev/docs/styled/components/inputgroup"
+      },
+      "vue": {
+        "label": "有 InputGroup",
+        "url": "https://primevue.dev/inputgroup/"
+      }
+    }
+  },
+  {
+    "id": "password-input",
+    "name": "密码输入",
+    "category": "文本与表单",
+    "purpose": "掩码与明文切换，可给出密码强度或规则反馈。",
+    "preview": "password-input",
+    "ring": "有 InputPassword",
+    "sources": {
+      "base": {
+        "label": "相近 Input 密码类型",
+        "url": "https://base-ui.com/react/components/input"
+      },
+      "affect": {
+        "label": "内含 Text Field",
+        "url": "https://www.affectui.com/components/text-field"
+      },
+      "nuxt": {
+        "label": "内含 Input",
+        "url": "https://ui.nuxt.com/docs/components/input"
+      },
+      "react": {
+        "label": "有 InputPassword",
+        "url": "https://primereact.dev/docs/styled/components/inputpassword"
+      },
+      "vue": {
+        "label": "有 InputPassword",
+        "url": "https://primevue.dev/inputpassword/"
+      }
+    }
+  },
+  {
+    "id": "input-mask",
+    "name": "格式掩码输入",
+    "category": "文本与表单",
+    "purpose": "按固定格式录入电话或编号，处理占位与光标移动。",
+    "preview": "input-mask",
+    "ring": "有 InputMask",
+    "sources": {
+      "nuxt": {
+        "label": "内含 Input（maska 示例）",
+        "url": "https://ui.nuxt.com/docs/components/input"
+      },
+      "react": {
+        "label": "有 InputMask",
+        "url": "https://primereact.dev/docs/styled/components/inputmask"
+      },
+      "vue": {
+        "label": "有 Mask",
+        "url": "https://primevue.dev/mask/"
+      }
+    }
+  },
+  {
+    "id": "input-tags",
+    "name": "标签输入",
+    "category": "文本与表单",
+    "purpose": "把自由输入的词变成可删除的标签，支持重复值处理。",
+    "preview": "input-tags",
+    "ring": "有 InputTags",
+    "sources": {
+      "base": {
+        "label": "相近 Combobox.Chips",
+        "url": "https://base-ui.com/react/components/combobox#multiple-select"
+      },
+      "affect": {
+        "label": "有 Tag Input",
+        "url": "https://www.affectui.com/components/tag-input"
+      },
+      "nuxt": {
+        "label": "有 InputTags",
+        "url": "https://ui.nuxt.com/docs/components/input-tags"
+      },
+      "react": {
+        "label": "有 InputTags",
+        "url": "https://primereact.dev/docs/styled/components/inputtags"
+      },
+      "vue": {
+        "label": "有 InputTags",
+        "url": "https://primevue.dev/inputtags/"
+      }
+    }
+  },
+  {
+    "id": "number-field",
+    "name": "数字输入",
+    "category": "文本与表单",
+    "purpose": "输入或步进修改数值，限制上下界并处理本地数字格式。",
+    "preview": "number-field",
+    "ring": "有 InputNumber",
+    "sources": {
+      "base": {
+        "label": "有 Number Field",
+        "url": "https://base-ui.com/react/components/number-field"
+      },
+      "affect": {
+        "label": "有 Number Input",
+        "url": "https://www.affectui.com/components/number-input"
+      },
+      "nuxt": {
+        "label": "有 InputNumber",
+        "url": "https://ui.nuxt.com/docs/components/input-number"
+      },
+      "react": {
+        "label": "有 InputNumber",
+        "url": "https://primereact.dev/docs/styled/components/inputnumber"
+      },
+      "vue": {
+        "label": "有 InputNumber",
+        "url": "https://primevue.dev/inputnumber/"
+      }
+    }
+  },
+  {
+    "id": "input-otp",
+    "name": "验证码输入",
+    "category": "文本与表单",
+    "purpose": "逐格录入或一次粘贴短码，识别是否已填满。",
+    "preview": "input-otp",
+    "ring": "有 InputOtp",
+    "sources": {
+      "base": {
+        "label": "有 OTP Field",
+        "url": "https://base-ui.com/react/components/otp-field"
+      },
+      "affect": {
+        "label": "有 OTP Input",
+        "url": "https://www.affectui.com/components/otp-input"
+      },
+      "nuxt": {
+        "label": "有 PinInput",
+        "url": "https://ui.nuxt.com/docs/components/pin-input"
+      },
+      "react": {
+        "label": "有 InputOtp",
+        "url": "https://primereact.dev/docs/styled/components/inputotp"
+      },
+      "vue": {
+        "label": "有 InputOtp",
+        "url": "https://primevue.dev/inputotp/"
+      }
+    }
+  },
+  {
+    "id": "one-time-code",
+    "name": "验证码展示与复制",
+    "category": "文本与表单",
+    "purpose": "展示已经生成的短码、剩余时间及复制反馈，用于读码场景。",
+    "preview": "one-time-code",
+    "ring": "有 OneTimeCode",
+    "sources": {}
+  },
+  {
+    "id": "form",
+    "formerIds": [
+      "async-form"
+    ],
+    "name": "表单管理",
+    "category": "文本与表单",
+    "purpose": "管理字段值、校验、提交、重置和错误关联。",
+    "preview": "form",
+    "ring": "有 Form",
+    "sources": {
+      "base": {
+        "label": "有 Form",
+        "url": "https://base-ui.com/react/components/form"
+      },
+      "affect": {
+        "label": "相近 Stepper Form [Pro]",
+        "url": "https://www.affectui.com/components/stepper-form"
+      },
+      "nuxt": {
+        "label": "有 Form",
+        "url": "https://ui.nuxt.com/docs/components/form"
+      },
+      "vue": {
+        "label": "有 PrimeVue Forms",
+        "url": "https://primevue.dev/forms"
+      }
+    }
+  },
+  {
+    "id": "file-upload",
+    "name": "文件上传",
+    "category": "文本与表单",
+    "purpose": "选取或拖入文件，处理类型、大小、进度、失败和移除。",
+    "preview": "file-upload",
+    "ring": "有 FileUpload",
+    "sources": {
+      "affect": {
+        "label": "有 Dropzone [Pro]",
+        "url": "https://www.affectui.com/components/dropzone"
+      },
+      "nuxt": {
+        "label": "有 FileUpload",
+        "url": "https://ui.nuxt.com/docs/components/file-upload"
+      },
+      "react": {
+        "label": "有 FileUpload",
+        "url": "https://primereact.dev/docs/styled/components/fileupload"
+      },
+      "vue": {
+        "label": "有 FileUpload",
+        "url": "https://primevue.dev/fileupload/"
+      }
+    }
+  },
+  {
+    "id": "checkbox",
+    "name": "复选框",
+    "category": "选择与调节",
+    "purpose": "勾选离散选项，支持全选场景所需的部分选中状态。",
+    "preview": "checkbox",
+    "ring": "有 Checkbox",
+    "sources": {
+      "base": {
+        "label": "有 Checkbox",
+        "url": "https://base-ui.com/react/components/checkbox"
+      },
+      "affect": {
+        "label": "有 Checkbox",
+        "url": "https://www.affectui.com/components/checkbox"
+      },
+      "nuxt": {
+        "label": "有 Checkbox",
+        "url": "https://ui.nuxt.com/docs/components/checkbox"
+      },
+      "react": {
+        "label": "有 Checkbox",
+        "url": "https://primereact.dev/docs/styled/components/checkbox"
+      },
+      "vue": {
+        "label": "有 Checkbox",
+        "url": "https://primevue.dev/checkbox/"
+      }
+    }
+  },
+  {
+    "id": "switch",
+    "name": "开关",
+    "category": "选择与调节",
+    "purpose": "直接启用或停用一个设置，持续显示当前状态。",
+    "preview": "switch",
+    "ring": "有 Switch",
+    "sources": {
+      "base": {
+        "label": "有 Switch",
+        "url": "https://base-ui.com/react/components/switch"
+      },
+      "affect": {
+        "label": "有 Switch",
+        "url": "https://www.affectui.com/components/switch"
+      },
+      "nuxt": {
+        "label": "有 Switch",
+        "url": "https://ui.nuxt.com/docs/components/switch"
+      },
+      "react": {
+        "label": "有 ToggleSwitch",
+        "url": "https://primereact.dev/docs/styled/components/toggleswitch"
+      },
+      "vue": {
+        "label": "有 ToggleSwitch",
+        "url": "https://primevue.dev/toggleswitch/"
+      }
+    }
+  },
+  {
+    "id": "radio-group",
+    "name": "单选组",
+    "category": "选择与调节",
+    "purpose": "把互斥选项全部摆出来，让用户从中选一个。",
+    "preview": "radio-group",
+    "ring": "有 Radio Group",
+    "sources": {
+      "base": {
+        "label": "有 Radio Group",
+        "url": "https://base-ui.com/react/components/radio-group"
+      },
+      "affect": {
+        "label": "相近 Segmented Control",
+        "url": "https://www.affectui.com/components/segmented-control"
+      },
+      "nuxt": {
+        "label": "有 RadioGroup",
+        "url": "https://ui.nuxt.com/docs/components/radio-group"
+      },
+      "react": {
+        "label": "有 RadioButton",
+        "url": "https://primereact.dev/docs/styled/components/radiobutton"
+      },
+      "vue": {
+        "label": "有 RadioButton",
+        "url": "https://primevue.dev/radiobutton/"
+      }
+    }
+  },
+  {
+    "id": "select",
+    "name": "下拉单选",
+    "category": "选择与调节",
+    "purpose": "从固定集合中选一个值，收起后显示当前选择。",
+    "preview": "select",
+    "ring": "有 Select",
+    "sources": {
+      "base": {
+        "label": "有 Select",
+        "url": "https://base-ui.com/react/components/select"
+      },
+      "affect": {
+        "label": "有 Select",
+        "url": "https://www.affectui.com/components/select"
+      },
+      "nuxt": {
+        "label": "有 Select",
+        "url": "https://ui.nuxt.com/docs/components/select"
+      },
+      "react": {
+        "label": "有 Select",
+        "url": "https://primereact.dev/docs/styled/components/select"
+      },
+      "vue": {
+        "label": "有 Select",
+        "url": "https://primevue.dev/select/"
+      }
+    }
+  },
+  {
+    "id": "listbox",
+    "name": "常驻选项列表",
+    "category": "选择与调节",
+    "purpose": "一直展示可选项，支持鼠标和键盘单选或多选。",
+    "preview": "listbox",
+    "ring": "有 Listbox",
+    "sources": {
+      "nuxt": {
+        "label": "有 Listbox",
+        "url": "https://ui.nuxt.com/docs/components/listbox"
+      },
+      "react": {
+        "label": "有 Listbox",
+        "url": "https://primereact.dev/docs/styled/components/listbox"
+      },
+      "vue": {
+        "label": "有 Listbox",
+        "url": "https://primevue.dev/listbox/"
+      }
+    }
+  },
+  {
+    "id": "combobox",
+    "name": "可搜索选择",
+    "category": "选择与调节",
+    "purpose": "搜索本地或异步选项，支持单选和多选。",
+    "preview": "combobox",
+    "ring": "有 Combobox",
+    "sources": {
+      "base": {
+        "label": "有 Combobox",
+        "url": "https://base-ui.com/react/components/combobox"
+      },
+      "affect": {
+        "label": "有 Combobox [Pro]",
+        "url": "https://www.affectui.com/components/combobox"
+      },
+      "nuxt": {
+        "label": "有 InputMenu",
+        "url": "https://ui.nuxt.com/docs/components/input-menu"
+      },
+      "react": {
+        "label": "有 AutoComplete",
+        "url": "https://primereact.dev/docs/styled/components/autocomplete"
+      },
+      "vue": {
+        "label": "有 AutoComplete",
+        "url": "https://primevue.dev/autocomplete/"
+      }
+    },
+    "variants": [
+      {
+        "id": "multi-select",
+        "name": "下拉多选",
+        "category": "选择与调节",
+        "purpose": "从候选集中选多个值，并可识别和移除已选项。",
+        "preview": "combobox",
+        "ring": "Combobox · 本地多选",
+        "sources": {
+          "base": {
+            "label": "内含 Select 多选",
+            "url": "https://base-ui.com/react/components/select#multiple-selection"
+          },
+          "affect": {
+            "label": "内含 Combobox [Pro]",
+            "url": "https://www.affectui.com/components/combobox"
+          },
+          "nuxt": {
+            "label": "内含 SelectMenu",
+            "url": "https://ui.nuxt.com/docs/components/select-menu"
+          },
+          "react": {
+            "label": "内含 Select",
+            "url": "https://primereact.dev/docs/styled/components/select"
+          },
+          "vue": {
+            "label": "内含 Select",
+            "url": "https://primevue.dev/select/"
+          }
+        }
+      },
+      {
+        "id": "async-combobox",
+        "name": "远程搜索单选",
+        "category": "选择与调节",
+        "purpose": "输入时查询远端，处理等待、失败、过期结果和选中标签。",
+        "preview": "combobox",
+        "ring": "Combobox · 远程单选",
+        "sources": {
+          "base": {
+            "label": "内含 Combobox 异步单选",
+            "url": "https://base-ui.com/react/components/combobox#async-search-single"
+          },
+          "affect": {
+            "label": "相近 Combobox [Pro]",
+            "url": "https://www.affectui.com/components/combobox"
+          },
+          "nuxt": {
+            "label": "内含 InputMenu",
+            "url": "https://ui.nuxt.com/docs/components/input-menu"
+          },
+          "react": {
+            "label": "内含 AutoComplete",
+            "url": "https://primereact.dev/docs/styled/components/autocomplete"
+          },
+          "vue": {
+            "label": "内含 AutoComplete",
+            "url": "https://primevue.dev/autocomplete/"
+          }
+        }
+      },
+      {
+        "id": "async-multi-select",
+        "name": "远程搜索多选",
+        "category": "选择与调节",
+        "purpose": "跨远端查询保留多个选中项，处理加载和标签缓存。",
+        "preview": "combobox",
+        "ring": "Combobox · 远程多选",
+        "sources": {
+          "base": {
+            "label": "内含 Combobox 异步多选",
+            "url": "https://base-ui.com/react/components/combobox#async-search-multiple"
+          },
+          "affect": {
+            "label": "相近 Combobox [Pro]",
+            "url": "https://www.affectui.com/components/combobox"
+          },
+          "nuxt": {
+            "label": "相近 SelectMenu",
+            "url": "https://ui.nuxt.com/docs/components/select-menu"
+          },
+          "react": {
+            "label": "相近 AutoComplete",
+            "url": "https://primereact.dev/docs/styled/components/autocomplete"
+          },
+          "vue": {
+            "label": "相近 AutoComplete",
+            "url": "https://primevue.dev/autocomplete/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tree-select",
+    "name": "树形选择",
+    "category": "选择与调节",
+    "purpose": "在弹出层按层级选节点，可涉及勾选传播及半选。",
+    "preview": "tree-select",
+    "ring": "有 TreeSelect",
+    "sources": {
+      "affect": {
+        "label": "相近 Tree View",
+        "url": "https://www.affectui.com/components/tree-view"
+      },
+      "nuxt": {
+        "label": "相近 Tree",
+        "url": "https://ui.nuxt.com/docs/components/tree"
+      },
+      "react": {
+        "label": "有 TreeSelect [v10]",
+        "url": "https://v10.primereact.org/treeselect/"
+      },
+      "vue": {
+        "label": "有 TreeSelect",
+        "url": "https://primevue.dev/treeselect/"
+      }
+    }
+  },
+  {
+    "id": "cascader",
+    "name": "级联选择",
+    "category": "选择与调节",
+    "purpose": "逐级选择父子选项，最终提交所选路径。",
+    "preview": "cascader",
+    "ring": "有 Cascader",
+    "sources": {
+      "react": {
+        "label": "有 CascadeSelect [v10]",
+        "url": "https://v10.primereact.org/cascadeselect/"
+      },
+      "vue": {
+        "label": "有 CascadeSelect",
+        "url": "https://primevue.dev/cascadeselect/"
+      }
+    }
+  },
+  {
+    "id": "transfer",
+    "name": "双栏穿梭选择",
+    "category": "选择与调节",
+    "purpose": "在可选与已选两侧之间移动条目，支持批量转移。",
+    "preview": "transfer",
+    "ring": "有 Transfer",
+    "sources": {
+      "react": {
+        "label": "有 PickList",
+        "url": "https://primereact.dev/docs/styled/components/picklist"
+      },
+      "vue": {
+        "label": "有 PickList",
+        "url": "https://primevue.dev/picklist/"
+      }
+    }
+  },
+  {
+    "id": "slider",
+    "name": "滑块",
+    "category": "选择与调节",
+    "purpose": "沿一条轴拖动或按键调整数值，可用于选择范围。",
+    "preview": "slider",
+    "ring": "有 Slider",
+    "sources": {
+      "base": {
+        "label": "有 Slider",
+        "url": "https://base-ui.com/react/components/slider"
+      },
+      "nuxt": {
+        "label": "有 Slider",
+        "url": "https://ui.nuxt.com/docs/components/slider"
+      },
+      "react": {
+        "label": "有 Slider",
+        "url": "https://primereact.dev/docs/styled/components/slider"
+      },
+      "vue": {
+        "label": "有 Slider",
+        "url": "https://primevue.dev/slider/"
+      }
+    }
+  },
+  {
+    "id": "knob",
+    "name": "旋钮",
+    "category": "选择与调节",
+    "purpose": "通过圆形控件调整一个有范围的数值。",
+    "preview": "knob",
+    "ring": "有 Knob",
+    "sources": {
+      "affect": {
+        "label": "相近 Autonomy Dial [Pro]",
+        "url": "https://www.affectui.com/components/autonomy-dial"
+      },
+      "react": {
+        "label": "有 Knob",
+        "url": "https://primereact.dev/docs/styled/components/knob"
+      },
+      "vue": {
+        "label": "有 Knob",
+        "url": "https://primevue.dev/knob/"
+      }
+    }
+  },
+  {
+    "id": "rating",
+    "name": "评分",
+    "category": "选择与调节",
+    "purpose": "用星级或类似刻度查看、选择评分。",
+    "preview": "rating",
+    "ring": "有 Rating",
+    "sources": {
+      "affect": {
+        "label": "有 Rating",
+        "url": "https://www.affectui.com/components/rating"
+      },
+      "nuxt": {
+        "label": "有 InputRating",
+        "url": "https://ui.nuxt.com/docs/components/input-rating"
+      },
+      "react": {
+        "label": "有 Rating",
+        "url": "https://primereact.dev/docs/styled/components/rating"
+      },
+      "vue": {
+        "label": "有 Rating",
+        "url": "https://primevue.dev/rating/"
+      }
+    }
+  },
+  {
+    "id": "color-picker",
+    "name": "颜色选择",
+    "category": "选择与调节",
+    "purpose": "通过色板或直接输入修改颜色，可包含透明度。",
+    "preview": "color-picker",
+    "ring": "有 ColorPicker / ColorInput",
+    "sources": {
+      "affect": {
+        "label": "有 Color Picker",
+        "url": "https://www.affectui.com/components/color-picker"
+      },
+      "nuxt": {
+        "label": "有 ColorPicker",
+        "url": "https://ui.nuxt.com/docs/components/color-picker"
+      },
+      "react": {
+        "label": "有 InputColor",
+        "url": "https://primereact.dev/docs/styled/components/inputcolor"
+      },
+      "vue": {
+        "label": "有 InputColor",
+        "url": "https://primevue.dev/inputcolor/"
+      }
+    }
+  },
+  {
+    "id": "date-picker",
+    "name": "日期时间选择",
+    "category": "日期与时间",
+    "purpose": "选择日期、时间、日期时间或范围，也可直接显示日历。",
+    "preview": "date-picker",
+    "ring": "有 DatePicker",
+    "sources": {
+      "affect": {
+        "label": "相近 Date Picker",
+        "url": "https://www.affectui.com/components/date-picker"
+      },
+      "nuxt": {
+        "label": "有 Calendar",
+        "url": "https://ui.nuxt.com/docs/components/calendar"
+      },
+      "react": {
+        "label": "内含 DatePicker",
+        "url": "https://primereact.dev/docs/styled/components/datepicker"
+      },
+      "vue": {
+        "label": "内含 DatePicker",
+        "url": "https://primevue.dev/datepicker/"
+      }
+    },
+    "variants": [
+      {
+        "id": "calendar",
+        "name": "常驻日历",
+        "category": "日期与时间",
+        "purpose": "在可见的月视图中选日期，处理禁用日和月份切换。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 常驻日历",
+        "sources": {
+          "affect": {
+            "label": "相近 Date Picker",
+            "url": "https://www.affectui.com/components/date-picker"
+          },
+          "nuxt": {
+            "label": "有 Calendar",
+            "url": "https://ui.nuxt.com/docs/components/calendar"
+          },
+          "react": {
+            "label": "内含 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "内含 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      },
+      {
+        "id": "input-date",
+        "name": "日期输入",
+        "category": "日期与时间",
+        "purpose": "输入或分段修改年月日，可结合弹出日历。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 日期输入",
+        "sources": {
+          "affect": {
+            "label": "有 Date Picker",
+            "url": "https://www.affectui.com/components/date-picker"
+          },
+          "nuxt": {
+            "label": "有 InputDate",
+            "url": "https://ui.nuxt.com/docs/components/input-date"
+          },
+          "react": {
+            "label": "有 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "有 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      },
+      {
+        "id": "input-time",
+        "name": "时间输入",
+        "category": "日期与时间",
+        "purpose": "修改时、分、秒，处理精度、步进与时间范围。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 时间输入",
+        "sources": {
+          "affect": {
+            "label": "有 Time Picker",
+            "url": "https://www.affectui.com/components/time-picker"
+          },
+          "nuxt": {
+            "label": "有 InputTime",
+            "url": "https://ui.nuxt.com/docs/components/input-time"
+          },
+          "react": {
+            "label": "内含 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "内含 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      },
+      {
+        "id": "date-time-picker",
+        "name": "日期时间选择",
+        "category": "日期与时间",
+        "purpose": "同时确定一个日期和该日的具体时间。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 日期时间",
+        "sources": {
+          "affect": {
+            "label": "相近 Date Picker",
+            "url": "https://www.affectui.com/components/date-picker"
+          },
+          "nuxt": {
+            "label": "内含 InputDate",
+            "url": "https://ui.nuxt.com/docs/components/input-date"
+          },
+          "react": {
+            "label": "内含 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "内含 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      },
+      {
+        "id": "date-range-picker",
+        "name": "日期范围",
+        "category": "日期与时间",
+        "purpose": "选开始和结束日期，处理不完整区间与上下界。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 日期范围",
+        "sources": {
+          "affect": {
+            "label": "有 Date Range Picker [Pro]",
+            "url": "https://www.affectui.com/components/date-range-picker"
+          },
+          "nuxt": {
+            "label": "内含 Calendar",
+            "url": "https://ui.nuxt.com/docs/components/calendar"
+          },
+          "react": {
+            "label": "内含 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "内含 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      },
+      {
+        "id": "date-time-range-picker",
+        "name": "日期时间范围",
+        "category": "日期与时间",
+        "purpose": "选起止两个具体时刻，校验先后关系与跨日情况。",
+        "preview": "date-picker",
+        "ring": "DatePicker · 日期时间范围",
+        "sources": {
+          "affect": {
+            "label": "相近 Date Range Picker [Pro]",
+            "url": "https://www.affectui.com/components/date-range-picker"
+          },
+          "nuxt": {
+            "label": "相近 InputDate",
+            "url": "https://ui.nuxt.com/docs/components/input-date"
+          },
+          "react": {
+            "label": "相近 DatePicker",
+            "url": "https://primereact.dev/docs/styled/components/datepicker"
+          },
+          "vue": {
+            "label": "相近 DatePicker",
+            "url": "https://primevue.dev/datepicker/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "breadcrumb",
+    "name": "面包屑",
+    "category": "导航与查找",
+    "purpose": "呈现当前页面的层级路径，并返回任一上级。",
+    "preview": "breadcrumb",
+    "ring": "有 Breadcrumb",
+    "sources": {
+      "affect": {
+        "label": "有 Breadcrumb",
+        "url": "https://www.affectui.com/components/breadcrumb"
+      },
+      "nuxt": {
+        "label": "有 Breadcrumb",
+        "url": "https://ui.nuxt.com/docs/components/breadcrumb"
+      },
+      "react": {
+        "label": "有 Breadcrumb",
+        "url": "https://primereact.dev/docs/styled/components/breadcrumb"
+      },
+      "vue": {
+        "label": "有 Breadcrumb",
+        "url": "https://primevue.dev/breadcrumb/"
+      }
+    }
+  },
+  {
+    "id": "tabs",
+    "name": "页签",
+    "category": "导航与查找",
+    "purpose": "在同一区域切换互相关联的内容面板。",
+    "preview": "tabs",
+    "ring": "有 Tabs",
+    "sources": {
+      "base": {
+        "label": "有 Tabs",
+        "url": "https://base-ui.com/react/components/tabs"
+      },
+      "affect": {
+        "label": "相近 Segmented Control",
+        "url": "https://www.affectui.com/components/segmented-control"
+      },
+      "nuxt": {
+        "label": "有 Tabs",
+        "url": "https://ui.nuxt.com/docs/components/tabs"
+      },
+      "react": {
+        "label": "有 Tabs",
+        "url": "https://primereact.dev/docs/styled/components/tabs"
+      },
+      "vue": {
+        "label": "有 Tabs",
+        "url": "https://primevue.dev/tabs/"
+      }
+    }
+  },
+  {
+    "id": "navigation-menu",
+    "name": "导航菜单",
+    "category": "导航与查找",
+    "purpose": "组织站点或产品入口，识别当前项及子级。",
+    "preview": "navigation-menu",
+    "ring": "有 Navigation Menu",
+    "sources": {
+      "base": {
+        "label": "有 Navigation Menu",
+        "url": "https://base-ui.com/react/components/navigation-menu"
+      },
+      "affect": {
+        "label": "相近整页 App Shell Inset [Pro]",
+        "url": "https://www.affectui.com/screens/app-shell"
+      },
+      "nuxt": {
+        "label": "有 NavigationMenu",
+        "url": "https://ui.nuxt.com/docs/components/navigation-menu"
+      },
+      "react": {
+        "label": "有 NavigationMenu",
+        "url": "https://primereact.dev/docs/styled/components/navigationmenu"
+      },
+      "vue": {
+        "label": "相近 Menubar",
+        "url": "https://primevue.dev/menubar/"
+      }
+    }
+  },
+  {
+    "id": "dropdown-menu",
+    "name": "下拉操作菜单",
+    "category": "导航与查找",
+    "purpose": "从触发按钮展开命令，可含子菜单、禁用项和快捷键。",
+    "preview": "dropdown-menu",
+    "ring": "有 Dropdown Menu",
+    "sources": {
+      "base": {
+        "label": "有 Menu",
+        "url": "https://base-ui.com/react/components/menu"
+      },
+      "affect": {
+        "label": "有 Dropdown Menu",
+        "url": "https://www.affectui.com/components/dropdown-menu"
+      },
+      "nuxt": {
+        "label": "有 DropdownMenu",
+        "url": "https://ui.nuxt.com/docs/components/dropdown-menu"
+      },
+      "react": {
+        "label": "有 Menu",
+        "url": "https://primereact.dev/docs/styled/components/menu"
+      },
+      "vue": {
+        "label": "有 Menu",
+        "url": "https://primevue.dev/menu/"
+      }
+    }
+  },
+  {
+    "id": "context-menu",
+    "name": "右键菜单",
+    "category": "导航与查找",
+    "purpose": "在某个对象的位置打开与其相关的操作。",
+    "preview": "context-menu",
+    "ring": "有 Context Menu",
+    "sources": {
+      "base": {
+        "label": "有 Context Menu",
+        "url": "https://base-ui.com/react/components/context-menu"
+      },
+      "affect": {
+        "label": "有 Context Menu",
+        "url": "https://www.affectui.com/components/context-menu"
+      },
+      "nuxt": {
+        "label": "有 ContextMenu",
+        "url": "https://ui.nuxt.com/docs/components/context-menu"
+      },
+      "react": {
+        "label": "有 ContextMenu",
+        "url": "https://primereact.dev/docs/styled/components/contextmenu"
+      },
+      "vue": {
+        "label": "有 ContextMenu",
+        "url": "https://primevue.dev/contextmenu/"
+      }
+    }
+  },
+  {
+    "id": "menubar",
+    "name": "桌面菜单栏",
+    "category": "导航与查找",
+    "purpose": "横排多个顶级菜单，支持在菜单之间用键盘移动。",
+    "preview": "menubar",
+    "ring": "有 Menubar",
+    "sources": {
+      "base": {
+        "label": "有 Menubar",
+        "url": "https://base-ui.com/react/components/menubar"
+      },
+      "affect": {
+        "label": "相近 Dropdown Menu",
+        "url": "https://www.affectui.com/components/dropdown-menu"
+      },
+      "nuxt": {
+        "label": "相近 NavigationMenu",
+        "url": "https://ui.nuxt.com/docs/components/navigation-menu"
+      },
+      "react": {
+        "label": "有 Menubar [v10]",
+        "url": "https://v10.primereact.org/menubar/"
+      },
+      "vue": {
+        "label": "有 Menubar",
+        "url": "https://primevue.dev/menubar/"
+      }
+    }
+  },
+  {
+    "id": "pagination",
+    "name": "分页导航",
+    "category": "导航与查找",
+    "purpose": "翻到上一页、下一页或指定页，展示当前所在页。",
+    "preview": "pagination",
+    "ring": "有 Pagination",
+    "sources": {
+      "affect": {
+        "label": "有 Pagination",
+        "url": "https://www.affectui.com/components/pagination"
+      },
+      "nuxt": {
+        "label": "有 Pagination",
+        "url": "https://ui.nuxt.com/docs/components/pagination"
+      },
+      "react": {
+        "label": "有 Paginator",
+        "url": "https://primereact.dev/docs/styled/components/paginator"
+      },
+      "vue": {
+        "label": "有 Paginator",
+        "url": "https://primevue.dev/paginator/"
+      }
+    }
+  },
+  {
+    "id": "content-toc",
+    "formerIds": [
+      "content-navigation"
+    ],
+    "name": "文档目录导航",
+    "category": "导航与查找",
+    "purpose": "按标题层级定位章节，并让目录选中项跟随阅读位置。",
+    "preview": "content-toc",
+    "ring": "有 ContentToc",
+    "sources": {
+      "nuxt": {
+        "label": "有 ContentToc",
+        "url": "https://ui.nuxt.com/docs/components/content-toc"
+      }
+    }
+  },
+  {
+    "id": "stepper",
+    "name": "步骤导航",
+    "category": "导航与查找",
+    "purpose": "显示流程的当前步骤，允许进入可用步骤。",
+    "preview": "stepper",
+    "ring": "有 Stepper",
+    "sources": {
+      "affect": {
+        "label": "有 Stepper Form [Pro]",
+        "url": "https://www.affectui.com/components/stepper-form"
+      },
+      "nuxt": {
+        "label": "有 Stepper",
+        "url": "https://ui.nuxt.com/docs/components/stepper"
+      },
+      "react": {
+        "label": "有 Stepper",
+        "url": "https://primereact.dev/docs/styled/components/stepper"
+      },
+      "vue": {
+        "label": "有 Stepper",
+        "url": "https://primevue.dev/stepper/"
+      }
+    }
+  },
+  {
+    "id": "scroll-top",
+    "name": "返回顶部",
+    "category": "导航与查找",
+    "purpose": "滚动越过阈值后提供回到容器顶部的操作。",
+    "preview": "scroll-top",
+    "ring": "有 ScrollTop",
+    "sources": {
+      "react": {
+        "label": "有 ScrollTop [v10]",
+        "url": "https://v10.primereact.org/scrolltop/"
+      },
+      "vue": {
+        "label": "有 ScrollTop",
+        "url": "https://primevue.dev/scrolltop/"
+      }
+    }
+  },
+  {
+    "id": "composition",
+    "name": "页面与面板布局",
+    "category": "布局与容器",
+    "purpose": "用 Stack、Grid、Text、Heading、Page 和 Panel 排列页面，统一内容间距。",
+    "preview": "composition",
+    "ring": "有 Composition",
+    "sources": {
+      "affect": {
+        "label": "相近 Card",
+        "url": "https://www.affectui.com/components/card"
+      },
+      "nuxt": {
+        "label": "有 Page",
+        "url": "https://ui.nuxt.com/docs/components/page"
+      },
+      "react": {
+        "label": "相近 Panel",
+        "url": "https://primereact.dev/docs/styled/components/panel"
+      },
+      "vue": {
+        "label": "相近 Panel",
+        "url": "https://primevue.dev/panel/"
+      }
+    }
+  },
+  {
+    "id": "sidebar",
+    "name": "侧栏",
+    "category": "布局与容器",
+    "purpose": "放置分组导航、当前项和底部操作，适配折叠与窄屏。",
+    "preview": "sidebar",
+    "ring": "有 Sidebar",
+    "sources": {
+      "affect": {
+        "label": "相近整页 App Shell Inset [Pro]",
+        "url": "https://www.affectui.com/screens/app-shell"
+      },
+      "nuxt": {
+        "label": "有 Sidebar",
+        "url": "https://ui.nuxt.com/docs/components/sidebar"
+      },
+      "react": {
+        "label": "有 Sidebar",
+        "url": "https://primereact.dev/docs/styled/components/sidebar"
+      },
+      "vue": {
+        "label": "有 Sidebar",
+        "url": "https://primevue.dev/sidebar/"
+      }
+    }
+  },
+  {
+    "id": "card",
+    "name": "内容卡片",
+    "category": "布局与容器",
+    "purpose": "以有边界的容器组织同一对象的标题、正文和页脚。",
+    "preview": "card",
+    "ring": "有 Card",
+    "sources": {
+      "affect": {
+        "label": "有 Card",
+        "url": "https://www.affectui.com/components/card"
+      },
+      "nuxt": {
+        "label": "有 Card",
+        "url": "https://ui.nuxt.com/docs/components/card"
+      },
+      "react": {
+        "label": "有 Card",
+        "url": "https://primereact.dev/docs/styled/components/card"
+      },
+      "vue": {
+        "label": "有 Card",
+        "url": "https://primevue.dev/card/"
+      }
+    }
+  },
+  {
+    "id": "item",
+    "name": "通用列表项",
+    "category": "布局与容器",
+    "purpose": "把一项的图标、主辅文字和操作对齐在同一行。",
+    "preview": "item",
+    "ring": "有 Item",
+    "sources": {
+      "affect": {
+        "label": "相近 Profile Menu",
+        "url": "https://www.affectui.com/components/profile-menu"
+      },
+      "nuxt": {
+        "label": "相近 User",
+        "url": "https://ui.nuxt.com/docs/components/user"
+      },
+      "react": {
+        "label": "相近 DataView",
+        "url": "https://primereact.dev/docs/styled/components/dataview"
+      },
+      "vue": {
+        "label": "相近 DataView",
+        "url": "https://primevue.dev/dataview/"
+      }
+    }
+  },
+  {
+    "id": "accordion",
+    "name": "手风琴",
+    "category": "布局与容器",
+    "purpose": "在多个带标题的区块间展开或收起内容。",
+    "preview": "accordion",
+    "ring": "有 Accordion",
+    "sources": {
+      "base": {
+        "label": "有 Accordion",
+        "url": "https://base-ui.com/react/components/accordion"
+      },
+      "nuxt": {
+        "label": "有 Accordion",
+        "url": "https://ui.nuxt.com/docs/components/accordion"
+      },
+      "react": {
+        "label": "有 Accordion",
+        "url": "https://primereact.dev/docs/styled/components/accordion"
+      },
+      "vue": {
+        "label": "有 Accordion",
+        "url": "https://primevue.dev/accordion/"
+      }
+    }
+  },
+  {
+    "id": "collapsible",
+    "name": "单区块折叠",
+    "category": "布局与容器",
+    "purpose": "通过一个触发器显示或隐藏一段关联内容。",
+    "preview": "collapsible",
+    "ring": "有 Collapsible",
+    "sources": {
+      "base": {
+        "label": "有 Collapsible",
+        "url": "https://base-ui.com/react/components/collapsible"
+      },
+      "affect": {
+        "label": "相近 Tool Call Card",
+        "url": "https://www.affectui.com/components/tool-call-card"
+      },
+      "nuxt": {
+        "label": "有 Collapsible",
+        "url": "https://ui.nuxt.com/docs/components/collapsible"
+      },
+      "react": {
+        "label": "内含 Panel",
+        "url": "https://primereact.dev/docs/styled/components/panel"
+      },
+      "vue": {
+        "label": "内含 Panel",
+        "url": "https://primevue.dev/panel/"
+      }
+    }
+  },
+  {
+    "id": "separator",
+    "name": "分隔线",
+    "category": "布局与容器",
+    "purpose": "用轻量横线或竖线划分相邻内容组。",
+    "preview": "separator",
+    "ring": "有 Separator",
+    "sources": {
+      "base": {
+        "label": "有 Separator",
+        "url": "https://base-ui.com/react/components/separator"
+      },
+      "affect": {
+        "label": "有 Separator",
+        "url": "https://www.affectui.com/components/separator"
+      },
+      "nuxt": {
+        "label": "有 Separator",
+        "url": "https://ui.nuxt.com/docs/components/separator"
+      },
+      "react": {
+        "label": "有 Divider",
+        "url": "https://primereact.dev/docs/styled/components/divider"
+      },
+      "vue": {
+        "label": "有 Divider",
+        "url": "https://primevue.dev/divider/"
+      }
+    }
+  },
+  {
+    "id": "scroll-area",
+    "name": "滚动区域",
+    "category": "布局与容器",
+    "purpose": "给局部内容提供滚动容器与可辨识的滚动条。",
+    "preview": "scroll-area",
+    "ring": "有 Scroll Area",
+    "sources": {
+      "base": {
+        "label": "有 Scroll Area",
+        "url": "https://base-ui.com/react/components/scroll-area"
+      },
+      "affect": {
+        "label": "有 Scroll Area",
+        "url": "https://www.affectui.com/components/scroll-area"
+      },
+      "nuxt": {
+        "label": "有 ScrollArea",
+        "url": "https://ui.nuxt.com/docs/components/scroll-area"
+      },
+      "react": {
+        "label": "有 ScrollArea",
+        "url": "https://primereact.dev/docs/styled/components/scrollarea"
+      },
+      "vue": {
+        "label": "有 ScrollArea",
+        "url": "https://primevue.dev/scrollarea/"
+      }
+    }
+  },
+  {
+    "id": "splitter",
+    "formerIds": [
+      "resizable"
+    ],
+    "name": "可拖动分栏",
+    "category": "布局与容器",
+    "purpose": "通过拖动或键盘操作改变相邻面板的可用宽度。",
+    "preview": "splitter",
+    "ring": "有 Splitter",
+    "sources": {
+      "affect": {
+        "label": "有 Resizable",
+        "url": "https://www.affectui.com/components/resizable"
+      },
+      "nuxt": {
+        "label": "有 Splitter",
+        "url": "https://ui.nuxt.com/docs/components/splitter"
+      },
+      "react": {
+        "label": "有 Splitter",
+        "url": "https://primereact.dev/docs/styled/components/splitter"
+      },
+      "vue": {
+        "label": "有 Splitter",
+        "url": "https://primevue.dev/splitter/"
+      }
+    }
+  },
+  {
+    "id": "aspect-ratio",
+    "name": "固定宽高比容器",
+    "category": "布局与容器",
+    "purpose": "在内容加载和窗口变化时维持指定比例。",
+    "preview": "aspect-ratio",
+    "ring": "有 Aspect Ratio",
+    "sources": {}
+  },
+  {
+    "id": "section-label",
+    "name": "分组小标题",
+    "category": "布局与容器",
+    "purpose": "为高密度列表中的日期、轮次或类别标注分组。",
+    "preview": "section-label",
+    "ring": "有 SectionLabel",
+    "sources": {
+      "nuxt": {
+        "label": "相近 Separator",
+        "url": "https://ui.nuxt.com/docs/components/separator"
+      },
+      "react": {
+        "label": "相近 Divider",
+        "url": "https://primereact.dev/docs/styled/components/divider"
+      },
+      "vue": {
+        "label": "相近 Divider",
+        "url": "https://primevue.dev/divider/"
+      }
+    }
+  },
+  {
+    "id": "dialog",
+    "name": "模态对话框",
+    "category": "浮层与反馈",
+    "purpose": "打开独立任务，管理焦点、关闭以及回到触发器。",
+    "preview": "dialog",
+    "ring": "有 Dialog",
+    "sources": {
+      "base": {
+        "label": "有 Dialog",
+        "url": "https://base-ui.com/react/components/dialog"
+      },
+      "affect": {
+        "label": "有 Dialog",
+        "url": "https://www.affectui.com/components/dialog"
+      },
+      "nuxt": {
+        "label": "有 Modal",
+        "url": "https://ui.nuxt.com/docs/components/modal"
+      },
+      "react": {
+        "label": "有 Dialog",
+        "url": "https://primereact.dev/docs/styled/components/dialog"
+      },
+      "vue": {
+        "label": "有 Dialog",
+        "url": "https://primevue.dev/dialog/"
+      }
+    }
+  },
+  {
+    "id": "alert-dialog",
+    "name": "确认对话框",
+    "category": "浮层与反馈",
+    "purpose": "操作执行前要求明确确认或取消，并说明后果。",
+    "preview": "alert-dialog",
+    "ring": "有 Alert Dialog",
+    "sources": {
+      "base": {
+        "label": "有 Alert Dialog",
+        "url": "https://base-ui.com/react/components/alert-dialog"
+      },
+      "affect": {
+        "label": "内含 Dialog",
+        "url": "https://www.affectui.com/components/dialog"
+      },
+      "nuxt": {
+        "label": "相近 Modal",
+        "url": "https://ui.nuxt.com/docs/components/modal"
+      },
+      "react": {
+        "label": "有 ConfirmDialog [v10]",
+        "url": "https://v10.primereact.org/confirmdialog/"
+      },
+      "vue": {
+        "label": "有 ConfirmDialog",
+        "url": "https://primevue.dev/confirmdialog/"
+      }
+    }
+  },
+  {
+    "id": "confirm-popover",
+    "name": "就地确认",
+    "category": "浮层与反馈",
+    "purpose": "在触发器旁完成小范围确认，不离开当前对象。",
+    "preview": "confirm-popover",
+    "ring": "有 ConfirmPopover",
+    "sources": {
+      "base": {
+        "label": "可组合 Popover + Button",
+        "url": "https://base-ui.com/react/components/popover"
+      },
+      "affect": {
+        "label": "相近 Popover",
+        "url": "https://www.affectui.com/components/popover"
+      },
+      "nuxt": {
+        "label": "相近 Popover",
+        "url": "https://ui.nuxt.com/docs/components/popover"
+      },
+      "react": {
+        "label": "有 ConfirmPopup [v10]",
+        "url": "https://v10.primereact.org/confirmpopup/"
+      },
+      "vue": {
+        "label": "有 ConfirmPopup",
+        "url": "https://primevue.dev/confirmpopup/"
+      }
+    }
+  },
+  {
+    "id": "drawer",
+    "formerIds": [
+      "sheet"
+    ],
+    "name": "侧边抽屉",
+    "category": "浮层与反馈",
+    "purpose": "从屏幕边缘打开详情或编辑区，关闭后回到原工作面。",
+    "preview": "drawer",
+    "ring": "有 Drawer",
+    "sources": {
+      "base": {
+        "label": "有 Drawer",
+        "url": "https://base-ui.com/react/components/drawer"
+      },
+      "affect": {
+        "label": "内含 Dialog",
+        "url": "https://www.affectui.com/components/dialog"
+      },
+      "nuxt": {
+        "label": "有 Slideover",
+        "url": "https://ui.nuxt.com/docs/components/slideover"
+      },
+      "react": {
+        "label": "有 Drawer",
+        "url": "https://primereact.dev/docs/styled/components/drawer"
+      },
+      "vue": {
+        "label": "有 Drawer",
+        "url": "https://primevue.dev/drawer/"
+      }
+    }
+  },
+  {
+    "id": "popover",
+    "formerIds": [
+      "hover-card"
+    ],
+    "name": "锚定浮层",
+    "category": "浮层与反馈",
+    "purpose": "在触发器附近打开可交互的小面板。",
+    "preview": "popover",
+    "ring": "有 Popover (click / hover)",
+    "sources": {
+      "base": {
+        "label": "有 Popover",
+        "url": "https://base-ui.com/react/components/popover"
+      },
+      "affect": {
+        "label": "有 Popover",
+        "url": "https://www.affectui.com/components/popover"
+      },
+      "nuxt": {
+        "label": "有 Popover",
+        "url": "https://ui.nuxt.com/docs/components/popover"
+      },
+      "react": {
+        "label": "有 Popover",
+        "url": "https://primereact.dev/docs/styled/components/popover"
+      },
+      "vue": {
+        "label": "有 Popover",
+        "url": "https://primevue.dev/popover/"
+      }
+    }
+  },
+  {
+    "id": "tooltip",
+    "name": "文字提示",
+    "category": "浮层与反馈",
+    "purpose": "在悬停或键盘聚焦时显示简短说明。",
+    "preview": "tooltip",
+    "ring": "有 Tooltip",
+    "sources": {
+      "base": {
+        "label": "有 Tooltip",
+        "url": "https://base-ui.com/react/components/tooltip"
+      },
+      "affect": {
+        "label": "有 Tooltip",
+        "url": "https://www.affectui.com/components/tooltip"
+      },
+      "nuxt": {
+        "label": "有 Tooltip",
+        "url": "https://ui.nuxt.com/docs/components/tooltip"
+      },
+      "react": {
+        "label": "有 Tooltip",
+        "url": "https://primereact.dev/docs/styled/components/tooltip"
+      },
+      "vue": {
+        "label": "有 Tooltip",
+        "url": "https://primevue.dev/tooltip/"
+      }
+    }
+  },
+  {
+    "id": "overlay-provider",
+    "name": "浮层调度",
+    "category": "浮层与反馈",
+    "purpose": "用代码打开浮层、等待结果，统一处理并发和关闭。",
+    "preview": "overlay-provider",
+    "ring": "有 OverlayProvider",
+    "sources": {
+      "base": {
+        "label": "相近 Dialog 独立触发器",
+        "url": "https://base-ui.com/react/components/dialog#detached-triggers"
+      },
+      "nuxt": {
+        "label": "内含 useOverlay",
+        "url": "https://ui.nuxt.com/docs/components/modal"
+      },
+      "react": {
+        "label": "有 OverlayManager",
+        "url": "https://primereact.dev/docs/styled/components/overlaymanager"
+      },
+      "vue": {
+        "label": "有 DynamicDialog",
+        "url": "https://primevue.dev/dynamicdialog/"
+      }
+    }
+  },
+  {
+    "id": "alert",
+    "name": "就地提示",
+    "category": "浮层与反馈",
+    "purpose": "在相关内容附近显示信息、成功或错误。",
+    "preview": "alert",
+    "ring": "有 Alert",
+    "sources": {
+      "affect": {
+        "label": "相近 Notification Stack",
+        "url": "https://www.affectui.com/components/notification-stack"
+      },
+      "nuxt": {
+        "label": "有 Alert",
+        "url": "https://ui.nuxt.com/docs/components/alert"
+      },
+      "react": {
+        "label": "有 Message",
+        "url": "https://primereact.dev/docs/styled/components/message"
+      },
+      "vue": {
+        "label": "有 Message",
+        "url": "https://primevue.dev/message/"
+      }
+    }
+  },
+  {
+    "id": "banner",
+    "name": "页面通知条",
+    "category": "浮层与反馈",
+    "purpose": "在区域或页面顶部持续提示重要消息，可含操作或关闭。",
+    "preview": "banner",
+    "ring": "有 Banner",
+    "sources": {
+      "affect": {
+        "label": "相近 Notification Stack",
+        "url": "https://www.affectui.com/components/notification-stack"
+      },
+      "nuxt": {
+        "label": "有 Banner",
+        "url": "https://ui.nuxt.com/docs/components/banner"
+      },
+      "react": {
+        "label": "相近 Message",
+        "url": "https://primereact.dev/docs/styled/components/message"
+      },
+      "vue": {
+        "label": "相近 Message",
+        "url": "https://primevue.dev/message/"
+      }
+    }
+  },
+  {
+    "id": "toast",
+    "name": "通知",
+    "category": "浮层与反馈",
+    "purpose": "呈现操作反馈，可超时消失，按场景包含撤销或重试。",
+    "preview": "toast",
+    "ring": "有 Toast",
+    "sources": {
+      "base": {
+        "label": "有 Toast",
+        "url": "https://base-ui.com/react/components/toast"
+      },
+      "affect": {
+        "label": "有 Toaster [Pro]",
+        "url": "https://www.affectui.com/components/toaster"
+      },
+      "nuxt": {
+        "label": "有 Toast",
+        "url": "https://ui.nuxt.com/docs/components/toast"
+      },
+      "react": {
+        "label": "有 Toast",
+        "url": "https://primereact.dev/docs/styled/components/toast"
+      },
+      "vue": {
+        "label": "有 Toast",
+        "url": "https://primevue.dev/toast/"
+      }
+    },
+    "variants": [
+      {
+        "id": "notice-stack",
+        "name": "可回看的通知堆栈",
+        "category": "浮层与反馈",
+        "purpose": "聚合多条通知，允许逐条查看或关闭。",
+        "preview": "toast",
+        "ring": "Toast · 通知历史",
+        "sources": {
+          "base": {
+            "label": "内含 Toast 堆叠",
+            "url": "https://base-ui.com/react/components/toast#stacking-and-animations"
+          },
+          "affect": {
+            "label": "有 Notification Stack",
+            "url": "https://www.affectui.com/components/notification-stack"
+          },
+          "nuxt": {
+            "label": "相近 Toast",
+            "url": "https://ui.nuxt.com/docs/components/toast"
+          },
+          "react": {
+            "label": "相近 Toast",
+            "url": "https://primereact.dev/docs/styled/components/toast"
+          },
+          "vue": {
+            "label": "相近 Toast",
+            "url": "https://primevue.dev/toast/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "empty",
+    "name": "空状态",
+    "category": "浮层与反馈",
+    "purpose": "在没有数据或搜索无结果时解释现状并提供下一步。",
+    "preview": "empty",
+    "ring": "有 Empty",
+    "sources": {
+      "affect": {
+        "label": "有 Empty State",
+        "url": "https://www.affectui.com/components/empty-state"
+      },
+      "nuxt": {
+        "label": "有 Empty",
+        "url": "https://ui.nuxt.com/docs/components/empty"
+      },
+      "react": {
+        "label": "相近 DataTable",
+        "url": "https://primereact.dev/docs/styled/components/datatable"
+      },
+      "vue": {
+        "label": "相近 DataTable",
+        "url": "https://primevue.dev/datatable/"
+      }
+    }
+  },
+  {
+    "id": "skeleton",
+    "name": "骨架占位",
+    "category": "浮层与反馈",
+    "purpose": "数据返回前，以内容将占用的形状预留位置。",
+    "preview": "skeleton",
+    "ring": "有 Skeleton",
+    "sources": {
+      "affect": {
+        "label": "有 Skeleton",
+        "url": "https://www.affectui.com/components/skeleton"
+      },
+      "nuxt": {
+        "label": "有 Skeleton",
+        "url": "https://ui.nuxt.com/docs/components/skeleton"
+      },
+      "react": {
+        "label": "有 Skeleton",
+        "url": "https://primereact.dev/docs/styled/components/skeleton"
+      },
+      "vue": {
+        "label": "有 Skeleton",
+        "url": "https://primevue.dev/skeleton/"
+      }
+    }
+  },
+  {
+    "id": "spinner",
+    "name": "不定进度加载",
+    "category": "浮层与反馈",
+    "purpose": "用持续运动表达仍在处理，可嵌入按钮或页面区域。",
+    "preview": "spinner",
+    "ring": "有 Spinner",
+    "sources": {
+      "base": {
+        "label": "相近 Progress 不定进度",
+        "url": "https://base-ui.com/react/components/progress#root"
+      },
+      "affect": {
+        "label": "有 Spinner",
+        "url": "https://www.affectui.com/components/spinner"
+      },
+      "nuxt": {
+        "label": "内含 Button（loading）",
+        "url": "https://ui.nuxt.com/docs/components/button"
+      },
+      "react": {
+        "label": "有 ProgressSpinner",
+        "url": "https://primereact.dev/docs/styled/components/progressspinner"
+      },
+      "vue": {
+        "label": "有 ProgressSpinner",
+        "url": "https://primevue.dev/progressspinner/"
+      }
+    }
+  },
+  {
+    "id": "progress",
+    "name": "任务进度",
+    "category": "浮层与反馈",
+    "purpose": "表达工作完成的比例，或表示完成时间暂不确定。",
+    "preview": "progress",
+    "ring": "有 Progress",
+    "sources": {
+      "base": {
+        "label": "有 Progress",
+        "url": "https://base-ui.com/react/components/progress"
+      },
+      "affect": {
+        "label": "相近 Progress Tracker",
+        "url": "https://www.affectui.com/components/progress-tracker"
+      },
+      "nuxt": {
+        "label": "有 Progress",
+        "url": "https://ui.nuxt.com/docs/components/progress"
+      },
+      "react": {
+        "label": "有 ProgressBar",
+        "url": "https://primereact.dev/docs/styled/components/progressbar"
+      },
+      "vue": {
+        "label": "有 ProgressBar",
+        "url": "https://primevue.dev/progressbar/"
+      }
+    }
+  },
+  {
+    "id": "avatar",
+    "name": "头像",
+    "category": "数据展示与媒体",
+    "purpose": "用图片、缩写或回退图形代表人物和对象。",
+    "preview": "avatar",
+    "ring": "有 Avatar",
+    "sources": {
+      "base": {
+        "label": "有 Avatar",
+        "url": "https://base-ui.com/react/components/avatar"
+      },
+      "affect": {
+        "label": "有 Avatar",
+        "url": "https://www.affectui.com/components/avatar"
+      },
+      "nuxt": {
+        "label": "有 Avatar",
+        "url": "https://ui.nuxt.com/docs/components/avatar"
+      },
+      "react": {
+        "label": "有 Avatar",
+        "url": "https://primereact.dev/docs/styled/components/avatar"
+      },
+      "vue": {
+        "label": "有 Avatar",
+        "url": "https://primevue.dev/avatar/"
+      }
+    },
+    "variants": [
+      {
+        "id": "avatar-group",
+        "name": "头像组",
+        "category": "数据展示与媒体",
+        "purpose": "展示同一组成员的重叠头像以及未显示的人数。",
+        "preview": "avatar",
+        "ring": "Avatar.Group",
+        "sources": {
+          "base": {
+            "label": "内含 Avatar 堆叠示例",
+            "url": "https://base-ui.com/react/components/avatar#stacking"
+          },
+          "affect": {
+            "label": "内含 Avatar",
+            "url": "https://www.affectui.com/components/avatar"
+          },
+          "nuxt": {
+            "label": "有 AvatarGroup",
+            "url": "https://ui.nuxt.com/docs/components/avatar-group"
+          },
+          "react": {
+            "label": "内含 Avatar",
+            "url": "https://primereact.dev/docs/styled/components/avatar"
+          },
+          "vue": {
+            "label": "内含 Avatar",
+            "url": "https://primevue.dev/avatar/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "badge",
+    "name": "状态徽标",
+    "category": "数据展示与媒体",
+    "purpose": "在对象旁显示紧凑的状态、类别或计数。",
+    "preview": "badge",
+    "ring": "有 Badge",
+    "sources": {
+      "affect": {
+        "label": "有 Badge",
+        "url": "https://www.affectui.com/components/badge"
+      },
+      "nuxt": {
+        "label": "有 Badge",
+        "url": "https://ui.nuxt.com/docs/components/badge"
+      },
+      "react": {
+        "label": "有 Badge",
+        "url": "https://primereact.dev/docs/styled/components/badge"
+      },
+      "vue": {
+        "label": "有 Badge",
+        "url": "https://primevue.dev/badge/"
+      }
+    }
+  },
+  {
+    "id": "kbd",
+    "name": "快捷键键帽",
+    "category": "数据展示与媒体",
+    "purpose": "把单个按键或组合键显示为可读提示。",
+    "preview": "kbd",
+    "ring": "有 Kbd",
+    "sources": {
+      "affect": {
+        "label": "有 Kbd",
+        "url": "https://www.affectui.com/components/kbd"
+      },
+      "nuxt": {
+        "label": "有 Kbd",
+        "url": "https://ui.nuxt.com/docs/components/kbd"
+      }
+    }
+  },
+  {
+    "id": "meter",
+    "formerIds": [
+      "meter-group"
+    ],
+    "name": "测量值",
+    "category": "数据展示与媒体",
+    "purpose": "表达容量、预算或质量在一个已知范围中的位置。",
+    "preview": "meter",
+    "ring": "有 Meter (single / segmented)",
+    "sources": {
+      "base": {
+        "label": "有 Meter",
+        "url": "https://base-ui.com/react/components/meter"
+      },
+      "affect": {
+        "label": "有 Usage Meter [Pro]",
+        "url": "https://www.affectui.com/components/usage-meter"
+      },
+      "nuxt": {
+        "label": "相近 Progress",
+        "url": "https://ui.nuxt.com/docs/components/progress"
+      },
+      "react": {
+        "label": "内含 MeterGroup",
+        "url": "https://primereact.dev/docs/styled/components/metergroup"
+      },
+      "vue": {
+        "label": "内含 MeterGroup",
+        "url": "https://primevue.dev/metergroup/"
+      }
+    }
+  },
+  {
+    "id": "timeline",
+    "name": "事件时间线",
+    "category": "数据展示与媒体",
+    "purpose": "按时间排列事件，可附状态、说明和标记。",
+    "preview": "timeline",
+    "ring": "有 Timeline",
+    "sources": {
+      "affect": {
+        "label": "相近 Agent Trail [Pro]",
+        "url": "https://www.affectui.com/components/agent-trail"
+      },
+      "nuxt": {
+        "label": "有 Timeline",
+        "url": "https://ui.nuxt.com/docs/components/timeline"
+      },
+      "react": {
+        "label": "有 Timeline",
+        "url": "https://primereact.dev/docs/styled/components/timeline"
+      },
+      "vue": {
+        "label": "有 Timeline",
+        "url": "https://primevue.dev/timeline/"
+      }
+    }
+  },
+  {
+    "id": "activity-timeline",
+    "formerIds": [
+      "mini-timeline"
+    ],
+    "name": "活动时间线",
+    "category": "数据展示与媒体",
+    "purpose": "在同一时间尺度上查看各通道的事件、时长和重叠活动。",
+    "preview": "activity-timeline",
+    "ring": "有 ActivityTimeline",
+    "sources": {
+      "affect": {
+        "label": "相近 Agent Lanes [Pro]",
+        "url": "https://www.affectui.com/components/agent-lanes"
+      },
+      "nuxt": {
+        "label": "相近 Timeline",
+        "url": "https://ui.nuxt.com/docs/components/timeline"
+      },
+      "react": {
+        "label": "相近 Timeline",
+        "url": "https://primereact.dev/docs/styled/components/timeline"
+      },
+      "vue": {
+        "label": "相近 Timeline",
+        "url": "https://primevue.dev/timeline/"
+      }
+    }
+  },
+  {
+    "id": "chart",
+    "name": "图表",
+    "category": "数据展示与媒体",
+    "purpose": "用趋势、对比或占比图展示一组数据，按需提供明细。",
+    "preview": "chart",
+    "ring": "有 Chart",
+    "sources": {
+      "affect": {
+        "label": "相近 Trend Chart [Pro]",
+        "url": "https://www.affectui.com/components/trend-chart"
+      },
+      "nuxt": {
+        "label": "有 Chart",
+        "url": "https://ui.nuxt.com/docs/components/chart"
+      },
+      "react": {
+        "label": "有 Charts [Pro]",
+        "url": "https://react.primeuipro.dev/charts"
+      },
+      "vue": {
+        "label": "有 Charts [Pro]",
+        "url": "https://vue.primeuipro.dev/charts"
+      }
+    }
+  },
+  {
+    "id": "user",
+    "formerIds": [
+      "user-info"
+    ],
+    "name": "用户信息行",
+    "category": "数据展示与媒体",
+    "purpose": "把头像、姓名、说明和可选操作组合为一行。",
+    "preview": "user",
+    "ring": "有 User",
+    "sources": {
+      "affect": {
+        "label": "相近 Profile Menu",
+        "url": "https://www.affectui.com/components/profile-menu"
+      },
+      "nuxt": {
+        "label": "有 User",
+        "url": "https://ui.nuxt.com/docs/components/user"
+      }
+    }
+  },
+  {
+    "id": "image-gallery",
+    "name": "图片集",
+    "category": "数据展示与媒体",
+    "purpose": "在多张图片间浏览，支持缩略图、放大和键盘导航。",
+    "preview": "image-gallery",
+    "ring": "有 ImageGallery",
+    "sources": {
+      "nuxt": {
+        "label": "相近 Carousel",
+        "url": "https://ui.nuxt.com/docs/components/carousel"
+      },
+      "react": {
+        "label": "有 Gallery",
+        "url": "https://primereact.dev/docs/styled/components/gallery"
+      },
+      "vue": {
+        "label": "有 Gallery",
+        "url": "https://primevue.dev/gallery/"
+      }
+    }
+  },
+  {
+    "id": "carousel",
+    "name": "轮播",
+    "category": "数据展示与媒体",
+    "purpose": "在同一展示区按顺序切换图片或卡片。",
+    "preview": "carousel",
+    "ring": "有 Carousel",
+    "sources": {
+      "nuxt": {
+        "label": "有 Carousel",
+        "url": "https://ui.nuxt.com/docs/components/carousel"
+      },
+      "react": {
+        "label": "有 Carousel",
+        "url": "https://primereact.dev/docs/styled/components/carousel"
+      },
+      "vue": {
+        "label": "有 Carousel",
+        "url": "https://primevue.dev/carousel/"
+      }
+    }
+  },
+  {
+    "id": "compare",
+    "formerIds": [
+      "image-compare"
+    ],
+    "name": "图片前后对比",
+    "category": "数据展示与媒体",
+    "purpose": "叠放两张图，通过拖动分界线查看前后差异。",
+    "preview": "compare",
+    "ring": "有 Compare",
+    "sources": {
+      "react": {
+        "label": "有 Compare",
+        "url": "https://primereact.dev/docs/styled/components/compare"
+      },
+      "vue": {
+        "label": "有 Compare",
+        "url": "https://primevue.dev/compare/"
+      }
+    }
+  },
+  {
+    "id": "data-table",
+    "name": "表格",
+    "category": "列表、表格与树",
+    "purpose": "展示基础表格，或用列定义管理排序、筛选与编辑。",
+    "preview": "data-table",
+    "ring": "有 DataTable",
+    "sources": {
+      "affect": {
+        "label": "相近 Data Table [Pro]",
+        "url": "https://www.affectui.com/components/data-table"
+      },
+      "nuxt": {
+        "label": "有 Table",
+        "url": "https://ui.nuxt.com/docs/components/table"
+      },
+      "react": {
+        "label": "有 DataTable",
+        "url": "https://primereact.dev/docs/styled/components/datatable"
+      },
+      "vue": {
+        "label": "有 DataTable",
+        "url": "https://primevue.dev/datatable/"
+      }
+    },
+    "variants": [
+      {
+        "id": "table",
+        "name": "基础表格",
+        "category": "列表、表格与树",
+        "purpose": "排布表头、行和单元格，供阅读已准备好的数据。",
+        "preview": "data-table",
+        "ring": "DataTable · 基础表格",
+        "sources": {
+          "affect": {
+            "label": "相近 Data Table [Pro]",
+            "url": "https://www.affectui.com/components/data-table"
+          },
+          "nuxt": {
+            "label": "内含 Table",
+            "url": "https://ui.nuxt.com/docs/components/table"
+          },
+          "react": {
+            "label": "内含 DataTable",
+            "url": "https://primereact.dev/docs/styled/components/datatable"
+          },
+          "vue": {
+            "label": "内含 DataTable",
+            "url": "https://primevue.dev/datatable/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tree-table",
+    "name": "树形表格",
+    "category": "列表、表格与树",
+    "purpose": "在表格列中比较有父子层级的记录，按节点展开。",
+    "preview": "tree-table",
+    "ring": "有 TreeTable",
+    "sources": {
+      "nuxt": {
+        "label": "相近 Table",
+        "url": "https://ui.nuxt.com/docs/components/table"
+      },
+      "react": {
+        "label": "有 TreeTable",
+        "url": "https://primereact.dev/docs/styled/components/treetable"
+      },
+      "vue": {
+        "label": "有 TreeTable",
+        "url": "https://primevue.dev/treetable/"
+      }
+    }
+  },
+  {
+    "id": "tree",
+    "name": "树",
+    "category": "列表、表格与树",
+    "purpose": "浏览、折叠、勾选、加载和移动层级节点。",
+    "preview": "tree",
+    "ring": "有 Tree",
+    "sources": {
+      "affect": {
+        "label": "有 Tree View",
+        "url": "https://www.affectui.com/components/tree-view"
+      },
+      "nuxt": {
+        "label": "有 Tree",
+        "url": "https://ui.nuxt.com/docs/components/tree"
+      },
+      "react": {
+        "label": "有 Tree",
+        "url": "https://primereact.dev/docs/styled/components/tree"
+      },
+      "vue": {
+        "label": "有 Tree",
+        "url": "https://primevue.dev/tree/"
+      }
+    },
+    "variants": [
+      {
+        "id": "tree-view",
+        "name": "层级树",
+        "category": "列表、表格与树",
+        "purpose": "按层级展开、聚焦或选择节点。",
+        "preview": "tree",
+        "ring": "Tree · 层级浏览",
+        "sources": {
+          "affect": {
+            "label": "有 Tree View",
+            "url": "https://www.affectui.com/components/tree-view"
+          },
+          "nuxt": {
+            "label": "有 Tree",
+            "url": "https://ui.nuxt.com/docs/components/tree"
+          },
+          "react": {
+            "label": "有 Tree",
+            "url": "https://primereact.dev/docs/styled/components/tree"
+          },
+          "vue": {
+            "label": "有 Tree",
+            "url": "https://primevue.dev/tree/"
+          }
+        }
+      },
+      {
+        "id": "async-tree-view",
+        "name": "按需加载树",
+        "category": "列表、表格与树",
+        "purpose": "展开时远程读取子节点，并处理加载、失败与重试。",
+        "preview": "tree",
+        "ring": "Tree · 按需加载",
+        "sources": {
+          "affect": {
+            "label": "相近 Tree View",
+            "url": "https://www.affectui.com/components/tree-view"
+          },
+          "nuxt": {
+            "label": "相近 Tree",
+            "url": "https://ui.nuxt.com/docs/components/tree"
+          },
+          "react": {
+            "label": "内含 Tree",
+            "url": "https://primereact.dev/docs/styled/components/tree"
+          },
+          "vue": {
+            "label": "内含 Tree",
+            "url": "https://primevue.dev/tree/"
+          }
+        }
+      },
+      {
+        "id": "reorderable-tree-view",
+        "name": "可重排树",
+        "category": "列表、表格与树",
+        "purpose": "在同层或不同层之间移动树节点，限制合法位置。",
+        "preview": "tree",
+        "ring": "Tree · 重新排序",
+        "sources": {
+          "affect": {
+            "label": "相近 Tree View",
+            "url": "https://www.affectui.com/components/tree-view"
+          },
+          "nuxt": {
+            "label": "内含 Tree",
+            "url": "https://ui.nuxt.com/docs/components/tree"
+          },
+          "react": {
+            "label": "内含 Tree",
+            "url": "https://primereact.dev/docs/styled/components/tree"
+          },
+          "vue": {
+            "label": "内含 Tree",
+            "url": "https://primevue.dev/tree/"
+          }
+        }
+      },
+      {
+        "id": "disclosure-tree",
+        "name": "折叠目录树",
+        "category": "列表、表格与树",
+        "purpose": "逐级展开目录链接，保留浏览与跳转的层级关系。",
+        "preview": "tree",
+        "ring": "Tree · 折叠目录",
+        "sources": {
+          "affect": {
+            "label": "内含 Tree View",
+            "url": "https://www.affectui.com/components/tree-view"
+          },
+          "nuxt": {
+            "label": "有 ContentNavigation",
+            "url": "https://ui.nuxt.com/docs/components/content-navigation"
+          },
+          "react": {
+            "label": "相近 Tree",
+            "url": "https://primereact.dev/docs/styled/components/tree"
+          },
+          "vue": {
+            "label": "相近 Tree",
+            "url": "https://primevue.dev/tree/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "order-list",
+    "formerIds": [
+      "sortable-list"
+    ],
+    "name": "可排序列表",
+    "category": "列表、表格与树",
+    "purpose": "拖动或用按钮、键盘调整条目顺序。",
+    "preview": "order-list",
+    "ring": "有 OrderList",
+    "sources": {
+      "react": {
+        "label": "有 OrderList",
+        "url": "https://primereact.dev/docs/styled/components/orderlist"
+      },
+      "vue": {
+        "label": "有 OrderList",
+        "url": "https://primevue.dev/orderlist/"
+      }
+    }
+  },
+  {
+    "id": "virtual-scroller",
+    "name": "虚拟滚动",
+    "category": "列表、表格与树",
+    "purpose": "按可见区域渲染长列表或网格。",
+    "preview": "virtual-scroller",
+    "ring": "有 VirtualScroller",
+    "sources": {
+      "base": {
+        "label": "相近 Combobox 虚拟列表示例",
+        "url": "https://base-ui.com/react/components/combobox#virtualized"
+      },
+      "nuxt": {
+        "label": "内含 ScrollArea",
+        "url": "https://ui.nuxt.com/docs/components/scroll-area"
+      },
+      "react": {
+        "label": "有 VirtualScroller [v10]",
+        "url": "https://v10.primereact.org/virtualscroller/"
+      },
+      "vue": {
+        "label": "有 VirtualScroller",
+        "url": "https://primevue.dev/virtualscroller/"
+      }
+    },
+    "variants": [
+      {
+        "id": "virtual-list",
+        "name": "虚拟长列表",
+        "category": "列表、表格与树",
+        "purpose": "只渲染视区附近的行，支持滚动定位与增量加载。",
+        "preview": "virtual-scroller",
+        "ring": "VirtualScroller · 列表",
+        "sources": {
+          "base": {
+            "label": "相近 Combobox 虚拟列表示例",
+            "url": "https://base-ui.com/react/components/combobox#virtualized"
+          },
+          "nuxt": {
+            "label": "内含 ScrollArea",
+            "url": "https://ui.nuxt.com/docs/components/scroll-area"
+          },
+          "react": {
+            "label": "有 VirtualScroller [v10]",
+            "url": "https://v10.primereact.org/virtualscroller/"
+          },
+          "vue": {
+            "label": "有 VirtualScroller",
+            "url": "https://primevue.dev/virtualscroller/"
+          }
+        }
+      },
+      {
+        "id": "virtual-grid",
+        "name": "双轴虚拟网格",
+        "category": "列表、表格与树",
+        "purpose": "同时裁剪不在视区的行和列，用于很大的二维数据。",
+        "preview": "virtual-scroller",
+        "ring": "VirtualScroller · 网格",
+        "sources": {
+          "nuxt": {
+            "label": "相近 ScrollArea",
+            "url": "https://ui.nuxt.com/docs/components/scroll-area"
+          },
+          "react": {
+            "label": "内含 VirtualScroller [v10]",
+            "url": "https://v10.primereact.org/virtualscroller/"
+          },
+          "vue": {
+            "label": "内含 VirtualScroller",
+            "url": "https://primevue.dev/virtualscroller/"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "organization-chart",
+    "name": "组织结构图",
+    "category": "列表、表格与树",
+    "purpose": "用节点和连线表达层级关系，可以查看或收起分支。",
+    "preview": "organization-chart",
+    "ring": "有 OrganizationChart",
+    "sources": {
+      "affect": {
+        "label": "相近 Agent Org Chart [Pro]",
+        "url": "https://www.affectui.com/components/agent-org-chart"
+      },
+      "react": {
+        "label": "有 OrganizationChart",
+        "url": "https://primereact.dev/docs/styled/components/organizationchart"
+      },
+      "vue": {
+        "label": "有 OrgChart",
+        "url": "https://primevue.dev/organizationchart/"
+      }
+    }
+  },
+  {
+    "id": "inline-edit",
+    "name": "行内编辑",
+    "category": "内容编辑与审阅",
+    "purpose": "在展示位置直接开始编辑，支持保存、取消和回到原位置。",
+    "preview": "inline-edit",
+    "ring": "有 InlineEdit",
+    "sources": {
+      "affect": {
+        "label": "内含 Data Table [Pro]",
+        "url": "https://www.affectui.com/components/data-table"
+      },
+      "nuxt": {
+        "label": "相近 Table",
+        "url": "https://ui.nuxt.com/docs/components/table"
+      },
+      "react": {
+        "label": "有 Inplace",
+        "url": "https://primereact.dev/docs/styled/components/inplace"
+      },
+      "vue": {
+        "label": "有 Inplace",
+        "url": "https://primevue.dev/inplace/"
+      }
+    }
+  },
+  {
+    "id": "key-value-editor",
+    "name": "键值编辑器",
+    "category": "内容编辑与审阅",
+    "purpose": "编辑成组键值，处理值类型、嵌套路径、掩码和校验。",
+    "preview": "key-value-editor",
+    "ring": "有 KeyValueEditor",
+    "sources": {}
+  },
+  {
+    "id": "rich-text-editor",
+    "name": "富文本编辑器",
+    "category": "内容编辑与审阅",
+    "purpose": "编辑结构化正文，包括段落、格式、链接和插入内容。",
+    "preview": "rich-text-editor",
+    "ring": "有 RichTextEditor",
+    "sources": {
+      "affect": {
+        "label": "相近 Writing Assistant [Pro]",
+        "url": "https://www.affectui.com/components/writing-assistant"
+      },
+      "nuxt": {
+        "label": "有 Editor",
+        "url": "https://ui.nuxt.com/docs/components/editor"
+      },
+      "react": {
+        "label": "有 Text Editor [Pro]",
+        "url": "https://react.primeuipro.dev/texteditor"
+      },
+      "vue": {
+        "label": "有 Text Editor [Pro]",
+        "url": "https://vue.primeuipro.dev/texteditor"
+      }
+    }
+  },
+  {
+    "id": "code-block",
+    "name": "代码块",
+    "category": "内容编辑与审阅",
+    "purpose": "展示可阅读、可复制的代码，可带语法高亮和行号。",
+    "preview": "code-block",
+    "ring": "有 CodeBlock",
+    "sources": {
+      "affect": {
+        "label": "有 Code Block",
+        "url": "https://www.affectui.com/components/code-block"
+      }
+    }
+  },
+  {
+    "id": "markdown-content",
+    "name": "Markdown 正文",
+    "category": "内容编辑与审阅",
+    "purpose": "把 Markdown 渲染为段落、代码、表格和链接，可用于长回答。",
+    "preview": "markdown-content",
+    "ring": "有 MarkdownContent",
+    "sources": {
+      "affect": {
+        "label": "相近 AI Answer [Pro]",
+        "url": "https://www.affectui.com/components/ai-answer"
+      },
+      "nuxt": {
+        "label": "相近 ChatMessage",
+        "url": "https://ui.nuxt.com/docs/components/chat-message"
+      }
+    }
+  },
+  {
+    "id": "diff-viewer",
+    "name": "文本差异查看",
+    "category": "内容编辑与审阅",
+    "purpose": "阅读增删行，识别原内容与修改内容，可用并排视图。",
+    "preview": "diff-viewer",
+    "ring": "有 DiffViewer",
+    "sources": {
+      "affect": {
+        "label": "有 Inline Diff [Pro]",
+        "url": "https://www.affectui.com/components/inline-diff"
+      }
+    }
+  },
+  {
+    "id": "log-viewer",
+    "name": "日志查看器",
+    "category": "内容编辑与审阅",
+    "purpose": "浏览持续到达的记录，支持查找、暂停跟随和定位。",
+    "preview": "log-viewer",
+    "ring": "有 LogViewer",
+    "sources": {
+      "affect": {
+        "label": "相近 Agent Trail [Pro]",
+        "url": "https://www.affectui.com/components/agent-trail"
+      }
+    }
+  },
+  {
+    "id": "terminal",
+    "name": "终端视图与命令交互",
+    "category": "内容编辑与审阅",
+    "purpose": "输入命令、浏览历史并展示由宿主返回的输出。",
+    "preview": "terminal",
+    "ring": "有 Terminal / TerminalPrompt",
+    "sources": {
+      "react": {
+        "label": "有 Terminal",
+        "url": "https://primereact.dev/docs/styled/components/terminal"
+      },
+      "vue": {
+        "label": "有 Terminal",
+        "url": "https://primevue.dev/terminal/"
+      }
+    }
+  },
+  {
+    "id": "dashboard",
+    "name": "工作台外壳",
+    "category": "应用工作区",
+    "purpose": "组合应用导航、侧栏、顶栏和主内容区域，处理窄屏布局。",
+    "preview": "dashboard",
+    "ring": "有 Dashboard",
+    "sources": {
+      "affect": {
+        "label": "整页 App Shell Inset [Pro]",
+        "url": "https://www.affectui.com/screens/app-shell"
+      },
+      "nuxt": {
+        "label": "有 DashboardGroup",
+        "url": "https://ui.nuxt.com/docs/components/dashboard-group"
+      },
+      "react": {
+        "label": "相近 Sidebar",
+        "url": "https://primereact.dev/docs/styled/components/sidebar"
+      },
+      "vue": {
+        "label": "相近 Sidebar",
+        "url": "https://primevue.dev/sidebar/"
+      }
+    }
+  },
+  {
+    "id": "workspace",
+    "name": "多面板工作区",
+    "category": "应用工作区",
+    "purpose": "组织导航、主内容和检查器，可调整分栏并恢复视图偏好。",
+    "preview": "workspace",
+    "ring": "有 Workspace",
+    "sources": {
+      "affect": {
+        "label": "整页 App Shell Inset [Pro]",
+        "url": "https://www.affectui.com/screens/app-shell"
+      },
+      "nuxt": {
+        "label": "相近 DashboardPanel",
+        "url": "https://ui.nuxt.com/docs/components/dashboard-panel"
+      },
+      "react": {
+        "label": "相近 Splitter",
+        "url": "https://primereact.dev/docs/styled/components/splitter"
+      },
+      "vue": {
+        "label": "相近 Splitter",
+        "url": "https://primevue.dev/splitter/"
+      }
+    }
+  },
+  {
+    "id": "settings-section",
+    "name": "设置分组",
+    "category": "应用工作区",
+    "purpose": "按一组相关设置排列标题、说明和控件。",
+    "preview": "settings-section",
+    "ring": "有 SettingsSection",
+    "sources": {
+      "affect": {
+        "label": "整页 Settings / Preferences [Pro]",
+        "url": "https://www.affectui.com/screens/settings-preferences"
+      },
+      "nuxt": {
+        "label": "相近 FormField",
+        "url": "https://ui.nuxt.com/docs/components/form-field"
+      },
+      "react": {
+        "label": "相近 Fieldset",
+        "url": "https://primereact.dev/docs/styled/components/fieldset"
+      },
+      "vue": {
+        "label": "相近 Fieldset",
+        "url": "https://primevue.dev/fieldset/"
+      }
+    }
+  },
+  {
+    "id": "kanban",
+    "name": "看板",
+    "category": "应用工作区",
+    "purpose": "按状态分列组织任务卡片，允许移动卡片改变状态。",
+    "preview": "kanban",
+    "ring": "有 Kanban",
+    "sources": {
+      "affect": {
+        "label": "区块 Task Board [Pro]",
+        "url": "https://www.affectui.com/blocks/task-board"
+      },
+      "react": {
+        "label": "有 Task Board [Pro]",
+        "url": "https://react.primeuipro.dev/taskboard"
+      },
+      "vue": {
+        "label": "有 Task Board [Pro]",
+        "url": "https://vue.primeuipro.dev/taskboard"
+      }
+    }
+  },
+  {
+    "id": "scheduler",
+    "name": "日程排程",
+    "category": "应用工作区",
+    "purpose": "在日、周或月视图里安排事件并处理编辑、移动。",
+    "preview": "scheduler",
+    "ring": "有 Scheduler",
+    "sources": {
+      "affect": {
+        "label": "相近整页 Agent / Schedules [Pro]",
+        "url": "https://www.affectui.com/screens/agent-schedules"
+      },
+      "react": {
+        "label": "有 Scheduler [Pro]",
+        "url": "https://react.primeuipro.dev/scheduler"
+      },
+      "vue": {
+        "label": "有 Scheduler [Pro]",
+        "url": "https://vue.primeuipro.dev/scheduler"
+      }
+    }
+  }
+]

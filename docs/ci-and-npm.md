@@ -7,8 +7,8 @@
 1. npm ci，固定 Node 24.11.1。
 2. 完整构建后运行 npm run check，确保类型声明已生成。
 3. git diff --exit-code 检查生成目录漂移。
-4. Chromium 核心交互回归：主页、SelectInput、表格、表单、属性编辑、Popover 列表、Tabs／表格／滚动焦点、设置组合和组件总览，共 239 项；包含配色说明页、138 组件族的默认状态扫描和四种主题、密度的尺寸稳定性回归，其中三项逐层载入整个组件目录。0.5.5 新增组件 token 继承、紧凑菜单、引用图校验、错误渐变与滚动内距门禁。不是全库所有状态测试。
-5. 构建两个 tgz，检查公开入口、白名单文件、README、许可证及公开 registry 设置，上传 npm-packages artifact。
+4. 编译消费端单独运行。CI 的四个分片复用构建产物，由 Playwright 自动发现其余全部测试文件。
+5. 检查两个 tgz 的公开入口、文件、许可证和发布地址。从解包后的库构建 Timeline，验证它的依赖范围。发布流程使用通过检查的 npm-packages artifact。
 
 PR 不使用发布凭据。失败保留 Playwright 诊断。CI 同分支新提交取消旧检查；发布流程串行且不取消。
 
@@ -22,7 +22,7 @@ PR 不使用发布凭据。失败保留 Playwright 诊断。CI 同分支新提�
 | --- | --- |
 | Provider | GitHub Actions |
 | Organization or user | reitowo |
-| Repository | reito-ui |
+| Repository | ring-ui |
 | Workflow filename | publish.yml |
 | Environment name | npm |
 | Allowed actions | 允许直接 npm publish |
@@ -36,6 +36,6 @@ git tag v0.5.2
 git push origin v0.5.2
 ```
 
-示例版本号需与实际包一致。普通 main push 更新 Pages 和运行 CI，不自动发布 npm。此配置未自动开启 GitHub 分支保护；如需强制禁止跳过 CI，可将 `quality / validate` 设为 main 的 required status check。
+示例版本号需与实际包一致。普通 main push 更新 Pages 和运行 CI，不自动发布 npm。此配置未自动开启 GitHub 分支保护；如需强制禁止跳过 CI，可将 validate 与 interactions 各分片设为 main 的 required status checks。
 
 官方说明：https://docs.npmjs.com/trusted-publishers/

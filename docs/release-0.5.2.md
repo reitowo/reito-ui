@@ -1,4 +1,4 @@
-# Reito UI 0.5.2
+# Ring UI 0.5.2
 
 ## Changes
 

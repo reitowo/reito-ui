@@ -1,3 +1,4 @@
+import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
 import { Input } from '../primitives/input.js';
@@ -18,6 +19,8 @@ export interface InputMaskProps
   onValueCommit?: (rawValue: string, details: InputMaskDetails) => void;
   definitions?: InputMaskDefinitions;
   incompleteBehavior?: InputMaskIncompleteBehavior;
+  /** Clear an incomplete value on blur. An explicit incompleteBehavior takes precedence. */
+  autoClear?: boolean;
   incompleteMessage?: React.ReactNode;
   label: string;
   description?: React.ReactNode;
@@ -156,7 +159,8 @@ export const InputMask = React.forwardRef<HTMLInputElement, InputMaskProps>(func
     onValueChange,
     onValueCommit,
     definitions = defaultDefinitions,
-    incompleteBehavior = 'allow',
+    autoClear = false,
+    incompleteBehavior = autoClear ? 'clear' : 'allow',
     incompleteMessage = '输入尚未完整。',
     label,
     description,
@@ -323,7 +327,7 @@ export const InputMask = React.forwardRef<HTMLInputElement, InputMaskProps>(func
           onCompositionEnd?.(event);
         }}
       />
-      {name && <input type="hidden" name={name} form={form} value={rawValue} disabled={disabled} />}
+      {name && <HiddenInput name={name} form={form} value={rawValue} disabled={disabled} />}
       {description && <FieldDescription id={descriptionId}>{description}</FieldDescription>}
       {visibleError && <FieldError id={errorId}>{visibleError}</FieldError>}
     </Field>

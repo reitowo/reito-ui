@@ -18,6 +18,6 @@
 
 复选框是树项内的非交互视觉标记，`treeitem` 自身提供 `aria-checked`，避免嵌套第二个 Tab 停靠点。方向键仍负责焦点，Space/Enter 复选，禁用树项不声明 `aria-checked`。
 
-视觉比较延续 TREE-01 的 [W3C Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) 和 [PrimeVue 5 Tree](https://primevue.dev/tree/) Checkbox 文档工作面。Reito UI 保留紧凑中性行和 Graphite tokens；没有复制 PrimeVue 的主题资产、CSS 或源码。
+视觉比较延续 TREE-01 的 [W3C Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) 和 [PrimeVue 5 Tree](https://primevue.dev/tree/) Checkbox 文档工作面。Ring UI 保留紧凑中性行和 Graphite tokens；没有复制 PrimeVue 的主题资产、CSS 或源码。
 
 本项未新增依赖。异步节点、服务端子项和过期请求隔离由 TREE-03 验收；树内与跨树重排由 TREE-04 验收。

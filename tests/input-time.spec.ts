@@ -2,9 +2,9 @@ import { storybookUrl, chooseSelectOption } from './select-option';
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const prefix = '基础-inputtime';
+const prefix = 'datepicker';
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
-  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--time-${story}&viewMode=story&globals=${globals}`);
   await expect(page.locator('[data-slot="input-time"]').first()).toBeVisible({ timeout: 15_000 });
 }
 
@@ -95,7 +95,7 @@ test('read-only keeps the time legible while disabled locks segments', async ({ 
 });
 
 test('Playground hour cycle and precision update in the same Storybook page', async ({ page }) => {
-  await page.goto(`${storybookUrl}/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--time-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.locator('[data-slot="input-time"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();

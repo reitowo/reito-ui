@@ -1,169 +1,257 @@
-import { useState } from 'react';
-import { Moon, Send, Sun } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Copy, Plus, Trash2 } from 'lucide-react';
 import {
-  Avatar,
-  AvatarFallback,
   Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  ReitoThemeProvider,
+  Input,
+  Inline,
+  Page,
+  SelectInput,
+  Stack,
+  Text,
   Textarea,
-  TooltipProvider,
-} from '@reito/ui';
-import type { DensityMode } from '@reito/ui';
+} from '@ringkits/ui/basic';
+import { MarkdownContent } from '@ringkits/ui/content';
 import { sitePath } from '../../routes';
-import { exampleDensityTokens, useExamplePrefs } from '../prefs';
+import { ActionLink } from '../../site/SiteLink';
 
-type Density = DensityMode;
-const densities: Density[] = ['dense', 'compact', 'comfortable'];
-const densityLabel: Record<Density, string> = { dense: '高密', compact: '紧凑', comfortable: '舒适' };
-
-type Message = { id: string; from: 'me' | 'them'; text: string };
-type Thread = { id: string; name: string; initial: string; messages: Message[] };
-
-const initialThreads: Thread[] = [
-  {
-    id: 't1',
-    name: '陈可',
-    initial: '可',
-    messages: [
-      { id: 'a1', from: 'them', text: '合同我看过了。周五前如果能盖章，这季名额就留得住。' },
-      { id: 'a2', from: 'me', text: '我让法务今天回。有一处席位数量要对一下。' },
-    ],
-  },
-  {
-    id: 't2',
-    name: '周宁',
-    initial: '宁',
-    messages: [
-      { id: 'b1', from: 'them', text: '三月的发票少了一行实施费，订单号在签名下面。' },
-    ],
-  },
-  {
-    id: 't3',
-    name: '产品讨论',
-    initial: '产',
-    messages: [
-      { id: 'c1', from: 'them', text: '收件箱的筛选要不要记住上次的条件？' },
-      { id: 'c2', from: 'me', text: '先记在这台浏览器里，不连账号。' },
-    ],
-  },
+type Message = { id: string; role: 'user' | 'assistant'; text: string };
+type Thread = { id: string; title: string; messages: Message[] };
+const suggestions = [
+  '如何开始使用 Ring UI？',
+  '帮我规划一个工作台页面',
+  '主题和组件 token 怎么用？',
+  'React Router 如何组织页面？',
 ];
-
-export function Chat() {
-  const { theme, setTheme, density, setDensity } = useExamplePrefs('对话 · 示例');
-  const [threads, setThreads] = useState(initialThreads);
-  const [currentId, setCurrentId] = useState('t1');
-  const [draft, setDraft] = useState('');
-  const current = threads.find((item) => item.id === currentId) ?? threads[0];
-
-  const send = () => {
-    const text = draft.trim();
-    if (!text || !current) return;
-    setThreads((list) => list.map((item) => item.id === current.id
-      ? { ...item, messages: [...item.messages, { id: `m${item.messages.length + 1}-${text.length}`, from: 'me', text }] }
-      : item));
-    setDraft('');
-  };
-
-  return (
-    <ReitoThemeProvider root mode={theme} density={density} tokens={exampleDensityTokens(density)}>
-      <TooltipProvider>
-        <div className="reito-root flex h-dvh min-w-0 flex-col bg-background text-foreground">
-          <header className="flex h-[var(--rui-control-height-lg)] shrink-0 items-center gap-2 border-b px-[var(--rui-content-padding)]">
-            <Button nativeButton={false} variant="ghost" size="sm" render={<a href={sitePath('templates')} />}>示例</Button>
-            <span className="text-sm font-medium">对话</span>
-            <div className="ml-auto">
-              <AppearanceMenu theme={theme} setTheme={setTheme} density={density} setDensity={setDensity} />
-            </div>
-          </header>
-            <div className="grid min-h-0 flex-1 lg:grid-cols-[auto_minmax(0,1fr)]">
-            <aside className="min-h-0 overflow-auto border-b lg:w-72 lg:border-r lg:border-b-0" aria-label="会话">
-              <ul className="grid gap-1 p-[var(--rui-content-padding)]">
-                {threads.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      aria-current={item.id === current?.id ? 'true' : undefined}
-                      className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left aria-[current=true]:bg-muted"
-                      onClick={() => setCurrentId(item.id)}
-                    >
-                      <Avatar className="size-[var(--rui-control-height)]">
-                        <AvatarFallback>{item.initial}</AvatarFallback>
-                      </Avatar>
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-medium">{item.name}</span>
-                        <span className="block truncate text-xs text-muted-foreground">{item.messages.at(-1)?.text}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-            <section className="flex min-h-0 min-w-0 flex-col" aria-label="消息">
-              <h1 className="border-b px-[var(--rui-content-padding)] py-3 text-sm font-medium">{current?.name}</h1>
-              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-[var(--rui-content-padding)]">
-                {current?.messages.map((message) => (
-                  <p key={message.id} className={message.from === 'me' ? 'ml-auto max-w-[70%] rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground' : 'max-w-[70%] rounded-md bg-muted px-3 py-2 text-sm'}>
-                    {message.text}
-                  </p>
-                ))}
-              </div>
-              <form
-                className="grid gap-2 border-t p-[var(--rui-content-padding)]"
-                onSubmit={(event) => { event.preventDefault(); send(); }}
-              >
-                <label className="sr-only" htmlFor="chat-draft">消息</label>
-                <Textarea id="chat-draft" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="写一条消息。发出去只留在这台机器上。" onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                    event.preventDefault();
-                    send();
-                  }
-                }} />
-                <Button className="w-fit" type="submit" disabled={!draft.trim()}><Send />发送</Button>
-              </form>
-            </section>
-          </div>
-        </div>
-      </TooltipProvider>
-    </ReitoThemeProvider>
-  );
+function readThreads(): Thread[] {
+  try {
+    const value = JSON.parse(localStorage.getItem('ring-template-chats') ?? '[]');
+    return Array.isArray(value)
+      ? value.filter(
+          (thread) =>
+            typeof thread?.id === 'string' &&
+            typeof thread?.title === 'string' &&
+            Array.isArray(thread.messages),
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+function answer(text: string) {
+  if (/主题|token/i.test(text))
+    return '用 `RingThemeProvider` 管理主题，组件消费语义 tokens。\n\n- 在应用入口引入两份样式。\n- 主色、中性色与密度由同一处配置。\n- 组件需要差异时再覆盖对应 token。';
+  if (/router|路由/i.test(text))
+    return '使用 React Router 的嵌套路由组织页面。\n\n```tsx\n<Route path="/docs/*" element={<Docs />} />\n```\n\n通过 `Link` 导航，用 `useParams` 读取页面参数。';
+  return '可以从工作内容开始：先确定导航和主工作区，再加入表单、数据与反馈。\n\n1. 用 Dashboard 组织应用外壳。\n2. 复用共享组件和主题。\n3. 检查键盘、窄屏与空状态。\n\n这是本地预设回复，用于体验界面。';
 }
 
-function AppearanceMenu({ theme, setTheme, density, setDensity }: {
-  theme: 'dark' | 'light';
-  setTheme: (theme: 'dark' | 'light') => void;
-  density: Density;
-  setDensity: (density: Density) => void;
-}) {
+export function Chat() {
+  const [threads, setThreads] = useState(readThreads);
+  const [currentId, setCurrentId] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [query, setQuery] = useState('');
+  const [model, setModel] = useState('local');
+  const [copyStatus, setCopyStatus] = useState('');
+  const historyRef = useRef<HTMLElement>(null);
+  const current = threads.find((thread) => thread.id === currentId);
+  useEffect(() => {
+    try {
+      localStorage.setItem('ring-template-chats', JSON.stringify(threads));
+    } catch {
+      /* Current messages remain usable. */
+    }
+  }, [threads]);
+  useEffect(() => {
+    const history = historyRef.current;
+    if (history) history.scrollTop = history.scrollHeight;
+    setCopyStatus('');
+  }, [currentId, current?.messages.length]);
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus('已复制');
+    } catch {
+      setCopyStatus('复制失败，可选中消息再复制');
+    }
+  }
+  function send(value = draft) {
+    const text = value.trim();
+    if (!text) return;
+    const messages: Message[] = [
+      { id: crypto.randomUUID(), role: 'user', text },
+      {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        text: (model === 'reasoning' ? '本地分步演示：\n\n' : '') + answer(text),
+      },
+    ];
+    if (current)
+      setThreads((items) =>
+        items.map((thread) =>
+          thread.id === current.id
+            ? { ...thread, messages: [...thread.messages, ...messages] }
+            : thread,
+        ),
+      );
+    else {
+      const id = crypto.randomUUID();
+      setThreads((items) => [{ id, title: text.slice(0, 32), messages }, ...items]);
+      setCurrentId(id);
+    }
+    setDraft('');
+  }
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="林夏的菜单" className="rounded-full" />}>
-        <Avatar className="size-[var(--rui-control-height-xs)]">
-          <AvatarFallback>夏</AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>林夏</DropdownMenuLabel>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={density} onValueChange={(value) => setDensity(value as Density)}>
-          {densities.map((item) => <DropdownMenuRadioItem key={item} value={item}>{densityLabel[item]}</DropdownMenuRadioItem>)}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-          {theme === 'dark' ? <Sun /> : <Moon />}
-          {theme === 'dark' ? '切换到浅色' : '切换到深色'}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Page inset title="本地助手" description="预设回复 · 无模型连接">
+      <div className="grid min-w-0 gap-5 md:grid-cols-[var(--rui-sidebar-width)_minmax(0,1fr)]">
+        <Stack gap="small" className="md:border-r md:pr-4">
+          <Inline className="justify-between">
+            <Text variant="interface">对话历史</Text>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setCurrentId(null);
+                setDraft('');
+              }}
+            >
+              <Plus />
+              新对话
+            </Button>
+          </Inline>
+          {threads.length > 0 && (
+            <Input
+              aria-label="搜索对话"
+              placeholder="搜索对话…"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          )}
+          <nav aria-label="历史记录" className="grid gap-1">
+            {threads
+              .filter((thread) => thread.title.toLowerCase().includes(query.toLowerCase()))
+              .map((thread) => (
+                <Inline key={thread.id} className="flex-nowrap">
+                  <Button
+                    variant={currentId === thread.id ? 'secondary' : 'ghost'}
+                    className="min-w-0 flex-1 justify-start"
+                    aria-current={currentId === thread.id ? 'page' : undefined}
+                    onClick={() => {
+                      setCurrentId(thread.id);
+                      setDraft('');
+                    }}
+                  >
+                    <span className="truncate">{thread.title}</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`删除对话 ${thread.title}`}
+                    onClick={() => {
+                      setThreads((items) => items.filter((item) => item.id !== thread.id));
+                      if (currentId === thread.id) setCurrentId(null);
+                    }}
+                  >
+                    <Trash2 />
+                  </Button>
+                </Inline>
+              ))}
+          </nav>
+        </Stack>
+        <Stack>
+          {current && (
+            <section
+              ref={historyRef}
+              className="template-messages max-h-[var(--rui-container-md)] overflow-y-auto"
+              tabIndex={0}
+              aria-label="消息记录"
+            >
+              {current.messages.map((message) => (
+                <article
+                  key={message.id}
+                  data-role={message.role}
+                  aria-label={message.role === 'user' ? '你的消息' : '助手的消息'}
+                >
+                  {message.role === 'assistant' ? (
+                    <MarkdownContent value={message.text} />
+                  ) : (
+                    message.text
+                  )}
+                  {message.role === 'assistant' && (
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      aria-label="复制消息"
+                      onClick={() => void copy(message.text)}
+                    >
+                      <Copy aria-hidden="true" />
+                    </Button>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+          {copyStatus && (
+            <Text role="status" variant="caption">
+              {copyStatus}
+            </Text>
+          )}
+          <form
+            className="template-composer"
+            onSubmit={(event) => {
+              event.preventDefault();
+              send();
+            }}
+          >
+            <Textarea
+              aria-label="向助手提问"
+              placeholder="向助手提问…"
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Enter' &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing &&
+                  event.nativeEvent.keyCode !== 229
+                ) {
+                  event.preventDefault();
+                  send();
+                }
+              }}
+            />
+            <Inline>
+              <SelectInput
+                aria-label="模型"
+                value={model}
+                onValueChange={setModel}
+                options={[
+                  { value: 'local', label: '本地演示助手' },
+                  { value: 'reasoning', label: '分步模式' },
+                ]}
+              />
+              <Button type="submit" size="sm" disabled={!draft.trim()}>
+                发送消息
+              </Button>
+            </Inline>
+          </form>
+          {!current && (
+            <Inline aria-label="建议问题">
+              {suggestions.map((prompt) => (
+                <Button key={prompt} size="sm" variant="outline" onClick={() => setDraft(prompt)}>
+                  {prompt}
+                </Button>
+              ))}
+            </Inline>
+          )}
+          {current?.messages.some(
+            (message) => message.role === 'user' && /主题|token/i.test(message.text),
+          ) && (
+            <ActionLink size="sm" variant="link" href={sitePath('docs/theme-guide')}>
+              Ring UI 主题文档
+            </ActionLink>
+          )}
+        </Stack>
+      </div>
+    </Page>
   );
 }

@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-dashboardrecipe-工作面配方';
 
@@ -71,8 +71,8 @@ test('mobile sidebar opens, navigates and closes without covering the new page',
 test('sidebar and inspector preferences survive a reload', async ({ page }) => {
   await openStory(page, 'persisted-preferences');
   await page.evaluate(() => {
-    localStorage.removeItem('reito.story.dashboard.layout');
-    localStorage.removeItem('reito.story.dashboard.preset');
+    localStorage.removeItem('ring.story.dashboard.layout');
+    localStorage.removeItem('ring.story.dashboard.preset');
   });
   await page.reload();
   const desktopSidebar = page.locator('[data-slot="sidebar"][data-state]');
@@ -109,8 +109,7 @@ test('Playground Controls change layout, page and data state in one story', asyn
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: dashboard recipe is accessible and contained`, async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 760 });
   await openStory(page, 'default', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/dashboard-recipe/${theme}-${density}.png`, fullPage: true });
 });

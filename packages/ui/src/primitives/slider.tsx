@@ -1,27 +1,38 @@
+import {
+  fieldElevationClassName,
+  focusRingBorderlessClassName,
+  thumbElevationClassName,
+} from '../recipes/index.js';
 import { useThemeColor, type ThemeColor } from '../theme.js';
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 function Slider({
   className,
   color,
+  variant = 'default',
   style,
   defaultValue,
   value,
   min = 0,
   max = 100,
   ...props
-}: Omit<SliderPrimitive.Root.Props, 'color'> & { color?: ThemeColor }) {
+}: Omit<SliderPrimitive.Root.Props, 'color'> & {
+  color?: ThemeColor;
+  variant?: 'default' | 'filled';
+}) {
   const colorStyle = useThemeColor(color);
   const _values = Array.isArray(value)
     ? value
     : Array.isArray(defaultValue)
       ? defaultValue
-      : [min, max];
+      : typeof value === 'number' || typeof defaultValue === 'number'
+        ? [value ?? defaultValue]
+        : [min, max];
 
   return (
     <SliderPrimitive.Root
-      className={cn('data-horizontal:w-full data-vertical:h-full', className)}
+      className={mergeStateClassName(className, 'data-horizontal:w-full data-vertical:h-full')}
       data-rui-color={color}
       style={
         typeof style === 'function'
@@ -29,6 +40,7 @@ function Slider({
           : { ...colorStyle, ...style }
       }
       data-slot="slider"
+      data-variant={variant}
       defaultValue={defaultValue}
       value={value}
       min={min}
@@ -39,7 +51,13 @@ function Slider({
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-[var(--rui-opacity-disabled)] data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-full bg-muted select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+          className={cn(
+            'relative grow overflow-hidden select-none data-horizontal:w-full data-vertical:h-full',
+            fieldElevationClassName,
+            variant === 'filled'
+              ? 'rounded-[var(--rui-radius-control)] bg-background inset-ring inset-ring-border data-horizontal:h-[var(--rui-control-height-xs)] data-vertical:w-[var(--rui-control-height-xs)]'
+              : 'rounded-full bg-muted data-horizontal:h-1 data-vertical:w-1',
+          )}
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
@@ -59,17 +77,21 @@ function Slider({
             aria-labelledby={props['aria-labelledby']}
             className={cn([
               // Layout
-              'relative block size-3 shrink-0',
+              'relative block shrink-0',
               // Surface
-              'rounded-full border border-ring bg-[var(--rui-control-thumb)] ring-ring/50',
+              thumbElevationClassName,
+              variant === 'filled'
+                ? 'cursor-grab rounded-full border border-ring bg-[var(--rui-control-thumb)] ring-ring/50 active:cursor-grabbing data-horizontal:h-4 data-horizontal:w-2.5 data-vertical:h-2.5 data-vertical:w-4'
+                : 'size-3 rounded-full border border-ring bg-[var(--rui-control-thumb)] ring-ring/50',
               // Motion
-              'transition-[color,box-shadow]',
+              'transition-[color,box-shadow] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',
               // Layout
-              'select-none after:absolute after:-inset-2',
+              'select-none after:absolute',
+              variant === 'filled' ? 'after:-inset-3' : 'after:-inset-2',
               // Pointer interaction
               'hover:ring-[length:var(--rui-outline-width)]',
               // Keyboard focus
-              'focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:outline-hidden',
+              focusRingBorderlessClassName,
               // Pointer interaction
               'active:ring-[length:var(--rui-outline-width)]',
               // Disabled state

@@ -167,98 +167,97 @@ export function Transfer({
   };
 
   return (
-    <div
-      data-slot="transfer"
-      className={cx(
-        'grid min-w-0 grid-cols-1 items-start gap-[var(--rui-content-gap-sm)] sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-        className,
-      )}
-    >
-      <div className="min-w-0" onKeyDown={(event) => handleSideKey(event, 'to-target')}>
-        <Listbox
-          label={sourceLabel}
-          options={sourceItems}
-          descriptionLayout={descriptionLayout}
-          selectionMode="multiple"
-          value={selectedSource}
-          onValueChange={(next) => setSourceSelection(Array.isArray(next) ? next : [])}
-          searchable={searchable}
-          query={currentSourceQuery}
-          onQueryChange={setSourceQuery}
-          disabled={disabled || loading}
-          readOnly={readOnly}
-          emptyMessage={emptySourceMessage}
-          loading={loading}
-          listClassName="max-h-64"
-        />
-      </div>
-      <div className="flex self-center justify-center gap-1 sm:flex-col" aria-label="转移操作">
-        {bulkActions && (
+    <div data-slot="transfer" className={cx('@container/transfer min-w-0', className)}>
+      <div className="grid min-w-0 grid-cols-1 items-start gap-2 @md/transfer:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="min-w-0" onKeyDown={(event) => handleSideKey(event, 'to-target')}>
+          <Listbox
+            label={sourceLabel}
+            options={sourceItems}
+            descriptionLayout={descriptionLayout}
+            selectionMode="multiple"
+            value={selectedSource}
+            onValueChange={(next) => setSourceSelection(Array.isArray(next) ? next : [])}
+            searchable={searchable}
+            query={currentSourceQuery}
+            onQueryChange={setSourceQuery}
+            disabled={disabled || loading}
+            readOnly={readOnly}
+            emptyMessage={emptySourceMessage}
+            loading={loading}
+            listClassName="max-h-64"
+          />
+        </div>
+        <div
+          className="flex self-center justify-center gap-1 @md/transfer:flex-col"
+          aria-label="转移操作"
+        >
+          {bulkActions && (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-sm"
+              aria-label="全部移到已选项"
+              title="移动当前源搜索结果"
+              disabled={locked || !visibleSource.length}
+              onClick={() => moveToTarget(visibleSource.map((item) => item.value))}
+            >
+              <ChevronsRight aria-hidden="true" />
+            </Button>
+          )}
           <Button
             type="button"
             variant="outline"
             size="icon-sm"
-            aria-label="全部移到已选项"
-            title="移动当前源搜索结果"
-            disabled={locked || !visibleSource.length}
-            onClick={() => moveToTarget(visibleSource.map((item) => item.value))}
+            aria-label="移到已选项"
+            title="Alt + 右方向键"
+            disabled={locked || !selectedSource.length}
+            onClick={() => moveToTarget(selectedSource)}
           >
-            <ChevronsRight aria-hidden="true" />
+            <MoveRight aria-hidden="true" />
           </Button>
-        )}
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-sm"
-          aria-label="移到已选项"
-          title="Alt + 右方向键"
-          disabled={locked || !selectedSource.length}
-          onClick={() => moveToTarget(selectedSource)}
-        >
-          <MoveRight aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-sm"
-          aria-label="移回可选项"
-          title="Alt + 左方向键"
-          disabled={locked || !selectedTarget.length}
-          onClick={() => moveToSource(selectedTarget)}
-        >
-          <MoveLeft aria-hidden="true" />
-        </Button>
-        {bulkActions && (
           <Button
             type="button"
             variant="outline"
             size="icon-sm"
-            aria-label="全部移回可选项"
-            title="移动当前目标搜索结果"
-            disabled={locked || !visibleTarget.length}
-            onClick={() => moveToSource(visibleTarget.map((item) => item.value))}
+            aria-label="移回可选项"
+            title="Alt + 左方向键"
+            disabled={locked || !selectedTarget.length}
+            onClick={() => moveToSource(selectedTarget)}
           >
-            <ChevronsLeft aria-hidden="true" />
+            <MoveLeft aria-hidden="true" />
           </Button>
-        )}
-      </div>
-      <div className="min-w-0" onKeyDown={(event) => handleSideKey(event, 'to-source')}>
-        <Listbox
-          label={targetLabel}
-          options={targetItems}
-          descriptionLayout={descriptionLayout}
-          selectionMode="multiple"
-          value={selectedTarget}
-          onValueChange={(next) => setTargetSelection(Array.isArray(next) ? next : [])}
-          searchable={searchable}
-          query={currentTargetQuery}
-          onQueryChange={setTargetQuery}
-          disabled={disabled || loading}
-          readOnly={readOnly}
-          emptyMessage={emptyTargetMessage}
-          loading={loading}
-          listClassName="max-h-64"
-        />
+          {bulkActions && (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-sm"
+              aria-label="全部移回可选项"
+              title="移动当前目标搜索结果"
+              disabled={locked || !visibleTarget.length}
+              onClick={() => moveToSource(visibleTarget.map((item) => item.value))}
+            >
+              <ChevronsLeft aria-hidden="true" />
+            </Button>
+          )}
+        </div>
+        <div className="min-w-0" onKeyDown={(event) => handleSideKey(event, 'to-source')}>
+          <Listbox
+            label={targetLabel}
+            options={targetItems}
+            descriptionLayout={descriptionLayout}
+            selectionMode="multiple"
+            value={selectedTarget}
+            onValueChange={(next) => setTargetSelection(Array.isArray(next) ? next : [])}
+            searchable={searchable}
+            query={currentTargetQuery}
+            onQueryChange={setTargetQuery}
+            disabled={disabled || loading}
+            readOnly={readOnly}
+            emptyMessage={emptyTargetMessage}
+            loading={loading}
+            listClassName="max-h-64"
+          />
+        </div>
       </div>
     </div>
   );

@@ -10,13 +10,14 @@ export default defineConfig({
     'input-group-states.spec.ts',
     'timeline-markers.spec.ts',
     'panel-slots.spec.ts',
+    'foundation-slots.spec.ts',
   ],
   outputDir: '.dev/composition-results',
   use: {
     baseURL: 'http://127.0.0.1:5189',
     browserName: 'chromium',
     channel:
-      process.env.REITO_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined),
+      process.env.RING_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined),
     viewport: { width: 1280, height: 900 },
   },
   webServer: {

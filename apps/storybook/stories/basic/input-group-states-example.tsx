@@ -6,7 +6,7 @@ import {
   InputGroupTextarea,
   InputGroupAddon,
   Button,
-} from '@reito/ui/basic';
+} from '@ringkits/ui/basic';
 
 /** A disabled action must not suggest that an otherwise editable field is disabled. */
 export function InputGroupStatesExample() {

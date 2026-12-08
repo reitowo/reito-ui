@@ -28,7 +28,7 @@ test('text filter applies case-insensitive contains and clear-all restores rows'
 test('select filter combines selected values with OR', async ({ page }) => {
   const table = await open(page);
   await table.getByRole('button', { name: '负责人列筛选' }).click();
-  await page.getByRole('checkbox', { name: 'Reito' }).click();
+  await page.getByRole('checkbox', { name: 'Ring' }).click();
   await page.getByRole('checkbox', { name: 'Lin' }).click();
   await page.getByRole('button', { name: '应用' }).last().click();
   await expect(table.getByText('共 16 条 · 已选 0 条 · 1 个列筛选')).toBeVisible();
@@ -46,7 +46,7 @@ test('inclusive numeric range filters column values', async ({ page }) => {
 test('date range and select filters combine across columns with AND', async ({ page }) => {
   const table = await open(page);
   await table.getByRole('button', { name: '负责人列筛选' }).click();
-  await page.getByRole('checkbox', { name: 'Reito' }).click();
+  await page.getByRole('checkbox', { name: 'Ring' }).click();
   await page.getByRole('button', { name: '应用' }).last().click();
   await table.getByRole('button', { name: '更新日期列筛选' }).click();
   await page.getByLabel('更新日期开始日期').fill('2026-09-05');
@@ -77,7 +77,7 @@ test('manual filters reset pagination and emit a stable server query', async ({ 
   await page.getByRole('button', { name: '应用' }).last().click();
   await expect(table.getByText('共 4 条 · 已选 0 条 · 2 个列筛选')).toBeVisible();
   await expect(table.getByText('第 1 / 1 页')).toBeVisible();
-  await expect(page.getByLabel('远程筛选查询')).toHaveText('[{"field":"owner","kind":"select","operator":"in","values":["Reito"]},{"field":"score","kind":"number","operator":"atLeast","value":50}]');
+  await expect(page.getByLabel('远程筛选查询')).toHaveText('[{"field":"owner","kind":"select","operator":"in","values":["Ring"]},{"field":"score","kind":"number","operator":"atLeast","value":50}]');
 });
 
 test('Playground Controls change filter props without changing tabs', async ({ page }) => {
@@ -86,7 +86,7 @@ test('Playground Controls change filter props without changing tabs', async ({ p
   await expect(frame.getByRole('region', { name: '本地任务' })).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
-  await page.locator('[id="control-ownerFilter"]').selectOption('Reito');
+  await page.locator('[id="control-ownerFilter"]').selectOption('Ring');
   await expect(frame.getByText('共 3 条 · 已选 0 条 · 1 个列筛选')).toBeVisible();
   expect(new URL(page.url()).searchParams.get('path')).toBe(path);
 });

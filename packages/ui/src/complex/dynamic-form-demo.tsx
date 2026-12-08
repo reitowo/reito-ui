@@ -1,6 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useWatch, FormError, FormField } from './form.js';
-import { AsyncForm, useAsyncForm } from './async-form.js';
+import { Form, useAsyncForm, useWatch, FormError, FormField } from './form.js';
 import { Input } from '../primitives/input.js';
 import { Switch } from '../primitives/switch.js';
 import { Button } from '../primitives/button.js';
@@ -118,7 +117,7 @@ export function DynamicFormDemo({
           : '隐藏字段清除草稿，重新显示时从默认值开始。'}{' '}
         隐藏字段不校验、不提交。
       </p>
-      <AsyncForm
+      <Form
         handle={handle}
         disabled={disabled}
         aria-label="动态工作区设置"
@@ -180,7 +179,7 @@ export function DynamicFormDemo({
             重置配置
           </Button>
         </div>
-      </AsyncForm>
+      </Form>
       <p role="status" className="text-xs text-muted-foreground">
         {handle.state.isSubmitting ? '保存中' : receipt ? '已保存本地配置' : '本地条件表单示例'}
       </p>

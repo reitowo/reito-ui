@@ -1,5 +1,6 @@
+import { scanAccessibility } from './helpers/accessibility';
+import { expectStoryArgs } from './helpers/storybook';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '复杂-overlayprovider-命令式浮层';
 
@@ -39,12 +40,12 @@ test('Escape maps to a dismiss outcome and restores focus', async ({ page }) => 
   await expect(trigger).toBeFocused();
 });
 
-test('Sheet uses the requested side and resolves its result', async ({ page }) => {
-  await openStory(page, 'sheet-result');
-  const sheet = page.getByRole('dialog');
-  await expect(sheet).toHaveAttribute('data-side', 'right');
-  await sheet.getByRole('button', { name: '完成' }).click();
-  await expect(sheet).toBeHidden();
+test('Drawer uses the requested side and resolves its result', async ({ page }) => {
+  await openStory(page, 'drawer-result');
+  const drawer = page.getByRole('dialog');
+  await expect(drawer).toHaveAttribute('data-side', 'right');
+  await drawer.getByRole('button', { name: '完成' }).click();
+  await expect(drawer).toBeHidden();
   await expect(page.getByRole('status')).toHaveText('已返回：done');
 });
 
@@ -156,13 +157,17 @@ test('Playground Controls update kind, copy and actions without changing stories
   await expect(trigger).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
+  await expectStoryArgs(page);
   await page.locator('[id="control-kind"]').selectOption('alert-dialog');
+  await expectStoryArgs(page, { kind: 'alert-dialog' });
   await page.locator('[id="control-title"]').fill('确认重建本地索引？');
+  await expectStoryArgs(page, { title: '确认重建本地索引？' });
   await page.locator('[id="control-confirmLabel"]').fill('重建');
+  await expectStoryArgs(page, { confirmLabel: '重建' });
   await trigger.click();
   const dialog = frame.getByRole('alertdialog');
   await expect(dialog).toContainText('确认重建本地索引？');
-  await expect(dialog.getByRole('button', { name: '重建' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: '重建', exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: '取消' }).click();
   await expect(frame.getByRole('status')).toHaveText('已关闭：cancel');
   expect(new URL(page.url()).searchParams.get('path')).toBe(path);
@@ -178,7 +183,6 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(1280);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   await page.screenshot({ path: `.logs/overlay-provider/${theme}-${density}.png`, fullPage: true });
 });

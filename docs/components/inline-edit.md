@@ -17,4 +17,6 @@
 
 `kind="number"` 解析有限数字并支持 `min / max / step`。`readOnly` 输出静态文本且不创建按钮；`disabled` 保留显示按钮语义但不能进入编辑。`editing / onEditingChange` 可控制模式。
 
+编辑器和保存、取消始终排列在同一行，校验提示出现在行下。`actionMode="icons"` 使用带可访问名称的独立图标按钮，适合较窄的字段。默认 `buttons` 显示操作文字。
+
 `renderDisplay(value)` 替换显示内容；`renderEditor({ draft, onDraftChange, inputProps })` 替换编辑器。自定义编辑器应把 `inputProps` 传给可聚焦控件，以保留标签、错误关联、禁用状态和自动聚焦。长段内容、富文本或多字段表单应使用相应编辑器，而不是扩张 InlineEdit。

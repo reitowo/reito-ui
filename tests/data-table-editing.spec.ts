@@ -19,7 +19,7 @@ test('row editing creates a draft and disables competing edit actions', async ({
   await table.getByRole('button', { name: '编辑记录 TASK-01' }).click();
   await expect(table.getByRole('textbox', { name: '编辑任务', exact: true })).toBeFocused();
   await expect(table.getByRole('button', { name: '编辑记录 TASK-02' })).toBeDisabled();
-  await expect(table.getByRole('combobox', { name: '编辑负责人' }).locator('[data-slot="select-value"]')).toHaveText("Reito");
+  await expect(table.getByRole('combobox', { name: '编辑负责人' }).locator('[data-slot="select-value"]')).toHaveText("Ring");
 });
 
 test('required and custom validators retain the draft and focus the invalid field', async ({ page }) => {
@@ -104,6 +104,9 @@ test('cell mode Escape restores the original display and cell focus', async ({ p
   await cell.dblclick();
   const input = table.getByRole('textbox', { name: '编辑任务', exact: true });
   await input.fill('取消的单元格草稿');
+  await input.dispatchEvent('keydown', { key: 'Escape', isComposing: true });
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('取消的单元格草稿');
   await input.press('Escape');
   await expect(table.getByText('整理设计 tokens')).toBeVisible();
   await expect(cell).toBeFocused();

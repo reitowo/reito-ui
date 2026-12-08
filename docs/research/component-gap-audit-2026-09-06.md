@@ -1,4 +1,4 @@
-# Reito UI 与 Nuxt UI / PrimeReact / PrimeVue 的组件能力对照
+# Ring UI 与 Nuxt UI / PrimeReact / PrimeVue 的组件能力对照
 
 核查日期：2026-09-06。结论：常用基础交互已经覆盖较多，下一阶段的主要收益来自编辑、表单、树结构与大数据展示能力。需要同时新增缺失组件、完善现有组件的可复用行为契约。
 

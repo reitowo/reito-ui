@@ -12,7 +12,7 @@ Storybook 提供 11 个同族 Story；Playground 在同一画布公开 `label / 
 
 实际查看 Nuxt UI 4.11.1 [DashboardToolbar](https://ui.nuxt.com/docs/components/dashboard-toolbar) 与 PrimeVue 5.0.1 [Toolbar](https://primevue.org/toolbar/) 当前浅色桌面文档，视口 1280 × 900；截图为 `.logs/references/nuxt-ui-dashboard-toolbar-2026-09-07.png` 与 `.logs/references/primevue-toolbar-2026-09-07.png`。两者都把工具栏作为短横向操作容器；Nuxt 放在 DashboardNavbar 下，PrimeVue 公开 start/center/end 内容槽。
 
-Reito UI 使用自己的 React 数据契约、Graphite Button/Separator/DropdownMenu 和语义 tokens。它把状态按钮、显式溢出优先级、横向滚动与 roving focus 收进同一公共组件。与参考仍保留的差异是：本组件不绑定 DashboardPanel，不提供任意 center 内容槽，也不复制 Vue API、CSS、品牌色、图标、字体或示例资源。
+Ring UI 使用自己的 React 数据契约、Graphite Button/Separator/DropdownMenu 和语义 tokens。它把状态按钮、显式溢出优先级、横向滚动与 roving focus 收进同一公共组件。与参考仍保留的差异是：本组件不绑定 DashboardPanel，不提供任意 center 内容槽，也不复制 Vue API、CSS、品牌色、图标、字体或示例资源。
 
 ## 仓库检查
 

@@ -12,7 +12,7 @@
 
 实际查看 Nuxt UI 4.11.1 当前 [ContentNavigation](https://ui.nuxt.com/docs/components/content-navigation) 与 [ContentToc](https://ui.nuxt.com/docs/components/content-toc)。截图为 `.logs/references/nuxt-ui-content-navigation-2026-09-08.png` 与 `.logs/references/nuxt-ui-content-toc-2026-09-08.png`。
 
-参考页将页面层级导航与自动高亮的页内目录分为两个组件。Reito UI 面向紧凑桌面工作面，将两种职责组合在一个宿主中立组件里：目录使用共享树行高和弱选中面，正文使用 14px 小号界面正文、内容间距与单一当前章节边线；正文是主要视觉表面，没有逐章卡片。实查 760 × 760 的四套本地截图，目录与正文边界柔和、当前项清楚、长内容只在正文内部滚动，未出现页面横向溢出。与 Nuxt UI 的文档站布局仍有产品结构差异，Reito 保留 Graphite 密度、自己的三槽工作区和 React 状态契约，不声明视觉等同。
+参考页将页面层级导航与自动高亮的页内目录分为两个组件。Ring UI 面向紧凑桌面工作面，将两种职责组合在一个宿主中立组件里：目录使用共享树行高和弱选中面，正文使用 14px 小号界面正文、内容间距与单一当前章节边线；正文是主要视觉表面，没有逐章卡片。实查 760 × 760 的四套本地截图，目录与正文边界柔和、当前项清楚、长内容只在正文内部滚动，未出现页面横向溢出。与 Nuxt UI 的文档站布局仍有产品结构差异，Ring 保留 Graphite 密度、自己的三槽工作区和 React 状态契约，不声明视觉等同。
 
 ## 仓库检查
 

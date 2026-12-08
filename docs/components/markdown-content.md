@@ -1,6 +1,10 @@
-# MarkdownContent / RichMessage
+# MarkdownContent
 
-`MarkdownContent` 是 AI 层的只读 CommonMark/GFM 文档面。它负责把宿主已经取得的 Markdown 字符串变成语义化 React 内容，并复用 `CodeBlock` 展示 fenced code。它不负责请求模型、编辑文档、抓取链接或执行代码。
+`references` 将 `[1](#cite-report)` 关联到 `id` 为 `report` 的来源。来源由宿主提供标题和链接，经过默认 URL 协议检查。
+
+围栏信息 `ts title="workspace.ts" {2,4-6}` 可以标出文件名与源码行。`codeBlockOptions` 为整篇文档设置代码行号、换行和视口高度。自定义 `renderCodeBlock` 也能收到文件名与高亮信息。
+
+`MarkdownContent` 是 内容层的只读 CommonMark/GFM 文档面。它负责把宿主已经取得的 Markdown 字符串变成语义化 React 内容，并复用 `CodeBlock` 展示 fenced code。它不负责请求模型、编辑文档、抓取链接或执行代码。
 
 ```tsx
 <MarkdownContent
@@ -10,24 +14,6 @@
 ```
 
 默认支持标题、段落、强调、删除线、有序/无序/任务列表、引用、链接、图片、表格、分隔线、行内代码与 fenced code。表格在自身容器横向滚动，代码块保持原始文本并按语言高亮；高亮只是展示，不计算 diff，也不执行源码。
-
-## 与消息组合
-
-`RichMessage` 复用 `Message` 的角色、流式状态、actions 和本地示例标记，并把 Markdown 内容放进正文。附加的工具调用、引用或产物可作为 `children` 紧随正文组合：
-
-```tsx
-<RichMessage
-  from="assistant"
-  content={answer}
-  streaming={isStreaming}
-  actions={<MessageActions text={answer} />}
-  markdownProps={{ externalLinkTarget: '_blank' }}
->
-  {artifact ? <ArtifactPanel {...artifact} /> : null}
-</RichMessage>
-```
-
-Workbench 例工程直接使用这个公共组件。`RichMessage` 不拥有消息数组、请求生命周期或模型状态；宿主继续持有稳定消息 ID、重试、分支、停止和持久化。
 
 ## 内容处理与安全边界
 
@@ -58,7 +44,6 @@ Workbench 例工程直接使用这个公共组件。`RichMessage` 不拥有消�
 宿主把已经累积的完整 source 持续传给 `value`，并在仍会追加内容时设置 `streaming`。组件不会连接传输层，也不接收 token 事件：
 
 ```tsx
-<RichMessage
   from="assistant"
   content={accumulatedSource}
   streaming={run.status === 'streaming'}
@@ -76,7 +61,6 @@ Workbench 例工程直接使用这个公共组件。`RichMessage` 不拥有消�
 - `completeIncompleteMarkdown={false}` 关闭临时补全，适合调试或必须逐字展示标记的界面。`streamingOptions` 细调 remend 规则；自定义 handler 也属于宿主审查范围。
 - 同一轮生成保持相同 `streamKey`，让追加内容沿用已稳定节点；重新生成、切换分支或以非追加 source 替换当前回答时更换 key，明确卸载旧节点及其局部状态。
 
-`RichMessage` 会把自己的 `streaming` 状态自动传给 `MarkdownContent`；`markdownProps.streaming` 仍可显式覆盖。逐 token 使用 `aria-live` 会让屏幕阅读器重复朗读，所以组件只暴露 busy 状态，完成通知由会话宿主在合适粒度提供。
 
 ## 范围
 

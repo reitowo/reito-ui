@@ -47,7 +47,7 @@
 
 ## 包与复用证据
 
-最终使用 `artifacts/reito-ui-0.4.1.tgz` 与 `artifacts/reito-tokens-0.4.1.tgz`，没有发布 npm。
+最终使用 `artifacts/ringkits-ui-0.4.1.tgz` 与 `artifacts/ringkits-tokens-0.4.1.tgz`，没有发布 npm。
 
 | 包 | SHA256 |
 | --- | --- |

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "type": "registry:ui",
+  "title": "Banner 通知条",
+  "description": "信息、动作、关闭、长内容和可控 live region 的紧凑通知。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/alert",
+    "@ringkits/button",
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/shared"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/banner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/banner.tsx",
+      "content": "import { useState, type ReactNode } from 'react';\nimport { CircleCheck, CircleX, Info, LoaderCircle, TriangleAlert, X } from 'lucide-react';\nimport { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';\nimport { Button } from '@/components/ui/button';\nimport { panelSurfaceClassName } from '@/lib/ring-ui/recipes';\nimport { cx } from '@/components/ui/shared';\n\nexport type BannerTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';\nexport type BannerLive = 'off' | 'polite' | 'assertive';\n\nexport interface BannerAction {\n  label: string;\n  onSelect: () => void;\n  disabled?: boolean;\n  loading?: boolean;\n}\n\nexport interface BannerProps {\n  title: ReactNode;\n  description?: ReactNode;\n  tone?: BannerTone;\n  icon?: ReactNode | false;\n  action?: BannerAction;\n  onDismiss?: () => void;\n  dismissLabel?: string;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  live?: BannerLive;\n  label?: string;\n  className?: string;\n}\n\nconst toneClass: Record<BannerTone, string> = {\n  neutral: panelSurfaceClassName,\n  info: 'border-accent/30 bg-accent-soft',\n  success: 'border-success/30 bg-success-soft',\n  warning: 'border-warning/30 bg-warning-soft',\n  danger: 'border-destructive/30 bg-destructive-soft',\n};\n\nconst iconClass: Record<BannerTone, string> = {\n  neutral: 'text-muted-foreground',\n  info: 'text-accent',\n  success: 'text-success',\n  warning: 'text-warning',\n  danger: 'text-destructive',\n};\n\nconst defaultIcon: Record<BannerTone, ReactNode> = {\n  neutral: <Info aria-hidden=\"true\" />,\n  info: <Info aria-hidden=\"true\" />,\n  success: <CircleCheck aria-hidden=\"true\" />,\n  warning: <TriangleAlert aria-hidden=\"true\" />,\n  danger: <CircleX aria-hidden=\"true\" />,\n};\n\n/** A compact, dismissible application notice composed from the shared Alert surface. */\nexport function Banner({\n  title,\n  description,\n  tone = 'neutral',\n  icon,\n  action,\n  onDismiss,\n  dismissLabel = '关闭通知',\n  open,\n  defaultOpen = true,\n  onOpenChange,\n  live = 'off',\n  label = '通知',\n  className,\n}: BannerProps) {\n  const [internalOpen, setInternalOpen] = useState(defaultOpen);\n  const currentOpen = open ?? internalOpen;\n  if (!currentOpen) return null;\n  const visibleIcon = icon === false ? null : (icon ?? defaultIcon[tone]);\n  const role = live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : 'region';\n\n  function dismiss() {\n    if (open === undefined) setInternalOpen(false);\n    onDismiss?.();\n    onOpenChange?.(false);\n  }\n\n  return (\n    <Alert\n      role={role}\n      aria-label={role === 'region' ? label : undefined}\n      data-slot=\"banner\"\n      data-tone={tone}\n      className={cx(\n        'grid items-start gap-[var(--rui-content-gap-sm)] px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)]',\n        visibleIcon ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',\n        toneClass[tone],\n        className,\n      )}\n    >\n      {visibleIcon && (\n        <span className={cx('mt-[var(--rui-space-1)] [&_svg]:size-4', iconClass[tone])}>\n          {visibleIcon}\n        </span>\n      )}\n      <div className=\"min-w-0\">\n        <AlertTitle>{title}</AlertTitle>\n        {description && <AlertDescription className=\"text-pretty\">{description}</AlertDescription>}\n      </div>\n      {(action || onDismiss) && (\n        <div className=\"flex min-w-0 flex-wrap items-center justify-end gap-[var(--rui-space-1)]\">\n          {action && (\n            <Button\n              type=\"button\"\n              size=\"xs\"\n              variant=\"ghost\"\n              disabled={action.disabled || action.loading}\n              aria-busy={action.loading || undefined}\n              onClick={action.onSelect}\n            >\n              {action.loading && (\n                <LoaderCircle aria-hidden=\"true\" className=\"motion-safe:animate-spin\" />\n              )}\n              {action.label}\n            </Button>\n          )}\n          {onDismiss && (\n            <Button\n              type=\"button\"\n              size=\"icon-xs\"\n              variant=\"ghost\"\n              aria-label={dismissLabel}\n              title={dismissLabel}\n              onClick={dismiss}\n            >\n              <X aria-hidden=\"true\" />\n            </Button>\n          )}\n        </div>\n      )}\n    </Alert>\n  );\n}\n"
+    }
+  ]
+}

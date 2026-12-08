@@ -1,0 +1,104 @@
+{
+  "surface-fill": {
+    "$type": "color",
+    "$value": "{themes.dark.surface}"
+  },
+  "surface-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border}"
+  },
+  "surface-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-control-surface}"
+  },
+  "popup-elevation": {
+    "$type": "shadow",
+    "$value": "{foundation.shadow-popover}"
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{themes.dark.elevated}"
+  },
+  "surface-raised-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-fine}"
+  },
+  "surface-elevation-raised": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-raised}"
+  },
+  "surface-frame-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-frame}"
+  },
+  "surface-frame-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-frame}"
+  },
+  "surface-floating-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-popup}"
+  },
+  "floating-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-floating-tactile}"
+  },
+  "control-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-control-surface}"
+  },
+  "control-elevation-solid": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-control-solid}"
+  },
+  "control-elevation-destructive": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-control-destructive}"
+  },
+  "validation-glow-strength": {
+    "$type": "number",
+    "$value": 0
+  },
+  "validation-border": {
+    "$type": "color",
+    "$value": "{themes.dark.danger}",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.danger} 78%, {themes.dark.border})" }
+    }
+  },
+  "field-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-field-inset}"
+  },
+  "thumb-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-thumb-tactile}"
+  },
+  "switch-groove": {
+    "$type": "color",
+    "$value": "{themes.dark.bg}",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.border-strong} 44%, {themes.dark.bg})" }
+    }
+  },
+  "switch-thumb-rise": {
+    "$type": "number",
+    "$value": 0
+  },
+  "menu-item-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-menu-item-tactile}"
+  },
+  "floating-fill": {
+    "$type": "color",
+    "$value": "{themes.dark.elevated}"
+  },
+  "floating-backdrop": {
+    "$type": "string",
+    "$value": "none"
+  },
+  "panel-backdrop": {
+    "$type": "string",
+    "$value": "none"
+  }
+}

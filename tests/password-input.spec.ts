@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-passwordinput';
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
@@ -101,8 +101,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await open(page, 'with-rules', `theme:${theme};density:${density}`);
   const group = page.locator('[data-slot="password-input"]');
   expect(await group.evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/password-input/${theme}-${density}.png`, fullPage: true });
 });

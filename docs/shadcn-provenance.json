@@ -598,7 +598,7 @@
     "scope": "The settled-canvas automated audit does not prove product visual similarity or cover every open-portal state. Root performs the full app/build/package audit and reference comparison.",
     "checkedAt": "2026-09-05T19:18:02.560Z",
     "typecheck": {
-      "command": "npm run typecheck --workspace @reito/storybook",
+      "command": "npm run typecheck --workspace @ringkits/storybook",
       "exitCode": 0
     },
     "basicStoryAudit": {

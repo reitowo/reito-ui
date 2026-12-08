@@ -45,7 +45,7 @@ for (const theme of ['dark', 'light']) {
 }
 // The refreshed menus at the default compact density, from the Lab component pages.
 for (const theme of ['dark', 'light']) {
-  await page.addInitScript(([mode]) => { localStorage.setItem('reito-theme', mode); localStorage.setItem('reito-density', 'compact'); }, [theme]);
+  await page.addInitScript(([mode]) => { localStorage.setItem('ring-theme', mode); localStorage.setItem('ring-density', 'compact'); }, [theme]);
   await page.goto(`${base}?layer=basic&component=dropdown-menu`);
   const preview = page.getByTestId('component-preview');
   await preview.getByRole('button').first().click();

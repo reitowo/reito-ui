@@ -24,6 +24,6 @@
 
 实际查看 PrimeVue 官方 [ConfirmPopup](https://primevue.org/confirmpopup/) 当前浅色桌面页面，视口 1280 × 900，截图保存在本地 `.logs/references/primevue-confirm-popup-2026-09-07.png`。参考页面确认了“触发器旁的小型提示面 + 图标/短说明 + 取消/确认”的局部结构，并展示弹层箭头指向触发器。
 
-Reito UI 在 960 × 720 下检查了 Graphite dark/compact 与 light/comfortable。组件同样贴近触发器，但使用无箭头的安静浮层、清楚的标题/说明层级、单一顶部分隔和右对齐操作；紧凑模式保持短内距，舒适模式只通过共享 density tokens 扩大，不写局部固定值。
+Ring UI 在 960 × 720 下检查了 Graphite dark/compact 与 light/comfortable。组件同样贴近触发器，但使用无箭头的安静浮层、清楚的标题/说明层级、单一顶部分隔和右对齐操作；紧凑模式保持短内距，舒适模式只通过共享 density tokens 扩大，不写局部固定值。
 
-仍有意保持的差异：不复制 PrimeVue 的品牌颜色、警告图标、箭头、服务式 API、字体、圆角、阴影或 CSS。Reito UI 使用声明式 React props、Base UI 焦点管理和 Graphite 原创 tokens，并额外定义异步 pending/error、失败重试与宿主受控状态。
+仍有意保持的差异：不复制 PrimeVue 的品牌颜色、警告图标、箭头、服务式 API、字体、圆角、阴影或 CSS。Ring UI 使用声明式 React props、Base UI 焦点管理和 Graphite 原创 tokens，并额外定义异步 pending/error、失败重试与宿主受控状态。

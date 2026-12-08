@@ -1,3 +1,5 @@
+import { fieldTransitionClassName, hoverSurfaceSubtleClassName } from '../recipes/index.js';
+import { FileInput } from '../primitives/form-input.js';
 import { useEffect, useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { Check, File as FileIcon, ImageOff, RotateCcw, Upload, X } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -279,6 +281,8 @@ export function FileUpload({
       )}
     >
       <div
+        data-slot="file-upload-dropzone"
+        data-dragging={dragging || undefined}
         onDragOver={(event) => {
           event.preventDefault();
           if (!disabled) setDragging(true);
@@ -295,36 +299,40 @@ export function FileUpload({
         className={cx(
           variant === 'compact'
             ? 'flex min-w-0 flex-wrap items-center gap-[var(--rui-content-gap-sm)]'
-            : 'flex flex-col items-center justify-center gap-[var(--rui-content-gap)] rounded-xl border border-dashed border-border bg-muted/20 p-[var(--rui-empty-padding)] text-center',
-          dragging && 'border-ring bg-muted',
+            : cx(
+                'group/drop flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--rui-border-strong)] bg-muted/30 px-4 py-6 text-center',
+                fieldTransitionClassName,
+                'focus-within:border-ring',
+                hoverSurfaceSubtleClassName,
+              ),
+          dragging && 'border-ring bg-muted ring-1 ring-ring/40',
           disabled && 'cursor-not-allowed',
         )}
       >
         {variant === 'default' && (
-          <Upload className="size-6 text-muted-foreground" aria-hidden="true" />
+          <span className="grid size-[var(--rui-control-height)] place-items-center rounded-control border border-border bg-background text-muted-foreground transition-transform duration-[var(--rui-motion-duration)] motion-safe:group-data-dragging/drop:-translate-y-1 motion-reduce:transition-none">
+            <Upload className="size-4" aria-hidden="true" />
+          </span>
         )}
         <div className="min-w-0 flex-1">
           {variant === 'default' && (
-            <h3 className="font-medium">{disabled ? '暂时无法添加文件' : '拖放文件到此处'}</h3>
+            <h3 className="font-medium">
+              {disabled ? '暂时无法添加文件' : dragging ? '松开以添加文件' : '拖放文件到此处'}
+            </h3>
           )}
           <p id={`${id}-hint`} className="text-xs text-muted-foreground">
             每个文件不超过 {formatBytes(maxSize)}，最多 {maxFiles} 个。
             {accept && `支持 ${accept}。`}
-            {variant === 'default' &&
-              (transport ? '上传由宿主 transport 处理。' : '文件只加入本地队列。')}
           </p>
         </div>
-        <input
+        <FileInput
           id={id}
           ref={inputRef}
-          type="file"
           multiple
           accept={accept}
           disabled={disabled}
           aria-label={label}
           aria-describedby={`${id}-hint`}
-          className="sr-only"
-          tabIndex={-1}
           onChange={(event) => {
             add(Array.from(event.target.files ?? []));
             event.target.value = '';
@@ -352,7 +360,7 @@ export function FileUpload({
           </ul>
         </div>
       )}
-      <ul className="divide-y divide-border rounded-md border border-border">
+      <ul className="divide-y divide-border empty:hidden">
         {files.map((item) => {
           const status = statusOf(item);
           const progress = progressValue(item.progress);
@@ -435,7 +443,7 @@ export function FileUpload({
           );
         })}
       </ul>
-      <p role="status" className="text-xs text-muted-foreground">
+      <p role="status" className={files.length ? 'text-xs text-muted-foreground' : 'sr-only'}>
         {files.length
           ? `共 ${files.length} 个文件 · 上传中 ${uploading} · 已完成 ${completed}`
           : '尚未选择文件'}

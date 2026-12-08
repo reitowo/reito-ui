@@ -11,59 +11,72 @@ import {
   Inline,
   Input,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableSortButton,
-  TableRow,
   Theme,
-} from '@reito/ui/basic';
+} from '@ringkits/ui/basic';
+import { DataTable } from '@ringkits/ui/complex';
 import { useState } from 'react';
+
+export function TwinEditableTables() {
+  return (
+    <>
+      {['待办', '归档'].map((caption) => (
+        <DataTable
+          key={caption}
+          caption={caption}
+          data={[{ id: '条目:1/%', name: '记录' }]}
+          getRowId={(item) => item.id}
+          columns={[{ accessorKey: 'name', header: '名称' }]}
+          editMode="row"
+          editableColumns={[{ id: 'name', label: '名称', required: true }]}
+          onEditCommit={() => undefined}
+        />
+      ))}
+    </>
+  );
+}
 
 // 仅通过编译后的公开包组合，复现应用的行内按钮及设置弹层，不添加应用 CSS。
 export function TableControlsDemo() {
   const [direction, setDirection] = useState<'none' | 'ascending' | 'descending'>('none');
   return (
     <Stack inset>
-      <Table aria-label="排序表头">
-        <TableHeader>
-          <TableRow>
-            <TableHead aria-sort={direction}>
-              <TableSortButton
+      <DataTable mode="basic" aria-label="排序表头">
+        <DataTable.Header>
+          <DataTable.Row>
+            <DataTable.Head aria-sort={direction}>
+              <DataTable.SortButton
                 direction={direction}
                 onClick={() => setDirection(direction === 'ascending' ? 'descending' : 'ascending')}
               >
                 用户
-              </TableSortButton>
-            </TableHead>
-            <TableHead aria-sort="descending">
-              <TableSortButton direction="descending" disabled>
+              </DataTable.SortButton>
+            </DataTable.Head>
+            <DataTable.Head aria-sort="descending">
+              <DataTable.SortButton direction="descending" disabled>
                 金额
-              </TableSortButton>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableHead scope="row">li.chen</TableHead>
-            <TableCell>120.00</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+              </DataTable.SortButton>
+            </DataTable.Head>
+          </DataTable.Row>
+        </DataTable.Header>
+        <DataTable.Body>
+          <DataTable.Row>
+            <DataTable.Head scope="row">li.chen</DataTable.Head>
+            <DataTable.Cell>120.00</DataTable.Cell>
+          </DataTable.Row>
+        </DataTable.Body>
+      </DataTable>
       <Button data-testid="toolbar-button">刷新</Button>
-      <Table aria-label="账号">
-        <TableHeader>
-          <TableRow>
-            <TableHead>名称</TableHead>
-            <TableHead>操作</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow data-testid="action-row">
-            <TableCell>测试服务号</TableCell>
-            <TableCell>
+      <DataTable mode="basic" aria-label="账号">
+        <DataTable.Header>
+          <DataTable.Row>
+            <DataTable.Head>名称</DataTable.Head>
+            <DataTable.Head>操作</DataTable.Head>
+          </DataTable.Row>
+        </DataTable.Header>
+        <DataTable.Body>
+          <DataTable.Row data-testid="action-row">
+            <DataTable.Cell>测试服务号</DataTable.Cell>
+            <DataTable.Cell>
               <Inline>
                 <Dialog>
                   <DialogTrigger render={<Button variant="outline" data-testid="row-button" />}>
@@ -86,33 +99,33 @@ export function TableControlsDemo() {
                   停用
                 </Button>
               </Inline>
-            </TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>显式尺寸</TableCell>
-            <TableCell>
+            </DataTable.Cell>
+          </DataTable.Row>
+          <DataTable.Row>
+            <DataTable.Cell>显式尺寸</DataTable.Cell>
+            <DataTable.Cell>
               <Button size="default" data-testid="row-explicit">
                 常规尺寸
               </Button>
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+            </DataTable.Cell>
+          </DataTable.Row>
+        </DataTable.Body>
+      </DataTable>
       <Theme defaults={{ Button: { size: 'lg' } }}>
-        <Table aria-label="主题覆盖">
-          <TableBody>
-            <TableRow>
-              <TableCell>
+        <DataTable mode="basic" aria-label="主题覆盖">
+          <DataTable.Body>
+            <DataTable.Row>
+              <DataTable.Cell>
                 <Inline>
                   <Button data-testid="row-themed">主题尺寸</Button>
                   <Button size="xs" data-testid="row-themed-explicit">
                     显式 XS
                   </Button>
                 </Inline>
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
+              </DataTable.Cell>
+            </DataTable.Row>
+          </DataTable.Body>
+        </DataTable>
       </Theme>
     </Stack>
   );

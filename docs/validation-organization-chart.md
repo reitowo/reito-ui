@@ -21,4 +21,4 @@ ORGCHART-01 新增紧凑层级关系图，覆盖递归层级布局、受控与�
 
 检查 `.logs/organization-chart/dark-compact.png` 与 `light-comfortable.png`。节点宽度为 160px，标题与说明保持紧凑层级，折叠按钮落在连接轴线上；窄工作面内两列子节点只在图表区域裁切与滚动，不撑宽文档。深浅主题均使用 Graphite 的 surface、border、muted、accent 与 ring 角色。
 
-参考为 [PrimeVue OrganizationChart 官方 Basic、Collapsible、Controlled 与 Content 示例](https://primevue.dev/organizationchart/)，检查日期 2026-09-07。共同结构是居中层级节点、正交连接线、分支折叠和可替换节点内容。Reito UI 有意使用更窄的无头像卡片、Graphite 中性灰阶和 roving tree 方向键；没有复制 PrimeVue 模板、CSS、人物图片或品牌样式。当前连接线只表达父子树，不支持任意连边、节点坐标、拖动、缩放和历史。
+参考为 [PrimeVue OrganizationChart 官方 Basic、Collapsible、Controlled 与 Content 示例](https://primevue.dev/organizationchart/)，检查日期 2026-09-07。共同结构是居中层级节点、正交连接线、分支折叠和可替换节点内容。Ring UI 有意使用更窄的无头像卡片、Graphite 中性灰阶和 roving tree 方向键；没有复制 PrimeVue 模板、CSS、人物图片或品牌样式。当前连接线只表达父子树，不支持任意连边、节点坐标、拖动、缩放和历史。

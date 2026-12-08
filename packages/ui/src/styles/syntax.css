@@ -1,0 +1,32 @@
+/* Local syntax roles share the active theme; tokenization never sets layout. */
+[data-slot='code-content'] {
+  font-family: inherit;
+}
+[data-slot='code-content'] .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: var(--rui-syntax-comment);
+}
+[data-slot='code-content'] .token:is(.keyword, .boolean, .important, .atrule) {
+  color: var(--rui-syntax-keyword);
+}
+[data-slot='code-content']
+  .token:is(.string, .char, .template-string, .attr-value, .regex, .url, .inserted) {
+  color: var(--rui-syntax-string);
+}
+[data-slot='code-content'] .token:is(.number, .constant) {
+  color: var(--rui-syntax-number);
+}
+[data-slot='code-content'] .token:is(.function, .function-variable) {
+  color: var(--rui-syntax-function);
+}
+[data-slot='code-content'] .token:is(.class-name, .builtin, .namespace, .tag, .entity) {
+  color: var(--rui-syntax-type);
+}
+[data-slot='code-content'] .token:is(.property, .literal-property, .attr-name, .selector, .symbol) {
+  color: var(--rui-syntax-property);
+}
+[data-slot='code-content'] .token.operator {
+  color: var(--rui-syntax-operator);
+}
+[data-slot='code-content'] .token.punctuation {
+  color: var(--rui-syntax-punctuation);
+}

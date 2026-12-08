@@ -1,13 +1,23 @@
 import * as React from 'react';
 import { Input as InputPrimitive } from '@base-ui/react/input';
-import { fieldStateClassName } from '../lib/state.js';
+import { fieldStateClassName } from '../recipes/index.js';
 import { cn } from '../lib/utils.js';
+import { focusRingClassName } from '../recipes/index.js';
 
-function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
+export interface InputProps extends Omit<React.ComponentProps<'input'>, 'children'> {
+  /** 输入框高度档位，默认随主题密度。 */
+  controlSize?: 'sm' | 'md' | 'lg';
+  /** 标记校验失败状态并同步 `aria-invalid`。 */
+  invalid?: boolean;
+}
+
+function Input({ className, type, controlSize, invalid, ...props }: InputProps) {
   return (
     <InputPrimitive
       type={type}
       data-slot="input"
+      data-size={controlSize}
+      aria-invalid={invalid || undefined}
       className={cn(
         [
           // Layout
@@ -24,12 +34,14 @@ function Input({ className, type, ...props }: React.ComponentProps<'input'>) {
           // Layout
           'file:inline-flex file:h-[var(--rui-control-height-xs)] file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground',
           // Keyboard focus
-          'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+          focusRingClassName,
           // Disabled state
           'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-[var(--rui-opacity-disabled)]',
           // Validation state
           'rui-validation',
         ],
+        controlSize === 'sm' && 'h-[var(--rui-control-height-sm)]',
+        controlSize === 'lg' && 'h-[var(--rui-control-height-lg)]',
         className,
       )}
       {...props}

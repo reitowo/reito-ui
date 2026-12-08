@@ -103,6 +103,7 @@ function utilityContracts(full) {
 function styleValueContract(property, value) {
   if (rawColor.test(value) || /^(?:black|white|red|blue|green|yellow|gray|grey|rebeccapurple)$/.test(value)) return { kind: 'raw-color', status: 'violation', reason: 'Use a semantic theme color.' };
   if (physical.test(value) || /^(?:fontWeight|font-weight|lineHeight|line-height|zIndex|z-index|opacity|letterSpacing|letter-spacing|strokeWidth)$/.test(property) && /^-?[\d.]+$/.test(value) && !/^(?:0|1)$/.test(value)) return { kind: 'literal-style', status: 'violation', reason: 'Static CSS/inline visual value bypasses tokens.' };
+  if (property === 'opacity' && /^(?:0|1)$/.test(value)) return { kind: 'structural-style', status: 'structural', reason: 'Fully hidden/visible animation or state endpoint.' };
   if (visualProperty.test(property) && /^-?(?:\d*\.)?\d+$/.test(value) && value !== '0') return { kind: 'literal-style', status: 'violation', reason: 'React numeric size/offset/duration is a literal visual value.' };
   if (/--rui-\$\{/.test(value)) return { kind: 'runtime-token', status: 'runtime', reason: 'Token name is assembled from data; static references elsewhere are checked, but the complete runtime name needs source review.' };
   if (/var\(|--rui-|tokens\.|tokenMetrics\[|foundation\.|cssToken\(|readToken\(/.test(value)) return { kind: 'token-style', status: 'token-backed', reason: 'Consumes a static token or a runtime token resolver.' };
@@ -116,7 +117,7 @@ function styleString(node) {
   while (cursor?.parent) {
     const parent = cursor.parent;
     if (ts.isJsxAttribute(parent)) return /^(?:className|classNames|viewportClassName|contentClassName|containerClassName)$/.test(parent.name.getText());
-    if (ts.isCallExpression(parent) && /(?:^|\.)(?:cn|cx|cva|clsx|classes|classNames)$/.test(parent.expression.getText())) return true;
+    if (ts.isCallExpression(parent) && /(?:^|\.)(?:cn|cx|cva|clsx|classes|classNames|mergeStateClassName)$/.test(parent.expression.getText())) return true;
     if (ts.isPropertyAssignment(parent) && /^(?:className|classNames)$/.test(parent.name.getText().replace(/["']/g, ''))) return true;
     if (ts.isStatement(parent) || ts.isJsxElement(parent) || ts.isJsxSelfClosingElement(parent)) return false;
     cursor = parent;
@@ -241,6 +242,8 @@ function scanCss(file, text, emit, offset = 0) {
 }
 
 function selfTest() {
+  assert.equal(styleValueContract('opacity', '1').status, 'structural');
+  assert.equal(styleValueContract('opacity', '0.4').status, 'violation');
   assert.equal(utilityContract('hover:bg-zinc-900').kind, 'raw-color');
   assert.equal(utilityContract('bg-[#123456]').kind, 'raw-color');
   assert.equal(utilityContract('rounded-[min(var(--radius),12px)]').kind, 'arbitrary-literal');

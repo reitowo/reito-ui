@@ -13,6 +13,6 @@
 
 ## 视觉参考与边界
 
-沿用本轮已查看的 Nuxt UI ChatPalette Within a Modal 深色消息工作面参考：消息区与输入区分开。Reito 额外组合现有 CommandSearch 和三种视图按钮；参考的 Vue API 不直接映射到 React，不声称该参考内置相同命令/会话协议。紧凑尺寸修复位于共享 ChatOverlay `size`，没有页面覆盖或新硬编码值。
+沿用本轮已查看的 Nuxt UI ChatPalette Within a Modal 深色消息工作面参考：消息区与输入区分开。Ring 额外组合现有 CommandSearch 和三种视图按钮；参考的 Vue API 不直接映射到 React，不声称该参考内置相同命令/会话协议。紧凑尺寸修复位于共享 ChatOverlay `size`，没有页面覆盖或新硬编码值。
 
 7 个 Story 包含六项同页 Controls 的 Playground，以及空、失败、运行、禁用、快捷键、异步选择场景。宿主负责当前会话的消息、独立草稿与请求；默认跨视图保留一份草稿，不冒充多会话存储。真实系统 IME 和模型请求没有联调，测试验证的是事件边界与本地交互。

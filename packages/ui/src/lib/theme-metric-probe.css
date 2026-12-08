@@ -1,0 +1,8 @@
+.rui-theme-metric-probe {
+  position: absolute;
+  display: block;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}

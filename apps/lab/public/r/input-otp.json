@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "type": "registry:ui",
+  "title": "InputOtp",
+  "description": "分组验证码输入与完成反馈。",
+  "dependencies": [
+    "input-otp",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/input-otp.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input-otp.tsx",
+      "content": "'use client';\n\nimport { fieldStateClassName } from '@/lib/ring-ui/recipes';\nimport * as React from 'react';\nimport { cn } from '@/lib/ring-ui/utils';\nimport { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from 'input-otp';\nimport { MinusIcon } from 'lucide-react';\n\nfunction InputOTP({\n  className,\n  containerClassName,\n  ...props\n}: React.ComponentProps<typeof OTPInput> & {\n  containerClassName?: string;\n}) {\n  return (\n    <OTPInput\n      data-slot=\"input-otp\"\n      containerClassName={cn(\n        'cn-input-otp flex items-center has-disabled:opacity-[var(--rui-opacity-disabled)]',\n        containerClassName,\n      )}\n      spellCheck={false}\n      className={cn('disabled:cursor-not-allowed', className)}\n      {...props}\n    />\n  );\n}\n\nfunction InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"input-otp-group\"\n      className={cn('flex items-center gap-1.5 rui-validation', className)}\n      {...props}\n    />\n  );\n}\n\nfunction InputOTPSlot({\n  index,\n  mask = false,\n  className,\n  ...props\n}: React.ComponentProps<'div'> & {\n  index: number;\n  mask?: boolean;\n}) {\n  const inputOTPContext = React.useContext(OTPInputContext);\n  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};\n\n  return (\n    <div\n      data-slot=\"input-otp-slot\"\n      data-active={isActive}\n      className={cn(\n        [\n          // Layout\n          'relative flex size-[var(--rui-control-height)] items-center justify-center',\n          // Surface\n          'rounded-[var(--rui-component-input-radius)] border',\n          fieldStateClassName,\n          // Typography\n          'font-mono text-base tabular-nums',\n          // Surface\n          'outline-none',\n          // Layout\n          'in-[.cn-input-otp:has(input[aria-invalid=true])]:border-destructive',\n          // Validation state\n          'rui-validation',\n          // Component state\n          'data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-[length:var(--rui-outline-width)] data-[active=true]:ring-ring/50',\n          // Validation state\n        ],\n        className,\n      )}\n      {...props}\n    >\n      {char && mask ? '•' : char}\n      {hasFakeCaret && (\n        <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n          <div className=\"h-4 w-px motion-safe:animate-caret-blink bg-foreground\" />\n        </div>\n      )}\n    </div>\n  );\n}\n\nfunction InputOTPSeparator({ ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"input-otp-separator\"\n      className=\"flex items-center [&_svg:not([class*='size-'])]:size-4\"\n      role=\"separator\"\n      {...props}\n    >\n      <MinusIcon />\n    </div>\n  );\n}\n\nexport type InputOtpProps = Omit<\n  React.ComponentProps<typeof OTPInput>,\n  'maxLength' | 'render' | 'children'\n> & {\n  length?: number;\n  integerOnly?: boolean;\n  mask?: boolean;\n  invalid?: boolean;\n};\nexport function InputOtp({\n  length = 6,\n  integerOnly = false,\n  mask = false,\n  invalid,\n  pattern,\n  inputMode,\n  ...props\n}: InputOtpProps) {\n  const count = Number.isFinite(length) ? Math.max(1, Math.trunc(length)) : 6;\n  return (\n    <InputOTP\n      {...props}\n      maxLength={count}\n      type={mask ? 'password' : props.type}\n      aria-invalid={invalid ?? props['aria-invalid']}\n      inputMode={integerOnly ? 'numeric' : inputMode}\n      pattern={integerOnly ? REGEXP_ONLY_DIGITS : pattern}\n    >\n      <InputOTPGroup>\n        {Array.from({ length: count }, (_, index) => (\n          <InputOTPSlot key={index} index={index} mask={mask} />\n        ))}\n      </InputOTPGroup>\n    </InputOTP>\n  );\n}\nexport { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };\n"
+    }
+  ]
+}

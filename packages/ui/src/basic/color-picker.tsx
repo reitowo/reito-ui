@@ -1,3 +1,5 @@
+import { isComposingKey } from '../lib/keyboard.js';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as React from 'react';
 import { cn } from '../lib/utils.js';
 import { Button } from '../primitives/button.js';
@@ -6,6 +8,11 @@ import { Input } from '../primitives/input.js';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../primitives/input-group.js';
 import { Popover, PopoverContent, PopoverTrigger } from '../primitives/popover.js';
 import { Slider } from '../primitives/slider.js';
+import {
+  focusRingClassName,
+  panelSurfaceClassName,
+  raisedElevationClassName,
+} from '../recipes/index.js';
 
 export type ColorFormat = 'hex' | 'rgb' | 'hsl';
 
@@ -329,7 +336,7 @@ function useColorEditor(props: ColorInputProps) {
 const transparencyClass =
   'bg-[image:repeating-conic-gradient(var(--rui-border)_0_25%,var(--rui-bg)_0_50%)] bg-[length:var(--rui-space-2)_var(--rui-space-2)]';
 const colorSwatchClass =
-  'size-[var(--rui-control-height-xs)] overflow-hidden rounded-[calc(var(--rui-component-input-radius)-var(--rui-space-1))]';
+  'size-[var(--rui-control-height-xs)] shrink-0 overflow-hidden rounded-[var(--rui-component-input-chip-radius)]!';
 
 function ColorTextField({
   props,
@@ -352,7 +359,7 @@ function ColorTextField({
     >
       <FieldLabel htmlFor={id}>{props.label}</FieldLabel>
       <InputGroup data-disabled={props.disabled || undefined}>
-        <InputGroupAddon className="p-0 pl-[var(--rui-space-1)] has-[>button]:ml-0">
+        <InputGroupAddon className="p-0 pl-[calc(var(--rui-space-1)-var(--rui-border-width))] has-[>button]:ml-0">
           {pickerButton ?? (
             <span aria-hidden="true" className={cn(colorSwatchClass, transparencyClass)}>
               <span
@@ -393,7 +400,7 @@ function ColorTextField({
             if (!props.readOnly && !props.disabled) editor.commitDraft();
           }}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+            if (event.key === 'Enter' && !isComposingKey(event.nativeEvent)) {
               event.preventDefault();
               editor.commitDraft();
             }
@@ -449,7 +456,7 @@ function ChannelInput({
         onChange={(event) => onChange(clamp(event.currentTarget.valueAsNumber || 0, min, max))}
         onBlur={onCommit}
         onKeyDown={(event) => {
-          if (event.key === 'Enter') {
+          if (event.key === 'Enter' && !isComposingKey(event.nativeEvent)) {
             event.preventDefault();
             event.currentTarget.blur();
           }
@@ -513,13 +520,13 @@ function ColorPanel({
           // Layout
           'relative h-32 touch-none overflow-hidden',
           // Surface
-          'rounded-md border border-border',
+          'rounded-[var(--rui-component-input-radius)] border border-border',
           // Layout
           '[background:linear-gradient(to_top,var(--rui-color-space-black),transparent),linear-gradient(to_right,var(--rui-color-space-white),transparent)]',
           // Surface
           'outline-none',
           // Keyboard focus
-          'focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+          focusRingClassName,
         ])}
         style={{ backgroundColor: hueColor }}
         onPointerDown={(event) => {
@@ -559,7 +566,10 @@ function ColorPanel({
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--rui-color-space-white)] shadow-sm ring-1 ring-[var(--rui-color-space-black)]"
+          className={cn(
+            'pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--rui-color-space-white)] ring-1 ring-[var(--rui-color-space-black)]',
+            raisedElevationClassName,
+          )}
           style={{ left: `${hsv.s}%`, top: `${100 - hsv.v}%` }}
         />
       </div>
@@ -568,7 +578,7 @@ function ColorPanel({
         <span
           aria-hidden="true"
           className={cn(
-            'size-[var(--rui-control-height)] overflow-hidden rounded-md border border-border',
+            'size-[var(--rui-control-height)] overflow-hidden rounded-[var(--rui-component-input-radius)] border border-border',
             transparencyClass,
           )}
         >
@@ -677,14 +687,15 @@ function ColorPanel({
               formatColor(parsed, 'hex', allowAlpha) ===
               formatColor(editor.color, 'hex', allowAlpha);
             return (
-              <button
+              <ButtonPrimitive
                 key={preset}
                 type="button"
                 aria-label={`选择颜色 ${preset}`}
                 aria-pressed={selected}
                 disabled={interactiveDisabled}
                 className={cn(
-                  'size-6 overflow-hidden rounded-md border border-border outline-none focus-visible:border-ring focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50 disabled:opacity-[var(--rui-opacity-disabled)]',
+                  'size-6 overflow-hidden rounded-full border border-border outline-none disabled:opacity-[var(--rui-opacity-disabled)]',
+                  focusRingClassName,
                   transparencyClass,
                 )}
                 onClick={() => editor.apply(parsed, true)}
@@ -693,7 +704,7 @@ function ColorPanel({
                   className="block size-full"
                   style={{ backgroundColor: formatColor(parsed, 'rgb', true) }}
                 />
-              </button>
+              </ButtonPrimitive>
             );
           })}
         </div>
@@ -726,7 +737,12 @@ export function ColorPicker({
     return (
       <div className={cn('grid gap-[var(--rui-content-gap-sm)]', props.className)}>
         <ColorTextField props={{ ...props, className: undefined }} editor={editor} />
-        <div className="w-fit rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-sm">
+        <div
+          className={cn(
+            'w-fit rounded-surface px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
+            panelSurfaceClassName,
+          )}
+        >
           {panel}
         </div>
       </div>
@@ -756,7 +772,7 @@ export function ColorPicker({
   return (
     <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <ColorTextField props={props} editor={editor} pickerButton={trigger} />
-      <PopoverContent align="start" aria-label="颜色选择器" className="w-auto p-3">
+      <PopoverContent align="start" aria-label="颜色选择器" className="w-auto">
         {panel}
       </PopoverContent>
     </Popover>

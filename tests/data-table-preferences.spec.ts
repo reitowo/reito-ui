@@ -69,8 +69,13 @@ test('schema mismatch disables a stale view with an explicit reason', async ({ p
 test('host can save and delete named view snapshots', async ({ page }) => {
   const table = await open(page, 'saved-views');
   await table.getByRole('button', { name: '视图' }).click();
-  await page.getByRole('textbox', { name: '新视图名称' }).fill('我的紧凑视图');
-  await page.getByRole('button', { name: '保存' }).click();
+  const name = page.getByRole('textbox', { name: '新视图名称' });
+  await name.fill('我的紧凑视图');
+  await name.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+  await name.dispatchEvent('keydown', { key: 'Enter', keyCode: 229 });
+  await expect(name).toHaveValue('我的紧凑视图');
+  await expect(page.getByRole('button', { name: '我的紧凑视图', exact: true })).toHaveCount(0);
+  await name.press('Enter');
   await expect(page.getByRole('button', { name: '我的紧凑视图', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '删除视图 我的紧凑视图' }).click();
   await expect(page.getByRole('button', { name: '我的紧凑视图', exact: true })).toHaveCount(0);

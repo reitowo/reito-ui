@@ -1,10 +1,11 @@
+import { storybookUrl } from './select-option';
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '基础-inputdate';
+const prefix = 'datepicker';
 
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--date-${story}&viewMode=story&globals=${globals}`);
   await expect(page.locator('[data-slot="input-date"]').first()).toBeVisible({ timeout: 15_000 });
 }
 
@@ -106,7 +107,7 @@ test('read-only preserves values without actions while disabled locks segments',
 });
 
 test('Playground locale, order and calendar props update in one Storybook page', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--date-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.locator('[data-slot="input-date"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
@@ -127,8 +128,10 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await group.evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
   await page.getByRole('button', { name: '打开日历' }).click();
   await expect(page.getByRole('grid')).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  await expect.poll(() => page.getByRole('dialog').evaluate(node =>
+    node.getAnimations({ subtree: true }).some(animation => animation.playState === 'running' || animation.pending),
+  )).toBe(false);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/input-date/${theme}-${density}.png`, fullPage: true });
 });

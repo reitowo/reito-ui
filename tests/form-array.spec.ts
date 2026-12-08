@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 async function open(page: Page, extra = '', globals = 'theme:dark;density:compact') {
   await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-form-表单管理--array-playground&viewMode=story&args=initialCount:2;showFieldState:true;${extra}&globals=${globals}`);
@@ -48,8 +48,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     await page.getByRole('button', { name: '移除联系人 1' }).focus();
     await page.keyboard.press('Enter');
     await expect(f.rows.first().getByRole('textbox')).toBeFocused();
-    await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-    expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+    expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `.logs/form-array/${theme}-${density}.png`, fullPage: true });
@@ -80,7 +79,7 @@ test('reset restores nested defaults, array order and field metadata', async ({ 
   await page.getByRole('button', { name: '添加联系人' }).click();
   await f.reset.click();
   await expect(f.rows).toHaveCount(2);
-  await expect(f.rows.nth(0).getByRole('textbox')).toHaveValue('reito@example.com');
+  await expect(f.rows.nth(0).getByRole('textbox')).toHaveValue('ring@example.com');
   await expect(f.rows.nth(1).getByRole('textbox')).toHaveValue('contact2@example.com');
   await expect(page.getByRole('textbox', { name: '工作区名称' })).toHaveValue('研究工作区');
   await expect(page.getByRole('alert')).toHaveCount(0);

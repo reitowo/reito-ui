@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const prefix = '复杂-reorderabletreeview-树重排';
-async function open(page: Page, variant = 'playground', globals = 'theme:dark;density:compact') { await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${variant}&viewMode=story&globals=${globals}`); const tree = page.getByRole('tree'); await expect(tree).toBeVisible(); return tree; }
+const prefix = '复杂-tree-树';
+async function open(page: Page, variant = 'reorder', globals = 'theme:dark;density:compact') { await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${variant}&viewMode=story&globals=${globals}`); const tree = page.getByRole('tree'); await expect(tree).toBeVisible(); return tree; }
 
 test('Alt arrows reorder, indent and outdent while preserving selection and focus', async ({ page }) => {
   const tree = await open(page); const input = tree.getByRole('treeitem', { name: 'input.tsx' }); await input.focus(); await input.press('Alt+ArrowUp');
@@ -28,11 +28,11 @@ test('matching scopes allow a controlled cross-tree transfer', async ({ page }) 
 });
 
 test('Playground Controls keep value and expansion on the same Story tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`); const frame = page.frameLocator('#storybook-preview-iframe'); await expect(frame.getByRole('tree')).toBeVisible({ timeout: 15000 }); await page.getByRole('tab', { name: /^Controls/ }).click(); const path = new URL(page.url()).searchParams.get('path');
+  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--reorder`); const frame = page.frameLocator('#storybook-preview-iframe'); await expect(frame.getByRole('tree')).toBeVisible({ timeout: 15000 }); await page.getByRole('tab', { name: /^Controls/ }).click(); const path = new URL(page.url()).searchParams.get('path');
   await page.locator('[id="control-value"]').selectOption('input'); await expect(frame.getByRole('treeitem', { name: 'input.tsx' })).toHaveAttribute('aria-selected', 'true'); expect(new URL(page.url()).searchParams.get('path')).toBe(path);
 });
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: reorder tree remains compact and accessible`, async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 900 }); const tree = await open(page, 'playground', `theme:${theme};density:${density}`); const src = tree.getByRole('treeitem', { name: 'src' }); expect(await src.locator(':scope > [data-slot="tree-item-row"]').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 24 : 28);
+  await page.setViewportSize({ width: 390, height: 900 }); const tree = await open(page, 'reorder', `theme:${theme};density:${density}`); const src = tree.getByRole('treeitem', { name: 'src' }); expect(await src.locator(':scope > [data-slot="tree-item-row"]').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 24 : 28);
   await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') }); expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); await page.screenshot({ path: `.logs/reorderable-tree-view/${theme}-${density}.png`, fullPage: true });
 });

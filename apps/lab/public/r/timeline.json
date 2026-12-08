@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline 时间线",
+  "description": "按时间呈现完成、进行、失败和等待状态。",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/shared"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/timeline.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/timeline.tsx",
+      "content": "import type { ReactNode } from 'react';\nimport { Check, Circle, CircleAlert, LoaderCircle } from 'lucide-react';\nimport { cx } from '@/components/ui/shared';\n\nexport interface TimelineEvent {\n  id: string;\n  title: string;\n  /** A supplied marker can show an avatar; other entries retain their status icon. */\n  marker?: ReactNode;\n  description?: ReactNode;\n  time?: string;\n  dateTime?: string;\n  status?: 'complete' | 'current' | 'error' | 'pending';\n  content?: ReactNode;\n}\nexport interface TimelineProps {\n  events: TimelineEvent[];\n  label?: string;\n  emptyMessage?: string;\n  className?: string;\n}\nexport function Timeline({\n  events,\n  label = '活动时间线',\n  emptyMessage = '还没有活动记录',\n  className,\n}: TimelineProps) {\n  if (!events.length)\n    return (\n      <p\n        className={cx(\n          'py-[var(--rui-empty-padding)] text-center font-sans text-sm text-muted-foreground',\n          className,\n        )}\n      >\n        {emptyMessage}\n      </p>\n    );\n  const statusLabels = { complete: '已完成', current: '进行中', error: '失败', pending: '待开始' };\n  return (\n    <ol aria-label={label} className={cx('space-y-0 font-sans text-sm text-foreground', className)}>\n      {events.map((event, index) => {\n        const status = event.status ?? 'complete';\n        const Icon =\n          status === 'error'\n            ? CircleAlert\n            : status === 'current'\n              ? LoaderCircle\n              : status === 'complete'\n                ? Check\n                : Circle;\n        return (\n          <li key={event.id} className=\"relative flex gap-4 pb-6 last:pb-0\">\n            {index < events.length - 1 && (\n              <span aria-hidden=\"true\" className=\"absolute top-6 bottom-0 left-3 w-px bg-border\" />\n            )}\n            <span\n              className={cx(\n                'relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-background',\n                !event.marker && 'border border-border',\n                status === 'error' ? 'text-destructive' : 'text-muted-foreground',\n              )}\n              aria-label={event.marker ? undefined : statusLabels[status]}\n              role={event.marker ? undefined : 'img'}\n            >\n              {event.marker || (\n                <Icon\n                  aria-hidden=\"true\"\n                  className={cx('size-3.5', status === 'current' && 'motion-safe:animate-spin')}\n                />\n              )}\n            </span>\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n                <h3 className=\"font-medium\">{event.title}</h3>\n                {event.time && (\n                  <time dateTime={event.dateTime} className=\"text-xs text-muted-foreground\">\n                    {event.time}\n                  </time>\n                )}\n              </div>\n              {event.description && (\n                <div className=\"mt-1 text-sm leading-relaxed text-muted-foreground\">\n                  {event.description}\n                </div>\n              )}\n              {event.content && <div className=\"mt-3\">{event.content}</div>}\n            </div>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n"
+    }
+  ]
+}

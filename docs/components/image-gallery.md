@@ -26,7 +26,7 @@
 | 缩略图 | 使用 tab 模式与 roving focus；左右方向键、Home、End 会选择并聚焦对应图片。`showThumbnails={false}` 只隐藏缩略图，不改变集合。 |
 | 预览导航 | 上一张/下一张与左右方向键切换图片；Home/End 到首尾。`loop` 决定边界按钮禁用或首尾循环。 |
 | 加载和错误 | 原生图片事件驱动默认 loading/error；宿主也可用条目 `status` 固定展示加载或失败。`onRetry(item)` 只请求宿主重试，并重新触发内部图像加载。 |
-| 焦点 | Reito UI Dialog 管理模态焦点、Escape 关闭和关闭后回到“放大预览”按钮。空与禁用状态不制造可操作入口。 |
+| 焦点 | Ring UI Dialog 管理模态焦点、Escape 关闭和关闭后回到“放大预览”按钮。空与禁用状态不制造可操作入口。 |
 | 查看变换 | 查看层提供有界缩放、放大后的指针拖动、90° 旋转与水平/垂直翻转。`onTransformChange(transform, item)` 报告当前状态；切换图片或关闭查看层会复位为 100%、0°、未翻转和零位移。 |
 | 全屏 | 全屏按钮调用浏览器 Fullscreen API，并用 `fullscreenchange` 同步 `onFullscreenChange`；浏览器拒绝请求时不会制造假的全屏状态。关闭查看层会退出由本组件打开的全屏。 |
 | 下载 | 只有传入 `onDownload(item)` 才展示下载按钮。组件报告当前条目，不推断文件名、不创建隐藏链接，也不替宿主处理鉴权、网络或存储。 |

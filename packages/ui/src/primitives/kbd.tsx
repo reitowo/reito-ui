@@ -11,7 +11,7 @@ function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
           // Spacing
           'gap-1',
           // Surface
-          'rounded-sm bg-muted',
+          'rounded-sm border border-[var(--rui-surface-edge)] bg-muted shadow-[var(--rui-control-elevation)]',
           // Spacing
           'px-1',
           // Typography
@@ -19,7 +19,7 @@ function Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {
           // Layout
           'select-none',
           // Component state
-          'in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background',
+          'in-data-[slot=tooltip-content]:border-transparent in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background in-data-[slot=tooltip-content]:shadow-none',
           // Dark theme
           'dark:in-data-[slot=tooltip-content]:bg-background/10',
           // Child and composition rules

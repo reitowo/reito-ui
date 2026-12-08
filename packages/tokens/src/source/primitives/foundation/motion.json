@@ -1,0 +1,254 @@
+{
+  "duration-none": {
+    "$type": "duration",
+    "$value": {
+      "value": 0,
+      "unit": "ms"
+    }
+  },
+  "duration-fast": {
+    "$type": "duration",
+    "$value": {
+      "value": 120,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "duration-normal": {
+    "$type": "duration",
+    "$value": {
+      "value": 180,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "$value": [
+      0.2,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion-duration": {
+    "$type": "duration",
+    "$description": "Short UI motion for popups, presses, and state color changes. Reduced motion sets this to 0ms.",
+    "$value": {
+      "value": 150,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-duration-lg": {
+    "$type": "duration",
+    "$description": "Longer UI motion for larger surfaces. Reduced motion sets this to 0ms.",
+    "$value": {
+      "value": 300,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-easing": {
+    "$type": "cubicBezier",
+    "$description": "Ease-out for short motion. Matches the shared ease curve.",
+    "$value": [
+      0.2,
+      0,
+      0,
+      1
+    ]
+  },
+  "motion-easing-lg": {
+    "$type": "cubicBezier",
+    "$description": "Softer ease-out for longer motion.",
+    "$value": [
+      0.16,
+      1,
+      0.3,
+      1
+    ]
+  },
+  "motion-popup-scale": {
+    "$type": "number",
+    "$description": "Popup scale at the start and end of enter/exit. Reduced motion uses 1.",
+    "$value": 0.96
+  },
+  "motion-press-scale": {
+    "$type": "number",
+    "$description": "Scale of a control during direct pointer activation.",
+    "$value": 0.97
+  },
+  "motion-press-distance": {
+    "$type": "dimension",
+    "$description": "Downward shift while a button is pressed.",
+    "$value": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "tooltip-delay": {
+    "$type": "duration",
+    "$value": {
+      "value": 150,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "duration-spin": {
+    "$type": "duration",
+    "$value": {
+      "value": 1,
+      "unit": "s"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "duration-pulse": {
+    "$type": "duration",
+    "$value": {
+      "value": 2,
+      "unit": "s"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "duration-caret": {
+    "$type": "duration",
+    "$value": {
+      "value": 1250,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "scale-motion": {
+    "$type": "number",
+    "$value": 1,
+    "$description": "Continuous motion multiplier; 1 preserves the preset."
+  },
+  "motion-easing-standard": {
+    "$type": "cubicBezier",
+    "$value": [
+      0.25,
+      0.1,
+      0.25,
+      1
+    ],
+    "$description": "Standard ease for color and short opacity feedback."
+  },
+  "motion-easing-emphasized": {
+    "$type": "cubicBezier",
+    "$value": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "$description": "Shared emphasized entry and layout easing observed in working-surface references."
+  },
+  "motion-easing-spring": {
+    "$type": "cubicBezier",
+    "$value": [
+      0.34,
+      1.56,
+      0.64,
+      1
+    ],
+    "$description": "Short spring feedback for a confirmed selection."
+  },
+  "motion-blur": {
+    "$type": "dimension",
+    "$description": "Subtle blur for state/label crossfade transitions. Reduced motion sets this to 0px.",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-shift": {
+    "$type": "dimension",
+    "$description": "Short directional offset for popups and inline state messages. Reduced motion sets this to 0px.",
+    "$value": {
+      "value": 3,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-duration-lead": {
+    "$type": "duration",
+    "$description": "Leading-edge duration for elastic sliding indicators.",
+    "$value": {
+      "value": 260,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-duration-trail": {
+    "$type": "duration",
+    "$description": "Trailing-edge duration for elastic sliding indicators.",
+    "$value": {
+      "value": 380,
+      "unit": "ms"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "motion"
+      }
+    }
+  },
+  "motion-pop-overshoot": {
+    "$type": "number",
+    "$description": "Peak overshoot scale for confirmed icon/indicator pop. Reduced motion uses 1.",
+    "$value": 1.16
+  },
+  "demo-feedback-delay": {
+    "$type": "duration",
+    "$description": "Local host feedback simulation delay, independent of motion preference. No external operation is performed.",
+    "$value": {
+      "value": 1200,
+      "unit": "ms"
+    }
+  }
+}

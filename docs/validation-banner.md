@@ -9,4 +9,4 @@
 - dark/light × compact/comfortable 默认行均小于 96px；288px 窄容器保留动作和关闭入口。
 - Playground 在同一 Story 调整文案、tone、live、图标、动作、关闭、busy/disabled 和受控 open。
 
-实际查看 Nuxt UI 官方 [Banner](https://ui.nuxt.com/docs/components/banner) 当前浅色桌面页面（1280 × 900），截图为 `.logs/references/nuxt-ui-banner-2026-09-07.png`。Reito UI 保留通用的短通知/动作/关闭结构，但使用 Graphite 中性紧凑表面和自己的 React 状态；未复制品牌色、Vue API、CSS、动画或资源，也不把官网顶栏式宣传 Banner 当桌面工作区默认。
+实际查看 Nuxt UI 官方 [Banner](https://ui.nuxt.com/docs/components/banner) 当前浅色桌面页面（1280 × 900），截图为 `.logs/references/nuxt-ui-banner-2026-09-07.png`。Ring UI 保留通用的短通知/动作/关闭结构，但使用 Graphite 中性紧凑表面和自己的 React 状态；未复制品牌色、Vue API、CSS、动画或资源，也不把官网顶栏式宣传 Banner 当桌面工作区默认。

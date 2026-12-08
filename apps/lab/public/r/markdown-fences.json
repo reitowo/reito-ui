@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown-fences",
+  "type": "registry:ui",
+  "title": "markdown-fences",
+  "description": "Ring UI content module (markdown-fences).",
+  "registryDependencies": [
+    "@ringkits/ring-styles"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/markdown-fences.ts",
+      "type": "registry:ui",
+      "target": "components/ui/markdown-fences.ts",
+      "content": "interface MarkdownNode {\n  type: string;\n  meta?: string | null;\n  value?: string;\n  children?: MarkdownNode[];\n  data?: { hProperties?: Record<string, unknown> };\n}\n\n/** Annotates fenced code only; it does not parse HTML or alter the source value. */\nexport function remarkFenceMetadata() {\n  return (root: MarkdownNode) => {\n    function visit(node: MarkdownNode) {\n      if (node.type === 'code' && node.meta) {\n        const filename = /(?:^|\\s)title=\"([^\"\\r\\n]+)\"/.exec(node.meta)?.[1];\n        const marked = /(?:^|\\s)\\{([\\d,\\s-]+)\\}(?:\\s|$)/.exec(node.meta)?.[1];\n        const limit = (node.value ?? '').split('\\n').length;\n        const lines = new Set<number>();\n        for (const piece of marked?.split(',') ?? []) {\n          const bounds = /^(\\d+)(?:\\s*-\\s*(\\d+))?$/.exec(piece.trim());\n          if (!bounds) continue;\n          const first = Math.max(1, Number(bounds[1]));\n          const last = Math.min(limit, Number(bounds[2] ?? bounds[1]));\n          for (let line = first; line <= last; line++) lines.add(line);\n        }\n        if (filename || lines.size) {\n          node.data ??= {};\n          node.data.hProperties = {\n            ...node.data.hProperties,\n            'data-code-filename': filename,\n            'data-code-highlight': lines.size ? [...lines].join(',') : undefined,\n          };\n        }\n      }\n      node.children?.forEach(visit);\n    }\n    visit(root);\n  };\n}\n"
+    }
+  ]
+}

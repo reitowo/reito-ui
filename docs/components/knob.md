@@ -4,7 +4,7 @@
 
 ```tsx
 import { useState } from 'react';
-import { Knob } from '@reito/ui/basic';
+import { Knob } from '@ringkits/ui/basic';
 
 export function ContextBudget() {
   const [value, setValue] = useState(62);

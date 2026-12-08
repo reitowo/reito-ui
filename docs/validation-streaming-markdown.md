@@ -12,7 +12,7 @@
 
 ## 参考与视觉核对
 
-尾部恢复能力核对 Streamdown 官方 streaming / remend 说明与 remend 1.3.1 README；静态 AST、安全与 URL 规则继续以 react-markdown / remark-gfm 官方文档为准。Reito UI 使用 remend 的文本预处理能力，没有采用 Streamdown 的组件结构、主题、代码插件、数学或图表实现。
+尾部恢复能力核对 Streamdown 官方 streaming / remend 说明与 remend 1.3.1 README；静态 AST、安全与 URL 规则继续以 react-markdown / remark-gfm 官方文档为准。Ring UI 使用 remend 的文本预处理能力，没有采用 Streamdown 的组件结构、主题、代码插件、数学或图表实现。
 
 人工查看 `.logs/markdown-content/streaming-dark-compact.png`、`streaming-dark-comfortable.png`、`streaming-light-compact.png` 与 `streaming-light-comfortable.png`：流式正文沿用 14px / 24px，Message 只显示一处“正在输出”；未闭合代码仍是单层 CodeBlock，局部内容增长没有额外卡片或页面水平溢出。表格阶段使用同一紧凑 cell tokens，只有合法分隔行出现时才切换语义。
 

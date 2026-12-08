@@ -5,6 +5,7 @@ import { expect, fireEvent, fn, userEvent, within } from 'storybook/test';
 import { Button } from '../../../../packages/ui/src/primitives/button.js';
 import { TerminalPrompt, type TerminalPromptEntry } from '../../../../packages/ui/src/complex/terminal-prompt.js';
 import { TerminalPromptDemo } from '../../../../packages/ui/src/complex/catalog.js';
+import { TerminalSessionDemo } from '../../../../packages/ui/src/complex/terminal-session-demo.js';
 import { booleanControl, textControl } from '../feature-controls.js';
 
 const sampleEntries: TerminalPromptEntry[] = [
@@ -13,7 +14,7 @@ const sampleEntries: TerminalPromptEntry[] = [
 ];
 
 const meta = { id: "复杂-terminalprompt-命令交互",
-  title: "复杂/TerminalPrompt 命令交互",
+  title: "复杂/Terminal 终端",
   component: TerminalPrompt,
   args: { entries: sampleEntries, onSubmit: fn() },
   parameters: { docs: { description: { component: '宿主驱动的命令草稿、历史与响应面板；支持异步提交/取消、失败保留、滚动跟随和中文 IME，不执行命令或连接 PTY。' } } },
@@ -69,6 +70,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
 };
 
 export const Default: Story = { name: "默认本地示例", render: () => <TerminalPromptDemo /> };
+export const TtySession: Story = { name: 'TTY 字节流与 ANSI 样式', render: () => <TerminalSessionDemo /> };
 
 function InteractiveExample() {
   const [entries, setEntries] = useState(sampleEntries);
@@ -119,7 +121,7 @@ export const HostError: Story = { name: "宿主错误", args: { entries: sampleE
 export const Empty: Story = { name: "空记录", args: { entries: [], onSubmit: fn(), welcome: null, emptyMessage: '当前工作区没有命令记录', label: '空命令' } };
 export const ReadOnly: Story = { name: "只读输入", args: { entries: sampleEntries, value: 'npm run check', readOnly: true, onSubmit: fn(), label: '只读命令' } };
 export const Disabled: Story = { name: "整体禁用", args: { entries: sampleEntries, value: 'npm run check', disabled: true, onSubmit: fn(), onClear: fn(), label: '禁用命令' } };
-export const CustomPrompt: Story = { name: "自定义提示符", args: { entries: [{ id: 'custom', command: 'status', prompt: 'reito ›', output: '本地状态示例', status: 'success' }], prompt: 'reito ›', onSubmit: fn(), label: '自定义提示符命令' } };
+export const CustomPrompt: Story = { name: "自定义提示符", args: { entries: [{ id: 'custom', command: 'status', prompt: 'ring ›', output: '本地状态示例', status: 'success' }], prompt: 'ring ›', onSubmit: fn(), label: '自定义提示符命令' } };
 export const Narrow: Story = { name: "窄工作面", args: { entries: sampleEntries, onSubmit: fn(), label: '窄命令' }, render: args => <div className="max-w-[var(--rui-container-3xs)]"><TerminalPrompt {...args} /></div> };
 
 export const ExternalDraftUpdate: Story = {

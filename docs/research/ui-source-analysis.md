@@ -58,7 +58,7 @@ Microsoft Edge，深色、compact、根字号 16px；比较 Lab 的组件区、S
 | Agent 交互 | Composer、ComposerToolbar、AttachmentChip、ContextPicker、Message、ToolCall、PermissionCard | 自己的产品 pattern；有业务状态机，按需选富文本/上传/流式渲染依赖 |
 | 审查工作面 | ArtifactPane、FileChangeList、DiffReview、CommentThread | UI 外壳复用基础层；真正的 diff / editor / docking 引擎单独评估，不由静态 CodeBlock 代替 |
 
-例如 Dialog 的目标接口应允许按内容组合。下例为迁移后的目标写法，当前 `@reito/ui` 尚未导出这些子组件：
+例如 Dialog 的目标接口应允许按内容组合。下例为迁移后的目标写法，当前 `@ringkits/ui` 尚未导出这些子组件：
 
 ```tsx
 <Dialog>

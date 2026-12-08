@@ -6,6 +6,21 @@ import { readFileSync } from 'node:fs';
 const prefix = '复杂-datatable-数据表格';
 async function open(page: Page, story = 'remote-controlled', globals = 'theme:dark;density:compact') { await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`); const table = page.getByRole('region', { name: '远程任务' }); await expect(table).toBeVisible(); return table; }
 
+test('basic and data table examples mount without React lifecycle errors', async ({ page }) => {
+  const lifecycleErrors: string[] = [];
+  page.on('console', (message) => {
+    if (/state update on a component that hasn't mounted|Cannot update a component/i.test(message.text())) {
+      lifecycleErrors.push(message.text());
+    }
+  });
+  await page.goto('/docs/components/data-table');
+  await expect(page.getByRole('region', { name: '本地任务' }).first()).toBeVisible();
+  const basic = page.locator('[data-example-preview="BasicRowActions"] table').first();
+  await basic.scrollIntoViewIfNeeded();
+  await expect(basic).toBeVisible();
+  expect(lifecycleErrors).toEqual([]);
+});
+
 test('manual mode renders one remote page with the server total', async ({ page }) => {
   const table = await open(page); await expect(table.getByText('共 23 条 · 已选 0 条')).toBeVisible(); await expect(table.getByRole('row')).toHaveCount(6); await expect(table.getByText('第 1 / 5 页')).toBeVisible();
 });
@@ -19,7 +34,7 @@ test('remote sorting resets pagination and delegates the sorted page to the host
 });
 
 test('remote filter resets pagination and updates the host total', async ({ page }) => {
-  const table = await open(page); await table.getByRole('button', { name: '下一页' }).click(); await table.getByRole('textbox', { name: '筛选远程任务' }).fill('Reito'); await expect(table.getByText('共 8 条 · 已选 0 条')).toBeVisible(); await expect(table.getByText('第 1 / 2 页')).toBeVisible();
+  const table = await open(page); await table.getByRole('button', { name: '下一页' }).click(); await table.getByRole('textbox', { name: '筛选远程任务' }).fill('Ring'); await expect(table.getByText('共 8 条 · 已选 0 条')).toBeVisible(); await expect(table.getByText('第 1 / 2 页')).toBeVisible();
 });
 
 test('controlled page size recalculates page count', async ({ page }) => {

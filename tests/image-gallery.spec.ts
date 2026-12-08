@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { axeViolations } from './axe-scan';
 
 const prefix = '基础-imagegallery-图片画廊';
 
@@ -50,9 +51,10 @@ test('non-looping preview disables controls at collection boundaries', async ({ 
 test('looping preview wraps with arrow keys', async ({ page }) => {
   await open(page, 'loop');
   const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('status')).toHaveText('1 / 3');
+  const position = dialog.getByRole('status').filter({ hasText: /\d+ \/ \d+/ });
+  await expect(position).toHaveText('1 / 3');
   await page.keyboard.press('ArrowLeft');
-  await expect(dialog.getByRole('status')).toHaveText('3 / 3');
+  await expect(position).toHaveText('3 / 3');
 });
 
 test('controlled loading state is stable and announced', async ({ page }) => {
@@ -94,7 +96,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await page.setViewportSize({ width: 420, height: 800 });
   await open(page, 'narrow', `theme:${theme};density:${density}`);
   await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect((await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations))).toEqual([]);
+  expect(await axeViolations(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/image-gallery/${theme}-${density}.png`, fullPage: true });
 });

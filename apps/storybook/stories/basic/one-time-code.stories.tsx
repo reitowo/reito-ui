@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { OneTimeCode } from '@reito/ui';
+import { OneTimeCode } from '@ringkits/ui';
 import { OneTimeCodeDemo } from '../../../../packages/ui/src/basic/one-time-code-demo';
 
 const meta = { id: "基础-onetimecode",

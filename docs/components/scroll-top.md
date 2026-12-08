@@ -14,7 +14,7 @@ return <>
 </>;
 ```
 
-从 `@reito/ui/basic` 或根入口导入。`target` 必填，接受实际滚动元素、Window 或挂载前的 null；使用回调 ref/state，使目标改变能触发订阅更新。不要仅改变 ref.current 而不重新渲染。
+从 `@ringkits/ui/basic` 或根入口导入。`target` 必填，接受实际滚动元素、Window 或挂载前的 null；使用回调 ref/state，使目标改变能触发订阅更新。不要仅改变 ref.current 而不重新渲染。
 
 - `threshold` 是可选像素距离，默认一个目标视口高度；负数按零处理，非有限数回退到视口高度。大于阈值且有溢出时显示。
 - `behavior` 默认 smooth，支持 auto/instant；系统要求减少运动时使用 instant。

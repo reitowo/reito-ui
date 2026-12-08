@@ -1,13 +1,13 @@
-# Reito Workbench
+# Ring Workbench
 
-一个直接消费 `@reito/ui` 公共基础、复杂与 AI 组件的完整本地示例。默认端口 **5175**，与组件目录 Lab 的 5173 分开。
+一个直接消费 `@ringkits/ui` 公共基础、复杂与 AI 组件的完整本地示例。默认端口 **5175**，与组件目录 Lab 的 5173 分开。
 
 从仓库根目录运行：
 
 ```sh
 npm run dev:workbench
-npm run typecheck --workspace @reito/workbench
-npm run build --workspace @reito/workbench
+npm run typecheck --workspace @ringkits/workbench
+npm run build --workspace @ringkits/workbench
 npx playwright test -c apps/workbench/playwright.config.ts
 ```
 
@@ -23,13 +23,13 @@ npx playwright test -c apps/workbench/playwright.config.ts
 
 ## 复用方式
 
-`src/App.tsx` 只从公共 `@reito/ui` 导入组件，不复制组件实现。`DashboardPanel` 与 `WorkspacePane` 管理布局，页面只持有业务状态和回调。`src/data.ts` 明确提供资源、日志、队列和差异数据；`src/app.css` 只定义应用布局并引用共享语义令牌。
+`src/App.tsx` 只从公共 `@ringkits/ui` 导入组件，不复制组件实现。`DashboardPanel` 与 `WorkspacePane` 管理布局，页面只持有业务状态和回调。`src/data.ts` 明确提供资源、日志、队列和差异数据；`src/app.css` 只定义应用布局并引用共享语义令牌。
 
-Vite 和 TypeScript 的 alias 用于仓库内开发，可以直接验证尚未打包的公共入口。将此示例迁移到独立工程时，安装相同版本的 `@reito/ui`、`@reito/tokens` 并移除仓库源码 alias；主题和密度仍放在 `document.documentElement`。同时把 `src/app.css` 顶部指向仓库的 `@reference` 替换为下面两行，让消费项目生成自己的布局 utilities；组件本身仍从 `@reito/ui/styles.css` 加载已编译样式。
+Vite 和 TypeScript 的 alias 用于仓库内开发，可以直接验证尚未打包的公共入口。将此示例迁移到独立工程时，安装相同版本的 `@ringkits/ui`、`@ringkits/tokens` 并移除仓库源码 alias；主题和密度仍放在 `document.documentElement`。同时把 `src/app.css` 顶部指向仓库的 `@reference` 替换为下面两行，让消费项目生成自己的布局 utilities；组件本身仍从 `@ringkits/ui/styles.css` 加载已编译样式。
 
 ```css
 @import "tailwindcss";
-@import "@reito/tokens/tailwind";
+@import "@ringkits/tokens/tailwind";
 ```
 
 独立工程保留 Tailwind 4 / Vite 插件来构建该应用自身的 utility 类。只使用组件包、不使用本示例的应用 utility 时，消费项目无需 Tailwind 插件。
@@ -38,7 +38,7 @@ Vite 和 TypeScript 的 alias 用于仓库内开发，可以直接验证尚未�
 
 2026-09-06，版本 0.4.1：
 
-- `npm run build --workspace @reito/workbench` 通过，包含 TypeScript 检查与 Vite 生产构建。
+- `npm run build --workspace @ringkits/workbench` 通过，包含 TypeScript 检查与 Vite 生产构建。
 - 独立 Playwright 测试 **14 / 14 通过**，测试文件为 `tests/workbench-app.spec.ts`。
 - 三种视图检查 dark/light × compact/comfortable；console、页面错误和 WCAG 2 A/AA、2.1 AA 的 axe 检查无未处理问题。
 - 390、640、960 px 以及 1280 px / 200% 根字号检查无页面级横向溢出；窄屏产物 Dialog 的 Escape 与焦点回收通过。
@@ -52,7 +52,7 @@ Vite 和 TypeScript 的 alias 用于仓库内开发，可以直接验证尚未�
 
 实际查看本地 **1440 × 1000、compact** 的 Agent + 产物深色页面，以及文件审查浅色页面。这里采用了短标题工具栏、正文直接放在工作面上、底部单一 composer、需要时才打开的产物面板。文件列表与差异并排，日志独立滚动；设置保持表单结构。
 
-剩余差异是有意保留的：导航只有三个本地功能视图，文件内容和工具状态为演示数据；没有 Cursor 的真实 PR、代码编辑器、扩展或命令系统。颜色、字体、控件密度与圆角来自 Reito 的共享令牌，并不声称像素复刻。
+剩余差异是有意保留的：导航只有三个本地功能视图，文件内容和工具状态为演示数据；没有 Cursor 的真实 PR、代码编辑器、扩展或命令系统。颜色、字体、控件密度与圆角来自 Ring 的共享令牌，并不声称像素复刻。
 
 代表截图：
 

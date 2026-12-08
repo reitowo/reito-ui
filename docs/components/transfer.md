@@ -25,7 +25,7 @@ value / defaultValue 决定目标集合。向右移动会按来源 items 的顺�
 
 disabled、readOnly 和 loading 都会阻止转移；loading 由宿主控制，只表达 items 数据尚未就绪。组件不发起请求，也不自动保存目标值。
 
-[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-transfer-穿梭选择--playground) 可在同一 Canvas 中调整目标值、两侧查询、标签、搜索、批量操作与状态。[Lab](http://127.0.0.1:5173/?layer=complex&component=transfer) 使用相同实现。
+[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-transfer-穿梭选择--playground) 可在同一 Canvas 中调整目标值、两侧查询、标签、搜索、批量操作与状态。
 
 ## 选项图标
 

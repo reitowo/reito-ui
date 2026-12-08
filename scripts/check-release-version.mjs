@@ -7,7 +7,7 @@ for (const path of ['packages/ui', 'packages/tokens', 'apps/lab', 'apps/storyboo
   const pkg = read(`${path}/package.json`);
   if (pkg.version !== version) throw Error(`${path}: version mismatch`);
   for (const [name, value] of Object.entries(pkg.dependencies || {})) {
-    if (name.startsWith('@reito/') && value !== version) throw Error(`${path}: internal dependency mismatch`);
+    if (name.startsWith('@ringkits/') && value !== version) throw Error(`${path}: internal dependency mismatch`);
   }
 }
 console.log(`Release policy passed: v${version}`);

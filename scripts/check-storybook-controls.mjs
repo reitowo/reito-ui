@@ -13,7 +13,7 @@ if (!smoke) {
   assert.equal(playgrounds.length, manifest.total, 'Each component family needs one props Playground');
   assert(manifest.entries.every(entry => entry.storyId.endsWith('--playground') && index.entries[entry.storyId]), 'Lab must link to each Playground');
 }
-const browser = await chromium.launch({ channel: process.env.REITO_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined), headless: true });
+const browser = await chromium.launch({ channel: process.env.RING_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined), headless: true });
 const inventory = [];
 const interactions = [];
 try {
@@ -152,19 +152,7 @@ try {
       await frame.getByRole('button', { name: '查看工作区信息' }).click();
       await expect(page.locator('[id="control-open"]')).not.toBeChecked();
     });
-    await scenario('ai-toolcall--playground', ['variant', 'status', 'open', 'title'], async frame => {
-      await change('variant', 'card');
-      await expect(frame.locator('[data-slot="collapsible"]')).toHaveClass(/bg-card/);
-      await change('status', 'error');
-      await change('open', true);
-      await expect(frame.getByRole('button', { name: '重试此步骤' })).toBeVisible();
-      await frame.getByRole('button', { name: '重试此步骤' }).click();
-      await selected('status', 'running');
-      await change('title', '实时工具标题');
-      await frame.getByRole('button', { name: /实时工具标题/ }).click();
-      await expect(page.locator('[id="control-open"]')).not.toBeChecked();
-    });
-    await scenario('ai-codeblock--playground', ['code', 'language', 'filename', 'copyable'], async frame => {
+    await scenario('content-codeblock--playground', ['code', 'language', 'filename', 'copyable'], async frame => {
       await change('code', 'const value = 42;');
       await expect(frame.locator('[data-slot="code-content"]')).toHaveText('const value = 42;');
       await expect(frame.locator('[data-slot="code-content"]')).toHaveAttribute('data-highlighted', 'true');

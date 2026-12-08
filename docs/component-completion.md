@@ -4,6 +4,8 @@
 
 共 **104 个稳定验收/评估项**：89 个建设验收项、15 个后续评估项；**85 项建设完成，15 项评估完成，4 项建设延期**。这些项不是组件数量，单个组件的高级能力会分项验收。`FORM-01`–`FORM-04`、`VIRT-01`–`VIRT-03`、`TREE-01`–`TREE-04`、`TABLE-01`–`TABLE-07`、`TAGS-01`–`TAGS-02`、`SELECT-01`–`SELECT-03`、`COLOR-01`、`DATE-01`、`TIME-01`、`DATETIME-01`、`DATERANGE-01`–`DATERANGE-02`、`PASSWORD-01`、`MASK-01`、`LISTBOX-01`–`LISTBOX-02`、`METERGROUP-01`、`RATING-01`、`KNOB-01`、`TREESELECT-01`、`CASCADER-01`、`TREETABLE-01`–`TREETABLE-02`、`TRANSFER-01`、`SORTABLE-01`、`RESOURCE-01`–`RESOURCE-02`、`LOG-01`、`UPLOAD-01`–`UPLOAD-02`、`PROPERTIES-01`–`PROPERTIES-02`、`GALLERY-01`–`GALLERY-02`、`CAROUSEL-01`、`COMPARE-01`、`ORGCHART-01`、`TERMINAL-01`、`EDIT-01`–`EDIT-06`、`MARKDOWN-01`–`MARKDOWN-02`、`COMBO-SPLIT-01`、`COMBO-CONFIRM-01`、`COMBO-USER-01`、`COMBO-BANNER-01`、`COMBO-TOOLBAR-01`、`COMBO-INLINE-01`、`COMBO-OVERLAY-01`、`SHELL-STATE-01`、`SHELL-SEARCH-01`、`SHELL-PRESET-01`、`CONTENT-NAV-01`、`DASHBOARD-RECIPE-01`、`CONTENT-RECIPE-01` 与 `AI-PARTS-01` 已完成，四项剩余专业工作面按用户要求延期，ScrollTop 新增建设已验收完成。阶段表示依赖顺序，不表示已承诺的发布日期；应用级与后续评估项需形成明确范围后再实施。
 
+这份账本保留 2026 年 9 月的验收记录。当前公开组件及 Storybook 入口见[组件清单](../apps/lab/src/catalog-manifest.json)。
+
 ## 维护与完成规则
 
 - ID 创建后保留；调整顺序、阶段或名称时不重编号。合并/取消须保留原行并写明原因与承接 ID，避免遗失范围。
@@ -73,7 +75,7 @@ SELECT-01～03、TAGS-02、COLOR-01、DATE-01、TIME-01、DATETIME-01、DATERANG
 | TREETABLE-01 | TreeTable 基础：层级与列模型、展开、树行键盘、复选/半选、稳定行 ID；树表语义与普通表格一致整合 | TREE-02、TABLE-01 | ✅ 完成 | 复杂-treetable-树表格--playground；单选/级联/半选/独立/折叠/受控/禁用/空态/加载/错误/窄容器预设 | [TreeTable 基础验收](validation-tree-table.md)：17 项交互、60 次 Story 组合、treegrid ARIA 与溢出均通过；check/build 通过 |
 | TREETABLE-02 | TreeTable 高级：列筛选/管理、父子筛选规则、根分页/子节点 lazy、错误重试、选择与更新一致性 | TREETABLE-01、TREE-03、TABLE-02、TABLE-03 | ✅ 完成 | 复杂-treetable-树表格--playground；父子筛选、列视图、根分页、受控视图、lazy/重试/选择预设，本族 25 个 Story | [高级验收](validation-tree-table-advanced.md)：15 项高级交互与 17 项基础回归、100 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/tree-table.md) |
 | TRANSFER-01 | PickList / Transfer：source/target 受控转移、双侧搜索、批量/全部范围、禁用项、键盘和空态；保持项唯一与顺序 | LISTBOX-01 | ✅ 完成 | 复杂-transfer-穿梭选择--playground；受控/批量/键盘/禁用/空态/窄布局预设，本族 15 个 Story | [验收](validation-transfer.md)：14 项交互、60 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/transfer.md) |
-| SORTABLE-01 | OrderList / SortableList：手动受控顺序、拖拽及键盘上移/下移/置顶/置底、批量/禁用、焦点与重排反馈 | LISTBOX-01 | ✅ 完成 | 复杂-sortablelist-排序列表--playground；受控/批量/键盘/拖放/禁用/窄布局预设，本族 13 个 Story | [验收](validation-sortable-list.md)：14 项交互、52 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/sortable-list.md) |
+| SORTABLE-01 | OrderList：手动受控顺序、拖拽及键盘上移/下移/置顶/置底、批量/禁用、焦点与重排反馈 | LISTBOX-01 | ✅ 完成 | 复杂-orderlist-排序列表--playground | [历史验收](validation-sortable-list.md) · [用法](components/order-list.md) |
 | RESOURCE-01 | ResourceList 数据规模：虚拟化、增量加载、总量/加载边界、查询变化和跨窗口选择保持 | VIRT-01、SELECT-01 | ✅ 完成 | 复杂-resourcelist-资源列表--playground；虚拟化、手动/滚动增量、加载错误、查询替换、跨窗口选择、窄宽度等 15 个 Story | [验收](validation-resource-list.md)：15 项交互、四主题密度与窄屏；check/build 通过；[用法](components/resource-list.md) |
 | RESOURCE-02 | DataView / ResourceGrid：同集合列表/网格切换，共享搜索/选择/分页/动作及受控视图偏好，网格不能另存一份业务状态 | RESOURCE-01、VIRT-03 | ✅ 完成 | 复杂-resourceview-资源视图--playground；状态连续性、本地/远程分页、单/多选、自定义网格、共享动作、窄宽度等 16 个 Story | [验收](validation-resource-view.md)：15 项交互、四主题密度与窄屏；check/build 通过；[用法](components/resource-view.md) |
 | LOG-01 | LogViewer 大数据：虚拟化、增量追加/加载、等级查询、暂停/恢复跟随、可配置视图偏好；动态长行与追加不跳动 | VIRT-02 | ✅ 完成 | 复杂-logviewer-日志查看--playground；1 万条/跟随追加/暂停追加/前插历史/长行/偏好/状态预设，本族 19 个 Story | [验收](validation-log-viewer.md)：14 项交互与 15 项 VirtualList 回归、76 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/log-viewer.md) |
@@ -86,7 +88,7 @@ SELECT-01～03、TAGS-02、COLOR-01、DATE-01、TIME-01、DATETIME-01、DATERANG
 | CAROUSEL-01 | Carousel：按钮/指示器、活动页状态、键盘/触摸拖动、尺寸变化和可访问内容；自动播放若提供须可暂停 | — | ✅ 完成 | 基础-carousel-轮播--playground；默认、受控、多项、循环、自动播放、交互内容、单项、空态、禁用、窄屏等共 15 个 Story | [验收](validation-carousel.md)：16 项交互、60 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/carousel.md) |
 | COMPARE-01 | ImageCompare：前后图重叠滑块、受控比例、横/纵方向、键盘范围、图像尺寸/错误处理；与文本 DiffViewer 分开 | GALLERY-01 | ✅ 完成 | 基础-imagecompare-图像对比--playground；横向、受控、纵向、适配、加载、单侧/双侧失败、禁用、窄屏等共 15 个 Story | [验收](validation-image-compare.md)：16 项交互、60 次 Story 组合、四主题密度窄屏；check/build 通过；[用法](components/image-compare.md) |
 | ORGCHART-01 | OrganizationChart：层级关系布局、节点模板、折叠/选择、长内容与键盘；明确仅层级图，非任意图编辑器 | TREE-01 | ✅ 完成 | 复杂-organizationchart-组织结构图--playground；受控、模板、初始折叠、固定展开、禁用、多根、长内容、窄屏与空态共 12 个 Story | [验收](validation-organization-chart.md)：16 项交互、48 次 Story 组合、四主题密度窄屏、六项 Controls；check/build 通过；[用法](components/organization-chart.md) |
-| TERMINAL-01 | TerminalPrompt：命令输入、历史、宿主响应/错误列表、提交/取消和 IME；执行、进程与 PTY 适配留给宿主，演示不伪装真实命令执行 | — | ✅ 完成 | 复杂-terminalprompt-命令交互--playground；交互、异步/失败、运行取消、历史、混合状态、长输出、跟随、空/错误/只读/禁用、窄屏等共 18 个 Story | [验收](validation-terminal-prompt.md)：19 项交互、72 次 Story 组合、四主题密度窄屏、11 项 Controls；check/build 通过；[用法](components/terminal-prompt.md) |
+| TERMINAL-01 | Terminal / TerminalPrompt：基于 xterm.js（WebGL/Unicode11/WebLinks）的终端视图与命令交互、历史、宿主响应列表、提交/取消和 IME；执行、进程与 PTY 适配留给宿主，演示不伪装真实命令执行 | — | ✅ 完成 | 复杂-terminalprompt-命令交互--playground；交互、异步/失败、运行取消、历史、混合状态、长输出、跟随、空/错误/只读/禁用、窄屏等共 18 个 Story | [验收](validation-terminal-prompt.md)：19 项交互、72 次 Story 组合、四主题密度窄屏、11 项 Controls；check/build 通过；[用法](components/terminal.md) |
 
 ## 阶段 4：文档与内容编辑
 

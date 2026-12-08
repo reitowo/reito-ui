@@ -1,0 +1,14 @@
+{
+  "cell-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.cell-padding-x}"
+  },
+  "cell-padding-y": {
+    "$type": "dimension",
+    "$value": "{density.compact.cell-padding-y}"
+  },
+  "header-padding-x": {
+    "$type": "dimension",
+    "$value": "{density.compact.cell-padding-x}"
+  }
+}

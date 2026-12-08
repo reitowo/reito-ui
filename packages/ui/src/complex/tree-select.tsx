@@ -1,3 +1,4 @@
+import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -6,34 +7,27 @@ import { Label } from '../primitives/label.js';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../primitives/popover.js';
 import { cn } from '../lib/utils.js';
 import {
-  AsyncTreeView,
-  type AsyncTreeLoadContext,
-  type AsyncTreeViewNode,
-} from './async-tree-view.js';
-import {
-  TreeView,
-  type TreeViewCheckPropagation,
-  type TreeViewNode,
-  type TreeViewSelectionMode,
-} from './tree-view.js';
+  Tree,
+  type TreeNode,
+  type TreeLoadContext,
+  type TreeCheckPropagation,
+  type TreeSelectionMode,
+} from './tree.js';
 
 export interface TreeSelectProps {
-  nodes: AsyncTreeViewNode[];
-  selectionMode?: TreeViewSelectionMode;
+  nodes: TreeNode[];
+  selectionMode?: TreeSelectionMode;
   value?: string;
   defaultValue?: string;
   onValueChange?: (id: string | undefined) => void;
   checked?: string[];
   defaultChecked?: string[];
   onCheckedChange?: (ids: string[]) => void;
-  checkPropagation?: TreeViewCheckPropagation;
+  checkPropagation?: TreeCheckPropagation;
   expanded?: string[];
   defaultExpanded?: string[];
   onExpandedChange?: (ids: string[]) => void;
-  loadChildren?: (
-    node: AsyncTreeViewNode,
-    context: AsyncTreeLoadContext,
-  ) => Promise<AsyncTreeViewNode[]>;
+  loadChildren?: (node: TreeNode, context: TreeLoadContext) => Promise<TreeNode[]>;
   refreshKey?: string | number;
   query?: string;
   defaultQuery?: string;
@@ -60,26 +54,26 @@ export interface TreeSelectProps {
   className?: string;
 }
 
-function visitNodes(nodes: TreeViewNode[], visit: (node: TreeViewNode) => void) {
+function visitNodes(nodes: TreeNode[], visit: (node: TreeNode) => void) {
   for (const node of nodes) {
     visit(node);
     if (node.children) visitNodes(node.children, visit);
   }
 }
 
-function nodeMap(nodes: TreeViewNode[]) {
-  const map = new Map<string, TreeViewNode>();
+function nodeMap(nodes: TreeNode[]) {
+  const map = new Map<string, TreeNode>();
   visitNodes(nodes, (node) => map.set(node.id, node));
   return map;
 }
 
-function matchingNodeIds(nodes: TreeViewNode[], query: string) {
+function matchingNodeIds(nodes: TreeNode[], query: string) {
   const visible = new Set<string>();
-  const addSubtree = (node: TreeViewNode) => {
+  const addSubtree = (node: TreeNode) => {
     visible.add(node.id);
     node.children?.forEach(addSubtree);
   };
-  const match = (node: TreeViewNode): boolean => {
+  const match = (node: TreeNode): boolean => {
     if (`${node.label} ${node.description ?? ''}`.toLocaleLowerCase().includes(query)) {
       addSubtree(node);
       return true;
@@ -92,7 +86,7 @@ function matchingNodeIds(nodes: TreeViewNode[], query: string) {
   return [...visible];
 }
 
-function branchIds(nodes: TreeViewNode[], visible: Set<string>) {
+function branchIds(nodes: TreeNode[], visible: Set<string>) {
   const branches: string[] = [];
   visitNodes(nodes, (node) => {
     if (visible.has(node.id) && node.children) branches.push(node.id);
@@ -100,7 +94,7 @@ function branchIds(nodes: TreeViewNode[], visible: Set<string>) {
   return branches;
 }
 
-/** Searchable popover selector that preserves TreeView selection and async loading semantics. */
+/** Searchable popover selector that preserves Tree selection and async loading semantics. */
 export function TreeSelect({
   nodes,
   selectionMode = 'single',
@@ -147,7 +141,7 @@ export function TreeSelect({
   const [internalExpanded, setInternalExpanded] = React.useState(defaultExpanded);
   const [internalQuery, setInternalQuery] = React.useState(defaultQuery);
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
-  const [resolvedNodes, setResolvedNodes] = React.useState<AsyncTreeViewNode[]>(nodes);
+  const [resolvedNodes, setResolvedNodes] = React.useState<TreeNode[]>(nodes);
   const selected = value === undefined ? internalValue : value;
   const selectedChecked = checked === undefined ? internalChecked : checked;
   const currentExpanded = expanded === undefined ? internalExpanded : expanded;
@@ -171,7 +165,7 @@ export function TreeSelect({
     [currentExpanded, resolvedNodes, visibleNodeIds],
   );
   const handleResolvedNodesChange = React.useCallback(
-    (next: AsyncTreeViewNode[]) => {
+    (next: TreeNode[]) => {
       if (!normalizedQuery) setResolvedNodes(next);
     },
     [normalizedQuery],
@@ -180,9 +174,9 @@ export function TreeSelect({
     selectionMode === 'checkbox'
       ? selectedChecked
           .map((item) => index.get(item))
-          .filter((item): item is TreeViewNode => Boolean(item))
+          .filter((item): item is TreeNode => Boolean(item))
       : selected
-        ? [index.get(selected)].filter((item): item is TreeViewNode => Boolean(item))
+        ? [index.get(selected)].filter((item): item is TreeNode => Boolean(item))
         : [];
   const leafChoices = chosenNodes.filter((node) => !node.children?.length);
   const triggerText =
@@ -289,20 +283,16 @@ export function TreeSelect({
               onChange={(event) => changeQuery(event.target.value)}
             />
           </InputGroup>
-          <div className="max-h-64 min-w-0 overflow-auto rounded-lg border border-border">
-            {loadChildren ? (
-              <AsyncTreeView
-                {...treeProps}
-                nodes={nodes}
-                loadChildren={loadChildren}
-                refreshKey={refreshKey}
-                loadingLabel={loadingLabel}
-                retryLabel={retryLabel}
-                onResolvedNodesChange={handleResolvedNodesChange}
-              />
-            ) : (
-              <TreeView {...treeProps} nodes={nodes} />
-            )}
+          <div className="max-h-64 min-w-0 overflow-auto rounded-surface border border-border p-[var(--rui-space-1)] [&_[data-slot=tree-item-row]]:rounded-[var(--rui-radius-surface-inset)]">
+            <Tree
+              {...treeProps}
+              nodes={nodes}
+              loadChildren={loadChildren}
+              refreshKey={refreshKey}
+              loadingLabel={loadingLabel}
+              retryLabel={retryLabel}
+              onResolvedNodesChange={handleResolvedNodesChange}
+            />
           </div>
           <div className="flex items-center justify-between gap-[var(--rui-space-2)] border-t border-border pt-[var(--rui-compact-surface-padding-y)]">
             <Button
@@ -325,17 +315,10 @@ export function TreeSelect({
       {name &&
         (selectionMode === 'checkbox' ? (
           selectedChecked.map((item) => (
-            <input
-              key={item}
-              type="hidden"
-              name={name}
-              form={form}
-              value={item}
-              disabled={disabled}
-            />
+            <HiddenInput key={item} name={name} form={form} value={item} disabled={disabled} />
           ))
         ) : (
-          <input type="hidden" name={name} form={form} value={selected ?? ''} disabled={disabled} />
+          <HiddenInput name={name} form={form} value={selected ?? ''} disabled={disabled} />
         ))}
       {description && (
         <p id={`${id}-description`} className="text-sm text-muted-foreground">

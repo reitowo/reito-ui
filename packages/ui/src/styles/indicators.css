@@ -1,0 +1,92 @@
+.rui-toggle-track[data-indicator]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: var(--toggle-indicator-width);
+  height: var(--toggle-indicator-height);
+  transform: translate(var(--toggle-indicator-x), var(--toggle-indicator-y));
+  border-radius: var(--rui-radius-control);
+  background: var(--rui-component-toggle-pressed-bg);
+  box-shadow: inset 0 0 0 var(--rui-border-width) var(--rui-component-toggle-pressed-edge);
+  transition:
+    transform var(--rui-motion-duration-lead) var(--rui-motion-easing-emphasized),
+    width var(--rui-motion-duration-trail) var(--rui-motion-easing-emphasized),
+    height var(--rui-motion-duration) var(--rui-motion-easing-emphasized),
+    border-radius var(--rui-motion-duration) var(--rui-motion-easing-emphasized),
+    scale var(--rui-motion-duration) var(--rui-motion-easing-emphasized);
+}
+.rui-toggle-track[data-indicator][data-spacing='0']::before {
+  border-radius: 0;
+}
+.rui-toggle-track[data-indicator][data-spacing='0']:not([data-orientation='vertical']):has(
+    > [data-slot='toggle-group-item']:first-child[aria-pressed='true']
+  )::before {
+  border-start-start-radius: var(--rui-radius-control);
+  border-end-start-radius: var(--rui-radius-control);
+}
+.rui-toggle-track[data-indicator][data-spacing='0']:not([data-orientation='vertical']):has(
+    > [data-slot='toggle-group-item']:last-child[aria-pressed='true']
+  )::before {
+  border-start-end-radius: var(--rui-radius-control);
+  border-end-end-radius: var(--rui-radius-control);
+}
+.rui-toggle-track[data-indicator][data-spacing='0'][data-orientation='vertical']:has(
+    > [data-slot='toggle-group-item']:first-child[aria-pressed='true']
+  )::before {
+  border-start-start-radius: var(--rui-radius-control);
+  border-start-end-radius: var(--rui-radius-control);
+}
+.rui-toggle-track[data-indicator][data-spacing='0'][data-orientation='vertical']:has(
+    > [data-slot='toggle-group-item']:last-child[aria-pressed='true']
+  )::before {
+  border-end-start-radius: var(--rui-radius-control);
+  border-end-end-radius: var(--rui-radius-control);
+}
+.rui-toggle-track[data-indicator]:has(> [data-slot='toggle-group-item']:active)::before {
+  scale: var(--rui-motion-press-scale);
+}
+.rui-toggle-track > [data-slot='toggle-group-item'] {
+  position: relative;
+}
+.rui-toggle-track[data-indicator] > [aria-pressed='true'] {
+  background: transparent;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent), var(--tw-ring-shadow, 0 0 transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rui-toggle-track[data-indicator]::before {
+    transition: none;
+  }
+}
+
+/* An opt-in shared indicator follows Base UI's measured active tab. */
+[data-slot='tabs-list'][data-animated] > [data-slot='tabs-indicator'] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--active-tab-width, 0);
+  height: var(--active-tab-height, 0);
+  translate: var(--active-tab-left, 0) var(--active-tab-top, 0);
+  pointer-events: none;
+  border-radius: var(--rui-radius-control-inset);
+  background: var(--rui-bg);
+  box-shadow: var(--rui-control-elevation);
+}
+[data-slot='tabs-list'][data-animated] > [data-slot='tabs-trigger'][data-active] {
+  background: transparent;
+  box-shadow: none;
+}
+[data-slot='tabs-list'][data-animated]
+  > [data-slot='tabs-trigger'][data-active]:not(:focus-visible) {
+  border-color: transparent;
+}
+[data-slot='tabs-list'][data-animated] > [data-slot='tabs-trigger'] {
+  z-index: var(--rui-z-navigation);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='tabs-indicator'] {
+    transition-property: translate, width, height;
+    transition-duration: var(--rui-motion-duration-lead);
+    transition-timing-function: var(--rui-motion-easing-emphasized);
+  }
+}

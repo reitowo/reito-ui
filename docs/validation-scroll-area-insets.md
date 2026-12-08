@@ -1,6 +1,6 @@
 # 滚动列表内距验证
 
-参考为本轮用户标注的 Reito UI 总览截图，深色、compact、1303×1244，目标为 Scroll Area 文件列表。该截图展示滚动到中部的列表；此前 Root 上下8px与行内 cell padding 6px叠加，单行32px，边缘和行间距较松。
+参考为本轮用户标注的 Ring UI 总览截图，深色、compact、1303×1244，目标为 Scroll Area 文件列表。该截图展示滚动到中部的列表；此前 Root 上下8px与行内 cell padding 6px叠加，单行32px，边缘和行间距较松。
 
 共享 ScrollArea 的 inset 变体新增组件 padding-x/y token。横向继承 compact-surface-padding-x（compact 12px / comfortable 16px），纵向引用 space-1（4px）；default 变体继续不附加内距。文件列表共享示例的行内距采用 Menu item-padding-y 与 item-line-height，单行28 / 36px。未修改 Lab 页面 CSS。
 

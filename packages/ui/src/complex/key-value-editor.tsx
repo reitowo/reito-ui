@@ -1,3 +1,4 @@
+import { focusRingInsetClassName, panelSurfaceClassName } from '../recipes/index.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Eye, EyeOff, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -110,6 +111,8 @@ function changesOf(baseline: KeyValueEntry[], current: KeyValueEntry[]): KeyValu
     if (!before.has(id)) changes.push({ id, type: 'add', entry: next.entry, index: next.index });
   return changes;
 }
+
+const columns = '@md/key-value-editor:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto]';
 
 /** An ordered, controlled collection preserves invalid drafts and duplicate keys until they are fixed. */
 export function KeyValueEditor({
@@ -318,7 +321,7 @@ export function KeyValueEditor({
       aria-label={label}
       aria-busy={saving}
       className={cx(
-        '@container/key-value-editor min-w-0 space-y-[var(--rui-content-gap)] font-sans text-sm text-foreground',
+        '@container/key-value-editor min-w-0 space-y-[var(--rui-content-gap-sm)] font-sans text-sm text-foreground',
         className,
       )}
     >
@@ -336,152 +339,189 @@ export function KeyValueEditor({
         </Button>
       </header>
       {value.length ? (
-        <ol className="divide-y divide-border rounded-lg border border-border">
-          {value.map((entry, index) => {
-            const keyId = `${editorId}-key-${index}`;
-            const valueId = `${editorId}-value-${index}`;
-            const problem = errors[index];
-            const serverProblem = entryErrors[entry.id];
-            const visible = revealed.has(entry.id);
-            const entryLocked = locked || entry.disabled;
-            const path = entry.path ?? [entry.key.trim() || entry.id];
-            const valueControl =
-              entry.kind === 'boolean' ? (
-                <Switch
-                  id={valueId}
-                  checked={entry.value === 'true'}
-                  disabled={entryLocked}
-                  aria-invalid={!!problem.value}
-                  aria-describedby={problem.value ? `${valueId}-error` : undefined}
-                  onCheckedChange={(checked) => update(entry.id, { value: String(checked) })}
-                />
-              ) : entry.kind === 'select' ? (
-                <SelectInput
-                  id={valueId}
-                  className="w-full"
-                  value={entry.value}
-                  disabled={entryLocked}
-                  aria-invalid={!!problem.value}
-                  aria-describedby={problem.value ? `${valueId}-error` : undefined}
-                  onValueChange={(value) => update(entry.id, { value })}
-                  options={entry.options ?? []}
-                />
-              ) : (
-                <div className="flex items-center gap-[var(--rui-space-1)]">
-                  <Input
+        <div
+          className={cx(
+            'overflow-hidden rounded-[var(--rui-radius-surface)]',
+            panelSurfaceClassName,
+          )}
+        >
+          <div
+            aria-hidden="true"
+            className={cx(
+              'hidden items-center gap-2 border-b border-border px-2 py-1 text-xs text-muted-foreground @md/key-value-editor:grid',
+              columns,
+            )}
+          >
+            <span>键</span>
+            <span>值</span>
+            <span className="w-[var(--rui-control-height-xs)]" />
+          </div>
+          <ol className="divide-y divide-border">
+            {value.map((entry, index) => {
+              const keyId = `${editorId}-key-${index}`;
+              const valueId = `${editorId}-value-${index}`;
+              const problem = errors[index];
+              const serverProblem = entryErrors[entry.id];
+              const visible = revealed.has(entry.id);
+              const entryLocked = locked || entry.disabled;
+              const path = entry.path ?? [entry.key.trim() || entry.id];
+              const valueControl =
+                entry.kind === 'boolean' ? (
+                  <div className="flex min-h-[var(--rui-control-height-sm)] items-center">
+                    <Switch
+                      id={valueId}
+                      checked={entry.value === 'true'}
+                      disabled={entryLocked || entry.readOnly}
+                      aria-invalid={!!problem.value}
+                      aria-describedby={problem.value ? `${valueId}-error` : undefined}
+                      onCheckedChange={(checked) => update(entry.id, { value: String(checked) })}
+                    />
+                  </div>
+                ) : entry.kind === 'select' ? (
+                  <SelectInput
                     id={valueId}
-                    type={
-                      entry.secret && !visible
-                        ? 'password'
-                        : entry.kind === 'number'
-                          ? 'number'
-                          : entry.kind === 'date'
-                            ? 'date'
-                            : 'text'
-                    }
+                    size="sm"
+                    className="w-full"
                     value={entry.value}
-                    min={entry.min}
-                    max={entry.max}
                     disabled={entryLocked}
                     readOnly={entry.readOnly}
-                    autoComplete="off"
-                    aria-required={requireValues}
                     aria-invalid={!!problem.value}
                     aria-describedby={problem.value ? `${valueId}-error` : undefined}
-                    onChange={(event) => update(entry.id, { value: event.target.value })}
+                    onValueChange={(value) => update(entry.id, { value })}
+                    options={entry.options ?? []}
                   />
-                  {entry.secret && (!entry.kind || entry.kind === 'text') && (
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      disabled={entryLocked}
-                      aria-label={`${visible ? '隐藏' : '显示'}第 ${index + 1} 项的值`}
-                      aria-pressed={visible}
-                      onClick={() =>
-                        setRevealed((previous) => {
-                          const next = new Set(previous);
-                          if (next.has(entry.id)) next.delete(entry.id);
-                          else next.add(entry.id);
-                          return next;
-                        })
+                ) : (
+                  <div className="flex items-center gap-[var(--rui-space-1)]">
+                    <Input
+                      id={valueId}
+                      controlSize="sm"
+                      type={
+                        entry.secret && !visible
+                          ? 'password'
+                          : entry.kind === 'number'
+                            ? 'number'
+                            : entry.kind === 'date'
+                              ? 'date'
+                              : 'text'
                       }
+                      value={entry.value}
+                      min={entry.min}
+                      max={entry.max}
+                      disabled={entryLocked}
+                      readOnly={entry.readOnly}
+                      autoComplete="off"
+                      aria-required={requireValues}
+                      aria-invalid={!!problem.value}
+                      aria-describedby={problem.value ? `${valueId}-error` : undefined}
+                      onChange={(event) => update(entry.id, { value: event.target.value })}
+                    />
+                    {entry.secret && (!entry.kind || entry.kind === 'text') && (
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        disabled={entryLocked}
+                        aria-label={`${visible ? '隐藏' : '显示'}第 ${index + 1} 项的值`}
+                        aria-pressed={visible}
+                        onClick={() =>
+                          setRevealed((previous) => {
+                            const next = new Set(previous);
+                            if (next.has(entry.id)) next.delete(entry.id);
+                            else next.add(entry.id);
+                            return next;
+                          })
+                        }
+                      >
+                        {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                      </Button>
+                    )}
+                  </div>
+                );
+              return (
+                <li
+                  ref={(node) => {
+                    if (node) rowRefs.current.set(entry.id, node);
+                    else rowRefs.current.delete(entry.id);
+                  }}
+                  key={entry.id}
+                  data-entry-id={entry.id}
+                  tabIndex={serverProblem ? -1 : undefined}
+                  className={cx(
+                    'relative grid grid-cols-1 items-start gap-2 px-2 py-1 outline-none',
+                    focusRingInsetClassName,
+                    columns,
+                  )}
+                >
+                  <Field
+                    data-disabled={entryLocked || undefined}
+                    data-invalid={!!problem.key || undefined}
+                    className="min-w-0 gap-[var(--rui-space-1)]"
+                  >
+                    <FieldLabel
+                      htmlFor={keyId}
+                      className="text-xs text-muted-foreground @md/key-value-editor:sr-only"
                     >
-                      {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                    </Button>
-                  )}
-                </div>
+                      键 {index + 1}
+                    </FieldLabel>
+                    <Input
+                      id={keyId}
+                      controlSize="sm"
+                      autoFocus={newRowId === entry.id}
+                      value={entry.key}
+                      disabled={entryLocked}
+                      readOnly={entry.readOnly}
+                      aria-required="true"
+                      aria-invalid={!!problem.key}
+                      aria-describedby={problem.key ? `${keyId}-error` : undefined}
+                      onChange={(event) => update(entry.id, { key: event.target.value })}
+                    />
+                    {entry.path && (
+                      <FieldDescription
+                        className="truncate font-mono text-xs"
+                        title={path.join('.')}
+                      >
+                        {path.join('.')}
+                      </FieldDescription>
+                    )}
+                    {problem.key && (
+                      <FieldError id={`${keyId}-error`} className="text-xs">
+                        {problem.key}
+                      </FieldError>
+                    )}
+                  </Field>
+                  <Field
+                    data-disabled={entryLocked || undefined}
+                    data-invalid={!!problem.value || undefined}
+                    className="min-w-0 gap-[var(--rui-space-1)]"
+                  >
+                    <FieldLabel
+                      htmlFor={valueId}
+                      className="text-xs text-muted-foreground @md/key-value-editor:sr-only"
+                    >
+                      值 {index + 1}
+                      {entry.secret ? '（敏感）' : ''}
+                    </FieldLabel>
+                    {valueControl}
+                    {problem.value && (
+                      <FieldError id={`${valueId}-error`} className="text-xs">
+                        {problem.value}
+                      </FieldError>
+                    )}
+                  </Field>
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    className="absolute end-2 top-1 @md/key-value-editor:static @md/key-value-editor:mt-0.5"
+                    disabled={entryLocked || entry.readOnly}
+                    aria-label={`删除第 ${index + 1} 项`}
+                    onClick={() => remove(entry.id)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </Button>
+                </li>
               );
-            return (
-              <li
-                ref={(node) => {
-                  if (node) rowRefs.current.set(entry.id, node);
-                  else rowRefs.current.delete(entry.id);
-                }}
-                key={entry.id}
-                data-entry-id={entry.id}
-                tabIndex={serverProblem ? -1 : undefined}
-                className="relative grid grid-cols-1 items-start gap-[var(--rui-content-gap-sm)] p-[var(--rui-content-padding)] outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-inset focus-visible:ring-ring @md/key-value-editor:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto]"
-              >
-                <Field
-                  data-disabled={entryLocked || undefined}
-                  data-invalid={!!problem.key || undefined}
-                  className="min-w-0 gap-[var(--rui-space-1)]"
-                >
-                  <FieldLabel htmlFor={keyId} className="text-xs text-muted-foreground">
-                    键 {index + 1}
-                  </FieldLabel>
-                  <Input
-                    id={keyId}
-                    autoFocus={newRowId === entry.id}
-                    value={entry.key}
-                    disabled={entryLocked}
-                    readOnly={entry.readOnly}
-                    aria-required="true"
-                    aria-invalid={!!problem.key}
-                    aria-describedby={problem.key ? `${keyId}-error` : undefined}
-                    onChange={(event) => update(entry.id, { key: event.target.value })}
-                  />
-                  {entry.path && (
-                    <FieldDescription className="truncate font-mono text-xs" title={path.join('.')}>
-                      {path.join('.')}
-                    </FieldDescription>
-                  )}
-                  {problem.key && (
-                    <FieldError id={`${keyId}-error`} className="text-xs">
-                      {problem.key}
-                    </FieldError>
-                  )}
-                </Field>
-                <Field
-                  data-disabled={entryLocked || undefined}
-                  data-invalid={!!problem.value || undefined}
-                  className="min-w-0 gap-[var(--rui-space-1)]"
-                >
-                  <FieldLabel htmlFor={valueId} className="text-xs text-muted-foreground">
-                    值 {index + 1}
-                    {entry.secret ? '（敏感）' : ''}
-                  </FieldLabel>
-                  {valueControl}
-                  {problem.value && (
-                    <FieldError id={`${valueId}-error`} className="text-xs">
-                      {problem.value}
-                    </FieldError>
-                  )}
-                </Field>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="absolute right-[var(--rui-content-padding)] top-[var(--rui-content-padding)] @md/key-value-editor:static @md/key-value-editor:mt-5"
-                  disabled={entryLocked || entry.readOnly}
-                  aria-label={`删除第 ${index + 1} 项`}
-                  onClick={() => remove(entry.id)}
-                >
-                  <Trash2 aria-hidden="true" />
-                </Button>
-              </li>
-            );
-          })}
-        </ol>
+            })}
+          </ol>
+        </div>
       ) : (
         <p className="rounded-lg border border-dashed border-border p-[var(--rui-content-padding)] text-muted-foreground">
           尚未添加键值，使用“添加键值”开始。

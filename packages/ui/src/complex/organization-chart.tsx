@@ -1,4 +1,9 @@
 import {
+  hoverSurfaceClassName,
+  panelSurfaceClassName,
+  surfaceTransitionClassName,
+} from '../recipes/index.js';
+import {
   useLayoutEffect,
   useMemo,
   useRef,
@@ -36,6 +41,12 @@ export interface OrganizationChartProps<T = unknown> {
   defaultCollapsedIds?: string[];
   onCollapsedIdsChange?: (ids: string[], node: OrganizationChartNode<T>) => void;
   renderNode?: (node: OrganizationChartNode<T>, state: OrganizationChartRenderState) => ReactNode;
+  /** Action controls remain independent of node selection. */
+  renderNodeActions?: (
+    node: OrganizationChartNode<T>,
+    state: OrganizationChartRenderState,
+  ) => ReactNode;
+  renderDetails?: (node: OrganizationChartNode<T>) => ReactNode;
   label?: string;
   emptyLabel?: string;
   collapsible?: boolean;
@@ -96,6 +107,8 @@ export function OrganizationChart<T>({
   defaultCollapsedIds = [],
   onCollapsedIdsChange,
   renderNode,
+  renderNodeActions,
+  renderDetails,
   label = '组织结构图',
   emptyLabel = '没有可展示的层级关系',
   collapsible = true,
@@ -113,6 +126,8 @@ export function OrganizationChart<T>({
   );
   const parents = useMemo(() => collectParentIds(nodes), [nodes]);
   const branches = useMemo(() => collectBranchIds(nodes), [nodes]);
+  const selectedNode = visible.find((entry) => entry.node.id === currentSelectedId)?.node;
+  const details = selectedNode ? renderDetails?.(selectedNode) : undefined;
   const [focusedId, setFocusedId] = useState(
     () => selectedId ?? defaultSelectedId ?? nodes[0]?.id ?? '',
   );
@@ -187,16 +202,20 @@ export function OrganizationChart<T>({
       <ul
         role={depth === 1 ? 'tree' : 'group'}
         aria-label={depth === 1 ? label : undefined}
-        className={cn(
-          'flex w-max min-w-full items-start justify-center',
-          depth > 1 && branchNodes.length > 1 && 'border-t border-border',
-        )}
+        className="flex w-max min-w-full items-start justify-center"
       >
         {branchNodes.map((node, index) => {
           const hasChildren = Boolean(node.children?.length);
           const isCollapsed = collapsible && collapsed.has(node.id);
           const isSelected = currentSelectedId === node.id;
           const isDisabled = disabled || Boolean(node.disabled);
+          const renderState = {
+            depth,
+            selected: isSelected,
+            collapsed: isCollapsed,
+            disabled: isDisabled,
+          };
+          const actions = renderNodeActions?.(node, renderState);
           return (
             <li
               ref={(element) => {
@@ -224,30 +243,43 @@ export function OrganizationChart<T>({
                   'before:absolute before:top-0 before:left-1/2 before:h-[var(--rui-space-3)] before:w-px before:-translate-x-1/2 before:bg-border',
               )}
             >
+              {depth > 1 && branchNodes.length > 1 && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute top-0 border-t border-border',
+                    index > 0 ? 'start-0' : 'start-1/2',
+                    index < branchNodes.length - 1 ? 'end-0' : 'end-1/2',
+                  )}
+                />
+              )}
               <div
                 data-slot="organization-chart-node"
                 data-selected={isSelected || undefined}
                 data-disabled={isDisabled || undefined}
                 title={node.description ? `${node.label} · ${node.description}` : node.label}
-                onClick={() => {
+                onClick={(event) => {
+                  if (
+                    (event.target as HTMLElement).closest(
+                      'a[href],button,input,select,textarea,[contenteditable],[data-slot=organization-chart-actions]',
+                    )
+                  )
+                    return;
                   focusNode(node.id);
                   select(node);
                 }}
                 className={cn(
-                  'flex min-h-[var(--rui-row-height)] w-40 flex-col justify-center rounded-md border border-border bg-card px-[var(--rui-space-2)] py-[var(--rui-space-1)] text-left text-sm transition-colors',
-                  isSelected && 'border-ring bg-accent/40',
+                  'flex min-h-[var(--rui-row-height)] w-44 flex-col justify-center rounded-lg px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)] text-left text-sm',
+                  panelSurfaceClassName,
+                  surfaceTransitionClassName,
+                  isSelected && 'border-ring bg-accent/40 shadow-[var(--rui-menu-item-elevation)]',
                   isDisabled
                     ? 'cursor-not-allowed opacity-[var(--rui-opacity-disabled)]'
-                    : 'cursor-pointer hover:bg-muted/60',
+                    : `cursor-pointer ${hoverSurfaceClassName}`,
                 )}
               >
                 {renderNode ? (
-                  renderNode(node, {
-                    depth,
-                    selected: isSelected,
-                    collapsed: isCollapsed,
-                    disabled: isDisabled,
-                  })
+                  renderNode(node, renderState)
                 ) : (
                   <>
                     <span className="truncate font-medium">{node.label}</span>
@@ -257,6 +289,15 @@ export function OrganizationChart<T>({
                       </span>
                     )}
                   </>
+                )}
+                {actions && (
+                  <div
+                    data-slot="organization-chart-actions"
+                    inert={isDisabled}
+                    className="mt-1 flex flex-wrap items-center gap-1 border-t border-border pt-1"
+                  >
+                    {actions}
+                  </div>
                 )}
               </div>
               {hasChildren && collapsible && (
@@ -319,11 +360,25 @@ export function OrganizationChart<T>({
       }}
       onBlur={releaseFocus}
       className={cn(
-        'min-w-0 overflow-x-auto rounded-lg border border-border p-[var(--rui-content-padding)]',
+        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
+        panelSurfaceClassName,
         className,
       )}
     >
-      {renderBranches(nodes, 1)}
+      <div
+        data-slot="organization-chart-viewport"
+        className="min-w-0 overflow-x-auto p-[var(--rui-content-padding)]"
+      >
+        {renderBranches(nodes, 1)}
+      </div>
+      {details && (
+        <aside
+          data-slot="organization-chart-details"
+          className="min-w-0 border-t border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]"
+        >
+          {details}
+        </aside>
+      )}
       <span className="sr-only">{branches.length} 个可折叠节点</span>
     </section>
   );

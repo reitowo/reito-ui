@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-rating';
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
@@ -103,8 +103,7 @@ test('Playground changes tone, size and precision without leaving the Story', as
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: rating fits narrow screens and passes axe`, async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 620 });
   await open(page, 'half-step', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/rating/${theme}-${density}.png`, fullPage: true });
 });

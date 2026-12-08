@@ -1,177 +1,475 @@
-import { Children, isValidElement, lazy, Suspense, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, FileText, Menu, Pencil, Search } from 'lucide-react';
-import { Button, Input, Spinner, Empty, EmptyHeader, EmptyTitle, EmptyDescription } from '@reito/ui/basic';
-import { MarkdownContent } from '@reito/ui/ai';
-import rawDocs from 'virtual:reito-docs';
-import type { DocPage, DocsData } from './docs-types';
-import { sitePath } from '../routes';
+import {
+  Children,
+  isValidElement,
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router';
+import { AlertCircle, ArrowLeft, ArrowRight, Menu } from 'lucide-react';
+import {
+  Alert,
+  AlertDescription,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Button,
+  Card,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  Separator,
+  Spinner,
+} from '@ringkits/ui/basic';
+import { MarkdownContent } from '@ringkits/ui/content';
+import type { DocContent, DocSummary } from './docs-types';
+import { scrollToHash, sitePath } from '../routes';
 import { repository, SiteFrame, storybookUrl, storyLink } from './SiteFrame';
+import { ActionLink, SiteLink } from './SiteLink';
+import { pages, order, directoryHref } from './docs-data';
+import { DocsSidebar } from './DocsSidebar';
+import { ComponentDirectory } from './ComponentDirectory';
+import { ComponentExamples, exampleAnchor } from './ComponentExamples';
+import { apiPartAnchor, ComponentApi } from './ComponentApi';
+import { ComponentTokens } from './ComponentTokens';
+import tokenUsageRaw from './token-usage.generated.json';
+import { useDocContent } from './use-doc-content';
+import { DocCodeBlock } from './DocCodeBlock';
+import { DocsReadingControls, type DocsHeading } from './DocsReadingControls';
+import { additionalEnabled } from './additional/enabled';
 
-const docs = rawDocs as DocsData;
+const ComponentReviewAddon = import.meta.env.DEV
+  ? lazy(() => import('./additional/ComponentReviewAddon'))
+  : null;
 const ComponentPreview = lazy(() => import('./ComponentPreview'));
+const ThemePlayground = lazy(() =>
+  import('./ThemePlayground').then((module) => ({ default: module.ThemePlayground })),
+);
 
-const pages = new Map<string, DocPage>(docs.pages.map((page) => [page.slug, page]));
-const order = docs.sections.flatMap((section) => section.slugs);
-const siteUrl = () => new URL(sitePath(), location.origin).href.replace(/\/$/, '');
-
-const plainText = (markdown: string) => markdown.replace(/`([^`]*)`/g, '$1').replace(/\*\*([^*]*)\*\*/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim();
-export const headingId = (text: string) => text.toLowerCase().trim().replace(/[\s/]+/g, '-').replace(/[^\p{L}\p{N}_-]/gu, '').replace(/-+/g, '-') || 'section';
-
+const plainText = (text: string) =>
+  text
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/\*\*([^*]*)\*\*/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .trim();
+export const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/[\s/]+/g, '-')
+    .replace(/[^\p{L}\p{N}_-]/gu, '')
+    .replace(/-+/g, '-') || 'section';
 function nodeText(node: ReactNode): string {
-  return Children.toArray(node).map((child) => (typeof child === 'string' || typeof child === 'number' ? String(child) : isValidElement<{ children?: ReactNode }>(child) ? nodeText(child.props.children) : '')).join('');
+  return Children.toArray(node)
+    .map((child) =>
+      typeof child === 'string' || typeof child === 'number'
+        ? String(child)
+        : isValidElement<{ children?: ReactNode }>(child)
+          ? nodeText(child.props.children)
+          : '',
+    )
+    .join('');
 }
-
-function outline(body: string) {
-  const items: Array<{ id: string; text: string; level: 2 | 3 }> = [];
+function outline(body: string): DocsHeading[] {
+  const items: DocsHeading[] = [];
   let fenced = false;
   for (const line of body.split('\n')) {
     if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
     const match = !fenced && /^(##|###)\s+(.+)$/.exec(line);
-    if (match) { const text = plainText(match[2]); items.push({ id: headingId(text), text, level: match[1].length as 2 | 3 }); }
+    if (match) {
+      const text = plainText(match[2]);
+      items.push({ id: headingId(text), text, level: match[1].length });
+    }
   }
   return items;
 }
-
-function resolveBody(page: DocPage) {
-  return page.body.replaceAll('{{SITE_URL}}', siteUrl()).replaceAll('{{STORYBOOK_URL}}', storybookUrl);
+function resolveBody(body: string) {
+  return body
+    .replaceAll('{{SITE_URL}}', new URL(sitePath(), location.origin).href.replace(/\/$/, ''))
+    .replaceAll('{{STORYBOOK_URL}}', storybookUrl);
 }
 
-const internalHref = (href: string) => (href.startsWith('/') && !href.startsWith('//') ? sitePath(href) : href);
-
-function CopyMarkdown({ page }: { page: DocPage }) {
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  useEffect(() => setState('idle'), [page.slug]);
-  const copy = async () => {
+function CopyMarkdown({ page }: { page: DocSummary }) {
+  const [state, setState] = useState('复制文档');
+  async function copy() {
     try {
       const response = await fetch(sitePath(`docs/${page.slug}.md`));
-      const text = response.ok ? await response.text() : `# ${page.title}\n\n${resolveBody(page)}`;
-      await navigator.clipboard.writeText(text);
-      setState('copied');
+      if (!response.ok) throw new Error('Markdown unavailable');
+      await navigator.clipboard.writeText(await response.text());
+      setState('已复制');
     } catch {
-      setState('failed');
+      setState('复制失败');
     }
-  };
+  }
   return (
-    <Button variant="outline" size="sm" onClick={copy} aria-live="polite">
-      {state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      {state === 'copied' ? '已复制' : state === 'failed' ? '复制失败' : '复制 Markdown'}
+    <Button variant="outline" size="sm" onClick={copy} title="复制本页 Markdown" aria-live="polite">
+      {state}
     </Button>
   );
 }
 
-function DocsSidebar({ current, onNavigate, open }: { current: string; onNavigate: (event: MouseEvent<HTMLAnchorElement>, slug: string, hash?: string) => void; open: boolean }) {
-  const [query, setQuery] = useState('');
-  const normalized = query.trim().toLowerCase();
-  return (
-    <aside className={`docs-sidebar ${open ? 'is-open' : ''}`} aria-label="文档导航">
-      <div className="docs-filter"><Search className="size-3.5" aria-hidden="true" /><Input aria-label="筛选文档" placeholder="筛选文档…" value={query} onChange={(event) => setQuery(event.target.value)} /></div>
-      <nav className="docs-nav" aria-label="文档导航">
-        {docs.sections.map((section) => {
-          const items = section.slugs.map((slug) => pages.get(slug)!).filter((page) => !normalized || `${page.title} ${page.description} ${page.slug}`.toLowerCase().includes(normalized));
-          if (!items.length) return null;
-          return (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
-              {items.map((page) => (
-                <a key={page.slug} href={sitePath(`docs/${page.slug}`)} aria-current={page.slug === current ? 'page' : undefined} onClick={(event) => onNavigate(event, page.slug)}>{page.title}</a>
-              ))}
-            </section>
-          );
-        })}
-      </nav>
-      <a className="docs-llms" href={sitePath('llms.txt')}><FileText className="size-3.5" aria-hidden="true" />llms.txt</a>
-    </aside>
-  );
-}
-
-function Article({ page, onNavigate }: { page: DocPage; onNavigate: (event: MouseEvent<HTMLAnchorElement>, slug: string, hash?: string) => void }) {
-  const body = useMemo(() => resolveBody(page), [page]);
-  const toc = useMemo(() => outline(page.body), [page]);
+function Article({ page, content }: { page: DocSummary; content: DocContent }) {
+  const navigate = useNavigate();
+  const article = useRef<HTMLElement>(null);
+  const body = useMemo(() => resolveBody(content.markdown), [content]);
+  const hasPreview = Boolean(page.component);
+  const toc = useMemo(() => {
+    const sections = outline(body);
+    if (content.examples) {
+      sections.unshift(
+        { id: 'component-examples', text: '用法示例', level: 2 },
+        ...content.examples.examples.map(({ name, title }) => ({
+          id: exampleAnchor(name),
+          text: title,
+          level: 3,
+        })),
+      );
+    }
+    if (hasPreview) sections.unshift({ id: 'component-preview', text: '交互预览', level: 2 });
+    if (content.api) {
+      sections.push({ id: 'api', text: 'API', level: 2 });
+      if (content.api.components.length > 1) {
+        sections.push(
+          ...content.api.components.map((member) => ({
+            id: apiPartAnchor(member.name),
+            text: member.name,
+            level: 3,
+          })),
+        );
+      }
+    }
+    if (hasPreview) {
+      const compUsage = (
+        tokenUsageRaw as {
+          byComponent: Record<
+            string,
+            { materials: string[]; componentTokens: string[]; semanticTokens: string[] }
+          >;
+        }
+      ).byComponent[page.component!.id];
+      if (
+        compUsage &&
+        (compUsage.materials.length ||
+          compUsage.componentTokens.length ||
+          compUsage.semanticTokens.length)
+      ) {
+        sections.push({ id: 'design-tokens', text: '设计变量', level: 2 });
+      }
+    }
+    if (additionalEnabled && hasPreview) {
+      sections.push({ id: 'component-comparison', text: '跨库对照', level: 2 });
+      sections.push({ id: 'review-notes', text: '评审备注', level: 2 });
+    }
+    return sections;
+  }, [body, content.api, content.examples, hasPreview, page.component]);
   const index = order.indexOf(page.slug);
   const previous = pages.get(order[index - 1]);
   const next = pages.get(order[index + 1]);
-  const linkClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const href = event.currentTarget.getAttribute('href') ?? '';
-    const prefix = sitePath('docs/');
-    if (href.startsWith(prefix) && !href.endsWith('.md')) {
-      const [slug, hash] = href.slice(prefix.length).split('#');
-      if (pages.has(slug)) onNavigate(event, slug, hash);
-    }
-  };
-  const heading = (Tag: 'h2' | 'h3') => ({ children }: { children?: ReactNode }) => <Tag id={headingId(nodeText(children))}>{children}</Tag>;
-  const components = useMemo(() => ({ h2: heading('h2'), h3: heading('h3') }), []);
+  const components = useMemo(
+    () => ({
+      h2: ({ children }: { children?: ReactNode }) => (
+        <h2 id={headingId(nodeText(children))} tabIndex={-1}>
+          {children}
+        </h2>
+      ),
+      h3: ({ children }: { children?: ReactNode }) => (
+        <h3 id={headingId(nodeText(children))} tabIndex={-1}>
+          {children}
+        </h3>
+      ),
+    }),
+    [],
+  );
+  const location = useLocation();
+  useEffect(() => {
+    scrollToHash(location.hash);
+  }, [location.hash, page.slug]);
   return (
     <>
-      <article className="docs-article" aria-labelledby="docs-title">
-        <div className="docs-breadcrumb">{page.section}</div>
-        <h1 id="docs-title">{page.title}</h1>
-        {page.description && <p className="docs-description">{page.description}</p>}
-        <div className="docs-actions">
-          <CopyMarkdown page={page} />
-          <Button variant="ghost" size="sm" nativeButton={false} render={<a href={sitePath(`docs/${page.slug}.md`)} />}><FileText aria-hidden="true" />Markdown</Button>
-          <Button variant="ghost" size="sm" nativeButton={false} render={<a href={`${repository}/blob/main/${page.source}`} target="_blank" rel="noreferrer" />}><Pencil aria-hidden="true" />在 GitHub 查看源文件</Button>
-        </div>
-        {page.component && (
-          <div className="docs-component">
-            <Suspense fallback={<div className="site-preview site-preview-loading"><Spinner /></div>}><ComponentPreview id={page.component.id} /></Suspense>
-            <div className="docs-component-links">
-              <a href={sitePath(`gallery/${page.component.id}`)}>组件库大图<ArrowRight className="size-3" aria-hidden="true" /></a>
-              <a href={sitePath(`components/${page.component.id}`)}>在 Lab 中检查<ArrowRight className="size-3" aria-hidden="true" /></a>
-              {page.component.storyId && <a href={storyLink(page.component.storyId)}>Storybook 参数调试<ArrowUpRight className="size-3" aria-hidden="true" /></a>}
-            </div>
+      <article
+        ref={article}
+        className={`rui-surface-enter docs-article ${page.component ? 'docs-component-article' : ''}`}
+        aria-labelledby="docs-title"
+      >
+        <Breadcrumb className="docs-breadcrumb" aria-label="路径导航">
+          <BreadcrumbList className="text-xs">
+            {page.component ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink
+                    render={<SiteLink href={sitePath(directoryHref(page.component.collection))} />}
+                  >
+                    {page.component.collectionName}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                {page.component.category !== page.component.collection && (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbLink
+                        render={
+                          <SiteLink
+                            href={sitePath(
+                              directoryHref(page.component.collection, page.component.category),
+                            )}
+                          />
+                        }
+                      >
+                        {page.component.categoryName}
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                  </>
+                )}
+              </>
+            ) : (
+              <BreadcrumbItem>
+                <BreadcrumbPage className="text-muted-foreground">{page.section}</BreadcrumbPage>
+              </BreadcrumbItem>
+            )}
+          </BreadcrumbList>
+        </Breadcrumb>
+        <h1 id="docs-title" tabIndex={-1}>
+          {page.title}
+        </h1>
+        <p className="docs-description">{page.description}</p>
+        {!page.component && (
+          <div className="docs-actions">
+            <CopyMarkdown page={page} />
+            <ActionLink href={sitePath(`docs/${page.slug}.md`)} variant="outline" size="sm">
+              查看 Markdown
+            </ActionLink>
+            <ActionLink
+              variant="outline"
+              size="sm"
+              href={`${repository}/blob/main/${page.source}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              查看源码
+            </ActionLink>
           </div>
         )}
-        <MarkdownContent className="docs-prose" value={body} components={components} urlTransform={internalHref} onLinkClick={linkClick} externalLinkTarget="_blank" />
+        {page.component && (
+          <div id="component-preview" className="docs-component" tabIndex={-1}>
+            <Suspense
+              fallback={<div className="site-preview site-preview-loading" aria-busy="true" />}
+            >
+              <ComponentPreview
+                id={page.component.id}
+                code={content.demoCode}
+                sourceFile={page.component.sourceFile}
+              />
+            </Suspense>
+          </div>
+        )}
+        {page.component && content.examples && (
+          <ComponentExamples component={page.component.id} examples={content.examples} />
+        )}
+        {page.slug === 'theming' && (
+          <Suspense fallback={null}>
+            <ThemePlayground />
+          </Suspense>
+        )}
+        {body && (
+          <MarkdownContent
+            className="docs-prose"
+            value={body}
+            renderCodeBlock={({ code, language }) => (
+              <DocCodeBlock code={code} language={language} />
+            )}
+            components={components}
+            urlTransform={(href) =>
+              href.startsWith('/') && !href.startsWith('//') ? sitePath(href) : href
+            }
+            onLinkClick={(event) => {
+              const target = new URL(event.currentTarget.href);
+              if (
+                target.origin !== locationOrigin() ||
+                /\.(md|txt)$/.test(target.pathname) ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+              )
+                return;
+              event.preventDefault();
+              const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+              navigate(target.pathname.slice(base.length) + target.search + target.hash);
+            }}
+            externalLinkTarget="_blank"
+          />
+        )}
+
+        {content.api && <ComponentApi api={content.api} />}
+        {page.component && <ComponentTokens componentId={page.component.id} />}
+        {additionalEnabled && ComponentReviewAddon && page.component && (
+          <Suspense fallback={null}>
+            <ComponentReviewAddon
+              component={page.component.id}
+              title={page.title}
+              examples={content.examples}
+              api={content.api}
+            />
+          </Suspense>
+        )}
+
+        {page.component && (
+          <nav className="docs-resources" aria-label="开发资源">
+            <CopyMarkdown page={page} />
+            <ActionLink
+              variant="outline"
+              size="sm"
+              href={`${repository}/blob/main/${page.source}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              查看源码
+            </ActionLink>
+            {page.component.storyId && (
+              <ActionLink
+                variant="outline"
+                size="sm"
+                href={storyLink(page.component.storyId)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Storybook
+              </ActionLink>
+            )}
+          </nav>
+        )}
+        <Separator className="mt-10 mb-6" />
         <nav className="docs-pager" aria-label="上一页与下一页">
-          {previous ? <a href={sitePath(`docs/${previous.slug}`)} onClick={(event) => onNavigate(event, previous.slug)}><span><ArrowLeft className="size-3" aria-hidden="true" />上一页</span>{previous.title}</a> : <span />}
-          {next ? <a href={sitePath(`docs/${next.slug}`)} onClick={(event) => onNavigate(event, next.slug)} className="is-next"><span>下一页<ArrowRight className="size-3" aria-hidden="true" /></span>{next.title}</a> : <span />}
+          {previous ? (
+            <Card className="p-0 shadow-none">
+              <SiteLink href={sitePath(`docs/${previous.slug}`)}>
+                <span>
+                  <ArrowLeft className="size-3" />
+                  上一页
+                </span>
+                {previous.title}
+              </SiteLink>
+            </Card>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Card className="p-0 shadow-none">
+              <SiteLink href={sitePath(`docs/${next.slug}`)} className="is-next">
+                <span>
+                  下一页
+                  <ArrowRight className="size-3" />
+                </span>
+                {next.title}
+              </SiteLink>
+            </Card>
+          ) : (
+            <span />
+          )}
         </nav>
       </article>
-      <aside className="docs-toc" aria-label="本页目录">
-        {toc.length > 0 && <><h2>本页内容</h2>{toc.map((item, position) => <a key={`${item.id}-${position}`} href={`#${item.id}`} data-level={item.level}>{item.text}</a>)}</>}
-      </aside>
+      <DocsReadingControls article={article} sections={toc} docked={Boolean(page.component)} />
     </>
   );
 }
+const locationOrigin = () => window.location.origin;
 
-export function Docs({ slug: initial }: { slug: string }) {
-  const [slug, setSlug] = useState(initial);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const page = pages.get(slug);
-  useEffect(() => {
-    const restore = () => {
-      const prefix = sitePath('docs/');
-      setSlug(location.pathname.startsWith(prefix) ? decodeURIComponent(location.pathname.slice(prefix.length)) || 'introduction' : 'introduction');
-    };
-    addEventListener('popstate', restore);
-    return () => removeEventListener('popstate', restore);
-  }, []);
-  useEffect(() => {
-    if (location.pathname === sitePath('docs') || location.pathname === sitePath('docs/')) history.replaceState(null, '', sitePath('docs/introduction') + location.search + location.hash);
-  }, []);
-  useEffect(() => {
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  }, [slug]);
-  const navigate = (event: MouseEvent<HTMLAnchorElement>, target: string, hash?: string) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    history.pushState(null, '', sitePath(`docs/${target}`) + (hash ? `#${hash}` : ''));
-    setSlug(target);
-    setMenuOpen(false);
-    if (!hash) scrollTo({ top: 0 });
-  };
+function ArticleRoute({ page }: { page: DocSummary }) {
+  const { content, failed, retry } = useDocContent(page.slug);
+  if (content) return <Article page={page} content={content} />;
+  if (failed)
+    return (
+      <Alert variant="destructive">
+        <AlertCircle aria-hidden="true" />
+        <AlertDescription className="flex flex-wrap items-center gap-3">
+          <span>文档加载失败。</span>
+          <Button variant="outline" size="xs" onClick={retry}>
+            重试
+          </Button>
+        </AlertDescription>
+      </Alert>
+    );
   return (
-    <SiteFrame section="docs" title={page ? `${page.title} · Reito UI 文档` : '页面不存在 · Reito UI 文档'} footer={false}>
-      <div className="docs-mobile-bar"><Button variant="ghost" size="sm" aria-expanded={menuOpen} aria-controls="docs-layout" onClick={() => setMenuOpen(!menuOpen)}><Menu aria-hidden="true" />文档目录</Button></div>
+    <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground" aria-busy="true" aria-label="正在载入文档">
+      <Spinner aria-hidden="true" />
+      <span>正在载入文档…</span>
+    </div>
+  );
+}
+
+export function Docs() {
+  const slug = (useParams()['*'] || 'introduction').replace(/\/+$/, '');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeWithEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented) return;
+      setMenuOpen(false);
+      mobileTrigger.current?.focus();
+    };
+    document.addEventListener('keydown', closeWithEscape);
+    return () => document.removeEventListener('keydown', closeWithEscape);
+  }, [menuOpen]);
+  const page = pages.get(slug);
+  const directory = slug === 'components';
+  return (
+    <SiteFrame
+      section="docs"
+      className="docs-frame"
+      title={`${directory ? '组件' : (page?.title ?? '页面不存在')} · Ring UI`}
+      footer={false}
+    >
+      <div className="docs-mobile-bar">
+        <Button
+          ref={mobileTrigger}
+          variant="ghost"
+          size="sm"
+          aria-expanded={menuOpen}
+          aria-controls="docs-sidebar"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <Menu />
+          文档与组件目录
+        </Button>
+      </div>
       <div id="docs-layout" className="docs-layout">
-        <DocsSidebar current={slug} onNavigate={navigate} open={menuOpen} />
-        <main id="site-main" className="docs-main" tabIndex={-1}>
-          {page ? <Article key={page.slug} page={page} onNavigate={navigate} /> : (
-            <Empty>
-              <EmptyHeader><EmptyTitle>没有这一页</EmptyTitle><EmptyDescription>链接可能已过期。可以从介绍开始，或在左侧筛选文档。</EmptyDescription></EmptyHeader>
-              <Button nativeButton={false} render={<a href={sitePath('docs/introduction')} onClick={(event) => navigate(event, 'introduction')} />}>打开介绍</Button>
-            </Empty>
-          )}
+        <DocsSidebar current={slug} open={menuOpen} onNavigate={() => setMenuOpen(false)} />
+        <main id="site-main" className="docs-main rui-scroll-focus" tabIndex={-1}>
+          <div
+            className={`docs-content-layout ${
+              directory
+                ? 'is-directory'
+                : page?.component
+                  ? 'is-wide is-component xl:grid xl:max-w-[calc(var(--docs-content-width)+var(--docs-sidebar-width)+var(--rui-space-8))] xl:grid-cols-[minmax(0,1fr)_var(--docs-sidebar-width)] xl:gap-x-[var(--rui-space-8)]'
+                  : ''
+            }`}
+          >
+            {directory ? (
+              <ComponentDirectory />
+            ) : page ? (
+              <ArticleRoute key={page.slug} page={page} />
+            ) : (
+              <Empty className="docs-article items-start border border-dashed border-border text-left">
+                <EmptyHeader className="items-start text-left">
+                  <h1>没有这一页</h1>
+                  <EmptyDescription>链接可能已过期。可以从左侧目录继续。</EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent className="items-start">
+                  <ActionLink href={sitePath('docs/introduction')}>打开介绍</ActionLink>
+                </EmptyContent>
+              </Empty>
+            )}
+          </div>
         </main>
       </div>
     </SiteFrame>

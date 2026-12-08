@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "即时布尔设置与紧凑变体。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-theme",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/switch.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/switch.tsx",
+      "content": "import {\n  fieldElevationClassName,\n  fieldTransitionClassName,\n  focusRingClassName,\n  thumbElevationClassName,\n} from '@/lib/ring-ui/recipes';\nimport { useThemeColor, type ThemeColor } from '@/lib/ring-ui/theme';\nimport { Switch as SwitchPrimitive } from '@base-ui/react/switch';\nimport { cn, mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction Switch({\n  className,\n  color,\n  style,\n  size = 'default',\n  ...props\n}: Omit<SwitchPrimitive.Root.Props, 'color'> & { color?: ThemeColor } & {\n  size?: 'sm' | 'default';\n}) {\n  const colorStyle = useThemeColor(color);\n  return (\n    <SwitchPrimitive.Root\n      data-rui-color={color}\n      style={\n        typeof style === 'function'\n          ? (state) => ({ ...colorStyle, ...style(state) })\n          : { ...colorStyle, ...style }\n      }\n      data-slot=\"switch\"\n      data-size={size}\n      className={mergeStateClassName(className, [\n        // Layout\n        'peer group/switch relative inline-flex h-[var(--switch-track-height)] w-[var(--switch-track-width)] shrink-0 items-center',\n        'data-[size=default]:[--switch-track-height:var(--rui-switch-height)] data-[size=default]:[--switch-track-width:var(--rui-switch-width)] data-[size=default]:[--switch-thumb-size:var(--rui-switch-thumb)]',\n        'data-[size=sm]:[--switch-track-height:var(--rui-switch-height-sm)] data-[size=sm]:[--switch-track-width:var(--rui-switch-width-sm)] data-[size=sm]:[--switch-thumb-size:var(--rui-switch-thumb-sm)]',\n        // Surface\n        'rounded-full border border-transparent ps-[calc((var(--switch-track-height)-var(--switch-thumb-size))/2-var(--rui-border-width))]',\n        fieldElevationClassName,\n        // Motion\n        fieldTransitionClassName,\n        // Surface\n        'outline-none',\n        // Keyboard focus\n        'group-has-[:focus-visible]/field-label:border-transparent group-has-[:focus-visible]/field-label:ring-0',\n        // Layout\n        'after:absolute after:-inset-x-3 after:-inset-y-2',\n        // Keyboard focus\n        focusRingClassName,\n        // Validation state\n        'rui-validation',\n        // Component state\n        'data-checked:bg-primary data-unchecked:border-[var(--rui-border-strong)] data-unchecked:bg-[var(--rui-switch-groove)]',\n        'forced-colors:forced-color-adjust-none forced-colors:border-[ButtonText] forced-colors:bg-[Canvas] forced-colors:data-checked:border-[Highlight] forced-colors:data-checked:bg-[Highlight] forced-colors:data-unchecked:border-[ButtonText] forced-colors:data-unchecked:bg-[Canvas]',\n        // Disabled state\n        'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--rui-opacity-disabled)]',\n      ])}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className={cn([\n          // Layout\n          'pointer-events-none relative block size-[var(--switch-thumb-size)] shrink-0',\n          'top-[calc((var(--switch-thumb-size)-var(--switch-track-height))*var(--rui-switch-thumb-rise)/2)]',\n          'forced-colors:top-0',\n          // Surface\n          'rounded-full bg-[var(--rui-control-thumb)] data-checked:bg-[var(--rui-on-primary)]',\n          thumbElevationClassName,\n          // Motion\n          'transition-[translate,background-color] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing-emphasized)] motion-reduce:transition-none',\n          // Component state\n          'data-checked:translate-x-[calc(var(--switch-track-width)-var(--switch-track-height))] rtl:data-checked:translate-x-[calc(var(--switch-track-height)-var(--switch-track-width))]',\n          'forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText]',\n        ])}\n      />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n"
+    }
+  ]
+}

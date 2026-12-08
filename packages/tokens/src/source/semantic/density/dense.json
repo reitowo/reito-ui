@@ -1,0 +1,731 @@
+{
+  "control-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "control-height-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "row-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "virtual-column-width": {
+    "$type": "dimension",
+    "$value": {
+      "value": 9,
+      "unit": "rem"
+    }
+  },
+  "panel-padding": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "control-height-xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "control-height-lg": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "control-height-xl": {
+    "$type": "dimension",
+    "$description": "Marketing and hero action height. Larger than control-height-lg, still on the density scale.",
+    "$value": {
+      "value": 2.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "content-padding": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "content-gap": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "content-gap-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.375,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "cell-padding-x": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "cell-padding-y": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "table-head-padding-y": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "table-head-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "table-expander-size": {
+    "$type": "dimension",
+    "$value": "{density.dense.control-height-xs}",
+    "$description": "Table disclosure actions align with XS action controls in the active density."
+  },
+  "message-gap": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "composer-input-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 4,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "empty-padding": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "preview-padding": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "textarea-min-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 3,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "compact-surface-padding-x": {
+    "$type": "dimension",
+    "$description": "Reusable inset for compact panel headers, bodies and action rows; follows the active density.",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "compact-surface-padding-y": {
+    "$type": "dimension",
+    "$description": "Vertical inset is smaller than horizontal inset; shared by compact surfaces.",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "compact-surface-gap": {
+    "$type": "dimension",
+    "$description": "Spacing between related text blocks inside compact surfaces; use instead of stacking paragraph padding.",
+    "$value": {
+      "value": 0.125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "menu-item-padding-x": {
+    "$type": "dimension",
+    "$description": "Horizontal text inset shared by action menus.",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "menu-item-padding-y": {
+    "$type": "dimension",
+    "$description": "Vertical row inset shared by action menus; smaller than horizontal inset.",
+    "$value": {
+      "value": 0.125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "button-height": {
+    "$type": "dimension",
+    "$description": "Default actions align with adjacent default inputs and selects.",
+    "$value": "{density.dense.control-height}"
+  },
+  "card-padding-x": {
+    "$type": "dimension",
+    "$description": "Horizontal inset shared by card header, content and actions; greater than vertical inset.",
+    "$value": {
+      "value": 0.5,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "card-padding-y": {
+    "$type": "dimension",
+    "$description": "Vertical inset on each bordered card region, without root padding or inter-region gap.",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "card-text-gap": {
+    "$type": "dimension",
+    "$description": "Related title, description and body spacing within an uninterrupted card content region.",
+    "$value": {
+      "value": 0.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "button-padding-x": {
+    "$type": "dimension",
+    "$description": "Horizontal inset of default action buttons.",
+    "$value": {
+      "value": 0.375,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "action-footer-padding-y": {
+    "$type": "dimension",
+    "$description": "Vertical inset for default dialog action footers; paired with the wider horizontal content inset.",
+    "$value": "{density.dense.card-padding-y}"
+  },
+  "font-interface": {
+    "$type": "dimension",
+    "$description": "Interface text size; Tailwind text-sm. Dense uses 12px.",
+    "$value": "{foundation.text-xs}"
+  },
+  "font-caption": {
+    "$type": "dimension",
+    "$description": "Caption and code text size; Tailwind text-xs.",
+    "$value": "{foundation.text-2xs}"
+  },
+  "font-micro": {
+    "$type": "dimension",
+    "$description": "Micro text size for tags and counts; Tailwind text-2xs.",
+    "$value": "{foundation.text-3xs}"
+  },
+  "line-interface": {
+    "$type": "dimension",
+    "$description": "Line height paired with font-interface.",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-caption": {
+    "$type": "dimension",
+    "$description": "Line height paired with font-caption.",
+    "$value": {
+      "value": 0.875,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "line-micro": {
+    "$type": "dimension",
+    "$description": "Line height paired with font-micro.",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "font"
+      }
+    }
+  },
+  "action-font-size": {
+    "$type": "dimension",
+    "$description": "Default action, tab, toggle and trigger text size.",
+    "$value": "{density.dense.font-interface}"
+  },
+  "icon-size": {
+    "$type": "dimension",
+    "$description": "Default inline icon size in rows, menus and actions.",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "popup-item-padding-x": {
+    "$type": "dimension",
+    "$description": "Horizontal inset of popup menu items. Dense stays on the same role, one step below compact.",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "card-radius": {
+    "$type": "dimension",
+    "$description": "Card corner radius.",
+    "$value": "{foundation.radius-surface}"
+  },
+  "badge-height": {
+    "$type": "dimension",
+    "$description": "Default badge height.",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-height": {
+    "$type": "dimension",
+    "$description": "Default switch track height.",
+    "$value": {
+      "value": 1,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-width": {
+    "$type": "dimension",
+    "$description": "Default switch track width.",
+    "$value": {
+      "value": 1.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-height-sm": {
+    "$type": "dimension",
+    "$description": "Small switch track height.",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-width-sm": {
+    "$type": "dimension",
+    "$description": "Small switch track width.",
+    "$value": {
+      "value": 1.25,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-thumb": {
+    "$type": "dimension",
+    "$description": "Default switch thumb diameter.",
+    "$value": {
+      "value": 0.8125,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "switch-thumb-sm": {
+    "$type": "dimension",
+    "$description": "Small switch thumb diameter.",
+    "$value": {
+      "value": 0.5625,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "section-gap": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "stepper-padding": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "stepper-gap": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.75,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "code-block-padding-x": {
+    "$type": "dimension",
+    "$value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "code-block-padding-y": {
+    "$type": "dimension",
+    "$value": {
+      "value": 10,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "code-block-header-height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "code-block-header-inset-start": {
+    "$type": "dimension",
+    "$value": {
+      "value": 10,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "action-height-xs": {
+    "$type": "dimension",
+    "$value": {
+      "value": 18,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "action-height-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "action-height-md": {
+    "$type": "dimension",
+    "$value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "action-height-lg": {
+    "$type": "dimension",
+    "$value": {
+      "value": 28,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "action-height-xl": {
+    "$type": "dimension",
+    "$value": {
+      "value": 36,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
+  },
+  "action-padding-sm": {
+    "$type": "dimension",
+    "$value": {
+      "value": 6,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "action-padding-md": {
+    "$type": "dimension",
+    "$value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  },
+  "action-padding-lg": {
+    "$type": "dimension",
+    "$value": {
+      "value": 10,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "spacing"
+      }
+    }
+  }
+}

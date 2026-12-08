@@ -106,30 +106,32 @@ export function ConfirmPopover({
         align={align}
         aria-busy={busy || undefined}
         className={cx(
-          'w-[var(--rui-container-2xs)] max-w-[calc(100vw-var(--rui-space-8))] gap-[var(--rui-content-gap-sm)] px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]',
+          'w-[var(--rui-container-2xs)] max-w-[calc(100vw-var(--rui-space-8))] gap-0 p-0',
           className,
         )}
       >
-        <div className="grid gap-[var(--rui-space-1)]">
-          <PopoverTitle>{title}</PopoverTitle>
-          {description && <PopoverDescription>{description}</PopoverDescription>}
+        <div className="grid gap-[var(--rui-content-gap-sm)] px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]">
+          <div className="grid gap-[var(--rui-space-1)]">
+            <PopoverTitle>{title}</PopoverTitle>
+            {description && <PopoverDescription>{description}</PopoverDescription>}
+          </div>
+          {details && <div className="text-sm text-muted-foreground">{details}</div>}
+          {visibleError && (
+            <p
+              role="alert"
+              className="flex items-start gap-[var(--rui-space-1)] text-xs text-destructive"
+            >
+              <CircleAlert aria-hidden="true" className="mt-px size-3 shrink-0" />
+              <span className="min-w-0">{visibleError}</span>
+            </p>
+          )}
+          {busy && (
+            <p role="status" className="sr-only">
+              {pendingLabel}
+            </p>
+          )}
         </div>
-        {details && <div className="text-sm text-muted-foreground">{details}</div>}
-        {visibleError && (
-          <p
-            role="alert"
-            className="flex items-start gap-[var(--rui-space-1)] text-xs text-destructive"
-          >
-            <CircleAlert aria-hidden="true" className="mt-px size-3 shrink-0" />
-            <span className="min-w-0">{visibleError}</span>
-          </p>
-        )}
-        {busy && (
-          <p role="status" className="sr-only">
-            {pendingLabel}
-          </p>
-        )}
-        <div className="flex flex-wrap justify-end gap-[var(--rui-content-gap-sm)] border-t border-border pt-[var(--rui-compact-surface-padding-y)]">
+        <div className="flex flex-wrap justify-end gap-[var(--rui-content-gap-sm)] border-t border-border px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]">
           <PopoverClose
             render={<Button type="button" variant="ghost" size="default" />}
             disabled={busy}

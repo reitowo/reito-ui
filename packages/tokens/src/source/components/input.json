@@ -1,0 +1,97 @@
+{
+  "height": {
+    "$type": "dimension",
+    "$description": "Default fields retain the legacy button-height alias for compatibility. Button actions use their independent action-height track.",
+    "$value": "{density.compact.button-height}"
+  },
+  "padding-x": {
+    "$type": "dimension",
+    "$value": {
+      "value": 0.625,
+      "unit": "rem"
+    },
+    "$extensions": {
+      "ring": {
+        "css": "calc({foundation.space-1} * 2.5)"
+      }
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "$value": "{density.compact.font-interface}"
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "{foundation.radius-control}"
+  },
+  "chip-radius": {
+    "$type": "dimension",
+    "$description": "Chip corners follow the enclosing field at its space-1 inset.",
+    "$value": "{foundation.radius-xs}",
+    "$extensions": {
+      "ring": {
+        "css": "calc(max(0px, {components.input.radius} - {foundation.space-1}))"
+      }
+    }
+  },
+  "bg-rest": {
+    "$type": "color",
+    "$description": "Input fill at rest and on hover.",
+    "$value": "{themes.dark.input-bg-rest}"
+  },
+  "bg-hover": {
+    "$type": "color",
+    "$description": "Input fill on hover. Matches rest so hover does not flash a second surface.",
+    "$value": "{themes.dark.input-bg-rest}"
+  },
+  "bg-disabled": {
+    "$type": "color",
+    "$description": "Disabled input fill, before shared opacity.",
+    "$value": "{themes.dark.input-bg-disabled}"
+  },
+  "bg-readonly": {
+    "$type": "color",
+    "$description": "Read-only input fill. Full opacity, so it stays distinct from disabled.",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "alpha": 0.35
+    },
+    "$extensions": {
+      "ring": {
+        "css": "color-mix(in srgb, {themes.dark.hover} 55%, transparent)"
+      }
+    }
+  },
+  "border-rest": {
+    "$type": "color",
+    "$value": "{themes.dark.border}"
+  },
+  "border-readonly": {
+    "$type": "color",
+    "$description": "Read-only border. Matches rest; the fill carries the state.",
+    "$value": "{themes.dark.border}"
+  },
+  "border-invalid": {
+    "$type": "color",
+    "$description": "Invalid border. Mixes danger into the border using validation-border-opacity.",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.75,
+        0.2,
+        0.2
+      ],
+      "alpha": 1
+    },
+    "$extensions": {
+      "ring": {
+        "css": "color-mix(in srgb, {themes.dark.danger} calc({foundation.validation-border-opacity} * 100%), {themes.dark.border})"
+      }
+    }
+  }
+}

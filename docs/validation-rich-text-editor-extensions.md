@@ -22,6 +22,6 @@ EDIT-03 在 EDIT-02 的统一 Tiptap 文档、工具栏和历史栈上组合 Tas
 
 ## 视觉检查
 
-重新核对 Nuxt UI 4.11.0 Editor/EditorToolbar 的固定工具栏组合方式，以及 Tiptap 当前 TaskList、TaskItem、TextAlign、Emoji 文档与安装源码。对照 `.logs/rich-text-editor/extensions-dark-compact.png` 和 `extensions-light-comfortable.png`：Reito 使用 XS 图标工具栏、单一弱底边界、正文 14px、token 内容间距和原生 checkbox 语义；任务项不增加表格行高，嵌套只增加列表缩进。深浅主题与两种密度均保持正文为主要工作面。
+重新核对 Nuxt UI 4.11.0 Editor/EditorToolbar 的固定工具栏组合方式，以及 Tiptap 当前 TaskList、TaskItem、TextAlign、Emoji 文档与安装源码。对照 `.logs/rich-text-editor/extensions-dark-compact.png` 和 `extensions-light-comfortable.png`：Ring 使用 XS 图标工具栏、单一弱底边界、正文 14px、token 内容间距和原生 checkbox 语义；任务项不增加表格行高，嵌套只增加列表缩进。深浅主题与两种密度均保持正文为主要工作面。
 
-当前差异是没有 Nuxt UI 的 bubble/floating 工具栏与自定义 handler registry，也没有 Emoji suggestion 菜单。对齐在 Firefox 的 `white-space: pre-wrap` 与 justify 组合仍受 Tiptap 官方记录的浏览器限制；这些不由样式补丁伪装解决。Reito 没有复制 Nuxt UI 的 Vue 模板、样式、图标或资产。
+当前差异是没有 Nuxt UI 的 bubble/floating 工具栏与自定义 handler registry，也没有 Emoji suggestion 菜单。对齐在 Firefox 的 `white-space: pre-wrap` 与 justify 组合仍受 Tiptap 官方记录的浏览器限制；这些不由样式补丁伪装解决。Ring 没有复制 Nuxt UI 的 Vue 模板、样式、图标或资产。

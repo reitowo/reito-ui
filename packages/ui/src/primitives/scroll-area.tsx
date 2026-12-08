@@ -2,33 +2,47 @@
 
 import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
-import { cn } from '../lib/utils.js';
+import { mergeStateClassName } from '../lib/utils.js';
 
 function ScrollArea({
   className,
   children,
   variant = 'default',
+  horizontal = false,
+  viewportProps,
   ...props
-}: ScrollAreaPrimitive.Root.Props & { variant?: 'default' | 'inset' }) {
+}: ScrollAreaPrimitive.Root.Props & {
+  variant?: 'default' | 'inset';
+  horizontal?: boolean;
+  viewportProps?: React.ComponentProps<typeof ScrollAreaPrimitive.Viewport>;
+}) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
       data-variant={variant}
-      className={cn(
-        'relative',
+      className={mergeStateClassName(
+        className,
+        'relative isolate',
         variant === 'inset' &&
           'px-[var(--rui-component-scroll-area-padding-x)] py-[var(--rui-component-scroll-area-padding-y)]',
-        className,
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="rui-scroll-focus size-full rounded-[inherit]"
+        data-overlay-viewport=""
+        {...viewportProps}
+        className={mergeStateClassName(
+          viewportProps?.className,
+          'rui-scroll-focus size-full rounded-[inherit]',
+        )}
       >
-        {children}
+        <ScrollAreaPrimitive.Content style={horizontal ? undefined : { minWidth: 0 }}>
+          {children}
+        </ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>
       <ScrollBar />
+      {horizontal && <ScrollBar orientation="horizontal" />}
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   );
@@ -44,15 +58,15 @@ function ScrollBar({
       data-slot="scroll-area-scrollbar"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn(
-        'flex touch-none p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent',
+      className={mergeStateClassName(
         className,
+        'rui-overlay-scrollbar flex touch-none select-none data-horizontal:flex-col',
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-border"
+        className="rui-overlay-scrollbar-thumb relative flex-1 rounded-full"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

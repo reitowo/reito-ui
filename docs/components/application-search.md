@@ -5,7 +5,7 @@
 命令由宿主按资源分组注入。`label` 是主名称，`description` 提供路径或上下文，`keywords` 只参与匹配，`actionLabel` 表示“打开”“查看”“运行”等结果动作，`shortcut` 只显示该命令自己的提示。查询可由 `query / onQueryChange` 控制，宿主可在查询变化后传入新的 `groups`、`loading`、`error` 和 `onRetry`。
 
 ```tsx
-import { ApplicationSearch, type CommandGroupDefinition } from '@reito/ui/complex';
+import { ApplicationSearch, type CommandGroupDefinition } from '@ringkits/ui/complex';
 
 const groups: CommandGroupDefinition[] = [
   {
@@ -33,7 +33,7 @@ const groups: CommandGroupDefinition[] = [
 export function ProjectSearch() {
   return <ApplicationSearch
     groups={groups}
-    context="reito-ui / 当前工作区"
+    context="ring-ui / 当前工作区"
     contextLabel="当前工作"
     label="搜索应用"
     placeholder="搜索文件、任务或操作…"

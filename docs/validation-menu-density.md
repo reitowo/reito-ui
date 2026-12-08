@@ -1,6 +1,6 @@
 # 主题菜单紧凑密度验证 · 2026-10-10
 
-参考：用户提供的本库深色主题选单截图，文件为 `C:/Users/reito/AppData/Local/Temp/codex-clipboard-144fffaa-cee7-4233-a44e-d91810dd107f.png`。这是对当前桌面组件总览菜单的修正，没有将外部产品截图当成官方尺寸规范。
+参考：用户提供的本库深色主题选单截图，文件为 `C:/Users/ring/AppData/Local/Temp/codex-clipboard-144fffaa-cee7-4233-a44e-d91810dd107f.png`。这是对当前桌面组件总览菜单的修正，没有将外部产品截图当成官方尺寸规范。
 
 ## 原因与共享修正
 

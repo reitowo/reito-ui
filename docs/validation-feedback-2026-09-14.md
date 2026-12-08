@@ -1,6 +1,6 @@
 # Browser feedback validation · 2026-09-14
 
-Reference: user annotations on the local Reito Lab (1173 × 1272, dark/compact), targeting ColorPicker, InputTime, ScrollArea, Calendar, InputOTP, ImageCompare and complex navigation. The changes address those concrete details, not a new claim of pixel similarity to another product.
+Reference: user annotations on the local Ring Lab (1173 × 1272, dark/compact), targeting ColorPicker, InputTime, ScrollArea, Calendar, InputOTP, ImageCompare and complex navigation. The changes address those concrete details, not a new claim of pixel similarity to another product.
 
 Shared styling uses the existing token bridge. Full `npm run build` and `npm run check` passed; the build reports its existing large-chunk advisory. Local screenshots are in `.logs/feedback-*`.
 

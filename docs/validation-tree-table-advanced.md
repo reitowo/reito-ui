@@ -6,6 +6,6 @@
 - 本族 25 个 Story 在 dark/light × compact/comfortable 共 100 次组合中全部通过；页面错误、可访问性违规和水平溢出均为 0。
 - 560px 工作面四种主题/密度截图人工检查通过。工具栏、筛选行、表体与分页均直接消费共享控件和表格 token；compact 继续使用共享单元格纵向内距。
 - npm run check 与 npm run build 通过。全库保持 112 个组件族（基础 67、复杂 26、AI 19），共 990 个 Story。
-- 语义继续遵循 W3C APG Treegrid Pattern；能力范围对照 PrimeVue 3 TreeTable 的 filter、lazy 与 paginator。Reito 使用自己的 React 受控状态、树投影、请求隔离和 Graphite tokens，未复制上游源码、CSS、示例或资源。
+- 语义继续遵循 W3C APG Treegrid Pattern；能力范围对照 PrimeVue 3 TreeTable 的 filter、lazy 与 paginator。Ring 使用自己的 React 受控状态、树投影、请求隔离和 Graphite tokens，未复制上游源码、CSS、示例或资源。
 
 证据：[源码](../packages/ui/src/complex/tree-table.tsx)、[Story](../apps/storybook/stories/complex/TreeTable.stories.tsx)、[高级交互测试](../tests/tree-table-advanced.spec.ts)、[基础回归](../tests/tree-table.spec.ts)、[Story 审计](../.logs/tree-table-advanced/storybook-audit.json)、[测试日志](../.logs/tree-table-advanced/tests.log)、[四组合截图](../.logs/tree-table-advanced)、[用法](components/tree-table.md)。

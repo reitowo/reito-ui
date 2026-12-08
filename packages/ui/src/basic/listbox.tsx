@@ -1,7 +1,11 @@
+import { HiddenInput } from '../primitives/form-input.js';
 import * as React from 'react';
 import { defaultRangeExtractor, useVirtualizer, type Range } from '@tanstack/react-virtual';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
+import { ScrollArea } from '../primitives/scroll-area.js';
 import { AlertCircle, Check, RotateCcw, Search, X } from 'lucide-react';
 import { cn } from '../lib/utils.js';
+import { fieldElevationClassName, interactiveItemTransitionClassName } from '../recipes/index.js';
 import { Button } from '../primitives/button.js';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../primitives/field.js';
 import { Input } from '../primitives/input.js';
@@ -167,6 +171,7 @@ export function Listbox({
   const virtualizer = useVirtualizer<HTMLDivElement, HTMLDivElement>({
     count: visibleOptions.length,
     getScrollElement: () => viewportRef.current,
+    gap: tokenMetrics['control-inset'],
     estimateSize: React.useCallback(() => estimatedRowHeight || 1, [estimatedRowHeight]),
     getItemKey: React.useCallback(
       (index: number) => visibleOptions[index]?.value ?? index,
@@ -210,13 +215,20 @@ export function Listbox({
     setActive(selectedCandidate?.value ?? enabledOptions[0]?.value ?? null);
   }, [currentActive, enabledOptions, selected, setActive]);
   React.useEffect(() => {
-    if (!currentActive) return;
+    if (!currentActive || listRef.current?.closest('[inert]')) return;
     const frame = requestAnimationFrame(() => {
       if (virtual && activeIndex >= 0) virtualizer.scrollToIndex(activeIndex, { align: 'auto' });
-      else
-        document
-          .getElementById(optionId({ value: currentActive, label: '' }))
-          ?.scrollIntoView({ block: 'nearest' });
+      else {
+        const viewport = viewportRef.current;
+        const active = document.getElementById(optionId({ value: currentActive, label: '' }));
+        if (!viewport || !active) return;
+        const bounds = viewport.getBoundingClientRect();
+        const row = active.getBoundingClientRect();
+        const top = bounds.top + viewport.clientTop;
+        const bottom = top + viewport.clientHeight;
+        if (row.top < top) viewport.scrollTop += row.top - top;
+        else if (row.bottom > bottom) viewport.scrollTop += row.bottom - bottom;
+      }
     });
     return () => cancelAnimationFrame(frame);
   }, [activeIndex, currentActive, optionIndex, virtual, virtualizer]);
@@ -407,11 +419,13 @@ export function Listbox({
             // Spacing
             'gap-[var(--rui-space-2)]',
             // Surface
-            'rounded-md',
+            'rounded-[var(--rui-radius-surface-inset)]',
             // Spacing
             'px-[var(--rui-menu-item-padding-x)] py-[var(--rui-cell-padding-y)]',
             // Typography
             'leading-5',
+            // Motion
+            interactiveItemTransitionClassName,
             // Surface
             'outline-none',
             // Component state
@@ -419,7 +433,8 @@ export function Listbox({
             // Disabled state
             'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-[var(--rui-opacity-disabled)]',
             // Component state
-            'data-[selected=true]:font-medium',
+            'data-[selected=true]:bg-[var(--rui-active)] data-[selected=true]:font-medium',
+            '[&:is([data-active],[data-selected])]:shadow-[var(--rui-menu-item-elevation)]',
           ],
           virtual && 'absolute left-0 top-0 w-full',
         )}
@@ -532,18 +547,25 @@ export function Listbox({
           />
         </div>
       )}
-      <div
-        ref={viewportRef}
-        data-slot="listbox-viewport"
-        data-description-layout={descriptionLayout}
-        data-disabled={disabled || undefined}
-        data-empty={!visibleOptions.length || undefined}
-        data-virtual={virtual || undefined}
-        className={cn(
-          'relative max-h-64 min-w-0 overflow-y-auto rounded-lg border border-border bg-background p-[var(--rui-space-1)] text-sm focus-within:ring-[length:var(--rui-focus-width)] focus-within:ring-ring',
-          virtual && 'h-64',
-          listClassName,
-        )}
+      <ScrollArea
+        viewportProps={{
+          ...{
+            'data-slot': 'listbox-viewport',
+            'data-description-layout': descriptionLayout,
+            'data-disabled': disabled || undefined,
+            'data-empty': !visibleOptions.length || undefined,
+            'data-virtual': virtual || undefined,
+          },
+          ref: viewportRef,
+          tabIndex: -1,
+          className: cn(
+            'relative max-h-64 min-w-0 rounded-surface border border-border bg-background p-[var(--rui-space-1)] text-sm focus-within:ring-[length:var(--rui-focus-width)] focus-within:ring-ring',
+            'data-has-overflow-y:pe-[calc(var(--rui-component-scroll-area-track-size)+var(--rui-space-2))]',
+            fieldElevationClassName,
+            virtual && 'h-64',
+            listClassName,
+          ),
+        }}
       >
         <div
           ref={probeRef}
@@ -593,7 +615,7 @@ export function Listbox({
               );
           }}
           onKeyDown={keyDown}
-          className="min-h-[var(--rui-border-width)] min-w-0 outline-none"
+          className="grid min-h-[var(--rui-border-width)] min-w-0 gap-[var(--rui-control-inset)] outline-none"
         >
           {visibleOptions.length && virtual ? (
             <div
@@ -619,7 +641,7 @@ export function Listbox({
                   key={group ?? 'ungrouped'}
                   role={group ? 'group' : 'presentation'}
                   aria-labelledby={group ? groupId : undefined}
-                  className="min-w-0"
+                  className="grid min-w-0 gap-[var(--rui-control-inset)]"
                 >
                   {group && (
                     <div
@@ -676,22 +698,14 @@ export function Listbox({
             )}
           </div>
         )}
-      </div>
+      </ScrollArea>
       {name &&
         (selectionMode === 'multiple' ? (
           [...selected].map((item) => (
-            <input
-              key={item}
-              type="hidden"
-              name={name}
-              form={form}
-              value={item}
-              disabled={disabled}
-            />
+            <HiddenInput key={item} name={name} form={form} value={item} disabled={disabled} />
           ))
         ) : (
-          <input
-            type="hidden"
+          <HiddenInput
             name={name}
             form={form}
             value={Array.isArray(selectedValue) ? (selectedValue[0] ?? '') : (selectedValue ?? '')}

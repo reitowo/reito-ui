@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 import {
   restoreResizableWorkspaceState,
   serializeResizableWorkspaceState,
@@ -44,7 +44,7 @@ test('serializes only the normalized current schema', () => {
 
 test('persists sidebar and keyboard-resized panel state, then restores it after reload', async ({ page }) => {
   await openStory(page, 'persisted-layout');
-  await page.evaluate(() => localStorage.removeItem('reito.story.workspace'));
+  await page.evaluate(() => localStorage.removeItem('ring.story.workspace'));
   await page.reload();
   const status = page.getByRole('status');
   await expect(status).toContainText('来源：fallback');
@@ -56,7 +56,7 @@ test('persists sidebar and keyboard-resized panel state, then restores it after 
   await separator.focus();
   await page.keyboard.press('ArrowRight');
   await expect(status).toContainText('主面板：40%');
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('reito.story.workspace'))).toContain('"primaryPercent":40');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ring.story.workspace'))).toContain('"primaryPercent":40');
 
   await page.reload();
   await expect(status).toContainText('来源：current · 侧栏：折叠 · 主面板：40%');
@@ -64,12 +64,12 @@ test('persists sidebar and keyboard-resized panel state, then restores it after 
 });
 
 test('reset restores configured defaults and persists them', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('reito.story.workspace', JSON.stringify({ version: 1, sidebarOpen: false, primaryPercent: 42 })));
+  await page.addInitScript(() => localStorage.setItem('ring.story.workspace', JSON.stringify({ version: 1, sidebarOpen: false, primaryPercent: 42 })));
   await openStory(page, 'persisted-layout');
   await expect(page.getByRole('status')).toContainText('主面板：42%');
   await page.getByRole('button', { name: '重置布局' }).click();
   await expect(page.getByRole('status')).toContainText('来源：fallback · 侧栏：展开 · 主面板：34%');
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('reito.story.workspace'))).toBe(JSON.stringify({ version: 1, sidebarOpen: true, primaryPercent: 34 }));
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ring.story.workspace'))).toBe(JSON.stringify({ version: 1, sidebarOpen: true, primaryPercent: 34 }));
 });
 
 test('legacy, invalid and unavailable storage stories expose their recovery source', async ({ page }) => {
@@ -99,7 +99,7 @@ test('Playground Controls keep the controlled percentage in the same story', asy
   await page.getByRole('tab', { name: /^Controls/ }).click();
   const path = new URL(page.url()).searchParams.get('path');
   await page.getByRole('switch', { name: 'preset' }).press('Space');
-  await expect(frame.locator('[data-slot="resizable-panel-group"]')).toBeVisible();
+  await expect(frame.locator('[data-slot="splitter"]')).toBeVisible();
   await page.locator('[id="control-primaryPercent"]').fill('44');
   await page.locator('[id="control-primaryPercent"]').press('Enter');
   const primary = frame.getByRole('region', { name: '文件目录' });
@@ -109,10 +109,9 @@ test('Playground Controls keep the controlled percentage in the same story', asy
 });
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: persisted workspace stays accessible and contained`, async ({ page }) => {
-  await page.addInitScript(() => localStorage.removeItem('reito.story.workspace'));
+  await page.addInitScript(() => localStorage.removeItem('ring.story.workspace'));
   await openStory(page, 'persisted-layout', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/workspace-state/${theme}-${density}.png`, fullPage: true });
 });

@@ -1,6 +1,7 @@
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { Plus } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, within } from "storybook/test";
 import { ButtonDemo } from "../../../../packages/ui/src/basic/catalog.js";
 
 const meta = { id: "基础-button",
@@ -30,6 +31,22 @@ const meta = { id: "基础-button",
   },
 } satisfies Meta<typeof P.Button>;
 export default meta;
+
+export const Navigation = {
+  name: '导航链接',
+  render: () => (
+    <div className="flex items-center gap-2">
+      <P.Button href="#destination" variant="link">跳转到结果</P.Button>
+      <P.Button href="#destination" disabled>暂不可用</P.Button>
+      <span id="destination">结果</span>
+    </div>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('link', { name: '跳转到结果' })).toHaveAttribute('href', '#destination');
+    await expect(canvas.getByRole('link', { name: '暂不可用' })).not.toHaveAttribute('href');
+  },
+};
 type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {

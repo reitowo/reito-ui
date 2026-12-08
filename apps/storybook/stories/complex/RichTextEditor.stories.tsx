@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Button } from '../../../../packages/ui/src/primitives/button.js';
 import { RichTextEditor, richTextEditorDefaultBlockActions, richTextEditorDefaultEmojiItems, richTextEditorDefaultSlashCommands, richTextEditorDefaultToolbarItems, type RichTextEditorBlockAction, type RichTextEditorCompletionProvider, type RichTextEditorEmojiName, type RichTextEditorImageUpload, type RichTextEditorMentionItem, type RichTextEditorSlashCommandName, type RichTextEditorSnapshot, type RichTextEditorToolbarItem, type RichTextEditorValue } from '../../../../packages/ui/src/complex/rich-text-editor.js';
-import { RichTextEditorDemo } from '../../../../packages/ui/src/complex/catalog.js';
+import { RichTextEditorDemo } from '../../../../packages/ui/src/complex/rich-text-editor-demo.js';
 import { booleanControl, choiceControl, textControl } from '../feature-controls.js';
 
 const markdownValue = '# 工作区说明\n\n使用 **Graphite** 组件构建紧凑桌面工具。\n\n- 共享 token\n- 受控内容';
@@ -17,7 +17,7 @@ const jsonValue = {
   ],
 };
 const teamMentions: readonly RichTextEditorMentionItem[] = [
-  { id: 'reito', label: 'Reito', description: '设计系统维护者', keywords: ['owner', 'design'] },
+  { id: 'ring', label: 'Ring', description: '设计系统维护者', keywords: ['owner', 'design'] },
   { id: 'lin', label: 'Lin', description: '组件工程', keywords: ['frontend', 'react'] },
   { id: 'graphite-bot', label: 'Graphite Bot', description: '自动检查', keywords: ['bot', 'audit'] },
   { id: 'archived', label: 'Archived User', description: '已停用', disabled: true },

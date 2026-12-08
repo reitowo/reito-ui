@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-input",
+  "type": "registry:ui",
+  "title": "form-input",
+  "description": "Ring UI primitives module (form-input).",
+  "registryDependencies": [
+    "@ringkits/ring-styles"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/form-input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/form-input.tsx",
+      "content": "import type { ComponentProps } from 'react';\n\n/** Serialization only: no visible control, interaction, or independent visual style. */\nexport function HiddenInput(props: Omit<ComponentProps<'input'>, 'type'>) {\n  return <input {...props} type=\"hidden\" />;\n}\n\n/** Browser file access is provided only through this shared, visually hidden control. */\nexport function FileInput(props: Omit<ComponentProps<'input'>, 'type' | 'className' | 'tabIndex'>) {\n  return <input {...props} type=\"file\" className=\"sr-only\" tabIndex={-1} />;\n}\n"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '复杂-commandsearch-命令搜索';
+const prefix = '基础-command';
 
 async function openStory(page: Page, story: string, globals = 'theme:dark;density:compact') {
   await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
@@ -11,7 +11,7 @@ async function openStory(page: Page, story: string, globals = 'theme:dark;densit
 test('application search exposes current context and cross-resource actions', async ({ page }) => {
   await openStory(page, 'application-dialog');
   await expect(page.getByText('当前工作')).toBeVisible();
-  await expect(page.getByText('reito-ui / Workspace.stories.tsx')).toBeVisible();
+  await expect(page.getByText('ring-ui / Workspace.stories.tsx')).toBeVisible();
   await expect(page.getByRole('group', { name: '文件' })).toBeVisible();
   await expect(page.getByRole('group', { name: '任务' })).toBeVisible();
   await expect(page.getByRole('group', { name: '操作' })).toBeVisible();
@@ -69,11 +69,14 @@ test('failed asynchronous action remains open and can return to results', async 
 });
 
 test('host-injected async source distinguishes loading, results, failure and retry', async ({ page }) => {
+  await page.clock.install({ time: 0 });
   await openStory(page, 'async-sources');
   const input = page.getByRole('combobox', { name: '异步搜索应用资源' });
+  await page.clock.pauseAt(60_000);
   await input.fill('Workspace');
   await expect(input).toHaveAttribute('aria-busy', 'true');
   await expect(page.getByRole('status')).toContainText('正在加载命令…');
+  await page.clock.resume();
   await expect(page.getByRole('option', { name: /Workspace\.stories\.tsx/ })).toBeVisible();
   await input.fill('失败');
   const alert = page.getByRole('alert');
@@ -83,7 +86,7 @@ test('host-injected async source distinguishes loading, results, failure and ret
 });
 
 test('Playground Controls switch inline/dialog states without changing stories', async ({ page }) => {
-  const story = `${prefix}--playground`;
+  const story = `${prefix}--application-playground`;
   await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent(story)}`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('dialog')).toBeVisible({ timeout: 15_000 });
@@ -102,8 +105,7 @@ test('Playground Controls switch inline/dialog states without changing stories',
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: application search dialog is accessible and contained`, async ({ page }) => {
   await page.setViewportSize({ width: 720, height: 760 });
   await openStory(page, 'application-dialog', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/application-search/${theme}-${density}.png`, fullPage: true });
 });

@@ -1,0 +1,99 @@
+{
+  "surface-fill": {
+    "$type": "color",
+    "$value": "{themes.dark.surface}"
+  },
+  "surface-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border}"
+  },
+  "surface-elevation": {
+    "$type": "shadow",
+    "$value": "{foundation.shadow-subtle}"
+  },
+  "popup-elevation": {
+    "$type": "shadow",
+    "$value": "{foundation.shadow-popover}"
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": "{themes.dark.elevated}"
+  },
+  "surface-raised-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-fine}"
+  },
+  "surface-elevation-raised": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-raised}"
+  },
+  "surface-frame-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-frame}"
+  },
+  "surface-frame-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-frame}"
+  },
+  "surface-floating-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-popup}"
+  },
+  "floating-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-floating}"
+  },
+  "control-elevation": {
+    "$type": "string",
+    "$description": "Transparent shadow layer that composes with keyboard focus and validation effects.",
+    "$value": "0 0 transparent"
+  },
+  "control-elevation-solid": {
+    "$type": "string",
+    "$value": "0 0 transparent"
+  },
+  "control-elevation-destructive": {
+    "$type": "string",
+    "$value": "0 0 transparent"
+  },
+  "validation-glow-strength": {
+    "$type": "number",
+    "$value": 1
+  },
+  "validation-border": {
+    "$type": "color",
+    "$value": "{components.input.border-invalid}"
+  },
+  "field-elevation": {
+    "$type": "string",
+    "$value": "0 0 transparent"
+  },
+  "thumb-elevation": {
+    "$type": "shadow",
+    "$value": "{themes.dark.elevation-control}"
+  },
+  "switch-groove": {
+    "$type": "color",
+    "$value": "{themes.dark.border-strong}"
+  },
+  "switch-thumb-rise": {
+    "$type": "number",
+    "$value": 0
+  },
+  "menu-item-elevation": {
+    "$type": "string",
+    "$value": "none"
+  },
+  "floating-fill": {
+    "$type": "color",
+    "$value": "{themes.dark.elevated}"
+  },
+  "floating-backdrop": {
+    "$type": "string",
+    "$value": "none"
+  },
+  "panel-backdrop": {
+    "$type": "string",
+    "$value": "none"
+  }
+}

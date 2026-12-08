@@ -1,5 +1,6 @@
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../lib/utils.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 import { useThemeDefaults } from '../theme.js';
 
 export type ContentGap = 'none' | 'small' | 'normal' | 'section';
@@ -201,9 +202,9 @@ function PageRoot({
       <section
         data-slot="page"
         className={cn(
-          'flex min-w-0 flex-col gap-[var(--rui-section-gap)]',
+          'flex min-w-0 flex-col gap-[var(--rui-component-page-gap)]',
           inset &&
-            'px-[calc(var(--rui-content-padding)+var(--rui-space-1)/2)] py-[var(--rui-content-padding)]',
+            'px-[var(--rui-component-page-padding-x)] py-[var(--rui-component-page-padding-y)]',
           className,
         )}
         {...props}
@@ -248,7 +249,7 @@ function PanelHeader({
       data-slot="panel-header"
       className={cn(
         'flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)]',
-        'border-b border-border p-[var(--rui-content-padding)]',
+        'border-b border-border px-[var(--rui-component-panel-header-padding-x)] py-[var(--rui-component-panel-header-padding-y)]',
         className,
       )}
       {...props}
@@ -277,7 +278,12 @@ function PanelContent({
     <div
       data-slot="panel-body"
       data-flush={flush || undefined}
-      className={cn('min-w-0', !flush && 'p-[var(--rui-content-padding)]', className)}
+      className={cn(
+        'min-w-0',
+        !flush &&
+          'px-[var(--rui-component-panel-body-padding-x)] py-[var(--rui-component-panel-body-padding-y)]',
+        className,
+      )}
       {...props}
     />
   );
@@ -288,7 +294,10 @@ function PanelFooter({ children, className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="panel-footer"
-      className={cn('border-t border-border p-[var(--rui-content-padding)]', className)}
+      className={cn(
+        'border-t border-border px-[var(--rui-component-panel-footer-padding-x)] py-[var(--rui-component-panel-footer-padding-y)]',
+        className,
+      )}
       {...props}
     >
       <Inline>{children}</Inline>
@@ -323,7 +332,7 @@ function PanelRoot({
         aria-labelledby={props['aria-label'] ? undefined : titleId}
         className={cn(
           'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
-          'border border-border bg-card text-card-foreground',
+          panelSurfaceClassName,
           className,
         )}
         {...props}

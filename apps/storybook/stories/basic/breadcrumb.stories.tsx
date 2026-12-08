@@ -1,4 +1,4 @@
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BreadcrumbDemo } from "../../../../packages/ui/src/basic/catalog.js";

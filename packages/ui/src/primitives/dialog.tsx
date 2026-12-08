@@ -1,7 +1,8 @@
 import { ThemePortalScope } from '../theme.js';
+import { popupSurfaceClassName } from '../recipes/index.js';
 import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 
 import { Button } from './button.js';
 import { XIcon } from 'lucide-react';
@@ -30,9 +31,9 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
-      className={cn(
-        'fixed inset-0 isolate z-[var(--rui-z-dialog)] bg-[var(--rui-overlay)] duration-[var(--rui-duration-fast)] supports-backdrop-filter:backdrop-blur-[var(--rui-blur-overlay)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+      className={mergeStateClassName(
         className,
+        'fixed inset-0 isolate z-[var(--rui-z-dialog)] bg-[var(--rui-overlay)] duration-[var(--rui-duration-fast)] supports-backdrop-filter:backdrop-blur-[var(--rui-blur-overlay)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
       )}
       {...props}
     />
@@ -57,20 +58,21 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-variant={variant}
-        className={cn(
+        className={mergeStateClassName(
+          className,
           [
             // Layout
             'group/dialog-content fixed top-1/2 left-1/2 z-[var(--rui-z-dialog)] grid w-full max-w-[calc(100%-var(--rui-space-8))] -translate-x-1/2 -translate-y-1/2',
             // Spacing
             'gap-4',
             // Surface
-            'rounded-xl bg-popover',
+            'rounded-lg bg-popover',
             // Spacing
             'p-4',
             // Typography
             'text-sm text-popover-foreground',
             // Surface
-            'ring-1 ring-foreground/10',
+            popupSurfaceClassName,
             // Motion
             'duration-[var(--rui-duration-fast)]',
             // Surface
@@ -82,8 +84,7 @@ function DialogContent({
           ],
           keepMounted && 'data-closed:hidden',
           variant === 'compact' &&
-            'gap-0 rounded-md p-0 shadow-[var(--rui-shadow-dialog)] sm:max-w-lg',
-          className,
+            'gap-0 rounded-surface p-0 shadow-[var(--rui-shadow-dialog)] sm:max-w-lg',
         )}
         {...props}
       >
@@ -158,9 +159,9 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn(
-        'font-heading text-base leading-none font-medium group-data-[variant=compact]/dialog-content:text-sm group-data-[variant=compact]/dialog-content:leading-[var(--rui-line-interface)] group-data-[variant=compact]/dialog-content:font-semibold',
+      className={mergeStateClassName(
         className,
+        'font-heading text-base leading-none font-medium group-data-[variant=compact]/dialog-content:text-sm group-data-[variant=compact]/dialog-content:leading-[var(--rui-line-interface)] group-data-[variant=compact]/dialog-content:font-semibold',
       )}
       {...props}
     />
@@ -171,9 +172,9 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn(
-        'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
+      className={mergeStateClassName(
         className,
+        'text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground',
       )}
       {...props}
     />

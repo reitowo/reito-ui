@@ -1,9 +1,11 @@
 # TreeTable 树表格
 
-`TreeTable` 在共享表格密度中呈现层级记录。它使用原生 `<table role="treegrid">`、稳定节点 ID 和泛型列渲染器，适合同时需要父子关系与多个数据列的项目、权限或资源列表；纯导航仍使用 TreeView。
+`TreeTable` 在共享表格密度中呈现层级记录。它使用原生 `<table role="treegrid">`、稳定节点 ID 和泛型列渲染器，适合同时需要父子关系与多个数据列的项目、权限或资源列表；纯导航仍使用 Tree。
+
+展开或折叠时，表格随子行增减平滑变化。开启系统的减少动态效果设置后，子行立即更新。
 
 ```tsx
-import { TreeTable, type TreeTableColumn, type TreeTableNode } from '@reito/ui/complex';
+import { TreeTable, type TreeTableColumn, type TreeTableNode } from '@ringkits/ui/complex';
 
 const columns: TreeTableColumn<FileData>[] = [
   { id: 'name', header: '名称', cell: node => node.data.name, filterValue: node => node.data.name },
@@ -45,4 +47,4 @@ columnManager 提供受控或非受控的显隐设置。第一列承载 treegrid
 
 复选归一化始终基于完整的已知树，而不是当前筛选或根分页投影。因此隐藏行保持选择，已选 lazy 父节点加载新子节点后会继续向新子节点级联。宿主更新 nodes 时应保持业务 ID 稳定；已不存在的 ID 不计入显示选择。
 
-[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-treetable-树表格--playground) 在同一 Canvas 中调整选择、展开、查询规则、筛选、列管理、分页、加载与错误；另有父子筛选、受控视图、lazy 成功/失败、跨视图选择等预设。[Lab](http://127.0.0.1:5173/?layer=complex&component=tree-table) 使用同一组件。
+[Storybook 参数调试](http://127.0.0.1:6006/?path=/story/复杂-treetable-树表格--playground) 在同一 Canvas 中调整选择、展开、查询规则、筛选、列管理、分页、加载与错误；另有父子筛选、受控视图、lazy 成功/失败、跨视图选择等预设。

@@ -12,9 +12,9 @@ Workspace 族共 18 个 Story，其中新增宽工作面、窄屏切换、容器
 
 实际查看 Nuxt UI 4.11.1 当前 [DashboardGroup](https://ui.nuxt.com/docs/components/dashboard-group)、[DashboardPanel](https://ui.nuxt.com/docs/components/dashboard-panel)、[DashboardSidebar](https://ui.nuxt.com/docs/components/dashboard-sidebar) 与 [DashboardSidebarToggle](https://ui.nuxt.com/docs/components/dashboard-sidebar-toggle)。截图为 `.logs/references/nuxt-ui-dashboard-group-4.11.1-2026-09-08.png`。
 
-参考用于核对固定溢出边界、Sidebar/Panel 组合、响应式支持面板、显隐入口和持久化职责。Reito UI 的宽布局保持中性平直的三列工作面，导航与检查器使用共享宽度 token，主内容占据余量；窄布局保留同一 DOM 和状态，只展示一个活动槽位。实现没有复制 Vue context、源码、CSS、品牌色、字体、图标或资源。
+参考用于核对固定溢出边界、Sidebar/Panel 组合、响应式支持面板、显隐入口和持久化职责。Ring UI 的宽布局保持中性平直的三列工作面，导航与检查器使用共享宽度 token，主内容占据余量；窄布局保留同一 DOM 和状态，只展示一个活动槽位。实现没有复制 Vue context、源码、CSS、品牌色、字体、图标或资源。
 
-在 1180 × 760 的 dark/compact 宽布局与 430 × 760 的四主题密度窄布局中实际检查：顶栏和面板标题保持短行，辅助列不挤压主工作面，每个内容区在固定外壳内独立滚动，底部状态固定。窄布局的三个 XS 切换按钮保持一行并无水平溢出。Nuxt UI 文档页本身是组件说明而非完整产品工作区，本次只对齐结构和行为；Reito 仍保留更紧凑的 Graphite 间距和自己的三槽 API，不声明视觉等同。
+在 1180 × 760 的 dark/compact 宽布局与 430 × 760 的四主题密度窄布局中实际检查：顶栏和面板标题保持短行，辅助列不挤压主工作面，每个内容区在固定外壳内独立滚动，底部状态固定。窄布局的三个 XS 切换按钮保持一行并无水平溢出。Nuxt UI 文档页本身是组件说明而非完整产品工作区，本次只对齐结构和行为；Ring 仍保留更紧凑的 Graphite 间距和自己的三槽 API，不声明视觉等同。
 
 ## 仓库检查
 

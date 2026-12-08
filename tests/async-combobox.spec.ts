@@ -1,10 +1,11 @@
+import { storybookUrl } from './select-option';
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = '基础-asynccombobox';
+const prefix = '基础-combobox';
 
 async function open(page: Page, story = 'minimum-query', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--remote-${story}&viewMode=story&globals=${globals}`);
   const input = page.getByRole('combobox', { name: '异步查找技术栈', exact: true });
   await expect(input).toBeVisible();
   return input;
@@ -83,7 +84,7 @@ test('disabled and invalid states retain native semantics', async ({ page }) => 
 });
 
 test('Playground changes query rules and disabled state in the same Storybook tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--remote-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   const input = frame.getByRole('combobox', { name: '异步查找技术栈', exact: true });
   await expect(input).toBeVisible({ timeout: 15_000 });
@@ -103,8 +104,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await input.locator('..').evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
   await input.fill('re');
   await expect(page.getByRole('option', { name: /React/ })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/async-combobox/${theme}-${density}.png`, fullPage: true });
 });

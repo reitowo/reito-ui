@@ -1,5 +1,6 @@
+import * as LabelExamples from './label.examples.js';
 import * as React from "react";
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { Trash2 } from "lucide-react";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -137,3 +138,8 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     return <P.FieldGroup className="w-full max-w-lg"><P.Field orientation={args.orientation} data-disabled={args.disabled || undefined} data-invalid={args.invalid || undefined}><P.FieldLabel htmlFor={id}>{args.label}</P.FieldLabel><P.FieldContent><P.Input id={id} defaultValue="研究工作台" disabled={args.disabled} aria-invalid={args.invalid} aria-describedby={id + "-help"} />{args.invalid ? <P.FieldError id={id + "-help"}>{args.error}</P.FieldError> : <P.FieldDescription id={id + "-help"}>{args.description}</P.FieldDescription>}</P.FieldContent></P.Field></P.FieldGroup>;
   },
 };
+
+export const LabelDefault = { ...LabelExamples.Default, name: '标签 · 关联输入框' };
+export const LabelRequired = { ...LabelExamples.Required, name: '标签 · 必填标签' };
+export const LabelDisabled = { ...LabelExamples.Disabled, name: '标签 · 禁用字段标签' };
+export const LabelPlayground = { ...LabelExamples.Playground, name: '标签 · 参数调试' };

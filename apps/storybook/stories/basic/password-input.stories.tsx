@@ -13,7 +13,7 @@ const rules: PasswordRule[] = [
 ];
 
 const meta = { id: "基础-passwordinput",
-  title: "基础/PasswordInput 密码输入",
+  title: "基础/InputPassword 密码输入",
   component: PasswordInput,
   tags: ['autodocs'],
   args: { label: '访问密码' },

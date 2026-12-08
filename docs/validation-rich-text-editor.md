@@ -13,6 +13,6 @@
 
 能力和内容边界核对 [Nuxt UI Editor](https://ui.nuxt.com/docs/components/editor)、[Tiptap 内容模型](https://tiptap.dev/docs/editor/core-concepts/introduction)、[持久化建议](https://tiptap.dev/docs/editor/core-concepts/persistence)与 [Markdown 文档](https://tiptap.dev/docs/editor/markdown)。Nuxt UI 当前说明其 Editor 以 Tiptap 为基础，公开 JSON/HTML/Markdown，并把 toolbar、drag handle、suggestion、mention、emoji、图片和 AI 作为可组合能力；Tiptap 将 JSON 文档树作为内部模型，并明确 Markdown 扩展仍有 Beta 边界。
 
-实际检查了 Nuxt UI 4.11.0 Editor 文档的当前渲染和 Theme 配置：参考使用较宽的 `*:my-5`、`sm:px-8`、正文 `leading-7` 和 3xl/2xl 标题，面向宽文档阅读。Reito 的 dark/light 截图位于 `.logs/rich-text-editor/`；它使用 14px 正文、lg/base 标题、共享内容 padding 和 224px 最小高度，保留紧凑桌面工作面的信息密度。两者都让正文直接成为编辑面并弱化外层装饰；Reito 额外显示当前宿主格式，暂未提供工具栏和媒体节点。
+实际检查了 Nuxt UI 4.11.0 Editor 文档的当前渲染和 Theme 配置：参考使用较宽的 `*:my-5`、`sm:px-8`、正文 `leading-7` 和 3xl/2xl 标题，面向宽文档阅读。Ring 的 dark/light 截图位于 `.logs/rich-text-editor/`；它使用 14px 正文、lg/base 标题、共享内容 padding 和 224px 最小高度，保留紧凑桌面工作面的信息密度。两者都让正文直接成为编辑面并弱化外层装饰；Ring 额外显示当前宿主格式，暂未提供工具栏和媒体节点。
 
 实现没有复制 Nuxt UI 的 Vue 源码、样式、模板或资产。Tiptap 依赖按 MIT 许可使用，版本与许可记录见 `docs/references.md` 和 `packages/ui/THIRD_PARTY_NOTICES.md`。

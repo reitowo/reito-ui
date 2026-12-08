@@ -1,3 +1,4 @@
+import { hoverSurfaceClassName, focusRingBorderlessClassName } from '../recipes/index.js';
 import { Layers3, MoveDown, MoveUp, X } from 'lucide-react';
 import type { GroupingState, Table } from '@tanstack/react-table';
 import { Button } from '../primitives/button.js';
@@ -92,7 +93,7 @@ export function DataTableGroupingMenu<TData>({
                     shift(definition.id, 1);
                   }
                 }}
-                className="grid min-h-[var(--rui-control-height)] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1 rounded-md px-1.5 outline-none hover:bg-muted focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50"
+                className={`grid min-h-[var(--rui-control-height)] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1 rounded-md px-1.5 outline-none ${hoverSurfaceClassName} ${focusRingBorderlessClassName}`}
               >
                 <label className="flex min-w-0 cursor-pointer items-center gap-[var(--rui-content-gap)] text-sm">
                   <Checkbox

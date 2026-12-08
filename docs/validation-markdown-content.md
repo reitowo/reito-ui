@@ -12,7 +12,7 @@
 
 ## 参考与视觉核对
 
-内容模型和安全默认值核对 react-markdown 官方 README；GFM 能力核对 remark-gfm 官方 README；消息与编辑面分层参考 Nuxt UI 当前 Components 目录中的 ChatMessage / ChatMessages / Editor 分类。视觉继续以 Reito Graphite 现有 `Message`、`CodeBlock` 和密度 tokens 为直接基线，没有移植外部产品界面。
+内容模型和安全默认值核对 react-markdown 官方 README；GFM 能力核对 remark-gfm 官方 README；消息与编辑面分层参考 Nuxt UI 当前 Components 目录中的 ChatMessage / ChatMessages / Editor 分类。视觉继续以 Ring Graphite 现有 `Message`、`CodeBlock` 和密度 tokens 为直接基线，没有移植外部产品界面。
 
 人工查看 `.logs/markdown-content/document-dark-compact.png`、`document-light-comfortable.png`、`message-dark-compact.png` 与 `message-light-comfortable.png`：正文维持 14px / 24px，标题只提高一到两级，任务与表格内距紧凑；表格在局部容器滚动，fenced code 只有一层外框，消息没有为各段落重复加卡片。comfortable 密度保留共享 Message 的较大外部间距，内容字号不变。
 

@@ -1,8 +1,8 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 async function open(page: Page, args = '', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtualgrid-虚拟网格--playground&viewMode=story&args=${args}&globals=${globals}`);
+  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-virtualscroller-虚拟滚动--grid&viewMode=story&args=${args}&globals=${globals}`);
   const grid = page.getByRole('grid', { name: '本地二维数据' });
   return { grid, cells: page.getByRole('gridcell'), middle: page.getByRole('button', { name: '定位中间' }), end: page.getByRole('button', { name: '定位右下' }), start: page.getByRole('button', { name: '定位左上' }) };
 }
@@ -11,7 +11,19 @@ test('100000 by 10000 cells keep both axes bounded and retain stable identities'
   const f = await open(page, 'rows:100000;columns:10000');
   await expect(f.grid).toHaveAttribute('aria-rowcount', '100000');
   await expect(f.grid).toHaveAttribute('aria-colcount', '10000');
+  const first = page.getByRole('gridcell', { name: 'R1 · C1', exact: true });
+  await expect(first).toBeVisible();
+  const firstId = await first.getAttribute('id');
+  const cell = await first.boundingBox();
+  expect(await f.grid.evaluate(node => [node.scrollWidth, node.scrollHeight])).toEqual([
+    cell!.width * 10000, cell!.height * 100000,
+  ]);
   expect(await f.cells.count()).toBeLessThan(150);
+  // Finish the initial accessibility scan before jumping tens of thousands of logical rows.
+  await page.waitForFunction(() => {
+    const host = window as Window & { __STORYBOOK_PREVIEW__?: { currentRender?: { phase: string } } };
+    return host.__STORYBOOK_PREVIEW__?.currentRender?.phase === 'finished';
+  });
   await f.middle.click();
   const middle = page.getByText('R50001 · C5001', { exact: true });
   await expect(middle).toBeVisible();
@@ -19,6 +31,8 @@ test('100000 by 10000 cells keep both axes bounded and retain stable identities'
   expect(await f.cells.count()).toBeLessThan(150);
   await f.end.click(); await expect(page.getByText('R100000 · C10000', { exact: true })).toBeVisible();
   await f.start.click(); await expect(page.getByText('R1 · C1', { exact: true })).toBeVisible();
+  await expect(first).toHaveAttribute('id', firstId!);
+  await expect(f.grid).toHaveAttribute('aria-activedescendant', firstId!);
 });
 
 test('keyboard changes the active cell across both axes and reaches corners', async ({ page }) => {
@@ -47,7 +61,7 @@ test('explicit dimensions and range reporting update without replacing the story
 test('empty, loading and error states recover locally', async ({ page }) => {
   await open(page, 'scenario:empty').then(async () => expect(page.getByText('暂无单元格')).toBeVisible());
   await open(page, 'scenario:loading').then(async () => expect(page.getByText('加载中…')).toBeVisible());
-  await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-virtualgrid-虚拟网格--playground&viewMode=story&args=scenario:error');
+  await page.goto('http://127.0.0.1:6007/iframe.html?id=复杂-virtualscroller-虚拟滚动--grid&viewMode=story&args=scenario:error');
   await expect(page.getByRole('alert')).toHaveText('本地二维数据加载失败');
   await page.getByRole('button', { name: '重试' }).click();
   await expect(page.getByText('R1 · C1', { exact: true })).toBeVisible();
@@ -61,14 +75,13 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await first.evaluate(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height }))).toEqual(expected);
   await f.grid.focus(); await f.grid.press('End'); await expect(page.getByText('R1000 · C500', { exact: true })).toBeVisible();
   await f.grid.press('Home'); await expect(page.getByText('R1 · C1', { exact: true })).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/virtual-grid/${theme}-${density}.png`, fullPage: true });
 });
 
 test('Controls resize the grid and change both counts on one Storybook tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-virtualgrid-虚拟网格--playground')}`);
+  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-virtualscroller-虚拟滚动--grid')}`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('gridcell').first()).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared",
+  "type": "registry:ui",
+  "title": "shared",
+  "description": "Ring UI complex module (shared).",
+  "registryDependencies": [
+    "@ringkits/ring-styles",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/shared.ts",
+      "type": "registry:ui",
+      "target": "components/ui/shared.ts",
+      "content": "export { cn as cx } from '@/lib/ring-ui/utils';\n\nexport function formatBytes(bytes: number) {\n  if (bytes < 1024) return `${bytes} B`;\n  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;\n  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;\n}\n"
+    }
+  ]
+}

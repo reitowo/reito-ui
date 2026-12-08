@@ -10,13 +10,13 @@ description: 用 Page、Panel 与基础控件写出第一个不需要应用 CSS 
 ## 1. 主题根与第一个页面
 
 ```tsx
-import '@reito/tokens/css';
-import '@reito/ui/styles.css';
-import { ReitoThemeProvider, Page, Panel, Button } from '@reito/ui/basic';
+import '@ringkits/tokens/css';
+import '@ringkits/ui/styles.css';
+import { RingThemeProvider, Page, Panel, Button } from '@ringkits/ui/basic';
 
 export function App() {
   return (
-    <ReitoThemeProvider root mode="system">
+    <RingThemeProvider root mode="system">
       <Page
         inset
         title="消息工作台"
@@ -25,7 +25,7 @@ export function App() {
       >
         <Panel title="今日待办">…</Panel>
       </Page>
-    </ReitoThemeProvider>
+    </RingThemeProvider>
   );
 }
 ```
@@ -36,7 +36,7 @@ export function App() {
 
 ```tsx
 import { useId, useState } from 'react';
-import { Inline, Panel, Field, FieldLabel, Input, SelectInput, Button } from '@reito/ui/basic';
+import { Inline, Panel, Field, FieldLabel, Input, SelectInput, Button } from '@ringkits/ui/basic';
 
 export function Filters() {
   const id = useId();
@@ -75,7 +75,7 @@ export function Filters() {
 记录放进一个 `Panel flush` 中的 `ItemGroup`，而不是每条一张 Card；没有数据时使用 `Empty`：
 
 ```tsx
-import { Panel, ItemGroup, Item, ItemContent, Heading, Text, Empty, EmptyHeader, EmptyTitle, EmptyDescription } from '@reito/ui/basic';
+import { Panel, ItemGroup, Item, ItemContent, Heading, Text, Empty, EmptyHeader, EmptyTitle, EmptyDescription } from '@ringkits/ui/basic';
 
 export function Records({ items }: { items: { id: string; name: string; summary: string }[] }) {
   return (
@@ -111,4 +111,4 @@ export function Records({ items }: { items: { id: string; name: string; summary:
 - 带侧栏的应用使用 `SidebarProvider → Sidebar → AppShell → WorkspacePreset`，不要用 div 自己拼外壳。详见 [Dashboard 工作面配方](/docs/recipes/dashboard-workspace)。
 - 状态使用公开组件：`Empty`、组件的 `loading`、`Spinner`、`Skeleton`、`FieldError`、`Alert`。
 
-完整规则见 [页面组合与默认主题](/docs/composition) 与 [设计契约](/docs/design-contract)。完整可运行页面见仓库中的 [workbench.tsx](https://github.com/reitowo/reito-ui/blob/main/skills/reito-ui/assets/workbench.tsx)。
+完整规则见 [页面组合与默认主题](/docs/composition) 与 [设计契约](/docs/design-contract)。完整可运行页面见仓库中的 [workbench.tsx](https://github.com/reitowo/ring-ui/blob/main/skills/ring-ui/assets/workbench.tsx)。

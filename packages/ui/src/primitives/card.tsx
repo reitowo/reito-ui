@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from '../lib/utils.js';
+import { panelSurfaceClassName } from '../recipes/index.js';
 
 function Card({
   className,
@@ -19,14 +20,12 @@ function Card({
           // Layout
           'overflow-hidden',
           // Surface
-          'rounded-[var(--rui-component-card-radius)] bg-card',
+          'rounded-[var(--rui-component-card-radius)]',
+          panelSurfaceClassName,
           // Typography
-          'text-sm text-card-foreground',
-          // Surface
-          'ring-1 ring-foreground/10',
+          'text-sm',
           // Child and composition rules
-          '[&>[data-slot=card-header]:not(.border-b):has(+[data-slot=card-content])]:pb-0 [&>[data-slot=card-header]:not(.border-b)+[data-slot=card-content]]:pt-[var(--rui-component-card-text-gap)] *:[img:first-child]:rounded-t-[var(--rui-component-card-radius)]',
-          '*:[img:last-child]:rounded-b-[var(--rui-component-card-radius)]',
+          '[&>[data-slot=card-header]:not(.border-b):has(+[data-slot=card-content])]:pb-0 [&>[data-slot=card-header]:not(.border-b)+[data-slot=card-content]]:pt-[var(--rui-component-card-text-gap)]',
         ],
         className,
       )}
@@ -42,7 +41,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
       className={cn(
         [
           'group/card-header @container/card-header grid auto-rows-min items-start',
-          'gap-[var(--rui-component-card-text-gap)] rounded-t-[var(--rui-component-card-radius)]',
+          'gap-[var(--rui-component-card-text-gap)]',
           'px-[var(--rui-component-card-padding-x)] py-[var(--rui-component-card-padding-y)]',
           'has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]',
         ],
@@ -104,7 +103,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="card-footer"
       className={cn(
-        'flex items-center rounded-b-[var(--rui-component-card-radius)] border-t bg-muted/50 px-[var(--rui-component-card-padding-x)] py-[var(--rui-component-card-padding-y)]',
+        'flex items-center border-t bg-muted/50 px-[var(--rui-component-card-padding-x)] py-[var(--rui-component-card-padding-y)]',
         className,
       )}
       {...props}

@@ -1,0 +1,18 @@
+{
+  "pressed-bg": {
+    "$type": "color",
+    "$value": "{themes.dark.active}",
+    "$description": "Neutral fill for a persistent pressed state.",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.text} 22%, {themes.dark.bg})" }
+    }
+  },
+  "pressed-edge": {
+    "$type": "color",
+    "$value": "{themes.dark.border-strong}",
+    "$description": "Distinct edge for a pressed toggle, including icon-only buttons.",
+    "$extensions": {
+      "ring": { "css": "color-mix(in srgb, {themes.dark.text} 60%, {themes.dark.bg})" }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { scanAccessibility } from './helpers/accessibility';
 
 async function open(page: Page, args = 'manualResolution:true;validationMode:onSubmit', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-asyncform-异步表单--playground&viewMode=story&args=${args}&globals=${globals}`);
+  await page.goto(`http://127.0.0.1:6007/iframe.html?id=复杂-form-表单管理--async-playground&viewMode=story&args=${args}&globals=${globals}`);
   await expect(page.getByRole('form', { name: '异步工作区设置' })).toBeVisible();
   return {
     name: page.getByRole('textbox', { name: '工作区名称', exact: true }),
@@ -55,7 +55,7 @@ test('cross-field errors associate with the field and recover after editing', as
   await confirmation.fill('different@example.com'); await f.save.click(); await f.reply(1).click();
   await expect(confirmation).toHaveAttribute('aria-invalid', 'true');
   await expect(confirmation).toBeFocused();
-  await confirmation.fill('reito@example.com');
+  await confirmation.fill('ring@example.com');
   // After an invalid submit, editing starts revalidation with the current snapshot.
   await f.reply(2).click();
   await expect(page.getByRole('alert')).toHaveCount(0);
@@ -68,15 +68,14 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
     await f.name.fill('已占用'); await f.validate.click(); await f.reply(1).click();
     await expect(page.getByRole('alert')).toHaveText('名称已被占用');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-    const violations = await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { 'region': { enabled: false } } })).violations);
+    const violations = await scanAccessibility(page, { rules: { region: { enabled: false } } });
     expect(violations).toEqual([]);
     await page.screenshot({ path: `.logs/form-async/${theme}-${density}.png`, fullPage: true });
   });
 }
 
 test('Controls update async behavior without changing stories', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-asyncform-异步表单--playground')}`);
+  await page.goto(`http://127.0.0.1:6007/?path=/story/${encodeURIComponent('复杂-form-表单管理--async-playground')}`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('form', { name: '异步工作区设置' })).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();

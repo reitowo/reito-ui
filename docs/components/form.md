@@ -1,12 +1,12 @@
 # Form 表单管理
 
-Form 复用 React Hook Form 的值、字段状态与校验，并使用现有 Graphite Field、Input 和其他控件。入口：`@reito/ui/complex`。工作区新增版本尚未重新打包，已有 0.4.1 tarball 不包含此增量。
+Form 复用 React Hook Form 的值、字段状态与校验，并使用现有 Graphite Field、Input 和其他控件。入口：`@ringkits/ui/complex`。工作区新增版本尚未重新打包，已有 0.4.1 tarball 不包含此增量。
 
 ## 基本用法
 
 ```tsx
-import { Form, FormField, FormError, useForm, schemaResolver } from '@reito/ui/complex';
-import { Input, Button } from '@reito/ui/basic';
+import { Form, FormField, FormError, useForm, schemaResolver } from '@ringkits/ui/complex';
+import { Input, Button } from '@ringkits/ui/basic';
 import { z } from 'zod'; // 消费项目自行选择、安装支持 Standard Schema 的验证库
 
 const schema = z.object({ name: z.string().min(2, '名称至少需要 2 个字符') });
@@ -54,15 +54,15 @@ Schema 的无路径错误使用保留名称 `_form`；不要将 `_form` 或 RHF 
 - Input / Textarea：应用 `{...field} {...controlProps}`。
 - Checkbox / Switch：用 `checked={field.value}`、`onCheckedChange={field.onChange}`，并连接 `name`、`ref`、`onBlur` 和 `controlProps`。
 - Select：Root 接收 `value` / `onValueChange` / `name` / `disabled`；Trigger 接收 `ref` / `onBlur` / `controlProps`。
-- 自定义控件：合并宿主原有的 `aria-describedby`；`field.ref` 必须指向真实输入或可聚焦 Trigger。NumberField / MultiSelect 的高级便捷组件还需要各自的输入 ref / props 通道对齐，不能把根 div ref 当成已完成焦点适配。
+- 自定义控件：合并宿主原有的 `aria-describedby`；`field.ref` 必须指向真实输入或可聚焦 Trigger。NumberField / Combobox multiple 的高级便捷组件还需要各自的输入 ref / props 通道对齐，不能把根 div ref 当成已完成焦点适配。
 
 Form 的临时提交锁只禁用交互，不把临时 pending 写到 Controller.disabled，以免 RHF 从提交 payload 移除值。主动配置字段级 `disabled` 则沿用 RHF 的数据省略语义。
 
 ## Storybook 与范围
 
-[参数调试](http://127.0.0.1:6006/?path=/story/复杂-form-表单管理--playground) 可在同页改变 disabled、校验模式、说明文字及本地提交结果。预设覆盖成功、失败、字段错误、异步校验、嵌套数组、Select/Switch 和 schema 值转换；[Lab](http://127.0.0.1:5173/?layer=complex&component=form) 使用同一演示。
+[参数调试](http://127.0.0.1:6006/?path=/story/复杂-form-表单管理--playground) 可在同页改变 disabled、校验模式、说明文字及本地提交结果。预设覆盖成功、失败、字段错误、异步校验、嵌套数组、Select/Switch 和 schema 值转换。
 
-FORM-01 至 FORM-04 已分项验收；异步状态见 [AsyncForm](async-form.md)，条件字段见 [动态配方](dynamic-form.md)，结果按 [账本](../component-completion.md) 单独记录。宿主执行网络请求、权限与持久化；本地示例没有连接服务。
+FORM-01 至 FORM-04 已分项验收；条件字段见 [动态配方](dynamic-form.md)，结果按 [账本](../component-completion.md) 单独记录。宿主执行网络请求、权限与持久化；本地示例没有连接服务。
 
 ## 嵌套与数组配方
 
@@ -85,3 +85,7 @@ contacts.fields.map((item, index) => (
 - `readOnly` 配方保留可聚焦只读输入并禁用结构操作和提交；`disabled` 使用 Form 的禁用 fieldset。加载/保存互斥与异常恢复沿用 Form / AsyncForm 契约。
 
 依赖与来源：[React Hook Form](https://github.com/react-hook-form/react-hook-form)、[官方 resolvers](https://github.com/react-hook-form/resolvers)、[Standard Schema](https://github.com/standard-schema/standard-schema)、[Nuxt Form](https://ui.nuxt.com/docs/components/form)、[PrimeVue Forms](https://primevue.dev/forms/)。验证结果见 [Form 验收记录](../validation-form.md)。
+
+## 异步校验与横向字段
+
+`<Form handle={handle} onSubmit={save}>` 接受 `useAsyncForm` 的返回值，沿用其取消过期校验、重置及提交逻辑。使用 React Hook Form 实例时传 `form={form}`。`FormField orientation="horizontal"` 可以让开关与标签同排。校验器接受 Standard Schema。[Nuxt UI Form](https://ui.nuxt.com/docs/components/form) · [PrimeVue Forms](https://primevue.dev/forms/)

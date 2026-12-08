@@ -1,26 +1,26 @@
 # 动态主题与配色说明页
 
-本地入口：`/?view=theme-guide`。已从示意作用域升级为 `ReitoThemeProvider` 和组件 `color` API；这属于当前工作区实现，尚未发新版 npm 包。组件总览、组件详情和首页共享配色偏好，顶部调色入口可以即时调整颜色，不重建示例状态。
+本地入口：`/?view=theme-guide`。已从示意作用域升级为 `RingThemeProvider` 和组件 `color` API；这属于当前工作区实现，尚未发新版 npm 包。组件总览、组件详情和首页共享配色偏好，顶部调色入口可以即时调整颜色，不重建示例状态。
 
 ## 配色范围
 
-- 工作面中性色系：Graphite、Gray、Zinc、Slate、Stone、Neutral。Graphite 保留本库原创灰阶；其他五套使用命名中性色阶。
-- 主色：灰白，或 Red、Orange、Amber、Yellow、Lime、Green、Emerald、Teal、Cyan、Sky、Blue、Indigo、Violet、Purple、Fuchsia、Pink、Rose。
-- 22 套命名色板均包含 50–950 的 11 个色阶，定义在 tokens.json 的 colorScales。colorThemes 存放本库深浅模式的语义映射。构建输出 `@reito/tokens/themes`，运行时与 CSS 来自同一源。
+- 工作面中性色系：石墨（graphite）、冷灰（gray）、锌灰（zinc）、岩灰（slate）、暖灰（stone）、中性灰（neutral）。Graphite 保留本库原创灰阶；其他五套使用命名中性色阶。
+- 主色：灰白（neutral），或红色（red）、橙色（orange）、琥珀（amber）、黄色（yellow）、青柠（lime）、绿色（green）、翠绿（emerald）、蓝绿（teal）、青色（cyan）、天蓝（sky）、蓝色（blue）、靛蓝（indigo）、紫罗兰（violet）、紫色（purple）、品红（fuchsia）、粉色（pink）、玫红（rose）。
+- 22 套命名色板均包含 50–950 的 11 个色阶，定义在 tokens.json 的 colorScales。colorThemes 存放本库深浅模式的语义映射。构建输出 `@ringkits/tokens/themes`，运行时与 CSS 来自同一源。
 - `colors.success / warning / danger / info` 可以分别指定彩色板；它们和 primary 独立。shadcn 的 accent 仍是中性交互底色，info 对应信息语义色。
 - 当前不包含任意 HEX 输入、自动生成品牌色阶或用户自定义色阶注册接口。
 
 ```tsx
-import { ReitoThemeProvider, Button, Badge, Switch } from '@reito/ui/basic';
-import '@reito/tokens/css';
-import '@reito/ui/styles.css';
+import { RingThemeProvider, Button, Badge, Switch } from '@ringkits/ui/basic';
+import '@ringkits/tokens/css';
+import '@ringkits/ui/styles.css';
 
-<ReitoThemeProvider root mode="system" colors={{ primary: 'violet', neutral: 'zinc' }}>
+<RingThemeProvider root mode="system" colors={{ primary: 'violet', neutral: 'zinc' }}>
   <Button>跟随主题</Button>
   <Button color="green" variant="outline">独立绿色</Button>
   <Badge color="success" variant="secondary">已完成</Badge>
   <Switch color="primary" />
-</ReitoThemeProvider>
+</RingThemeProvider>
 ```
 
 ## 代码化全局主题与局部 Theme
@@ -28,11 +28,11 @@ import '@reito/ui/styles.css';
 全局主题写在一个 TS 模块里，用 `createTheme` 生成类型化预设，再交给根 Provider 的 `theme`。
 思路对应 PrimeVue `definePreset(base, overrides)` 与 Nuxt UI `app.config`：预设可以多层叠加，
 后面的层覆盖前面的层；colors 和组件默认值按字段合并，tokens 按组件合并，不重新实现一套 token。
-`tokens` 仍是 `@reito/tokens` 生成的 `ThemeTokenOverrides`，键名有类型检查。
+`tokens` 仍是 `@ringkits/tokens` 生成的 `ThemeTokenOverrides`，键名有类型检查。
 
 ```tsx
 // theme.ts
-import { createTheme } from '@reito/ui/basic';
+import { createTheme } from '@ringkits/ui/basic';
 
 export const baseTheme = createTheme({
   colors: { primary: 'violet', neutral: 'zinc' },
@@ -43,9 +43,9 @@ export const productTheme = createTheme(baseTheme, {
 });
 
 // main.tsx
-<ReitoThemeProvider root mode="system" theme={productTheme}>
+<RingThemeProvider root mode="system" theme={productTheme}>
   <App />
-</ReitoThemeProvider>
+</RingThemeProvider>
 ```
 
 `Theme` 是局部作用域，只影响子树（对应 Nuxt UI `UTheme`）。它与 Provider 接受同样的
@@ -69,23 +69,23 @@ export const productTheme = createTheme(baseTheme, {
 
 圆角采用 [Nuxt UI 的 `--ui-radius` 模型](https://ui.nuxt.com/docs/getting-started/theme/css-variables#radius)：一个基准变量 `--rui-radius`（token `foundation.radius`，默认 `0.25rem` = 4px，与 Nuxt 默认一致），阶梯中每一级都是 `calc(var(--rui-radius) * k)`。修改基准即可同步缩放控件、表面、菜单、弹层与对话框，不需要逐组件写 CSS。`radius-full`（9999px）不随基准变化，胶囊与圆形动作保持全圆。
 
-| Reito 级 | 倍数 | 默认 | 对应 Nuxt 级 | 角色 / 典型使用 |
+| Ring 级 | 倍数 | 默认 | 对应 Nuxt 级 | 角色 / 典型使用 |
 | --- | --- | --- | --- | --- |
-| `radius-2xs` | × 0.5 | 2px | xs | kbd 等行内标记 |
-| `radius-xs` | × 1 | 4px | sm | Checkbox、菜单条目、Tailwind `rounded` |
-| `radius-sm` | × 1.5 | 6px | md | **`radius-control`**：Button、Input、Select、Textarea、Toggle |
-| `radius-md` | × 2 | 8px | lg | **`radius-surface`**：Card、面板、菜单弹层 |
-| `radius-lg` | × 3 | 12px | xl | Popover、较大面板 |
-| `radius-composer` | × 3.5 | 14px | — | 会话 composer、Dialog（Tailwind `rounded-xl`） |
+| `radius-2xs` | × 0.5 | 2px | — | 紧凑标记 |
+| `radius-xs` | × 1 | 4px | xs、默认 | Checkbox、键盘提示等小件 |
+| `radius-sm` | × 1.5 | 6px | sm | **`radius-control`**：Button、Input、Select、Textarea、Toggle |
+| `radius-md` | × 2 | 8px | md | **`radius-surface`**：Card、面板、菜单弹层 |
+| `radius-lg` | × 3 | 12px | lg | 默认对话框、较大面板 |
+| `radius-composer` | × 3.5 | 14px | xl | 会话 composer |
 | `radius-2xl` / `radius-3xl` | × 4 / × 6 | 16 / 24px | 2xl / 3xl | 大型展示面 |
 
-倍数集合与 Nuxt 相同（0.5、1、1.5、2、3、4、6），只是 Reito 保留了既有的级名：控件一直是 6px 的 `sm`、表面是 8px 的 `md`，因此级名比 Nuxt 高一级。这样选择基准后默认视觉不变，已有 `--rui-radius-*`、`rounded-*` 和组件 token 的使用方无需迁移。Tailwind 的 `rounded-*` 通过生成桥接指向同一组变量；另有 `rounded-control` / `rounded-surface` 直接引用角色。
+倍数集合与 Nuxt 相同（0.5、1、1.5、2、3、4、6），只是 Ring 保留了既有的级名：控件一直是 6px 的 `sm`、表面是 8px 的 `md`，因此级名比 Nuxt 高一级。这样选择基准后默认视觉不变，已有 `--rui-radius-*`、`rounded-*` 和组件 token 的使用方无需迁移。Tailwind 的 `rounded-*` 通过生成桥接指向同一组变量；另有 `rounded-control` / `rounded-surface` 直接引用角色。贴近外框的内角按实际缩进计算，外框为 8px、内缩 4px 时，内角为 4px。实体边框计入缩进。拼接控件的中间接缝为直角。
 
 ```tsx
 // 一个旋钮：控件 9px、表面 12px、菜单条目 6px……
-<ReitoThemeProvider root radius="0.375rem">…</ReitoThemeProvider>
+<RingThemeProvider root radius="0.375rem">…</RingThemeProvider>
 // 等价的类型化 token 覆盖
-<ReitoThemeProvider tokens={{ semantic: { radius: '0.375rem' } }}>…</ReitoThemeProvider>
+<RingThemeProvider tokens={{ semantic: { radius: '0.375rem' } }}>…</RingThemeProvider>
 ```
 
 纯 CSS 宿主可以在 `:root`（或带 `data-theme` / `data-density` 的作用域）上设置 `--rui-radius`；这些作用域会重新绑定阶梯。CSS 自定义属性在声明处求值，因此在普通子元素上只改基准不会传播到已在祖先上计算好的阶梯，请使用 Provider 或上述作用域。需要只改某一角色时，仍可覆盖 `radius-control`、`radius-surface` 或组件 token（如 `components.card.radius`）。
@@ -96,7 +96,7 @@ Provider 默认仅影响自身子树；root 同时设置 html 的主题、密度
 
 `Button / Badge / Switch / Checkbox / RadioGroup / Slider / Progress / Toggle` 支持独立 color。Button 与 Badge 的颜色独立于 variant：实心、柔和、描边、轻量和链接复用共享配色规则；destructive 保留危险状态含义。其他复杂和 AI 组件通过共享语义变量继承全局或局部主题，不宣称每个复合组件都有独立 color 参数。
 
-Dialog、AlertDialog、Sheet、Select、Combobox、DropdownMenu、ContextMenu、Popover、Tooltip、HoverCard、NavigationMenu（Menubar 使用共享菜单 Portal）传递最近的 React 主题。作用域使用 display: contents，不增加布局容器。根作用域继承 html token，避免重复密度声明挡住宿主的运行时 padding 覆盖。局部主题明确重绑语义别名与文字色；dark variant 使用扁平选择器（不再使用 @scope：嵌套 @scope 在生产构建展开后会丢失 utility 选择器，导致 Pages 上 `dark:` 样式失效），最近的主题作用域优先，支持 深色 → 浅色 → 深色 三层嵌套，防止深色祖先污染局部浅色组件。独立组件色使用 CSS light-dark 随所在作用域解析。目标是支持这些 CSS 能力的现代浏览器。
+Dialog、AlertDialog、Sheet、Select、Combobox、DropdownMenu、ContextMenu、Popover、Tooltip、HoverCard、NavigationMenu（Menubar 使用共享菜单 Portal）传递最近的 React 主题。作用域使用 display: contents，不增加布局容器。根作用域继承 html token，避免重复密度声明挡住宿主的运行时 padding 覆盖。局部主题明确重绑语义别名与文字色；dark 与 dense 工具类通过 CSS 容器样式查询读取最近作用域的模式。多层交替嵌套和弹层都使用相同规则。独立组件色通过 CSS light-dark 解析。
 
 ## 来源与实际视觉检查
 

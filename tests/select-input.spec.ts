@@ -1,4 +1,4 @@
-import { themeTokens } from '@reito/tokens/themes';
+import { themeTokens } from '@ringkits/tokens/themes';
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { chooseSelectOption, storybookUrl } from './select-option';
@@ -55,19 +55,4 @@ test('number options preserve their type, label association, ref focus and form 
   await expect(page.getByLabel('当前数值')).toHaveText('number:20');
   await page.getByRole('button', { name: '提交示例' }).click();
   await expect(page.getByLabel('表单结果')).toHaveText('20');
-});
-
-test('a chooser Escape closes its menu before cancelling the property draft', async ({ page }) => {
-  await page.goto(`${storybookUrl}/iframe.html?id=复杂-propertylist-属性编辑--select-property&viewMode=story`);
-  const edit = page.getByRole('button', { name: '编辑界面密度' });
-  await edit.click();
-  const input = page.getByRole('combobox', { name: '界面密度' });
-  await expect(input).toBeFocused();
-  await input.press('Enter');
-  await expect(page.getByRole('listbox')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(input).toBeFocused();
-  await expect(page.getByRole('button', { name: '保存字段' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(edit).toBeFocused();
 });

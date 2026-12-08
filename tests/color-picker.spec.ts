@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-colorpicker';
 
@@ -111,8 +111,8 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   expect(await input.evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
   await page.getByRole('button', { name: '打开颜色选择器' }).click();
   await expect(page.locator('[data-slot="color-picker-panel"]')).toBeVisible();
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  await expect(page.locator('[data-slot=popover-content]')).toHaveCSS('opacity', '1');
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/color-picker/${theme}-${density}.png`, fullPage: true });
 });

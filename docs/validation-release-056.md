@@ -9,9 +9,9 @@ The surface test now checks approved menu geometry (13px text, 28/36px rows)
 and the 4px ScrollArea edge, overriding its component padding-y token. The shared
 horizontal role, scroll geometry, keyboard movement and fixed-edge assertions
 remain. Storybook URLs can be set through
-REITO_STORYBOOK_URL so a release checkout can use separate local servers without
+RING_STORYBOOK_URL so a release checkout can use separate local servers without
 stopping the user's Lab or Storybook. The CI configuration now starts Workbench
-for the numeric breakpoint contract; REITO_WORKBENCH_URL allows local isolation.
+for the numeric breakpoint contract; RING_WORKBENCH_URL allows local isolation.
 The manual Tabs axe scan waits only for an already-running scan; actual
 violations and other errors still fail.
 

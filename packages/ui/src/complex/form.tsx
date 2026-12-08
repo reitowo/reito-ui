@@ -1,3 +1,4 @@
+import { isComposingKey } from '../lib/keyboard.js';
 import {
   createContext,
   useCallback,
@@ -7,16 +8,19 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentProps,
   type ReactNode,
 } from 'react';
 import {
   FormProvider,
   useController,
+  useForm as useRHF,
   useFormContext,
   type ControllerProps,
   type ControllerRenderProps,
   type ControllerFieldState,
+  type DefaultValues,
   type FieldPath,
   type FieldValues,
   type FormState,
@@ -24,6 +28,7 @@ import {
   type SubmitHandler,
   type UseFormReturn,
 } from 'react-hook-form';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 import {
   Field,
   FieldContent,
@@ -32,6 +37,7 @@ import {
   FieldLabel,
 } from '../primitives/field.js';
 import { cn } from '../lib/utils.js';
+import { createAsyncFormController } from './async-form-controller.js';
 
 export { useForm, useFormContext, useFormState, useWatch, useFieldArray } from 'react-hook-form';
 export type {
@@ -61,9 +67,28 @@ export interface FormProps<T extends FieldValues, Context = unknown, Output = T>
 }
 
 /** RHF owns values/validation. This boundary serializes validation + submission and preserves failed drafts. */
-export function Form<T extends FieldValues, Context = unknown, Output = T>({
-  ...props
-}: FormProps<T, Context, Output>) {
+export function Form<T extends FieldValues, Context = unknown, Output = T>(
+  props: FormProps<T, Context, Output>,
+): React.JSX.Element;
+export function Form<T extends FieldValues, Output = T>(
+  props: AsyncFormProps<T, Output>,
+): React.JSX.Element;
+export function Form<T extends FieldValues, Context = unknown, Output = T>(
+  props: FormProps<T, Context, Output> | AsyncFormProps<T, Output>,
+) {
+  if ('handle' in props) {
+    const { handle, onSubmit, onInvalid, ...frame } = props;
+    return (
+      <FormFrame
+        {...frame}
+        form={handle.form}
+        onSubmit={() => {}}
+        submitForm={() => handle.submit(onSubmit, onInvalid)}
+        resetForm={handle.reset}
+        onFieldBlur={handle.blur}
+      />
+    );
+  }
   return <FormFrame {...props} />;
 }
 
@@ -157,10 +182,7 @@ export function FormFrame<T extends FieldValues, Context = unknown, Output = T>(
             onCompositionEndCapture?.(event);
           }}
           onKeyDownCapture={(event) => {
-            if (
-              event.key === 'Enter' &&
-              (composing.current || event.nativeEvent.isComposing || event.keyCode === 229)
-            )
+            if (event.key === 'Enter' && (composing.current || isComposingKey(event.nativeEvent)))
               event.preventDefault();
             onKeyDownCapture?.(event);
           }}
@@ -239,6 +261,7 @@ export type FormFieldProps<
   Output = T,
 > = Omit<ControllerProps<T, Name, Output>, 'render'> & {
   label: ReactNode;
+  orientation?: 'horizontal' | 'vertical';
   description?: ReactNode;
   required?: boolean;
   id?: string;
@@ -256,6 +279,7 @@ export function FormField<
   description,
   required,
   id: suppliedId,
+  orientation,
   className,
   render,
   ...controllerProps
@@ -279,12 +303,19 @@ export function FormField<
     'aria-required': required || undefined,
   };
   return (
-    <Field data-invalid={!!error} data-disabled={controlProps.disabled} className={className}>
+    <Field
+      orientation={orientation}
+      data-invalid={!!error}
+      data-disabled={controlProps.disabled}
+      className={className}
+    >
       <FieldLabel htmlFor={id}>
         {label}
         {required && <span aria-hidden="true">*</span>}
       </FieldLabel>
-      <FieldContent>
+      <FieldContent
+        className={orientation === 'horizontal' ? 'order-first flex-none items-start' : undefined}
+      >
         {render({
           ...controller,
           field: {
@@ -321,3 +352,137 @@ export function FormError({ className, ...props }: ComponentProps<'div'>) {
     </FieldError>
   );
 }
+
+export type AsyncValidationMode = 'onSubmit' | 'onBlur' | 'onChange' | 'onTouched' | 'all';
+export interface AsyncFormOptions<Input extends FieldValues, Output = Input> {
+  defaultValues: Input;
+  /** A new object is a new record/baseline, even when its field values are equal. */
+  values?: Input;
+  mode?: AsyncValidationMode;
+  reValidateMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /** Change when validation dependencies outside field values change. */
+  validationKey?: unknown;
+  validate: (
+    values: Input,
+    context: { signal: AbortSignal; reason: 'change' | 'blur' | 'submit' | 'manual' },
+  ) => StandardSchemaV1.Result<Output> | Promise<StandardSchemaV1.Result<Output>>;
+}
+
+/** RHF manages fields; the coordinator owns asynchronous validation and submission state. */
+export function useAsyncForm<Input extends FieldValues, Output = Input>(
+  options: AsyncFormOptions<Input, Output>,
+) {
+  const latest = useRef(options);
+  latest.current = options;
+  const baseline = useRef(options.values ?? options.defaultValues);
+  const form = useRHF<Input>({
+    defaultValues: baseline.current as DefaultValues<Input>,
+    mode: 'onSubmit',
+  });
+  const resetting = useRef(false);
+  const touched = useRef(new Set<string>());
+  const [controller] = useState(() =>
+    createAsyncFormController<Input, Output>({
+      getValues: () => form.getValues(),
+      validate: (values, context) => latest.current.validate(values, context),
+      setIssues: (issues) => {
+        form.clearErrors();
+        const seen = new Set<string>();
+        for (const issue of issues) {
+          const name =
+            issue.path
+              ?.map((segment) => (typeof segment === 'object' ? segment.key : segment))
+              .join('.') || '_form';
+          if (!seen.has(name))
+            form.setError(name as FieldPath<Input>, { type: 'async', message: issue.message });
+          seen.add(name);
+        }
+      },
+    }),
+  );
+  const state = useSyncExternalStore(
+    controller.subscribe,
+    controller.getSnapshot,
+    controller.getSnapshot,
+  );
+  const reset = useCallback(
+    (values?: Input) => {
+      resetting.current = true;
+      controller.reset();
+      touched.current.clear();
+      if (values !== undefined) baseline.current = values;
+      form.reset(baseline.current);
+      resetting.current = false;
+    },
+    [controller, form],
+  );
+  const external = useRef(options.values);
+  const validationKey = useRef(options.validationKey);
+  useLayoutEffect(() => {
+    if (!Object.is(validationKey.current, options.validationKey)) {
+      validationKey.current = options.validationKey;
+      controller.invalidate();
+    }
+  }, [options.validationKey, controller]);
+  useLayoutEffect(() => {
+    if (external.current !== options.values) {
+      external.current = options.values;
+      reset(options.values ?? options.defaultValues);
+    }
+  }, [options.values, options.defaultValues, reset]);
+  useEffect(() => {
+    const subscription = form.watch((_values, event) => {
+      if (resetting.current) return;
+      controller.change();
+      const current = latest.current;
+      const mode = controller.getSnapshot().isSubmitted
+        ? (current.reValidateMode ?? 'onChange')
+        : (current.mode ?? 'onBlur');
+      if (
+        mode === 'onChange' ||
+        mode === 'all' ||
+        (mode === 'onTouched' && !!event.name && touched.current.has(event.name))
+      )
+        void controller.validate('change');
+    });
+    return () => {
+      subscription.unsubscribe();
+      controller.invalidate();
+    };
+  }, [controller, form]);
+  const blur = useCallback(
+    (name: string) => {
+      touched.current.add(name);
+      const current = latest.current;
+      const mode = controller.getSnapshot().isSubmitted
+        ? (current.reValidateMode ?? 'onChange')
+        : (current.mode ?? 'onBlur');
+      if (mode === 'onBlur' || mode === 'onTouched' || mode === 'all') {
+        controller.blur();
+        void controller.validate('blur');
+      }
+    },
+    [controller],
+  );
+  return {
+    form,
+    state,
+    reset,
+    blur,
+    validate: controller.validate,
+    submit: controller.submit,
+    invalidate: controller.invalidate,
+  };
+}
+
+export type AsyncFormHandle<Input extends FieldValues, Output = Input> = ReturnType<
+  typeof useAsyncForm<Input, Output>
+>;
+export type AsyncFormProps<Input extends FieldValues, Output = Input> = Omit<
+  FormProps<Input>,
+  'form' | 'onSubmit' | 'onInvalid'
+> & {
+  handle: AsyncFormHandle<Input, Output>;
+  onSubmit: Parameters<AsyncFormHandle<Input, Output>['submit']>[0];
+  onInvalid?: Parameters<AsyncFormHandle<Input, Output>['submit']>[1];
+};

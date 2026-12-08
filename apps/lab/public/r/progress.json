@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "数值进度、标签与重置操作。",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@ringkits/ring-recipes",
+    "@ringkits/ring-styles",
+    "@ringkits/ring-theme",
+    "@ringkits/ring-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ringkits/components/ui/progress.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/progress.tsx",
+      "content": "import { useThemeColor, type ThemeColor } from '@/lib/ring-ui/theme';\nimport { Progress as ProgressPrimitive } from '@base-ui/react/progress';\nimport { fieldElevationClassName } from '@/lib/ring-ui/recipes';\nimport { mergeStateClassName } from '@/lib/ring-ui/utils';\n\nfunction Progress({\n  className,\n  color,\n  style,\n  children,\n  value,\n  ...props\n}: Omit<ProgressPrimitive.Root.Props, 'color'> & { color?: ThemeColor }) {\n  const colorStyle = useThemeColor(color);\n  return (\n    <ProgressPrimitive.Root\n      value={value}\n      data-rui-color={color}\n      style={\n        typeof style === 'function'\n          ? (state) => ({ ...colorStyle, ...style(state) })\n          : { ...colorStyle, ...style }\n      }\n      data-slot=\"progress\"\n      className={mergeStateClassName(className, 'flex flex-wrap gap-3')}\n      {...props}\n    >\n      {children}\n      <ProgressTrack>\n        <ProgressIndicator />\n      </ProgressTrack>\n    </ProgressPrimitive.Root>\n  );\n}\n\nfunction ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {\n  return (\n    <ProgressPrimitive.Track\n      className={mergeStateClassName(\n        className,\n        'relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted',\n        fieldElevationClassName,\n      )}\n      data-slot=\"progress-track\"\n      {...props}\n    />\n  );\n}\n\nfunction ProgressIndicator({ className, ...props }: ProgressPrimitive.Indicator.Props) {\n  return (\n    <ProgressPrimitive.Indicator\n      data-slot=\"progress-indicator\"\n      className={mergeStateClassName(\n        className,\n        'h-full bg-primary transition-[width] duration-[var(--rui-motion-duration)] ease-[var(--rui-motion-easing)] motion-reduce:transition-none',\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {\n  return (\n    <ProgressPrimitive.Label\n      className={mergeStateClassName(className, 'text-sm font-medium')}\n      data-slot=\"progress-label\"\n      {...props}\n    />\n  );\n}\n\nfunction ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {\n  return (\n    <ProgressPrimitive.Value\n      className={mergeStateClassName(\n        className,\n        'ml-auto text-sm text-muted-foreground tabular-nums',\n      )}\n      data-slot=\"progress-value\"\n      {...props}\n    />\n  );\n}\n\nexport { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue };\n"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 `ColorInput` 用于颜色文本提交，`ColorPicker` 在同一字段契约上增加色板。两者接受 HEX、RGB(A) 与 HSL(A) 输入，并按 `format="hex" | "rgb" | "hsl"` 输出稳定格式。
 
 ```tsx
-import { ColorPicker } from '@reito/ui/basic';
+import { ColorPicker } from '@ringkits/ui/basic';
 
 export function AccentColor() {
   const [color, setColor] = useState('#4F7DFFFF');

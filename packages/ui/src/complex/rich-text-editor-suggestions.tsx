@@ -1,3 +1,5 @@
+import { popupSurfaceClassName } from '../recipes/index.js';
+import { isComposingKey } from '../lib/keyboard.js';
 import { Extension, type Editor, type Range } from '@tiptap/core';
 import { Mention } from '@tiptap/extension-mention';
 import { PluginKey } from '@tiptap/pm/state';
@@ -201,7 +203,7 @@ function createSuggestionRenderer(kind: 'mention' | 'slash', idPrefix: string) {
         role="listbox"
         aria-label={kind === 'mention' ? '提及建议' : '斜杠命令'}
         aria-busy={props.loading || undefined}
-        className="z-[var(--rui-z-popover)] max-h-[var(--rui-preview-min-height)] w-[var(--rui-container-xs)] max-w-[calc(100vw-var(--rui-space-8))] overflow-auto rounded-lg bg-popover p-[var(--rui-space-1)] text-popover-foreground shadow-md ring-1 ring-foreground/10"
+        className={`z-[var(--rui-z-popover)] max-h-[var(--rui-preview-min-height)] w-[var(--rui-container-xs)] max-w-[calc(100vw-var(--rui-space-8))] overflow-auto rounded-[var(--rui-component-menu-popup-radius)] bg-popover px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)] text-popover-foreground ${popupSurfaceClassName}`}
       >
         <div className="flex min-h-[var(--rui-control-height-xs)] items-center px-[var(--rui-space-2)] font-mono text-xs text-muted-foreground">
           {kind === 'mention' ? `@${props.query}` : `/${props.query}`}
@@ -233,7 +235,7 @@ function createSuggestionRenderer(kind: 'mention' | 'slash', idPrefix: string) {
               variant="ghost"
               size="sm"
               tabIndex={-1}
-              className="h-auto min-h-[var(--rui-control-height)] w-full justify-start px-[var(--rui-space-2)] text-left data-[active=true]:bg-accent"
+              className="h-auto min-h-[var(--rui-control-height)] w-full justify-start rounded-[var(--rui-component-menu-item-radius)] rui-material-item px-[var(--rui-space-2)] text-left data-[active=true]:bg-accent data-[active=true]:shadow-[var(--rui-menu-item-elevation)]"
               data-active={index === activeIndex || undefined}
               onPointerEnter={() => {
                 activeIndex = index;
@@ -274,7 +276,7 @@ function createSuggestionRenderer(kind: 'mention' | 'slash', idPrefix: string) {
     },
     onKeyDown({ event }: { event: KeyboardEvent }) {
       if (!current) return false;
-      if (event.isComposing || event.keyCode === 229) return false;
+      if (isComposingKey(event)) return false;
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         activeIndex = nextEnabled(current.items, activeIndex, event.key === 'ArrowDown' ? 1 : -1);

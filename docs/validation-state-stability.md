@@ -138,7 +138,7 @@
 | complex/tree-table | 选择全部层级行 | 309 → 309 | 操作前后预览高度不变 |
 | complex/transfer | 搜索可用权限 | 319.875 → 319.875 | 操作前后预览高度不变 |
 | complex/sortable-list | 置顶 | 361.5 → 361.5 | 操作前后预览高度不变 |
-| complex/organization-chart | 折叠 Reito | 352.5 → 167.5 | 折叠组织层级 |
+| complex/organization-chart | 折叠 Ring | 352.5 → 167.5 | 折叠组织层级 |
 | complex/terminal-prompt | 清除命令记录 | 351 → 351 | 操作前后预览高度不变 |
 | complex/rich-text-editor | 粗体 | 371 → 371 | 操作前后预览高度不变 |
 | complex/data-table | 筛选本地任务 | 319 → 319 | 操作前后预览高度不变 |

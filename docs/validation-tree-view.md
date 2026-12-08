@@ -15,6 +15,6 @@
 
 行为依据 [W3C WAI-ARIA APG Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) 的单选纵向树键盘和角色要求；能力与视觉工作面检查 [PrimeVue 5 Tree](https://primevue.dev/tree/) 的 Basic、Controlled 与 Accessibility 说明。检查日为 2026-09-07，参考页面为浅色文档工作面。
 
-四张窄屏结果：[深色紧凑](../.logs/tree-view/dark-compact.png)、[深色舒适](../.logs/tree-view/dark-comfortable.png)、[浅色紧凑](../.logs/tree-view/light-compact.png)、[浅色舒适](../.logs/tree-view/light-comfortable.png)。Reito UI 保留 Cursor 风格的轻量文件行、细层级线和中性选中面；未采用 PrimeVue 的主题资产、复选外观或宽卡片容器。
+四张窄屏结果：[深色紧凑](../.logs/tree-view/dark-compact.png)、[深色舒适](../.logs/tree-view/dark-comfortable.png)、[浅色紧凑](../.logs/tree-view/light-compact.png)、[浅色舒适](../.logs/tree-view/light-comfortable.png)。Ring UI 保留 Cursor 风格的轻量文件行、细层级线和中性选中面；未采用 PrimeVue 的主题资产、复选外观或宽卡片容器。
 
 本项是原创 React 实现，没有新增运行依赖。节点数据、路由/文件打开和持久化由宿主负责；多选复选、异步加载和重排仍按 TREE-02 至 TREE-04 分项验收。

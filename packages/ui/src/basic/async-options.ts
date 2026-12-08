@@ -93,8 +93,8 @@ export function useAsyncOptions({
         setLoadError(undefined);
         setOptions([]);
         setResultQuery(null);
-        void loaderRef
-          .current(query, { signal: controller.signal })
+        void Promise.resolve()
+          .then(() => loaderRef.current(query, { signal: controller.signal }))
           .then((result) => {
             if (controller.signal.aborted || requestId.current !== currentRequest) return;
             for (const option of result) cache.current.set(option.value, option);

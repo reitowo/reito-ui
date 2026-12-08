@@ -1,8 +1,15 @@
+import {
+  disabledClassName,
+  focusRingClassName,
+  hoverSurfaceClassName,
+  interactiveItemTransitionClassName,
+  popupSurfaceClassName,
+} from '../recipes/index.js';
 import { ThemePortalScope } from '../theme.js';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
 import { cva } from 'class-variance-authority';
-import { cn } from '../lib/utils.js';
+import { cn, mergeStateClassName } from '../lib/utils.js';
 import { ChevronDownIcon } from 'lucide-react';
 
 function NavigationMenu({
@@ -14,9 +21,9 @@ function NavigationMenu({
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
-      className={cn(
-        'group/navigation-menu relative flex max-w-max flex-1 items-center justify-center',
+      className={mergeStateClassName(
         className,
+        'group/navigation-menu relative flex max-w-max flex-1 items-center justify-center',
       )}
       {...props}
     >
@@ -33,7 +40,10 @@ function NavigationMenuList({
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
-      className={cn('group flex flex-1 list-none items-center justify-center gap-0', className)}
+      className={mergeStateClassName(
+        className,
+        'group flex flex-1 list-none items-center justify-center gap-0',
+      )}
       {...props}
     />
   );
@@ -46,7 +56,7 @@ function NavigationMenuItem({
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
-      className={cn('relative', className)}
+      className={mergeStateClassName(className, 'relative')}
       {...props}
     />
   );
@@ -56,25 +66,24 @@ const navigationMenuTriggerStyle = cva([
   // Layout
   'group/navigation-menu-trigger inline-flex h-[var(--rui-control-height-lg)] w-max items-center justify-center',
   // Surface
-  'rounded-lg',
+  'rounded-control',
   // Spacing
   'px-2.5 py-1.5',
   // Typography
   'text-sm font-medium',
   // Motion
-  'transition-all',
+  interactiveItemTransitionClassName,
   // Surface
   'outline-none',
   // Pointer interaction
-  'hover:bg-muted',
+  hoverSurfaceClassName,
   // Keyboard focus
-  'focus:bg-muted focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50 focus-visible:outline-1',
+  focusRingClassName,
+  'focus:bg-[var(--rui-hover)] focus-visible:outline-1',
   // Disabled state
-  'disabled:pointer-events-none disabled:opacity-[var(--rui-opacity-disabled)]',
+  disabledClassName,
   // Component state
-  'data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted',
-  // Keyboard focus
-  'data-open:focus:bg-muted',
+  'data-popup-open:bg-[var(--rui-active)] data-open:bg-[var(--rui-active)]',
 ]);
 
 function NavigationMenuTrigger({
@@ -85,7 +94,7 @@ function NavigationMenuTrigger({
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
-      className={cn(navigationMenuTriggerStyle(), 'group', className)}
+      className={mergeStateClassName(className, navigationMenuTriggerStyle(), 'group')}
       {...props}
     >
       {children}{' '}
@@ -101,31 +110,28 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
-      className={cn(
-        [
-          // Component state
-          'data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%]',
-          'data-starting-style:data-activation-direction=right:translate-x-[50%]',
-          // Layout
-          'h-full w-auto',
-          // Spacing
-          'p-1',
-          // Motion
-          'transition-[opacity,transform,translate] duration-[var(--rui-duration-normal)] ease-[var(--rui-ease)]',
-          // Component state
-          'group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground',
-          'group-data-[viewport=false]/navigation-menu:shadow group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-foreground/10',
-          'group-data-[viewport=false]/navigation-menu:duration-[var(--rui-duration-normal)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-[motion=from-end]:slide-in-from-right-52',
-          'data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in',
-          'data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out',
-          // Keyboard focus
-          '**:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none',
-          // Component state
-          'group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95',
-          'group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95',
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Component state
+        'data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%]',
+        'data-starting-style:data-activation-direction=right:translate-x-[50%]',
+        // Layout
+        'h-full w-auto',
+        // Spacing
+        'px-[var(--rui-component-menu-popup-padding-x)] py-[var(--rui-component-menu-popup-padding-y)]',
+        // Motion
+        'transition-[opacity,transform,translate] duration-[var(--rui-duration-normal)] ease-[var(--rui-ease)]',
+        // Component state
+        'group-data-[viewport=false]/navigation-menu:rounded-[var(--rui-component-menu-popup-radius)] group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground',
+        'group-data-[viewport=false]/navigation-menu:shadow-[var(--rui-floating-elevation)] group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-[color:var(--rui-surface-floating-edge)]',
+        'group-data-[viewport=false]/navigation-menu:duration-[var(--rui-duration-normal)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-[motion=from-end]:slide-in-from-right-52',
+        'data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in',
+        'data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out',
+        // Keyboard focus
+        '**:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none',
+        // Component state
+        'group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95',
+        'group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95',
+      ])}
       {...props}
     />
   );
@@ -147,17 +153,14 @@ function NavigationMenuPositioner({
           sideOffset={sideOffset}
           align={align}
           alignOffset={alignOffset}
-          className={cn(
-            [
-              // Layout
-              'isolate z-[var(--rui-z-popover)] h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
-              // Motion
-              'transition-[top,left,right,bottom] duration-[var(--rui-duration-normal)] ease-[var(--rui-ease)]',
-              // Component state
-              'data-instant:transition-none data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0',
-            ],
-            className,
-          )}
+          className={mergeStateClassName(className, [
+            // Layout
+            'isolate z-[var(--rui-z-popover)] h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
+            // Motion
+            'transition-[top,left,right,bottom] duration-[var(--rui-duration-normal)] ease-[var(--rui-ease)]',
+            // Component state
+            'data-instant:transition-none data-[side=bottom]:before:-top-2.5 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0',
+          ])}
           {...props}
         >
           <NavigationMenuPrimitive.Popup
@@ -167,11 +170,11 @@ function NavigationMenuPositioner({
               // Layout
               'xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin)',
               // Surface
-              'rounded-lg bg-popover',
+              'rounded-[var(--rui-component-menu-popup-radius)] bg-popover',
               // Typography
               'text-popover-foreground',
               // Surface
-              'shadow ring-1 ring-foreground/10',
+              popupSurfaceClassName,
               // Motion
               'transition-[opacity,transform,width,height,scale,translate] duration-[var(--rui-duration-normal)] ease-[var(--rui-ease)]',
               // Surface
@@ -180,7 +183,7 @@ function NavigationMenuPositioner({
               'data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-[var(--rui-duration-normal)] data-starting-style:scale-90 data-starting-style:opacity-0',
             ])}
           >
-            <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
+            <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden rounded-[inherit]" />
           </NavigationMenuPrimitive.Popup>
         </NavigationMenuPrimitive.Positioner>
       </ThemePortalScope>
@@ -192,35 +195,31 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
-      className={cn(
-        [
-          // Layout
-          'flex items-center',
-          // Spacing
-          'gap-2',
-          // Surface
-          'rounded-lg',
-          // Spacing
-          'p-2',
-          // Typography
-          'text-sm',
-          // Motion
-          'transition-all',
-          // Surface
-          'outline-none',
-          // Pointer interaction
-          'hover:bg-muted',
-          // Keyboard focus
-          'focus:bg-muted focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50 focus-visible:outline-1',
-          // Component state
-          'in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-muted/50 data-active:hover:bg-muted',
-          // Keyboard focus
-          'data-active:focus:bg-muted',
-          // Child and composition rules
-          "[&_svg:not([class*='size-'])]:size-4",
-        ],
-        className,
-      )}
+      className={mergeStateClassName(className, [
+        // Layout
+        'flex items-center',
+        // Spacing
+        'gap-2',
+        // Surface
+        'rounded-control',
+        // Spacing
+        'p-2',
+        // Typography
+        'text-sm',
+        // Motion
+        interactiveItemTransitionClassName,
+        // Surface
+        'outline-none',
+        // Pointer interaction
+        hoverSurfaceClassName,
+        // Keyboard focus
+        focusRingClassName,
+        'focus:bg-[var(--rui-hover)] focus-visible:outline-1',
+        // Component state
+        'in-data-[slot=navigation-menu-content]:rounded-[var(--rui-component-menu-item-radius)] data-active:bg-[var(--rui-active)]',
+        // Child and composition rules
+        "[&_svg:not([class*='size-'])]:size-4",
+      ])}
       {...props}
     />
   );
@@ -233,13 +232,13 @@ function NavigationMenuIndicator({
   return (
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-indicator"
-      className={cn(
-        'top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in',
+      className={mergeStateClassName(
         className,
+        'top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in',
       )}
       {...props}
     >
-      <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md" />
+      <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border" />
     </NavigationMenuPrimitive.Icon>
   );
 }

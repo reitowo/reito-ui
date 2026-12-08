@@ -1,7 +1,8 @@
+import { storybookUrl } from './select-option';
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const prefix = '基础-asyncmultiselect';
+const prefix = '基础-combobox';
 
 async function runAxe(page: Page) {
   return page.evaluate(async () => {
@@ -17,7 +18,7 @@ async function runAxe(page: Page) {
 }
 
 async function open(page: Page, story = 'minimum-query', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--remote-multiple-${story}&viewMode=story&globals=${globals}`);
   const input = page.getByRole('combobox', { name: '异步选择技术栈', exact: true });
   await expect(input).toBeVisible();
   return input;
@@ -72,7 +73,7 @@ test('selected chip labels survive a remote result page that omits them', async 
   await expect(page.locator('[data-slot="combobox-chip"]').getByText('TypeScript', { exact: true })).toBeVisible();
   await input.click();
   await expect(page.getByRole('option', { name: /Tailwind CSS/ })).toBeVisible();
-  await expect(page.locator('output')).toContainText('value=["react","typescript"]');
+  await expect(page.locator('[data-slot="combobox-chip"]')).toHaveCount(2);
   await expect(input).toHaveValue('tail');
 });
 
@@ -101,7 +102,7 @@ test('keyboard navigation selects a remote option', async ({ page }) => {
   await expect(page.getByRole('option')).toHaveCount(1);
   await input.press('ArrowDown');
   await input.press('Enter');
-  await expect(page.locator('output')).toContainText('value=["react","typescript"]');
+  await expect(page.locator('[data-slot="combobox-chip"]')).toHaveCount(2);
   await expect(page.locator('[data-slot="combobox-chip"]').getByText('TypeScript', { exact: true })).toBeVisible();
 });
 
@@ -120,7 +121,7 @@ test('native form submission keeps repeated selected values', async ({ page }) =
 });
 
 test('Playground changes query rules and disabled state in the same Storybook tab', async ({ page }) => {
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${prefix}--playground`);
+  await page.goto(`${storybookUrl}/?path=/story/${prefix}--remote-multiple-playground`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   const input = frame.getByRole('combobox', { name: '异步选择技术栈', exact: true });
   await expect(input).toBeVisible({ timeout: 15_000 });

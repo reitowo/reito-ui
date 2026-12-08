@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 import {
   restoreWorkspaceLayoutState,
   serializeWorkspaceLayoutState,
@@ -42,7 +42,7 @@ test('serializes only the versioned preset schema', () => {
 });
 
 test('wide preset toggles support panels while keeping the workspace visible', async ({ page }) => {
-  await page.addInitScript(() => localStorage.removeItem('reito.story.workspace-layout'));
+  await page.addInitScript(() => localStorage.removeItem('ring.story.workspace-layout'));
   await openStory(page, 'preset-desktop');
   const workspace = page.getByRole('region', { name: 'Workspace.tsx' });
   const navigation = page.getByRole('region', { name: '项目' });
@@ -60,12 +60,12 @@ test('wide preset toggles support panels while keeping the workspace visible', a
 
 test('wide panel visibility persists across reload', async ({ page }) => {
   await openStory(page, 'preset-desktop');
-  await page.evaluate(() => localStorage.removeItem('reito.story.workspace-layout'));
+  await page.evaluate(() => localStorage.removeItem('ring.story.workspace-layout'));
   await page.reload();
   const group = page.getByRole('group', { name: '宽布局面板' });
   await group.getByRole('button', { name: '导航' }).click();
   await group.getByRole('button', { name: '检查器' }).click();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('reito.story.workspace-layout'))).toContain('"navigationOpen":false');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('ring.story.workspace-layout'))).toContain('"navigationOpen":false');
   await page.reload();
   await expect(page.getByRole('status')).toHaveCount(0);
   await expect(page.getByText(/来源：current/)).toBeVisible();
@@ -78,8 +78,8 @@ test('browser storage events synchronize preset state', async ({ page }) => {
   await openStory(page, 'preset-desktop');
   await page.evaluate(() => {
     const value = JSON.stringify({ version: 1, navigationOpen: false, inspectorOpen: true, activePanel: 'inspector' });
-    localStorage.setItem('reito.story.workspace-layout', value);
-    window.dispatchEvent(new StorageEvent('storage', { key: 'reito.story.workspace-layout', newValue: value, storageArea: localStorage }));
+    localStorage.setItem('ring.story.workspace-layout', value);
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ring.story.workspace-layout', newValue: value, storageArea: localStorage }));
   });
   await expect(page.getByText(/来源：current · 当前：inspector · 导航：关 · 检查器：开/)).toBeVisible();
   await expect(page.getByRole('region', { name: '项目' })).toBeHidden();
@@ -150,15 +150,14 @@ test('Playground Controls switch preset modes and panels without changing storie
   await expect(frame.getByRole('region', { name: '文件目录' })).toBeVisible();
   await expect(frame.getByRole('region', { name: '文件预览' })).toBeHidden();
   await page.getByRole('switch', { name: 'preset' }).press('Space');
-  await expect(frame.locator('[data-slot="resizable-panel-group"]')).toBeVisible();
+  await expect(frame.locator('[data-slot="splitter"]')).toBeVisible();
   expect(new URL(page.url()).searchParams.get('path')).toBe(path);
 });
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: narrow workspace preset is accessible and contained`, async ({ page }) => {
   await page.setViewportSize({ width: 430, height: 760 });
   await openStory(page, 'preset-narrow', `theme:${theme};density:${density}`);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/workspace-layout/${theme}-${density}.png`, fullPage: true });
 });

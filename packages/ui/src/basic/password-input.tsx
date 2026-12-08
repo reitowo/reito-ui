@@ -192,7 +192,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         </InputGroup>
         {description && <FieldDescription id={descriptionId}>{description}</FieldDescription>}
         {hasFeedback && (
-          <div id={feedbackId} className="grid gap-[var(--rui-space-2)] text-xs" aria-live="polite">
+          <div id={feedbackId} className="@container grid gap-2 text-xs" aria-live="polite">
             <div className="flex items-center gap-[var(--rui-space-2)]">
               <div
                 role="meter"
@@ -214,9 +214,9 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
                   />
                 ))}
               </div>
-              <span className="min-w-12 text-right text-muted-foreground">{strength.label}</span>
+              <span className="shrink-0 text-right text-muted-foreground">{strength.label}</span>
             </div>
-            <ul className="grid gap-[var(--rui-space-1)] sm:grid-cols-2">
+            <ul className="grid gap-x-3 gap-y-1 @sm:grid-cols-2">
               {results.map((result) => (
                 <li
                   key={result.id}
@@ -244,3 +244,6 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
     );
   },
 );
+
+export { PasswordInput as InputPassword };
+export type { PasswordInputProps as InputPasswordProps };

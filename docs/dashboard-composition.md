@@ -50,4 +50,4 @@ API 清理同时覆盖导出、源码、便携 skill、Lab、Storybook 和已有
 - [DashboardPanel](https://github.com/nuxt/ui/blob/v4/src/runtime/components/DashboardPanel.vue)
 - [DashboardNavbar](https://github.com/nuxt/ui/blob/v4/src/runtime/components/DashboardNavbar.vue)
 
-Reito 实现使用已有 React／Base UI 组件和自身主题 tokens，不复制上游 Vue 代码或样式。
+Ring 实现使用已有 React／Base UI 组件和自身主题 tokens，不复制上游 Vue 代码或样式。

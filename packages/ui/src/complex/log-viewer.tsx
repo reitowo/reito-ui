@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type UIEvent } from 'react';
+import { focusRingBorderlessClassName, panelSurfaceClassName } from '../recipes/index.js';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { ArrowDown, Pause, Search, Settings2, Trash2 } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import {
@@ -10,7 +11,11 @@ import {
   DropdownMenuTrigger,
 } from '../primitives/dropdown-menu.js';
 import { Input } from '../primitives/input.js';
-import { VirtualList, type VirtualListHandle, type VirtualListRange } from './virtual-list.js';
+import {
+  VirtualScroller,
+  type VirtualScrollerListHandle,
+  type VirtualScrollerListRange,
+} from './virtual-scroller.js';
 import { cx } from './shared.js';
 
 export type LogLevel = 'debug' | 'info' | 'warning' | 'error';
@@ -43,13 +48,14 @@ export interface LogViewerProps {
   virtualized?: boolean;
   overscan?: number;
   viewportClassName?: string;
-  onVisibleRangeChange?: (range: VirtualListRange) => void;
+  onVisibleRangeChange?: (range: VirtualScrollerListRange) => void;
   totalCount?: number;
   hasOlder?: boolean;
   loadingOlder?: boolean;
   loadOlderError?: string;
   onLoadOlder?: () => void;
   onClear?: () => void;
+  renderMessage?: (entry: LogEntry, match: string) => ReactNode;
   loading?: boolean;
   error?: string;
   emptyMessage?: string;
@@ -80,35 +86,65 @@ const defaultPreferences: LogViewerViewPreferences = {
 interface LogRowProps {
   entry: LogEntry;
   preferences: LogViewerViewPreferences;
+  match: string;
+  renderMessage?: LogViewerProps['renderMessage'];
 }
-function LogRow({ entry, preferences }: LogRowProps) {
+
+function withHighlights(text: string, search: string) {
+  if (!search) return text;
+  const safe = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const sections = text.split(new RegExp(`(${safe})`, 'giu'));
+  return sections.map((part, index) =>
+    index % 2 ? (
+      <mark key={index} data-slot="log-match" className="rounded-2xs bg-warning-soft text-warning">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
+function LogRow({ entry, preferences, match, renderMessage }: LogRowProps) {
   return (
     <div
       data-log-id={entry.id}
+      data-level={entry.level}
       className={cx(
-        'flex min-w-full items-start gap-[var(--rui-content-gap-sm)] font-mono text-xs',
+        'flex min-w-full items-start gap-[var(--rui-content-gap-sm)] font-mono text-xs leading-normal',
         preferences.wrapLines ? 'w-full' : 'w-max',
       )}
     >
       {preferences.showTimestamp && (
-        <span className="shrink-0 text-muted-foreground">{entry.time || '—'}</span>
+        <span
+          title={entry.time}
+          className="w-16 shrink-0 truncate text-muted-foreground tabular-nums"
+        >
+          {entry.time ? withHighlights(entry.time, match) : '—'}
+        </span>
       )}
       {preferences.showLevel && (
         <span className={cx('w-10 shrink-0 font-medium', levelTone[entry.level])}>
           {levelNames[entry.level]}
         </span>
       )}
-      <p
+      <div
         className={cx(
           'min-w-0 flex-1',
           preferences.wrapLines ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
         )}
       >
         {preferences.showSource && entry.source && (
-          <span className="mr-2 text-muted-foreground">[{entry.source}]</span>
+          <span className="me-2 text-muted-foreground">
+            [{withHighlights(entry.source, match)}]
+          </span>
         )}
-        <span>{entry.message}</span>
-      </p>
+        {renderMessage ? (
+          renderMessage(entry, match)
+        ) : (
+          <span>{withHighlights(entry.message, match)}</span>
+        )}
+      </div>
     </div>
   );
 }
@@ -137,6 +173,7 @@ export function LogViewer({
   loadOlderError,
   onLoadOlder,
   onClear,
+  renderMessage,
   loading = false,
   error,
   emptyMessage = '还没有日志记录',
@@ -150,7 +187,7 @@ export function LogViewer({
     ...defaultPreferences,
     ...defaultViewPreferences,
   }));
-  const virtualHandle = useRef<VirtualListHandle>(null);
+  const virtualHandle = useRef<VirtualScrollerListHandle>(null);
   const plainViewport = useRef<HTMLDivElement>(null);
   const pointerScrollIntent = useRef(false);
   const search = query ?? internalQuery;
@@ -172,7 +209,7 @@ export function LogViewer({
     Math.floor(Number.isFinite(totalCount) ? Number(totalCount) : entries.length),
   );
   const locked = disabled || loading;
-  const previousFilteredCount = useRef(filtered.length);
+  const tail = filtered.at(-1);
 
   function changeFollow(next: boolean) {
     if (follow === undefined) setInternalFollow(next);
@@ -186,13 +223,13 @@ export function LogViewer({
   }
 
   useEffect(() => {
-    const countChanged = previousFilteredCount.current !== filtered.length;
-    previousFilteredCount.current = filtered.length;
-    if (!following || !filtered.length || (!countChanged && virtualized)) return;
-    const timeout = window.setTimeout(scrollToLatest, 0);
-    return () => window.clearTimeout(timeout);
+    if (!following || !filtered.length) return;
+    const frame = requestAnimationFrame(scrollToLatest);
+    return () => cancelAnimationFrame(frame);
   }, [
     filtered.length,
+    tail?.id,
+    tail?.message,
     following,
     preferences.showLevel,
     preferences.showSource,
@@ -227,7 +264,14 @@ export function LogViewer({
     if (element.scrollHeight - element.clientHeight - element.scrollTop > 2) changeFollow(false);
   }
 
-  const row = (entry: LogEntry) => <LogRow entry={entry} preferences={preferences} />;
+  const row = (entry: LogEntry) => (
+    <LogRow
+      entry={entry}
+      preferences={preferences}
+      match={search.trim()}
+      renderMessage={renderMessage}
+    />
+  );
 
   return (
     <section
@@ -235,11 +279,12 @@ export function LogViewer({
       aria-busy={loading || loadingOlder}
       data-slot="log-viewer"
       className={cx(
-        'min-w-0 space-y-[var(--rui-content-gap)] font-sans text-sm text-foreground',
+        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] font-sans text-sm text-foreground',
+        panelSurfaceClassName,
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)]">
+      <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)] px-[var(--rui-content-padding)] pt-[var(--rui-cell-padding-y)]">
         <div className="relative min-w-40 flex-1">
           <Search
             aria-hidden="true"
@@ -249,6 +294,7 @@ export function LogViewer({
             aria-label={`搜索${label}`}
             value={search}
             placeholder="搜索日志、来源或时间…"
+            controlSize="sm"
             disabled={locked}
             className="pl-9"
             onChange={(event) => changeQuery(event.target.value)}
@@ -310,7 +356,7 @@ export function LogViewer({
           </Button>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)]">
+      <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
         <div role="group" aria-label="日志级别" className="flex flex-wrap gap-1">
           {allLevels.map((level) => (
             <Button
@@ -334,12 +380,12 @@ export function LogViewer({
         </p>
       </div>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="px-[var(--rui-content-padding)] pt-2 text-sm text-destructive">
           {error}
         </p>
       )}
       {(hasOlder || loadingOlder || loadOlderError) && (
-        <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border pb-[var(--rui-content-gap-sm)]">
+        <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)] border-b border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]">
           <p
             role={loadOlderError ? 'alert' : 'status'}
             className={
@@ -380,17 +426,18 @@ export function LogViewer({
         onPointerUpCapture={() => {
           pointerScrollIntent.current = false;
         }}
+        onPointerCancelCapture={() => {
+          pointerScrollIntent.current = false;
+        }}
       >
         {loading && !entries.length ? (
-          <p className="rounded-md border border-border p-[var(--rui-content-padding)] text-muted-foreground">
-            正在加载日志…
-          </p>
+          <p className="p-[var(--rui-content-padding)] text-muted-foreground">正在加载日志…</p>
         ) : !filtered.length ? (
-          <p className="rounded-md border border-border p-[var(--rui-content-padding)] text-muted-foreground">
+          <p className="p-[var(--rui-content-padding)] text-muted-foreground">
             {entries.length ? '没有符合筛选条件的日志' : emptyMessage}
           </p>
         ) : virtualized ? (
-          <VirtualList
+          <VirtualScroller
             ref={virtualHandle}
             count={filtered.length}
             getItem={(index) => filtered[index]}
@@ -400,7 +447,7 @@ export function LogViewer({
             overscan={overscan}
             dynamic
             initialPosition={following ? 'end' : 'start'}
-            viewportClassName={cx('overflow-x-auto', viewportClassName)}
+            viewportClassName={cx('overflow-x-auto rounded-none border-0', viewportClassName)}
             onRangeChange={onVisibleRangeChange}
           />
         ) : (
@@ -410,7 +457,8 @@ export function LogViewer({
             aria-label={`${label}内容`}
             tabIndex={0}
             className={cx(
-              'overflow-auto rounded-md border border-border outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring',
+              'overflow-auto outline-none',
+              focusRingBorderlessClassName,
               viewportClassName,
             )}
           >

@@ -1,18 +1,18 @@
+import { storybookUrl } from './select-option';
+import { scanAccessibility } from './helpers/accessibility';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
-const prefix = 'ai-markdowncontent-richmessage';
+const prefix = 'content-markdowncontent';
 
 async function open(page: Page, story = 'default', globals = 'theme:dark;density:compact') {
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${prefix}--${story}&viewMode=story&globals=${globals}`);
   const content = page.locator('[data-slot="markdown-content"]').first();
   await expect(content).toBeVisible({ timeout: 15_000 });
   return content;
 }
 
 async function axeViolations(page: Page) {
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  return page.evaluate(async () => (await (window as any).axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })).violations);
+  return scanAccessibility(page, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } });
 }
 
 async function expectNoPageOverflow(page: Page) {
@@ -21,7 +21,7 @@ async function expectNoPageOverflow(page: Page) {
 
 test('CommonMark and GFM structures render as semantic document nodes', async ({ page }) => {
   const content = await open(page);
-  await expect(content.getByRole('heading', { level: 1, name: 'Reito UI 验收' })).toBeVisible();
+  await expect(content.getByRole('heading', { level: 1, name: 'Ring UI 验收' })).toBeVisible();
   await expect(content.locator('strong')).toHaveText('加粗');
   await expect(content.locator('em')).toHaveText('强调');
   await expect(content.locator('del')).toHaveText('已移除');
@@ -124,27 +124,11 @@ test('empty content uses the explicit empty node and exposes state', async ({ pa
   await expect(content.locator('p')).toHaveCount(1);
 });
 
-test('RichMessage preserves Message role, author and streaming semantics', async ({ page }) => {
-  const content = await open(page, 'rich-assistant-message');
-  const article = content.locator('xpath=ancestor::article');
-  await expect(article).toHaveAttribute('aria-label', '助手的消息');
-  await expect(article).toContainText('助手 · 本地示例');
-  await expect(content.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(article.locator(':scope > div').filter({ has: content })).toHaveCount(1);
-});
 
-test('RichMessage uses the same Markdown scale inside the compact user bubble', async ({ page }) => {
-  const content = await open(page, 'rich-user-message');
-  const article = content.locator('xpath=ancestor::article');
-  await expect(article).toHaveAttribute('aria-label', '你的消息');
-  await expect(content.locator('strong')).toHaveText('Markdown');
-  const fontSize = await content.evaluate(element => getComputedStyle(element).fontSize);
-  expect(fontSize).toBe('13px');
-});
 
 test('Playground Controls update renderer props without leaving the Story', async ({ page }) => {
   const story = `${prefix}--playground`;
-  await page.goto(`http://127.0.0.1:6007/?path=/story/${story}`);
+  await page.goto(`${storybookUrl}/?path=/story/${story}`);
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.locator('[data-slot="markdown-content"]')).toBeVisible({ timeout: 15_000 });
   await page.getByRole('tab', { name: /^Controls/ }).click();
@@ -153,28 +137,26 @@ test('Playground Controls update renderer props without leaving the Story', asyn
   await expect(frame.getByRole('heading', { name: '实时标题' })).toBeVisible();
   await page.locator('label[for="control-codeCopyable"]').click();
   await expect(frame.getByRole('button', { name: '复制代码' })).toHaveCount(0);
-  await page.locator('label[for="control-asMessage"]').click();
-  await expect(frame.getByRole('article', { name: '助手的消息' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('path')).toBe(path);
 });
 
 test('Playground declares explicit controls for every adjustable example prop', async ({ page }) => {
   const story = `${prefix}--playground`;
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${story}&viewMode=story`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${story}&viewMode=story`);
   await page.waitForFunction(id => (window as any).__STORYBOOK_PREVIEW__?.currentRender?.id === id && (window as any).__STORYBOOK_PREVIEW__.currentRender.phase === 'finished', story);
   const contract = await page.evaluate(() => {
     const current = (window as any).__STORYBOOK_PREVIEW__.currentRender.story;
     const include = current.parameters.controls.include as string[];
     return { include, controls: include.map(name => current.argTypes[name]?.control) };
   });
-  expect(contract.include).toEqual(['value', 'htmlPolicy', 'externalLinkTarget', 'codeCopyable', 'streaming', 'completeIncompleteMarkdown', 'asMessage', 'from', 'emptyText']);
+  expect(contract.include).toEqual(['value', 'htmlPolicy', 'externalLinkTarget', 'codeCopyable', 'streaming', 'completeIncompleteMarkdown', 'emptyText']);
   expect(contract.controls.every(Boolean)).toBe(true);
 });
 
 test('long paths and tables remain inside a narrow work surface', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 700 });
   const content = await open(page, 'narrow');
-  await expect(content).toContainText('workspace/packages/ui/src/ai/markdown-content.tsx');
+  await expect(content).toContainText('workspace/packages/ui/src/content/markdown-content.tsx');
   await expect(content.locator('[data-slot="markdown-table-scroll"]')).toBeVisible();
   await expectNoPageOverflow(page);
 });
@@ -247,24 +229,17 @@ test('changing streamKey remounts document nodes for a replacement generation', 
   expect(await page.evaluate(() => (window as any).previousStreamHeading.isConnected)).toBe(false);
 });
 
-test('RichMessage forwards its streaming state into MarkdownContent', async ({ page }) => {
-  const content = await open(page, 'streaming-rich-message');
-  await expect(content).toHaveAttribute('data-streaming', 'true');
-  await expect(content).toHaveAttribute('aria-busy', 'true');
-  await expect(content.locator('xpath=ancestor::article')).toContainText('正在输出');
-  await expect(content.getByLabel('ts代码')).toHaveText('const stable = true;');
-});
 
 test('streaming playground declares controls for timing, chunking and rendering policy', async ({ page }) => {
   const story = `${prefix}--streaming-playground`;
-  await page.goto(`http://127.0.0.1:6007/iframe.html?id=${story}&viewMode=story`);
+  await page.goto(`${storybookUrl}/iframe.html?id=${story}&viewMode=story`);
   await page.waitForFunction(id => (window as any).__STORYBOOK_PREVIEW__?.currentRender?.id === id && (window as any).__STORYBOOK_PREVIEW__.currentRender.phase === 'finished', story);
   const contract = await page.evaluate(() => {
     const current = (window as any).__STORYBOOK_PREVIEW__.currentRender.story;
     const include = current.parameters.controls.include as string[];
     return { include, controls: include.map(name => current.argTypes[name]?.control) };
   });
-  expect(contract.include).toEqual(['source', 'chunkSize', 'intervalMs', 'autoStart', 'asMessage', 'completeIncompleteMarkdown']);
+  expect(contract.include).toEqual(['source', 'chunkSize', 'intervalMs', 'autoStart', 'completeIncompleteMarkdown']);
   expect(contract.controls.every(Boolean)).toBe(true);
 });
 
@@ -278,20 +253,12 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await page.screenshot({ path: `.logs/markdown-content/document-${theme}-${density}.png`, fullPage: true });
 });
 
-for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: RichMessage keeps Markdown in the shared message surface`, async ({ page }) => {
-  await page.setViewportSize({ width: 640, height: 760 });
-  const content = await open(page, 'rich-assistant-message', `theme:${theme};density:${density}`);
-  await expect(content.locator('xpath=ancestor::article')).toHaveAttribute('aria-label', '助手的消息');
-  await expectNoPageOverflow(page);
-  expect(await axeViolations(page)).toEqual([]);
-  await page.screenshot({ path: `.logs/markdown-content/message-${theme}-${density}.png`, fullPage: true });
-});
 
 for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfortable']) test(`${theme}/${density}: streaming Markdown keeps one compact live region`, async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 760 });
-  const content = await open(page, 'streaming-rich-message', `theme:${theme};density:${density}`);
+  const content = await open(page, 'incomplete-fence', `theme:${theme};density:${density}`);
   await expect(content).toHaveAttribute('aria-busy', 'true');
-  await expect(content.getByLabel('ts代码')).toBeVisible();
+  await expect(content.getByLabel('typescript代码')).toBeVisible();
   await expectNoPageOverflow(page);
   expect(await axeViolations(page)).toEqual([]);
   await page.screenshot({ path: `.logs/markdown-content/streaming-${theme}-${density}.png`, fullPage: true });

@@ -23,6 +23,6 @@
 
 实际查看 PrimeVue 官方 [SplitButton](https://primevue.org/splitbutton/) 当前浅色桌面页面，视口 1280 × 900，截图保存在本地 `.logs/references/primevue-splitbutton-2026-09-07.png`。参考页面把默认命令与下拉箭头做成一个共享外轮廓，这是本组合采用的结构判断。
 
-Reito UI 在 960 × 720 下检查了 Graphite dark/compact 与 light/comfortable：两按钮使用同一高度、紧凑文字、单一内接缝，弹层按菜单按钮右缘对齐，图标、文字、禁用态和快捷键形成稳定三列。深色与浅色继续消费本库 primary、popover、border、muted、ring 和 control-height tokens。
+Ring UI 在 960 × 720 下检查了 Graphite dark/compact 与 light/comfortable：两按钮使用同一高度、紧凑文字、单一内接缝，弹层按菜单按钮右缘对齐，图标、文字、禁用态和快捷键形成稳定三列。深色与浅色继续消费本库 primary、popover、border、muted、ring 和 control-height tokens。
 
-仍有意保持的差异：不复制 PrimeVue 的品牌色、字体、圆角、阴影、菜单模型或 CSS；Reito 的间距更紧，菜单由 Base UI 驱动，并提供菜单加载、单项加载及独立禁用契约。PrimeVue 文档页面的外围导航和演示卡片不属于本组件参考范围。
+仍有意保持的差异：不复制 PrimeVue 的品牌色、字体、圆角、阴影、菜单模型或 CSS；Ring 的间距更紧，菜单由 Base UI 驱动，并提供菜单加载、单项加载及独立禁用契约。PrimeVue 文档页面的外围导航和演示卡片不属于本组件参考范围。

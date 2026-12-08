@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@ringkits/ui": ["../packages/ui/src/index.ts"],
+      "@ringkits/ui/basic": ["../packages/ui/src/basic.ts"],
+      "@ringkits/ui/complex": ["../packages/ui/src/complex/index.ts"],
+      "@ringkits/ui/content": ["../packages/ui/src/content/index.ts"]
+    }
+  },
+  "files": []
+}

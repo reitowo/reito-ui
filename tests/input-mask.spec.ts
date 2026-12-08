@@ -1,5 +1,5 @@
+import { scanAccessibility } from './helpers/accessibility';
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 
 const prefix = '基础-inputmask';
 async function open(page: Page, story: string, globals = 'theme:dark;density:compact') {
@@ -124,8 +124,7 @@ for (const theme of ['dark', 'light']) for (const density of ['compact', 'comfor
   await open(page, 'optional-extension', `theme:${theme};density:${density}`);
   const input = page.locator('[data-slot="input-mask"]');
   expect(await input.evaluate(element => element.getBoundingClientRect().height)).toBe(density === 'compact' ? 32 : 36);
-  await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
-  expect(await page.evaluate(async () => (await (window as any).axe.run(document.body, { rules: { region: { enabled: false } } })).violations)).toEqual([]);
+  expect(await scanAccessibility(page, { rules: { region: { enabled: false } } })).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `.logs/input-mask/${theme}-${density}.png`, fullPage: true });
 });

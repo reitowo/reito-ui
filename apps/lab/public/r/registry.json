@@ -1,0 +1,1699 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "@ringkits",
+  "homepage": "https://reitowo.github.io/ring-ui/",
+  "items": [
+    {
+      "name": "ring-styles",
+      "type": "registry:style",
+      "title": "Ring UI Styles & Tokens",
+      "description": "Ring UI theme tokens CSS, Tailwind v4 semantic bridge, surface/scrollbar/motion utilities, and dark/dense custom variants.",
+      "dependencies": [
+        "@fontsource-variable/inter",
+        "tw-animate-css"
+      ]
+    },
+    {
+      "name": "ring-utils",
+      "type": "registry:lib",
+      "title": "Ring UI Utilities & Hooks",
+      "description": "Class merging, keyboard helpers, focus restoration, element metric probes, and responsive/motion hooks.",
+      "dependencies": [
+        "cn"
+      ]
+    },
+    {
+      "name": "ring-theme",
+      "type": "registry:lib",
+      "title": "Ring UI Theme Provider",
+      "description": "RingThemeProvider, useRingTheme, createTheme, surface styles (card/tactile/flat), density, and standalone token data.",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "ring-recipes",
+      "type": "registry:lib",
+      "title": "Ring UI Class Recipes",
+      "description": "Shared control, field, item, popup, state, and surface class recipes reading --rui-* tokens."
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "分组折叠内容与禁用章节。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "activity-timeline",
+      "type": "registry:ui",
+      "title": "ActivityTimeline 活动时间线",
+      "description": "在同一时间尺度上查看各通道的事件、时长和重叠活动。",
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "信息与错误提示。",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "确认操作与可恢复的本地反馈。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "保持固定比例的内容容器。",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "async-options",
+      "type": "registry:ui",
+      "title": "async-options",
+      "description": "Ring UI basic module (async-options).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "async-options-feedback",
+      "type": "registry:ui",
+      "title": "async-options-feedback",
+      "description": "Ring UI basic module (async-options-feedback).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/async-options",
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "回退文字、尺寸与头像组。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "轻量标签、状态与图标组合。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner 通知条",
+      "description": "信息、动作、关闭、长内容和可控 live region 的紧凑通知。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/alert",
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "层级导航与当前页标识。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "六种操作层级、尺寸、禁用与加载状态。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "相邻操作、分隔与共享边缘。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dropdown-menu",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/separator"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "标题、内容、动作与页脚组合。",
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "受控分页、指示器、手势与可暂停自动播放。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:ui",
+      "title": "Cascader 级联选择",
+      "description": "任意层级的路径选择、叶节点边界、懒加载和方向键导航。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/popover",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart 图表",
+      "description": "趋势、对比与占比，键盘访问及替代数据表",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/collapsible",
+        "@ringkits/data-table",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "选中、部分选中、错误与禁用。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "代码高亮、行号与复制。",
+      "dependencies": [
+        "lucide-react",
+        "sugar-high"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/code-lines",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "code-lines",
+      "type": "registry:ui",
+      "title": "code-lines",
+      "description": "Ring UI content module (code-lines).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "按需展开的辅助内容。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker / ColorInput",
+      "description": "颜色文本、色板、通道、格式与透明度。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/input",
+        "@ringkits/input-group",
+        "@ringkits/popover",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/slider"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "可搜索选项、清除与空结果。",
+      "dependencies": [
+        "@base-ui/react",
+        "@tanstack/react-virtual",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/async-options",
+        "@ringkits/async-options-feedback",
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/input-group",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "可过滤命令列表与选择反馈。",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dialog",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:ui",
+      "title": "Compare",
+      "description": "横纵图像或内容重叠对比、受控比例与键盘范围。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "composition",
+      "type": "registry:ui",
+      "title": "Composition / 页面积木",
+      "description": "Dashboard 管理完整导航与滚动，Page 与 Panel 分别持有页面和面板区域的主题间距。",
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "confirm-popover",
+      "type": "registry:ui",
+      "title": "ConfirmPopover 锚点确认",
+      "description": "贴近触发器的确认、取消、异步进度、错误与焦点恢复。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/popover",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "content-toc",
+      "type": "registry:ui",
+      "title": "ContentToc 文档目录",
+      "description": "目录与阅读位置联动、受控路由、窄布局、长标题和空章节。",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/tree",
+        "@ringkits/workspace"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "右键打开的上下文操作。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:ui",
+      "title": "Dashboard / 工作台区域",
+      "description": "统一可用宽度、完整侧栏、导航行、桌面折叠、窄屏抽屉与主区域滚动。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/scroll-area",
+        "@ringkits/sidebar"
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable 数据表格",
+      "description": "真实排序、跨页选中、筛选与分页，使用稳定行 ID。",
+      "dependencies": [
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/checkbox",
+        "@ringkits/input",
+        "@ringkits/popover",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/scroll-area",
+        "@ringkits/select-input",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker 日期选择",
+      "description": "选择日期、时间和区间，或内联显示日历。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/input",
+        "@ringkits/input-group",
+        "@ringkits/popover",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/select-input",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "可控模态、表单、保存与焦点恢复。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "DiffViewer 差异查看",
+      "description": "显式结构化行与宿主配对，统一/并排切换与长行处理。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "按需打开的任务详情抽屉。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "操作、快捷键、复选与禁用条目。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "可执行下一步的空状态。",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "标签、说明、错误与字段分组。",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/separator"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "FileUpload 文件上传",
+      "description": "本地校验、受控上传生命周期，以及会释放资源的图片缩略图和文件回退。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/form-input",
+        "@ringkits/progress",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form 表单管理",
+      "description": "Schema、跨字段与异步校验、提交重置、嵌套字段和数组。",
+      "dependencies": [
+        "@hookform/resolvers",
+        "@standard-schema/spec",
+        "react-hook-form"
+      ],
+      "registryDependencies": [
+        "@ringkits/field",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "form-input",
+      "type": "registry:ui",
+      "title": "form-input",
+      "description": "Ring UI primitives module (form-input).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "type": "registry:ui",
+      "title": "ImageGallery",
+      "description": "缩略图、放大预览、图像状态与键盘导航。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dialog",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit 行内编辑",
+      "description": "显示与编辑槽、草稿提交取消、异步错误、只读和焦点恢复。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/input",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "文本输入、中文、只读、错误与禁用。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "前后缀、快捷键与输入操作。",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/textarea"
+      ]
+    },
+    {
+      "name": "input-mask",
+      "type": "registry:ui",
+      "title": "InputMask",
+      "description": "raw/display 双值、可选段、粘贴、光标与 IME。",
+      "registryDependencies": [
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/input",
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "InputOtp",
+      "description": "分组验证码输入与完成反馈。",
+      "dependencies": [
+        "input-otp",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "input-tags",
+      "type": "registry:ui",
+      "title": "InputTags",
+      "description": "任意标签创建、去重、上限、编辑与删除。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/async-options",
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "媒体、描述、内容与行内操作。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/separator"
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban 看板",
+      "description": "任务卡片、跨列移动与受控保存",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "单键与组合快捷键提示。",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "KeyValueEditor 键值编辑",
+      "description": "稳定 ID 的受控草稿，支持富类型值、嵌套路径、逐项状态、校验、遮罩与提交。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/select-input",
+        "@ringkits/shared",
+        "@ringkits/switch"
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "紧凑圆形单值输入与可读读数。",
+      "registryDependencies": [
+        "@ringkits/form-input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "常驻单选或多选列表、分组、搜索、富选项与范围选择。",
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/scroll-area",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "LogViewer 日志查看",
+      "description": "动态虚拟日志、查询、稳定增量加载、暂停跟随与受控视图偏好。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dropdown-menu",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared",
+        "@ringkits/virtual-scroller"
+      ]
+    },
+    {
+      "name": "markdown-content",
+      "type": "registry:ui",
+      "title": "MarkdownContent",
+      "description": "显示 Markdown 文档、GFM 表格与流式内容。",
+      "dependencies": [
+        "react-markdown",
+        "remark-gfm",
+        "remend"
+      ],
+      "registryDependencies": [
+        "@ringkits/checkbox",
+        "@ringkits/code-block",
+        "@ringkits/markdown-fences",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "markdown-fences",
+      "type": "registry:ui",
+      "title": "markdown-fences",
+      "description": "Ring UI content module (markdown-fences).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "桌面菜单栏与分组命令。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/dropdown-menu",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "单值与多段构成测量。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "产品导航与文档入口。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "InputNumber",
+      "description": "本地化数值输入、步进、边界与空值。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "one-time-code",
+      "type": "registry:ui",
+      "title": "OneTimeCode",
+      "description": "受宿主管理的验证码展示、锁定、有效期与异步复制。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "order-list",
+      "type": "registry:ui",
+      "title": "OrderList 排序列表",
+      "description": "受控顺序、批量移动、键盘等价操作与拖放边界。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "organization-chart",
+      "type": "registry:ui",
+      "title": "OrganizationChart 组织结构图",
+      "description": "层级关系布局、受控折叠选择、模板与树键盘导航。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "overlay-provider",
+      "type": "registry:ui",
+      "title": "OverlayProvider 命令式浮层",
+      "description": "Dialog、Drawer 与 AlertDialog 的命令式打开、结果、关闭、并发栈和卸载收口。",
+      "registryDependencies": [
+        "@ringkits/alert-dialog",
+        "@ringkits/button",
+        "@ringkits/dialog",
+        "@ringkits/drawer",
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "页码选择与相邻页导航。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "InputPassword",
+      "description": "显隐、规则、强度反馈与宿主校验接点。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/field",
+        "@ringkits/input-group",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "与触发器关联的辅助设置。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "数值进度、标签与重置操作。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "互斥选项与键盘移动。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "可读、可编辑且支持精度的评分输入。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "RichTextEditor 富文本编辑",
+      "description": "Tiptap schema 文档模型，支持受控多格式内容、块操作、图片上传、宿主补全审阅、任务列表、建议、链接与历史。",
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/extension-drag-handle-react",
+        "@tiptap/extension-emoji",
+        "@tiptap/extension-image",
+        "@tiptap/extension-list",
+        "@tiptap/extension-mention",
+        "@tiptap/extension-text-align",
+        "@tiptap/markdown",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@tiptap/suggestion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/form-input",
+        "@ringkits/input",
+        "@ringkits/popover",
+        "@ringkits/progress",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/separator",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "scheduler",
+      "type": "registry:ui",
+      "title": "Scheduler 排程",
+      "description": "日周月排程、受控编辑和保存恢复",
+      "dependencies": [
+        "@fullcalendar/react",
+        "lucide-react",
+        "temporal-polyfill"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "可滚动文件列表与细滚动条。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "scroll-top",
+      "type": "registry:ui",
+      "title": "ScrollTop",
+      "description": "独立滚动目标、阈值、返回顶部与焦点恢复。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "section-label",
+      "type": "registry:ui",
+      "title": "SectionLabel",
+      "description": "高密列表中的轮次、日期等轻量分组标签。",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "可控单选、分组与禁用选项。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "select-input",
+      "type": "registry:ui",
+      "title": "select-input",
+      "description": "Ring UI basic module (select-input).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/input",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/select",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "水平与垂直分隔。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "settings-section",
+      "type": "registry:ui",
+      "title": "SettingsSection 设置分组",
+      "description": "标题、说明、行布局与真实受控表单。",
+      "registryDependencies": [
+        "@ringkits/field",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "shared",
+      "type": "registry:ui",
+      "title": "shared",
+      "description": "Ring UI complex module (shared).",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "搜索、分组、活动行与页脚。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/drawer",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/separator",
+        "@ringkits/skeleton",
+        "@ringkits/tooltip"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "结构稳定的加载占位。",
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "连续数值、范围与禁用状态。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "加载指示与按钮组合。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "splitter",
+      "type": "registry:ui",
+      "title": "Splitter",
+      "description": "鼠标与键盘可调整的双面板。",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper 分步流程",
+      "description": "可导航步骤、必填门槛与本地确认流程。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "即时布尔设置与紧凑变体。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "预览/代码切换与禁用标签。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal 终端",
+      "description": "基于 @xterm/xterm（WebGL 加速、Unicode11 宽字符与链接识别）的终端视图与宿主命令交互。",
+      "dependencies": [
+        "@xterm/addon-fit",
+        "@xterm/addon-unicode11",
+        "@xterm/addon-web-links",
+        "@xterm/addon-webgl",
+        "@xterm/xterm",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "多行编辑与字数反馈。",
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/textarea-scrollbar"
+      ]
+    },
+    {
+      "name": "textarea-scrollbar",
+      "type": "registry:ui",
+      "title": "textarea-scrollbar",
+      "description": "Ring UI primitives module (textarea-scrollbar).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "theme-parameter",
+      "type": "registry:ui",
+      "title": "theme-parameter",
+      "description": "Ring UI basic module (theme-parameter).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/input",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils",
+        "@ringkits/slider"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline 时间线",
+      "description": "按时间呈现完成、进行、失败和等待状态。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Base UI 管理的通知、撤销动作与异步反馈。",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "独立可切换操作。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "可多选的工具栏按钮组。",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/toggle"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar 工具栏",
+      "description": "操作分组、切换状态、可达溢出菜单与方向键漫游焦点。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/dropdown-menu",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/separator",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "悬停与键盘焦点说明。",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "transfer",
+      "type": "registry:ui",
+      "title": "Transfer 穿梭选择",
+      "description": "双侧搜索、选择与批量转移，保持稳定值和目标顺序。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/listbox",
+        "@ringkits/ring-styles",
+        "@ringkits/shared"
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree 树",
+      "description": "折叠、选择、勾选、按需加载与拖动节点。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/collapsible",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared",
+        "@ringkits/spinner"
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "TreeSelect 树选择",
+      "description": "弹层树搜索、单选/复选、级联半选、懒加载与焦点恢复。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/field",
+        "@ringkits/form-input",
+        "@ringkits/input-group",
+        "@ringkits/popover",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils",
+        "@ringkits/tree"
+      ]
+    },
+    {
+      "name": "tree-table",
+      "type": "registry:ui",
+      "title": "TreeTable 树表格",
+      "description": "层级表格、筛选、列视图、根分页、lazy 子节点与稳定选择。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/checkbox",
+        "@ringkits/input",
+        "@ringkits/popover",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/shared",
+        "@ringkits/tree-table-viewport"
+      ]
+    },
+    {
+      "name": "tree-table-viewport",
+      "type": "registry:ui",
+      "title": "tree-table-viewport",
+      "description": "Ring UI complex module (tree-table-viewport).",
+      "registryDependencies": [
+        "@ringkits/ring-styles"
+      ]
+    },
+    {
+      "name": "user",
+      "type": "registry:ui",
+      "title": "User 用户",
+      "description": "头像、主辅文字、状态和独立宿主操作的紧凑组合。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ringkits/avatar",
+        "@ringkits/button",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "virtual-scroller",
+      "type": "registry:ui",
+      "title": "VirtualScroller 虚拟滚动",
+      "description": "按视口渲染长列表与网格。",
+      "dependencies": [
+        "@tanstack/react-virtual"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-utils"
+      ]
+    },
+    {
+      "name": "workspace",
+      "type": "registry:ui",
+      "title": "Workspace 工作区布局",
+      "description": "应用外壳、基础分栏、响应式三槽预设与版本化视图持久化。",
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "@ringkits/button",
+        "@ringkits/ring-recipes",
+        "@ringkits/ring-styles",
+        "@ringkits/ring-theme",
+        "@ringkits/shared",
+        "@ringkits/splitter"
+      ]
+    }
+  ]
+}

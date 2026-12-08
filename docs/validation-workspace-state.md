@@ -12,9 +12,9 @@ Storybook 的 Workspace 族现有 10 个 Story，其中 Playground 在同一页�
 
 实际查看 Nuxt UI 4.11.1 当前 [DashboardPanel](https://ui.nuxt.com/docs/components/dashboard-panel) 与 [DashboardSidebar](https://ui.nuxt.com/docs/components/dashboard-sidebar)，以及本项目固定依赖对应的 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) 4.12.x API。截图为 `.logs/references/nuxt-ui-dashboard-panel-4.11.1-2026-09-08.png`、`.logs/references/nuxt-ui-dashboard-sidebar-4.11.1-2026-09-08.png` 和 `.logs/references/react-resizable-panels-4.12.3-2026-09-08.png`。
 
-参考用于核对 DashboardGroup 持有保存配置、面板百分比约束、Sidebar 折叠、最终布局回调、用户输入来源和键盘 Separator。Reito UI 将侧栏与分栏放入一个原创 React 状态 schema，使用 Graphite tokens 和现有 Base UI / shadcn Sidebar；没有复制 Vue API、源码、CSS、品牌色、字体、图标或资源。
+参考用于核对 DashboardGroup 持有保存配置、面板百分比约束、Sidebar 折叠、最终布局回调、用户输入来源和键盘 Separator。Ring UI 将侧栏与分栏放入一个原创 React 状态 schema，使用 Graphite tokens 和现有 Base UI / shadcn Sidebar；没有复制 Vue API、源码、CSS、品牌色、字体、图标或资源。
 
-在 1440 × 1000 实际比较 dark/compact 与 light/comfortable：主工作面保持平直弱边界，侧栏行和标题栏维持紧凑高度，分隔线不扩大视觉噪声，状态文字留在底边。Nuxt UI 文档示例的主体内距更宽，Reito 继续使用桌面 compact 内容 token；参考是组件文档而非 Cursor 或 Claude Desktop 产品截图，因此本次只验证布局结构与状态行为，不据此声明产品视觉等同。
+在 1440 × 1000 实际比较 dark/compact 与 light/comfortable：主工作面保持平直弱边界，侧栏行和标题栏维持紧凑高度，分隔线不扩大视觉噪声，状态文字留在底边。Nuxt UI 文档示例的主体内距更宽，Ring 继续使用桌面 compact 内容 token；参考是组件文档而非 Cursor 或 Claude Desktop 产品截图，因此本次只验证布局结构与状态行为，不据此声明产品视觉等同。
 
 ## 仓库检查
 

@@ -1,3 +1,4 @@
+import { popupSurfaceClassName } from '../recipes/index.js';
 import { useId, useState } from 'react';
 import {
   Area,
@@ -13,7 +14,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { tokenMetrics } from '@reito/tokens/metrics';
+import { tokenMetrics } from '@ringkits/tokens/metrics';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../primitives/collapsible.js';
 import { Button } from '../primitives/button.js';
 import {
   Table,
@@ -22,7 +24,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../primitives/table.js';
+} from './data-table-elements.js';
 import { cn } from '../lib/utils.js';
 import {
   chartToneColors,
@@ -96,7 +98,10 @@ export function Chart({
         active && payload?.length ? (
           <div
             role="status"
-            className="rounded-md border border-border bg-popover px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)] text-xs text-popover-foreground shadow-md"
+            className={cn(
+              'rounded-md px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)] text-xs text-popover-foreground',
+              popupSurfaceClassName,
+            )}
           >
             <p>{pointLabel}</p>
             {payload.map((entry, index) => (
@@ -233,29 +238,31 @@ export function Chart({
               )}
             </ResponsiveContainer>
           </div>
-          <details>
-            <summary className="cursor-pointer text-xs text-muted-foreground">查看数据表</summary>
-            <Table aria-label={`${label}数据`}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>类别</TableHead>
-                  {series.map((item) => (
-                    <TableHead key={item.key}>{item.label}</TableHead>
-                  ))}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {data.map((row) => (
-                  <TableRow key={row.id}>
-                    <TableHead scope="row">{row.label}</TableHead>
+          <Collapsible>
+            <CollapsibleTrigger variant="row">查看数据表</CollapsibleTrigger>
+            <CollapsibleContent>
+              <Table aria-label={`${label}数据`}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>类别</TableHead>
                     {series.map((item) => (
-                      <TableCell key={item.key}>{formatCell(row.values[item.key])}</TableCell>
+                      <TableHead key={item.key}>{item.label}</TableHead>
                     ))}
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </details>
+                </TableHeader>
+                <TableBody>
+                  {data.map((row) => (
+                    <TableRow key={row.id}>
+                      <TableHead scope="row">{row.label}</TableHead>
+                      {series.map((item) => (
+                        <TableCell key={item.key}>{formatCell(row.values[item.key])}</TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CollapsibleContent>
+          </Collapsible>
         </>
       )}
     </section>

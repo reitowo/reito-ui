@@ -1,4 +1,4 @@
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 import { Folder, Search, ArrowUp } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InputGroupDemo } from "../../../../packages/ui/src/basic/catalog.js";

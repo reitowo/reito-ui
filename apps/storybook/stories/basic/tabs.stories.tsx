@@ -1,5 +1,6 @@
+import { DataTable } from '@ringkits/ui/complex';
 import { useArgs } from "storybook/preview-api";
-import { Button, Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, Tabs, TabsList, TabsTrigger, TabsContent } from '../../../../packages/ui/src/basic.js';
+import { Button, Tabs, TabsList, TabsTrigger, TabsContent } from '../../../../packages/ui/src/basic.js';
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TabsDemo } from "../../../../packages/ui/src/basic/catalog.js";
 
@@ -47,11 +48,11 @@ export const ReadingSurfaces: Story = {
         <p>使用方向键选择标签，再按 Enter 激活。Tab 进入当前面板。</p>
       </TabsContent>
       <TabsContent value="table" className="[&>[data-slot=table-container]]:max-h-24 [&>[data-slot=table-container]]:overflow-auto">
-        <Table className="min-w-2xl bg-background">
-          <TableCaption>静态记录示例</TableCaption>
-          <TableHeader><TableRow><TableHead>记录</TableHead><TableHead>说明</TableHead><TableHead>状态</TableHead></TableRow></TableHeader>
-          <TableBody>{['第一项', '第二项', '第三项'].map(name => <TableRow key={name}><TableCell>{name}</TableCell><TableCell>用于检查宽表的横向键盘滚动与焦点标记</TableCell><TableCell>待处理</TableCell></TableRow>)}</TableBody>
-        </Table>
+        <DataTable mode="basic" className="min-w-2xl bg-background">
+          <DataTable.Caption>静态记录示例</DataTable.Caption>
+          <DataTable.Header><DataTable.Row><DataTable.Head>记录</DataTable.Head><DataTable.Head>说明</DataTable.Head><DataTable.Head>状态</DataTable.Head></DataTable.Row></DataTable.Header>
+          <DataTable.Body>{['第一项', '第二项', '第三项'].map(name => <DataTable.Row key={name}><DataTable.Cell>{name}</DataTable.Cell><DataTable.Cell>用于检查宽表的横向键盘滚动与焦点标记</DataTable.Cell><DataTable.Cell>待处理</DataTable.Cell></DataTable.Row>)}</DataTable.Body>
+        </DataTable>
       </TabsContent>
       <TabsContent value="actions" className="grid gap-[var(--rui-content-gap)] p-[var(--rui-content-padding)]">
         <p>焦点进入以下按钮时，面板不显示额外焦点边界。</p>

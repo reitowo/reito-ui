@@ -1,5 +1,12 @@
 import {
-  Fragment,
+  focusRingInsetClassName,
+  groupHoverSurfaceClassName,
+  hoverSurfaceSubtleClassName,
+  panelSurfaceClassName,
+  selectedSurfaceClassName,
+} from '../recipes/index.js';
+import {
+  useId,
   useEffect,
   useMemo,
   useRef,
@@ -8,6 +15,7 @@ import {
   type ReactNode,
   type RefCallback,
 } from 'react';
+import { isComposingKey } from '../lib/keyboard.js';
 import {
   ArrowDown,
   ArrowUp,
@@ -51,6 +59,7 @@ import {
 import { Button } from '../primitives/button.js';
 import { Checkbox } from '../primitives/checkbox.js';
 import { Input } from '../primitives/input.js';
+import { ScrollArea } from '../primitives/scroll-area.js';
 import { SelectInput } from '../basic/select-input.js';
 import {
   DataTableColumnFilterMenu,
@@ -79,6 +88,17 @@ import {
 } from './data-table-preferences.js';
 import { DataTableVirtualBody, type DataTableVirtualRowsOptions } from './data-table-virtual.js';
 import { cx } from './shared.js';
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSortButton,
+} from './data-table-elements.js';
 
 export {
   isDataTableColumnFilterActive,
@@ -123,11 +143,12 @@ export type {
 export type { DataTableVirtualRange, DataTableVirtualRowsOptions } from './data-table-virtual.js';
 
 type DataTableBodyEntry<TData> =
-  | { key: string; kind: 'row'; rowId: string; row: Row<TData>; rowIndex: number }
+  | { key: string; kind: 'row'; rowId: string; row: Row<TData> }
   | { key: string; kind: 'expanded'; rowId: string; row: Row<TData> }
   | { key: string; kind: 'summary'; rowId: string; row: Row<TData> };
 
-export interface DataTableProps<TData> {
+export interface DataTableDataProps<TData> {
+  mode?: 'data';
   data: TData[];
   columns: ColumnDef<TData>[];
   /** Stable IDs are required so selection survives sorting, filtering and insertion. */
@@ -216,8 +237,30 @@ export interface DataTableProps<TData> {
   className?: string;
 }
 
+export type DataTableBasicProps = React.ComponentProps<typeof Table> & { mode: 'basic' };
+export type DataTableProps<TData> = DataTableBasicProps | DataTableDataProps<TData>;
+
+function DataTableRoot<TData>(props: DataTableProps<TData>) {
+  if (props.mode === 'basic') {
+    const { mode, ...tableProps } = props;
+    return <Table {...tableProps} data-mode={mode} />;
+  }
+  return <RecordTable {...props} />;
+}
+
+export const DataTable = Object.assign(DataTableRoot, {
+  Header: TableHeader,
+  Body: TableBody,
+  Head: TableHead,
+  Row: TableRow,
+  Cell: TableCell,
+  Footer: TableFooter,
+  Caption: TableCaption,
+  SortButton: TableSortButton,
+});
+
 /** Client mode resolves a complete dataset locally; manual mode exposes the query state for a remote page. */
-export function DataTable<TData>({
+function RecordTable<TData>({
   data,
   columns,
   getRowId,
@@ -295,7 +338,8 @@ export function DataTable<TData>({
   onRetry,
   emptyMessage = '没有符合条件的记录',
   className,
-}: DataTableProps<TData>) {
+}: DataTableDataProps<TData>) {
+  const tableId = useId();
   const [internalSorting, setInternalSorting] = useState<SortingState>(defaultSorting);
   const [internalFilter, setInternalFilter] = useState(defaultGlobalFilter);
   const [internalColumnFilters, setInternalColumnFilters] =
@@ -320,7 +364,9 @@ export function DataTable<TData>({
   const [editErrors, setEditErrors] = useState<Record<string, string>>({});
   const [editSubmissionError, setEditSubmissionError] = useState<string>();
   const [editSubmitting, setEditSubmitting] = useState(false);
-  const editOrigins = useRef(new Map<string, HTMLElement>());
+  const editOrigin = useRef<{ rowId: string; columnId?: string; element: HTMLElement } | null>(
+    null,
+  );
   const [tableViewport, setTableViewport] = useState<HTMLDivElement | null>(null);
   const currentSorting = sorting ?? internalSorting;
   const query = globalFilter ?? internalFilter;
@@ -415,8 +461,8 @@ export function DataTable<TData>({
     if (editingState === undefined) setInternalEditing(next);
     onEditingStateChange?.(next);
   }
-  function editKey(rowId: string, columnId?: string) {
-    return `${rowId}:${columnId ?? 'row'}`;
+  function editErrorId(rowId: string, columnId: string) {
+    return `${tableId}:${encodeURIComponent(rowId)}:${encodeURIComponent(columnId)}:error`;
   }
   function editableValue(row: Row<TData>, id: string): DataTableEditValue {
     const value = row.getValue(id);
@@ -432,7 +478,7 @@ export function DataTable<TData>({
   function startEditing(row: Row<TData>, columnId: string | undefined, origin: HTMLElement) {
     if (editSubmitting || currentEditing || row.getIsGrouped() || isRowEditable?.(row) === false)
       return;
-    editOrigins.current.set(editKey(row.id, columnId), origin);
+    editOrigin.current = { rowId: row.id, columnId, element: origin };
     updateEditing({
       rowId: row.id,
       columnId,
@@ -444,14 +490,16 @@ export function DataTable<TData>({
     setEditSubmissionError(undefined);
   }
   function restoreEditOrigin(state: DataTableEditingState) {
-    const key = editKey(state.rowId, state.columnId);
+    const saved = editOrigin.current;
+    editOrigin.current = null;
+    const origin =
+      saved?.rowId === state.rowId && saved.columnId === state.columnId ? saved.element : null;
     const tryFocus = () => {
-      const origin = editOrigins.current.get(key);
       if (origin?.isConnected) {
         origin.focus();
         return document.activeElement === origin;
       }
-      const fallback = document.querySelector<HTMLElement>(
+      const fallback = tableViewport?.querySelector<HTMLElement>(
         `tr[data-row-id="${CSS.escape(state.rowId)}"] button[aria-label^="编辑记录 "]`,
       );
       fallback?.focus();
@@ -486,7 +534,9 @@ export function DataTable<TData>({
   }
   async function commitEditing() {
     if (!currentEditing || editSubmitting) return;
-    const row = table.getRow(currentEditing.rowId);
+    const row =
+      table.getRowModel().rowsById[currentEditing.rowId] ??
+      table.getCoreRowModel().rowsById[currentEditing.rowId];
     if (!row) {
       setEditSubmissionError('记录已不在当前数据中，草稿尚未保存。');
       return;
@@ -505,14 +555,12 @@ export function DataTable<TData>({
         if (problem) errors[definition.id] = problem;
       }
     }
-    if (Object.keys(errors).length) {
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid !== undefined) {
       setEditErrors(errors);
+      const id = CSS.escape(editErrorId(row.id, firstInvalid));
       requestAnimationFrame(() =>
-        document
-          .querySelector<HTMLElement>(
-            `[aria-describedby="data-table-edit-${CSS.escape(row.id)}-${CSS.escape(Object.keys(errors)[0])}-error"]`,
-          )
-          ?.focus(),
+        tableViewport?.querySelector<HTMLElement>(`[aria-describedby~="${id}"]`)?.focus(),
       );
       return;
     }
@@ -619,7 +667,8 @@ export function DataTable<TData>({
     manualPagination: manual,
     rowCount: manual ? (externalRowCount ?? data.length) : undefined,
     pageCount: manual ? externalPageCount : undefined,
-    autoResetPageIndex: manual || pagination !== undefined ? false : undefined,
+    autoResetPageIndex: false,
+    autoResetExpanded: false,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getGroupedRowModel: getGroupedRowModel(),
@@ -627,6 +676,44 @@ export function DataTable<TData>({
     getExpandedRowModel: getExpandedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
   });
+  const groupedRows = table.getGroupedRowModel();
+  const sortedRows = table.getSortedRowModel();
+  const previousModels = useRef<{ grouped: typeof groupedRows; sorted: typeof sortedRows } | null>(
+    null,
+  );
+  // TanStack schedules its automatic resets while rendering. Apply them only for changes
+  // between committed row models so discarded renders cannot update the table or its host.
+  useEffect(() => {
+    const previous = previousModels.current;
+    previousModels.current = { grouped: groupedRows, sorted: sortedRows };
+    if (!previous) return;
+    if (
+      previous.sorted !== sortedRows &&
+      !manual &&
+      pagination === undefined &&
+      currentPagination.pageIndex !== 0
+    ) {
+      table.resetPageIndex();
+    }
+    if (
+      previous.grouped !== groupedRows &&
+      !manualGrouping &&
+      !manualExpanding &&
+      (currentExpanded === true || Object.values(currentExpanded).some(Boolean))
+    ) {
+      table.resetExpanded();
+    }
+  }, [
+    groupedRows,
+    sortedRows,
+    manual,
+    pagination,
+    currentPagination.pageIndex,
+    manualGrouping,
+    manualExpanding,
+    currentExpanded,
+    table,
+  ]);
   const resolvedRowCount = manual
     ? (externalRowCount ?? data.length)
     : table.getFilteredRowModel().rows.length;
@@ -645,20 +732,18 @@ export function DataTable<TData>({
           .filter((group) => group.getIsGrouped() && nextDepth <= group.depth)
       : [];
   }
-  const virtualEntries: DataTableBodyEntry<TData>[] = virtualRows
-    ? visibleRows.flatMap((row, rowIndex) => [
-        { key: `row:${row.id}`, kind: 'row' as const, rowId: row.id, row, rowIndex },
-        ...(!row.getIsGrouped() && row.getIsExpanded() && renderExpandedRow
-          ? [{ key: `expanded:${row.id}`, kind: 'expanded' as const, rowId: row.id, row }]
-          : []),
-        ...closingGroupsAfter(row, rowIndex).map((group) => ({
-          key: `summary:${group.id}`,
-          kind: 'summary' as const,
-          rowId: group.id,
-          row: group,
-        })),
-      ])
-    : [];
+  const bodyEntries: DataTableBodyEntry<TData>[] = visibleRows.flatMap((row, rowIndex) => [
+    { key: `row:${row.id}`, kind: 'row' as const, rowId: row.id, row },
+    ...(!row.getIsGrouped() && row.getIsExpanded() && renderExpandedRow
+      ? [{ key: `expanded:${row.id}`, kind: 'expanded' as const, rowId: row.id, row }]
+      : []),
+    ...closingGroupsAfter(row, rowIndex).map((group) => ({
+      key: `summary:${group.id}`,
+      kind: 'summary' as const,
+      rowId: group.id,
+      row: group,
+    })),
+  ]);
   const editingEnabled = editableColumns.length > 0;
   const columnCount =
     table.getVisibleLeafColumns().length +
@@ -684,7 +769,7 @@ export function DataTable<TData>({
     const pinned = column.getIsPinned();
     return cx(
       pinned && 'sticky z-[var(--rui-z-navigation)]',
-      pinned && (surface === 'head' ? 'bg-muted' : 'bg-background group-hover:bg-muted'),
+      pinned && (surface === 'head' ? 'bg-muted' : `bg-background ${groupHoverSurfaceClassName}`),
       pinned === 'left' && column.getIsLastColumn('left') && 'border-r border-border',
       pinned === 'right' && column.getIsFirstColumn('right') && 'border-l border-border',
     );
@@ -769,17 +854,20 @@ export function DataTable<TData>({
   }
 
   // Virtual and regular rows share the same editing and grouped-value content.
-  function renderCellContent(cell: Cell<TData, unknown>, cellIndex: number) {
+  function renderCellContent(
+    cell: Cell<TData, unknown>,
+    cellIndex: number,
+    editor: DataTableEditableColumn<TData> | undefined,
+  ) {
     const row = cell.row;
     const grouped = row.getIsGrouped();
     const expanderCell = grouped ? cell.getIsGrouped() : cellIndex === 0;
-    const editor = editableColumns.find((definition) => definition.id === cell.column.id);
     const editingCell =
       !grouped &&
       editor &&
       currentEditing?.rowId === row.id &&
       (editMode === 'row' || currentEditing.columnId === cell.column.id);
-    const errorId = `data-table-edit-${row.id}-${cell.column.id}-error`;
+    const errorId = editErrorId(row.id, cell.column.id);
     return editingCell ? (
       <div className="grid min-w-[var(--rui-control-height-lg)] gap-[var(--rui-space-1)]">
         <DataTableCellEditor
@@ -874,25 +962,31 @@ export function DataTable<TData>({
     );
   }
 
-  function renderVirtualEntry(
+  function renderBodyEntry(
     entry: DataTableBodyEntry<TData>,
     index: number,
-    virtual: { ref: RefCallback<Element>; style: CSSProperties; ariaRowIndex: number },
+    virtual?: { ref: RefCallback<Element>; style: CSSProperties },
   ) {
+    const placement = virtual && {
+      ref: virtual.ref,
+      style: virtual.style,
+      'data-index': index,
+      'aria-rowindex': headerGroups.length + index + 1,
+    };
+    const utilityCellStyle = virtual
+      ? { width: 'var(--rui-control-height-lg)', flexShrink: 0 }
+      : undefined;
     if (entry.kind === 'expanded')
       return (
         <tr
           key={entry.key}
-          ref={virtual.ref}
-          data-index={index}
+          {...placement}
           data-expanded-row={entry.row.id}
-          aria-rowindex={virtual.ariaRowIndex}
-          style={virtual.style}
-          className="flex border-t border-border bg-muted/10"
+          className={cx(virtual && 'flex', 'border-t border-border bg-muted/10')}
         >
           <td
             colSpan={columnCount}
-            style={{ width: '100%' }}
+            style={virtual ? { width: '100%' } : undefined}
             className="px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]"
           >
             {renderExpandedRow?.(entry.row)}
@@ -903,16 +997,13 @@ export function DataTable<TData>({
       return (
         <tr
           key={entry.key}
-          ref={virtual.ref}
-          data-index={index}
+          {...placement}
           data-group-summary={entry.row.id}
-          aria-rowindex={virtual.ariaRowIndex}
-          style={virtual.style}
-          className="flex border-t border-border bg-muted/10"
+          className={cx(virtual && 'flex', 'border-t border-border bg-muted/10')}
         >
           <td
             colSpan={columnCount}
-            style={{ width: '100%' }}
+            style={virtual ? { width: '100%' } : undefined}
             className="px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] text-xs text-muted-foreground"
           >
             {renderGroupSummary?.(entry.row)}
@@ -924,25 +1015,25 @@ export function DataTable<TData>({
     return (
       <tr
         key={entry.key}
-        ref={virtual.ref}
-        data-index={index}
-        aria-rowindex={virtual.ariaRowIndex}
+        {...placement}
         data-row-id={row.id}
         data-grouped={grouped || undefined}
         data-selected={row.getIsSelected() || undefined}
-        style={virtual.style}
         className={cx(
-          'group flex border-t border-border hover:bg-muted/30 data-selected:bg-muted/60',
+          virtual && 'flex',
+          'group border-t border-border',
+          hoverSurfaceSubtleClassName,
+          selectedSurfaceClassName,
           grouped && 'bg-muted/20 font-medium',
         )}
       >
         {selectable && (
           <td
-            style={{ width: 'var(--rui-control-height-lg)', flexShrink: 0 }}
+            style={utilityCellStyle}
             className={cx(
               'w-[var(--rui-control-height-lg)] px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)]',
               hasLeftPinned &&
-                'sticky left-0 z-[var(--rui-z-navigation)] border-r border-border bg-background group-hover:bg-muted',
+                `sticky left-0 z-[var(--rui-z-navigation)] border-r border-border bg-background ${groupHoverSurfaceClassName}`,
             )}
           >
             <Checkbox
@@ -973,33 +1064,41 @@ export function DataTable<TData>({
                 cellCanStart ? `编辑${editor.label}，${String(cell.getValue() ?? '')}` : undefined
               }
               onDoubleClick={(event) => {
-                if (cellCanStart) startEditing(row, cell.column.id, event.currentTarget);
+                if (
+                  cellCanStart &&
+                  !(event.target as Element).closest('button,input,textarea,select,a,[role=button]')
+                )
+                  startEditing(row, cell.column.id, event.currentTarget);
               }}
               onKeyDown={(event) => {
-                if (event.key === 'Enter' && cellCanStart) {
+                if (
+                  event.key === 'Enter' &&
+                  cellCanStart &&
+                  event.target === event.currentTarget &&
+                  !isComposingKey(event.nativeEvent)
+                ) {
                   event.preventDefault();
                   startEditing(row, cell.column.id, event.currentTarget);
                 }
               }}
-              style={{ ...pinnedStyle(cell.column), width: cell.column.getSize(), flexShrink: 0 }}
+              style={{ ...pinnedStyle(cell.column), flexShrink: virtual ? 0 : undefined }}
               className={cx(
                 'max-w-sm px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] align-middle',
                 pinnedClass(cell.column, 'body'),
-                cellCanStart &&
-                  'cursor-text outline-none focus-visible:ring-inset focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
+                cellCanStart && `cursor-text outline-none ${focusRingInsetClassName}`,
               )}
             >
-              {renderCellContent(cell, cellIndex)}
+              {renderCellContent(cell, cellIndex, editor)}
             </td>
           );
         })}
         {editingEnabled && editMode === 'row' && (
           <td
-            style={{ width: 'var(--rui-control-height-lg)', flexShrink: 0 }}
+            style={utilityCellStyle}
             className={cx(
               'px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] text-right',
               hasRightPinned &&
-                'sticky right-0 z-[var(--rui-z-navigation)] border-l border-border bg-background group-hover:bg-muted',
+                `sticky right-0 z-[var(--rui-z-navigation)] border-l border-border bg-background ${groupHoverSurfaceClassName}`,
             )}
           >
             {!grouped &&
@@ -1132,19 +1231,29 @@ export function DataTable<TData>({
           )}
         </div>
       )}
-      <div
-        ref={setTableViewport}
-        role="region"
-        aria-label="表格滚动区域"
-        tabIndex={0}
-        className="overflow-auto rounded-lg border border-border outline-none focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring"
-        style={
-          virtualRows
+      <ScrollArea
+        horizontal
+        className={cx(
+          'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)]',
+          panelSurfaceClassName,
+        )}
+        viewportProps={{
+          ref: setTableViewport,
+          role: 'region',
+          'aria-label': '表格滚动区域',
+          tabIndex: 0,
+          className: 'h-auto',
+          style: virtualRows
             ? { maxHeight: virtualRows.viewportHeight ?? 'var(--rui-container-xl)' }
-            : undefined
-        }
+            : undefined,
+        }}
       >
         <table
+          aria-rowcount={
+            virtualRows && !loading && bodyEntries.length
+              ? headerGroups.length + bodyEntries.length
+              : undefined
+          }
           className={cx(
             'w-full min-w-full border-collapse text-left text-sm',
             virtualRows && 'grid',
@@ -1300,10 +1409,10 @@ export function DataTable<TData>({
           </thead>
           {virtualRows && !loading && visibleRows.length ? (
             <DataTableVirtualBody
-              entries={virtualEntries}
+              entries={bodyEntries}
               scrollElement={tableViewport}
               options={virtualRows}
-              renderEntry={renderVirtualEntry}
+              renderEntry={renderBodyEntry}
             />
           ) : (
             <tbody>
@@ -1317,179 +1426,7 @@ export function DataTable<TData>({
                   </td>
                 </tr>
               ) : visibleRows.length ? (
-                visibleRows.map((row, rowIndex) => {
-                  const grouped = row.getIsGrouped();
-                  const nextDepth = visibleRows[rowIndex + 1]?.depth ?? -1;
-                  const closingGroups = renderGroupSummary
-                    ? [...row.getParentRows(), ...(grouped ? [row] : [])]
-                        .reverse()
-                        .filter((group) => group.getIsGrouped() && nextDepth <= group.depth)
-                    : [];
-                  return (
-                    <Fragment key={row.id}>
-                      <tr
-                        data-row-id={row.id}
-                        data-grouped={grouped || undefined}
-                        data-selected={row.getIsSelected() || undefined}
-                        className={cx(
-                          'group border-t border-border hover:bg-muted/30 data-selected:bg-muted/60',
-                          grouped && 'bg-muted/20 font-medium',
-                        )}
-                      >
-                        {selectable && (
-                          <td
-                            className={cx(
-                              'w-[var(--rui-control-height-lg)] px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)]',
-                              hasLeftPinned &&
-                                'sticky left-0 z-[var(--rui-z-navigation)] border-r border-border bg-background group-hover:bg-muted',
-                            )}
-                          >
-                            <Checkbox
-                              aria-label={`${grouped ? '选择分组' : '选择记录'} ${row.id}`}
-                              checked={
-                                grouped ? row.getIsAllSubRowsSelected() : row.getIsSelected()
-                              }
-                              indeterminate={row.getIsSomeSelected()}
-                              onCheckedChange={(checked) =>
-                                grouped
-                                  ? updateGroupSelection(row, checked)
-                                  : row.toggleSelected(checked)
-                              }
-                            />
-                          </td>
-                        )}
-                        {row.getVisibleCells().map((cell, cellIndex) => {
-                          const editor = editableColumns.find(
-                            (definition) => definition.id === cell.column.id,
-                          );
-
-                          const cellCanStart =
-                            editMode === 'cell' &&
-                            editor &&
-                            !grouped &&
-                            !currentEditing &&
-                            isRowEditable?.(row) !== false;
-                          return (
-                            <td
-                              key={cell.id}
-                              data-editable={(editor && !grouped) || undefined}
-                              tabIndex={cellCanStart ? 0 : undefined}
-                              aria-label={
-                                cellCanStart
-                                  ? `编辑${editor.label}，${String(cell.getValue() ?? '')}`
-                                  : undefined
-                              }
-                              onDoubleClick={(event) => {
-                                if (cellCanStart)
-                                  startEditing(row, cell.column.id, event.currentTarget);
-                              }}
-                              onKeyDown={(event) => {
-                                if (event.key === 'Enter' && cellCanStart) {
-                                  event.preventDefault();
-                                  startEditing(row, cell.column.id, event.currentTarget);
-                                }
-                              }}
-                              style={pinnedStyle(cell.column)}
-                              className={cx(
-                                'max-w-sm px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] align-middle',
-                                pinnedClass(cell.column, 'body'),
-                                cellCanStart &&
-                                  'cursor-text outline-none focus-visible:ring-inset focus-visible:ring-[length:var(--rui-focus-width)] focus-visible:ring-ring/50',
-                              )}
-                            >
-                              {renderCellContent(cell, cellIndex)}
-                            </td>
-                          );
-                        })}
-                        {editingEnabled && editMode === 'row' && (
-                          <td
-                            className={cx(
-                              'px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] text-right',
-                              hasRightPinned &&
-                                'sticky right-0 z-[var(--rui-z-navigation)] border-l border-border bg-background group-hover:bg-muted',
-                            )}
-                          >
-                            {!grouped &&
-                              (currentEditing?.rowId === row.id ? (
-                                <div className="flex justify-end gap-[var(--rui-space-1)]">
-                                  <Button
-                                    variant="ghost"
-                                    size="icon-xs"
-                                    aria-label={`取消编辑记录 ${row.id}`}
-                                    disabled={editSubmitting}
-                                    onClick={cancelEditing}
-                                  >
-                                    <X aria-hidden="true" />
-                                  </Button>
-                                  <Button
-                                    variant="ghost"
-                                    size="icon-xs"
-                                    aria-label={`保存记录 ${row.id}`}
-                                    disabled={editSubmitting}
-                                    onClick={() => {
-                                      void commitEditing();
-                                    }}
-                                  >
-                                    {editSubmitting ? (
-                                      <LoaderCircle
-                                        aria-hidden="true"
-                                        className="motion-safe:animate-spin"
-                                      />
-                                    ) : (
-                                      <Check aria-hidden="true" />
-                                    )}
-                                  </Button>
-                                </div>
-                              ) : (
-                                <Button
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  aria-label={`编辑记录 ${row.id}`}
-                                  disabled={
-                                    editSubmitting ||
-                                    Boolean(currentEditing) ||
-                                    isRowEditable?.(row) === false
-                                  }
-                                  onClick={(event) =>
-                                    startEditing(row, undefined, event.currentTarget)
-                                  }
-                                >
-                                  <Pencil aria-hidden="true" />
-                                </Button>
-                              ))}
-                          </td>
-                        )}
-                      </tr>
-                      {!grouped && row.getIsExpanded() && renderExpandedRow && (
-                        <tr
-                          data-expanded-row={row.id}
-                          className="border-t border-border bg-muted/10"
-                        >
-                          <td
-                            colSpan={columnCount}
-                            className="px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]"
-                          >
-                            {renderExpandedRow(row)}
-                          </td>
-                        </tr>
-                      )}
-                      {closingGroups.map((group) => (
-                        <tr
-                          key={`summary-${group.id}`}
-                          data-group-summary={group.id}
-                          className="border-t border-border bg-muted/10"
-                        >
-                          <td
-                            colSpan={columnCount}
-                            className="px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] text-xs text-muted-foreground"
-                          >
-                            {renderGroupSummary?.(group)}
-                          </td>
-                        </tr>
-                      ))}
-                    </Fragment>
-                  );
-                })
+                bodyEntries.map((entry, index) => renderBodyEntry(entry, index))
               ) : (
                 <tr>
                   <td
@@ -1517,7 +1454,7 @@ export function DataTable<TData>({
             </tbody>
           )}
         </table>
-      </div>
+      </ScrollArea>
       {editSubmissionError && (
         <div
           role="alert"

@@ -4,7 +4,7 @@
 the host, including locked, refreshing, empty, expired and async-copy states.
 
 ```tsx
-import { OneTimeCode } from '@reito/ui/basic';
+import { OneTimeCode } from '@ringkits/ui/basic';
 
 <OneTimeCode
   label="JumpServer 验证码"

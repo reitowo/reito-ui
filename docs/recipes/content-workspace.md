@@ -1,13 +1,13 @@
 # Content 工作面配方
 
-Content 配方把文档集合、页内目录、Markdown 阅读、应用搜索和相邻文档操作放进一个桌面工作面。它直接组合 `ResourceView`、`ContentNavigation`、`MarkdownContent`、`Toolbar`、`ApplicationSearch`、`WorkspaceLayout` 与 `DashboardPanel`，不增加公共 Content 原语，也不计入组件族数量。
+Content 配方把文档集合、页内目录、Markdown 阅读、应用搜索和相邻文档操作放进一个桌面工作面。它直接组合 `Input`、`Button`、`ContentToc`、`MarkdownContent`、`Toolbar`、`ApplicationSearch`、`WorkspaceLayout` 与 `DashboardPanel`，不增加公共 Content 原语，也不计入组件族数量。
 
 Storybook 入口为 `复杂 / ContentRecipe 内容工作面配方`。参数调试 Story 可在同一 Canvas 中修改文档列表状态、正文状态、当前文档/章节、查询、列表/网格布局、两层宽窄布局、活动面板、搜索弹层、收藏状态和空态文案。固定预设覆盖默认、窄屏、网格集合、文档库空/加载/失败、正文空/加载/失败及完整交互。
 
 ## 组合职责
 
-- `ResourceView` 持有同一个文档集合的查询、排序、单选及列表/网格投影；选中稳定文档 ID 后由配方切换阅读面。
-- `ContentNavigation` 同步页内目录、当前章节和正文滚动，窄布局在目录与正文之间切换。
+- 配方使用 Input 筛选文档名称、说明和分类。Button 选择文档，列表和网格共用同一排序结果及选中 ID。
+- `ContentToc` 同步页内目录、当前章节和正文滚动，窄布局在目录与正文之间切换。
 - `MarkdownContent` 渲染宿主提供的 CommonMark/GFM 内容，代码与表格保留局部滚动。
 - `ApplicationSearch` 聚合文档、当前章节和相关动作，选择结果写回同一受控文档/章节状态。
 - `Toolbar` 提供搜索、上一篇、下一篇、收藏与复制链接；底部相邻文档导航复用同一选择函数。

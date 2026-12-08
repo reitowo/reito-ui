@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   Checkbox, Input, Textarea, SelectInput, InputGroup, InputGroupInput,
   InputGroupAddon, NumberField,
-} from '@reito/ui/basic';
+} from '@ringkits/ui/basic';
 
 export function ValidationGlowExample() {
   const [invalid, setInvalid] = useState(true);

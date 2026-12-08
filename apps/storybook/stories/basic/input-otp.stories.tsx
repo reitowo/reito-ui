@@ -1,12 +1,12 @@
 import { useArgs } from "storybook/preview-api";
 import * as React from "react";
-import * as P from "@reito/ui/basic";
+import * as P from "@ringkits/ui/basic";
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InputOTPDemo } from "../../../../packages/ui/src/basic/catalog.js";
 
 const meta = { id: "基础-input-otp",
-  title: "基础/InputOTP 验证码输入",
+  title: "基础/InputOtp 验证码输入",
   component: InputOTPDemo,
   tags: ["autodocs"],
   parameters: {

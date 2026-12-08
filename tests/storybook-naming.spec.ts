@@ -6,13 +6,13 @@ test('index uses bilingual family titles and explicit Chinese presets', async ({
   expect(response.ok()).toBe(true);
   const index = await response.json();
   for (const entry of Object.values(index.entries) as { id: string; title: string; name: string; type: string }[]) {
-    expect(entry.title).toMatch(/^(基础|复杂|AI)\/[A-Za-z][A-Za-z0-9]* [\u3400-\u9fff][^/]*$/);
+    expect(entry.title).toMatch(/^(基础|复杂|内容)\/[A-Za-z][A-Za-z0-9]* [\u3400-\u9fff][^/]*$/);
     if (entry.type === 'story') {
       expect(entry.name).toMatch(/[\u3400-\u9fff]/);
       if (entry.id.endsWith('--playground')) expect(entry.name).toBe('参数调试');
     }
   }
-  for (const id of ['基础-accordion--playground', '复杂-diffviewer-差异查看--playground', 'ai-markdowncontent-richmessage--playground', '基础-accordion--docs']) {
+  for (const id of ['基础-accordion--playground', '复杂-diffviewer-差异查看--playground', 'content-markdowncontent--playground', '基础-accordion--docs']) {
     expect(index.entries[id], id).toBeTruthy();
   }
 });

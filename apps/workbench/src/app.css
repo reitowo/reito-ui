@@ -7,7 +7,10 @@ body { overflow: hidden; }
 .workbench-nav button { justify-content: flex-start; }
 .workbench-agent { display: flex; min-width: 0; min-height: 0; height: 100%; }
 .workbench-thread { display: flex; flex: 1; min-width: 0; min-height: 0; flex-direction: column; }
-.workbench-composer { width: 100%; max-width: var(--rui-reading-width); margin-inline: auto; padding: var(--rui-content-padding); }
+.workbench-user-message { min-width: 0; max-width: 100%; justify-self: end; padding: var(--rui-content-gap-sm) var(--rui-content-padding); border-radius: var(--rui-radius-md); background: var(--rui-surface); }
+.workbench-composer { width: calc(100% - var(--rui-content-padding) * 2); max-width: var(--rui-reading-width); margin: var(--rui-content-gap-sm) auto; padding: var(--rui-content-gap-sm); border: var(--rui-border-width) solid var(--rui-border); border-radius: var(--rui-radius-md); }
+.workbench-composer:focus-within { border-color: var(--rui-focus); }
+.workbench-composer textarea { border: 0; background: transparent; box-shadow: none; }
 .workbench-support { width: min(38%, var(--rui-support-width)); min-width: var(--rui-support-min-width); min-height: 0; overflow: auto; border-left: var(--rui-border-width) solid var(--rui-border); padding: var(--rui-content-padding); }
 .workbench-page { display: grid; gap: var(--rui-content-gap); padding: var(--rui-content-padding); margin-inline: auto; width: 100%; max-width: var(--rui-workspace-width); }
 .workbench-files { display: grid; align-items: start; gap: var(--rui-content-gap); }

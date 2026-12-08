@@ -1,0 +1,139 @@
+/* Resolve the theme's scaled CSS timing expression to a time for WAAPI. */
+@property --button-width-morph-duration {
+  syntax: '<time>';
+  inherits: false;
+  initial-value: 0s;
+}
+
+[data-rui-button] {
+  --button-width-morph-duration: var(--rui-motion-duration-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--rui-duration-none) !important;
+    transition-duration: var(--rui-duration-none) !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.rui-motion-height {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--rui-motion-duration-lg) var(--rui-motion-easing-emphasized),
+    opacity var(--rui-motion-duration) var(--rui-motion-easing-emphasized);
+}
+.rui-motion-height > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.rui-motion-height:is([data-open], [data-state='open']) {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.rui-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.rui-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--rui-text) 8%, transparent),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rui-skeleton-shimmer::after {
+    animation: rui-shimmer var(--rui-duration-pulse) var(--rui-motion-easing-standard) infinite;
+  }
+  .rui-surface-enter {
+    animation: rui-surface-in var(--rui-motion-duration) var(--rui-motion-easing);
+  }
+  .rui-motion-blur-in {
+    animation: rui-blur-in var(--rui-motion-duration) var(--rui-motion-easing-emphasized) both;
+  }
+  .rui-motion-blur-down {
+    animation: rui-blur-down var(--rui-motion-duration) var(--rui-motion-easing-emphasized) both;
+  }
+  .rui-motion-pop {
+    animation: rui-pop var(--rui-motion-duration) var(--rui-motion-easing-emphasized) both;
+  }
+  .rui-motion-stroke-draw {
+    stroke-dasharray: 1;
+    animation: rui-stroke-draw var(--rui-motion-duration) var(--rui-motion-easing-emphasized) both;
+  }
+}
+
+@keyframes rui-surface-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rui-space-1);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@keyframes rui-blur-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rui-motion-shift);
+    filter: blur(var(--rui-motion-blur));
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+@keyframes rui-blur-down {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--rui-motion-shift));
+    filter: blur(var(--rui-motion-blur));
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+@keyframes rui-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(var(--rui-motion-pop-overshoot));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rui-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rui-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}

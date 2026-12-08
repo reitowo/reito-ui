@@ -1,16 +1,11 @@
+import { DataTable } from '@ringkits/ui/complex';
 import {
   Inline,
   Panel,
   Spinner,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
   Text,
-} from '@reito/ui/basic';
+} from '@ringkits/ui/basic';
 
 /** Regions own the inset: the table region is flush, loading and error text sit in padded regions. */
 export function PanelSlotsExample() {
@@ -19,20 +14,20 @@ export function PanelSlotsExample() {
       <Panel flush>
         <Panel.Header title="records" />
         <Panel.Content>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>用户</TableHead>
-                <TableHead>操作</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>li.chen</TableCell>
-                <TableCell>发送提醒</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+          <DataTable mode="basic">
+            <DataTable.Header>
+              <DataTable.Row>
+                <DataTable.Head>用户</DataTable.Head>
+                <DataTable.Head>操作</DataTable.Head>
+              </DataTable.Row>
+            </DataTable.Header>
+            <DataTable.Body>
+              <DataTable.Row>
+                <DataTable.Cell>li.chen</DataTable.Cell>
+                <DataTable.Cell>发送提醒</DataTable.Cell>
+              </DataTable.Row>
+            </DataTable.Body>
+          </DataTable>
         </Panel.Content>
         <Panel.Footer>
           <Text role="alert" variant="interface" tone="danger">

@@ -1,7 +1,6 @@
 /// <reference types="vite/client" />
 
-declare module 'virtual:reito-docs' {
-  import type { DocsData } from './site/docs-types';
-  const data: DocsData;
+declare module 'virtual:ring-docs' {
+  const data: import('./site/docs-types').DocsIndex;
   export default data;
 }

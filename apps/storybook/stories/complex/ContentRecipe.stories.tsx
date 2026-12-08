@@ -3,25 +3,32 @@ import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Bookmark, ChevronLeft, ChevronRight, FileText, Link, Search } from 'lucide-react';
-import { Button, DashboardPanel } from '../../../../packages/ui/src/basic.js';
-import { MarkdownContent } from '../../../../packages/ui/src/ai/index.js';
 import {
   ApplicationSearch,
-  ContentNavigation,
-  ResourceView,
+  Button,
+  Input,
+  DashboardPanel,
+  type CommandGroupDefinition,
+} from '../../../../packages/ui/src/basic.js';
+import { MarkdownContent } from '../../../../packages/ui/src/content/index.js';
+import {
+  ContentToc,
   Toolbar,
   WorkspaceLayout,
-  type CommandGroupDefinition,
-  type ContentNavigationSection,
-  type ResourceItem,
-  type ResourceLayout,
+  type ContentTocSection,
   type WorkspaceLayoutView,
 } from '../../../../packages/ui/src/complex/index.js';
 import { booleanControl, choiceControl, recipeControl, textControl } from '../feature-controls.js';
 
+type LibraryLayout = 'list' | 'grid';
+
 type ContentState = 'ready' | 'empty' | 'loading' | 'error';
 
-interface GuideDocument extends ResourceItem {
+interface GuideDocument {
+  id: string;
+  name: string;
+  description: string;
+  updatedAt: string;
   category: string;
   readTime: string;
   sections: Array<{ id: string; title: string; description: string; markdown: string }>;
@@ -41,7 +48,7 @@ const documents: GuideDocument[] = [
         title: '安装',
         description: '引入组件、tokens 与全局样式',
         markdown:
-          '安装工作区包后，从明确的层级入口导入组件。\n\n```tsx\nimport { Button } from "@reito/ui/basic";\nimport "@reito/tokens/css";\n```',
+          '安装工作区包后，从明确的层级入口导入组件。\n\n```tsx\nimport { Button } from "@ringkits/ui/basic";\nimport "@ringkits/tokens/css";\n```',
       },
       {
         id: 'start-theme',
@@ -159,8 +166,8 @@ interface ContentWorkspaceRecipeProps {
   onSectionIdChange: (id: string) => void;
   query: string;
   onQueryChange: (query: string) => void;
-  libraryLayout: ResourceLayout;
-  onLibraryLayoutChange: (layout: ResourceLayout) => void;
+  libraryLayout: LibraryLayout;
+  onLibraryLayoutChange: (layout: LibraryLayout) => void;
   layoutMode: 'auto' | 'wide' | 'narrow';
   readerMode: 'auto' | 'wide' | 'narrow';
   outerView: WorkspaceLayoutView;
@@ -175,7 +182,7 @@ interface ContentWorkspaceRecipeProps {
 }
 
 function ContentWorkspaceRecipe({
-  title = 'Reito 文档',
+  title = 'Ring 文档',
   libraryState,
   onLibraryStateChange,
   readerState,
@@ -219,7 +226,7 @@ function ContentWorkspaceRecipe({
     setReceipt(`已在本地打开：${document.name}`);
   };
 
-  const contentSections: ContentNavigationSection[] =
+  const contentSections: ContentTocSection[] =
     current?.sections.map((section) => ({
       id: section.id,
       title: section.title,
@@ -330,30 +337,31 @@ function ContentWorkspaceRecipe({
     />
   );
 
-  const libraryItems = libraryState === 'empty' || libraryState === 'loading' ? [] : documents;
+  const term = query.trim().toLocaleLowerCase();
+  const libraryItems = libraryState === 'empty' ? [] : documents
+    .filter(item => [item.name, item.description, item.category].some(text => text.toLocaleLowerCase().includes(term)))
+    .sort((first, second) => first.name.localeCompare(second.name, 'zh-CN'));
   const library = (
-    <div className="min-w-0 p-[var(--rui-preview-padding)]">
-      <ResourceView
-        items={libraryItems}
-        label="文档库"
-        layout={libraryLayout}
-        onLayoutChange={onLibraryLayoutChange}
-        query={query}
-        onQueryChange={onQueryChange}
-        sort="name-asc"
-        pageSize={8}
-        selectionMode="single"
-        selectedIds={current ? [current.id] : []}
-        onSelectionChange={(ids) => {
-          const id = ids.at(-1);
-          if (id) openDocument(id);
-        }}
-        loading={libraryState === 'loading'}
-        error={libraryState === 'error' ? '文档索引读取失败，正文仍保留上次内容。' : undefined}
-        onRetry={() => onLibraryStateChange?.('ready')}
-        emptyMessage={emptyMessage}
-      />
-    </div>
+    <section aria-label="文档索引" className="grid min-w-0 gap-2 p-[var(--rui-preview-padding)]">
+      <Input type="search" aria-label="筛选文档" value={query} onChange={event => onQueryChange(event.target.value)} />
+      <div role="group" aria-label="文档显示方式" className="flex gap-1">
+        <Button size="xs" variant="ghost" aria-pressed={libraryLayout === 'list'} onClick={() => onLibraryLayoutChange('list')}>列表</Button>
+        <Button size="xs" variant="ghost" aria-pressed={libraryLayout === 'grid'} onClick={() => onLibraryLayoutChange('grid')}>网格</Button>
+      </div>
+      {libraryState === 'error' ? (
+        <div><p role="alert">文档索引读取失败，正文仍保留上次内容。</p>
+          <Button size="sm" variant="outline" onClick={() => onLibraryStateChange?.('ready')}>重试加载文档</Button></div>
+      ) : libraryState === 'loading' ? <p role="status" aria-busy="true">正在加载文档…</p>
+        : !libraryItems.length ? <p role="status">{term ? '没有匹配文档' : emptyMessage}</p>
+        : <ul aria-label={libraryLayout === 'grid' ? '文档库网格' : '文档列表'} className={libraryLayout === 'grid' ? 'grid grid-cols-2 gap-1' : 'grid gap-1'}>
+          {libraryItems.map(item => <li key={item.id} className="min-w-0">
+            <Button variant={item.id === current?.id ? 'secondary' : 'ghost'} className="w-full justify-start"
+              aria-pressed={current?.id === item.id} aria-label={`选择 ${item.name}`} onClick={() => openDocument(item.id)}>
+              <FileText aria-hidden="true" /><span className="truncate">{item.name}</span>
+            </Button>
+          </li>)}
+        </ul>}
+    </section>
   );
 
   const reader = !current ? (
@@ -382,7 +390,7 @@ function ContentWorkspaceRecipe({
       </Button>
     </div>
   ) : (
-    <ContentNavigation
+    <ContentToc
       className="h-full"
       sections={readerState === 'empty' ? [] : contentSections}
       value={sectionId}
@@ -509,7 +517,7 @@ function LocalContentRecipe({
   const [documentId, setDocumentId] = useState(initialDocumentId);
   const [sectionId, setSectionId] = useState(initialDocument?.sections[0]?.id ?? '');
   const [query, setQuery] = useState('');
-  const [layout, setLayout] = useState<ResourceLayout>('list');
+  const [layout, setLayout] = useState<LibraryLayout>('list');
   const [outerView, setOuterView] = useState<WorkspaceLayoutView>({
     navigationOpen: true,
     inspectorOpen: false,
@@ -524,7 +532,7 @@ function LocalContentRecipe({
   const [saved, setSaved] = useState(false);
   return (
     <ContentWorkspaceRecipe
-      title="Reito 文档"
+      title="Ring 文档"
       libraryState={libraryState}
       onLibraryStateChange={setLibraryState}
       readerState={readerState}
@@ -588,7 +596,7 @@ const meta = {
       story: { inline: false, height: 'var(--rui-container-lg)' },
       description: {
         component:
-          '应用级内容配方：直接复用 ResourceView、ContentNavigation、MarkdownContent、Toolbar、ApplicationSearch、WorkspaceLayout 与 DashboardPanel。配方位于 Storybook，不新增公共 Content 原语；全部内容与动作均为本地示例。',
+          '应用级内容配方：以可筛选的文档索引组合 ContentToc、MarkdownContent、Toolbar、ApplicationSearch、WorkspaceLayout 与 DashboardPanel。配方位于 Storybook，不新增公共 Content 原语；全部内容与动作均为本地示例。',
       },
     },
   },
@@ -603,7 +611,7 @@ type PlaygroundArgs = {
   documentId: string;
   sectionId: string;
   query: string;
-  libraryLayout: ResourceLayout;
+  libraryLayout: LibraryLayout;
   layoutMode: 'auto' | 'wide' | 'narrow';
   readerMode: 'auto' | 'wide' | 'narrow';
   outerPanel: 'navigation' | 'workspace';
@@ -616,7 +624,7 @@ type PlaygroundArgs = {
 export const Playground: StoryObj<PlaygroundArgs> = {
   name: '参数调试',
   args: {
-    title: 'Reito 文档',
+    title: 'Ring 文档',
     libraryState: 'ready',
     readerState: 'ready',
     documentId: 'guide-start',
@@ -730,7 +738,7 @@ export const Narrow: Story = {
 export const GridLibrary: Story = {
   name: '网格文档库',
   render: function Render() {
-    const [layout, setLayout] = useState<ResourceLayout>('grid');
+    const [layout, setLayout] = useState<LibraryLayout>('grid');
     const [documentId, setDocumentId] = useState('guide-tokens');
     const [sectionId, setSectionId] = useState('tokens-source');
     const [query, setQuery] = useState('');

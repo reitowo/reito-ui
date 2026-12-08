@@ -1,3 +1,4 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { useMemo, useRef, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -9,6 +10,7 @@ import {
   Button,
   Input,
   SelectInput,
+  ApplicationSearch,
   DashboardGroup,
   DashboardSidebar,
   DashboardSidebarHeader,
@@ -19,7 +21,6 @@ import {
   DashboardNavigationMenu,
 } from '../../../../packages/ui/src/basic.js';
 import {
-  ApplicationSearch,
   DataTable,
   Form,
   FormError,
@@ -28,9 +29,9 @@ import {
   useForm,
   useResizableWorkspaceState,
   useWorkspaceLayoutState,
-  type CommandGroupDefinition,
   type WorkspaceLayoutView,
 } from '../../../../packages/ui/src/complex/index.js';
+import type { CommandGroupDefinition } from '../../../../packages/ui/src/basic.js';
 import { booleanControl, choiceControl, recipeControl, textControl } from '../feature-controls.js';
 
 type DashboardSection = 'overview' | 'tasks' | 'settings';
@@ -72,7 +73,7 @@ const initialTasks: TaskRecord[] = [
   {
     id: 'TASK-101',
     title: '统一工作区标题层级',
-    owner: 'Reito',
+    owner: 'Ring',
     status: 'active',
     updated: '今天 10:24',
   },
@@ -86,7 +87,7 @@ const initialTasks: TaskRecord[] = [
   {
     id: 'TASK-103',
     title: '补充搜索失败状态',
-    owner: 'Reito',
+    owner: 'Ring',
     status: 'done',
     updated: '昨天 18:10',
   },
@@ -153,7 +154,7 @@ function DashboardSidebarNavigation({
 }
 
 function DashboardWorkspaceRecipe({
-  title = 'Reito 工作台',
+  title = 'Ring 工作台',
   workspaceTitle = '本地任务',
   layoutMode = 'auto',
   section,
@@ -172,7 +173,7 @@ function DashboardWorkspaceRecipe({
   const [tasks, setTasks] = useState(initialTasks);
   const [receipt, setReceipt] = useState('本地示例尚未执行操作');
   const nextId = useRef(106);
-  const form = useForm<TaskDraft>({ defaultValues: { title: '', owner: 'Reito' }, mode: 'onBlur' });
+  const form = useForm<TaskDraft>({ defaultValues: { title: '', owner: 'Ring' }, mode: 'onBlur' });
 
   const finishTask = (id: string) => {
     const task = tasks.find((item) => item.id === id);
@@ -313,7 +314,7 @@ function DashboardWorkspaceRecipe({
       </div>
       <div className="divide-y divide-border rounded-lg border border-border">
         {tasks.slice(0, 3).map((task) => (
-          <button
+          <ButtonPrimitive
             key={task.id}
             type="button"
             className="flex min-h-[var(--rui-control-height)] w-full min-w-0 items-center gap-[var(--rui-content-gap-sm)] px-[var(--rui-cell-padding-x)] py-[var(--rui-cell-padding-y)] text-left hover:bg-muted focus-visible:outline-[length:var(--rui-outline-width)] focus-visible:-outline-offset-[var(--rui-outline-width)] focus-visible:outline-ring"
@@ -323,7 +324,7 @@ function DashboardWorkspaceRecipe({
             <span className="shrink-0 text-xs text-muted-foreground">
               {statusLabel[task.status]}
             </span>
-          </button>
+          </ButtonPrimitive>
         ))}
       </div>
     </div>
@@ -400,8 +401,8 @@ function DashboardWorkspaceRecipe({
               onValueChange={field.onChange}
               options={[
                 {
-                  value: 'Reito',
-                  label: 'Reito',
+                  value: 'Ring',
+                  label: 'Ring',
                 },
                 {
                   value: '林澈',
@@ -541,11 +542,11 @@ function LocalDashboard({
 
 function PersistentDashboard() {
   const layout = useResizableWorkspaceState({
-    storageKey: 'reito.story.dashboard.layout',
+    storageKey: 'ring.story.dashboard.layout',
     defaultSidebarOpen: true,
   });
   const preset = useWorkspaceLayoutState({
-    storageKey: 'reito.story.dashboard.preset',
+    storageKey: 'ring.story.dashboard.preset',
     defaultInspectorOpen: true,
   });
   const [section, setSection] = useState<DashboardSection>('tasks');
@@ -607,7 +608,7 @@ type PlaygroundArgs = {
 export const Playground: StoryObj<PlaygroundArgs> = {
   name: '参数调试',
   args: {
-    title: 'Reito 工作台',
+    title: 'Ring 工作台',
     workspaceTitle: '本地任务',
     layoutMode: 'auto',
     section: 'tasks',

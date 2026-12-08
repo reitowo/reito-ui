@@ -1,9 +1,9 @@
 # InputTags
 
-`InputTags` 用于创建任意字符串标签。值来自固定 options 时使用 `MultiSelect`，避免把自由输入和远程选择混成一个状态模型。
+`InputTags` 用于创建任意字符串标签。值来自固定 options 时使用 `Combobox multiple`，避免把自由输入和远程选择混成一个状态模型。
 
 ```tsx
-import { InputTags } from '@reito/ui/basic';
+import { InputTags } from '@ringkits/ui/basic';
 
 export function ProjectTags() {
   const [tags, setTags] = useState(['React', 'TypeScript']);
@@ -27,7 +27,7 @@ export function ProjectTags() {
 
 `splitOnPaste` 默认启用；`pasteSeparators` 默认包含中英文逗号、换行和 Tab，一次粘贴只触发一次最终值更新。组合输入期间不会因逗号或 Enter 提前创建，`compositionend` 后才处理最终文本。
 
-`suggestions` 提供本地建议；`loadSuggestions(query, { signal })` 提供宿主异步建议，并复用 AsyncCombobox 的防抖、取消、过期响应保护和 error/retry 状态。`suggestionMinQueryLength / suggestionDebounceMs` 控制触发条件。启用建议时，输入具有 combobox/listbox 语义；方向键选择建议，Enter 提交，Escape 关闭。未匹配的草稿显示明确“创建”项。
+`suggestions` 提供本地建议；`loadSuggestions(query, { signal })` 提供宿主异步建议，并复用 远程 Combobox 的防抖、取消、过期响应保护和 error/retry 状态。`suggestionMinQueryLength / suggestionDebounceMs` 控制触发条件。启用建议时，输入具有 combobox/listbox 语义；方向键选择建议，Enter 提交，Escape 关闭。未匹配的草稿显示明确“创建”项。
 
 `onCreateTag(value, { signal })` 可在标签写入前执行宿主异步校验或创建。期间输入只读并显示进度；失败保留草稿和错误。批量创建按原顺序执行，首次失败后停止，已经成功的标签仍提交。组件卸载或新的创建事务会中止旧 signal。
 
