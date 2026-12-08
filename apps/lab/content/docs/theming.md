@@ -125,4 +125,4 @@ export const appTheme = {
 
 密度是样式能力：应用作者在代码里选择，不要在产品的页头或设置中加入密度切换，除非用户明确需要。下方交互示例用于组件检查。
 
-在 [配色示例](/theme-guide) 中可以实时切换主色、底色和局部主题。完整说明与验证记录见仓库 [theme-guide.md](https://github.com/reitowo/ring-ui/blob/main/docs/theme-guide.md)。
+在 [配色示例](/theme-guide) 中可以实时切换主色、底色和局部主题。完整说明与验证记录见仓库 [theme-guide.md](https://github.com/reitowo/reito-ui/blob/main/docs/theme-guide.md)。

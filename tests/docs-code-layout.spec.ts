@@ -81,7 +81,7 @@ for (const theme of ['dark', 'light'])
       expect(metrics.font).toBe(12.5);
       expect(metrics.family).not.toBe(metrics.bodyFamily);
       expect(metrics.line).toBe(21);
-      expect(metrics.header).toBeCloseTo(density === 'compact' ? 40 : 44, 1);
+      expect(metrics.header).toBeCloseTo(density === 'compact' ? 32 : 36, 1);
       expect(metrics.x).toBeGreaterThanOrEqual(density === 'compact' ? 56 : 60);
       expect(metrics.numberRight).toBeLessThanOrEqual(metrics.x + 0.5);
       expect(metrics.y).toBe(density === 'compact' ? 14 : 18);

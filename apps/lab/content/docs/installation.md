@@ -18,7 +18,7 @@ npm 上发布的是对应 tag 的稳定版本，包含 `Page`、`Panel`、`Stack
 ## 从源码打包本地版本
 
 ```bash
-git clone https://github.com/reitowo/ring-ui.git
+git clone https://github.com/reitowo/reito-ui.git
 cd ring-ui
 npm ci
 npm run pack:library

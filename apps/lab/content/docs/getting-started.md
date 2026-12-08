@@ -111,4 +111,4 @@ export function Records({ items }: { items: { id: string; name: string; summary:
 - 带侧栏的应用使用 `SidebarProvider → Sidebar → AppShell → WorkspacePreset`，不要用 div 自己拼外壳。详见 [Dashboard 工作面配方](/docs/recipes/dashboard-workspace)。
 - 状态使用公开组件：`Empty`、组件的 `loading`、`Spinner`、`Skeleton`、`FieldError`、`Alert`。
 
-完整规则见 [页面组合与默认主题](/docs/composition) 与 [设计契约](/docs/design-contract)。完整可运行页面见仓库中的 [workbench.tsx](https://github.com/reitowo/ring-ui/blob/main/skills/ring-ui/assets/workbench.tsx)。
+完整规则见 [页面组合与默认主题](/docs/composition) 与 [设计契约](/docs/design-contract)。完整可运行页面见仓库中的 [workbench.tsx](https://github.com/reitowo/reito-ui/blob/main/skills/ring-ui/assets/workbench.tsx)。
