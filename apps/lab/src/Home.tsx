@@ -9,21 +9,14 @@ import {
   CheckCheck,
   ExternalLink,
   FileText,
-  Moon,
   PanelLeft,
-  RotateCcw,
+  Plus,
   Search,
   Sparkles,
-  Sun,
 } from 'lucide-react';
 import {
   Badge,
   Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
   Input,
   Label,
   Progress,
@@ -34,19 +27,13 @@ import {
   TabsList,
   TabsTrigger,
   useRingTheme,
-  type ColorPalette,
-  type NeutralPalette,
-  type ThemeScale,
-  type ThemeSurfaceStyle,
+  type ThemeColors,
+  type ThemeMode,
 } from '@ringkits/ui/basic';
 import { CodeBlock } from '@ringkits/ui/content';
-import { themeTokens } from '@ringkits/tokens/themes';
-import {
-  defaultThemeRadiusRem,
-  ThemeParameter,
-  themeScaleParameters,
-} from '../../../packages/ui/src/basic/theme-parameter';
-import { neutralColorLabel, primaryColorLabel } from './theme-color-labels';
+import { ThemeControlPanel } from './ThemeControls';
+import { type ThemeAdjustments } from './theme-adjustments';
+import { type ThemeDensity } from './theme-preferences';
 import { TokenReference } from './TokenReference';
 import { version } from '../package.json';
 import { sitePath } from './routes';
@@ -62,74 +49,38 @@ const initialTasks = [
   { title: '预览文档与代码', area: '内容展示', done: false },
 ];
 
-type AccentChoice = 'neutral' | ColorPalette;
-type NeutralChoice = 'graphite' | NeutralPalette;
-
-function ColorDot({ value, action = false }: { value: string; action?: boolean }) {
-  const color =
-    value === 'graphite'
-      ? 'var(--rui-text-muted)'
-      : action && value === 'neutral'
-        ? 'var(--rui-text)'
-        : themeTokens.paletteVariables[value]['500'];
-  return (
-    <span
-      aria-hidden="true"
-      className="size-2.5 shrink-0 rounded-full"
-      style={{ backgroundColor: color }}
-    />
-  );
-}
-
-function WorkspacePreview() {
+function WorkspacePreview({ onOpenTokens }: { onOpenTokens: () => void }) {
   const siteTheme = useRingTheme();
-  const [mode, setMode] = useState<'dark' | 'light' | undefined>(undefined);
-  const [surfaceStyle, setSurfaceStyle] = useState<ThemeSurfaceStyle>('card');
-  const [density, setDensity] = useState<number>(0.5);
-  const [radius, setRadius] = useState<number>(defaultThemeRadiusRem);
-  const [scale, setScale] = useState<ThemeScale>({});
-  const [primary, setPrimary] = useState<AccentChoice>('neutral');
-  const [neutral, setNeutral] = useState<NeutralChoice>('graphite');
+  const [colors, setColors] = useState<Partial<ThemeColors>>({});
+  const [mode, setMode] = useState<ThemeMode>(siteTheme?.scheme ?? 'dark');
+  const [density, setDensity] = useState<ThemeDensity>(0.5);
+  const [adjustments, setAdjustments] = useState<ThemeAdjustments>({ scale: {} });
   const [query, setQuery] = useState('');
   const [tasks, setTasks] = useState(initialTasks);
+  const [nextTaskIndex, setNextTaskIndex] = useState(1);
   const [notifications, setNotifications] = useState(true);
   const [autosave, setAutosave] = useState(false);
 
-  const activeMode = mode ?? siteTheme?.scheme ?? 'dark';
+  function addTask() {
+    setTasks((items) => [
+      { title: `新增示例任务 ${nextTaskIndex}`, area: '工作区', done: false },
+      ...items,
+    ]);
+    setNextTaskIndex((n) => n + 1);
+  }
+
   const completed = tasks.filter((task) => task.done).length;
   const visible = tasks.filter((task) => `${task.title}${task.area}`.includes(query));
-  const hasScaleOverride = Object.values(scale).some((value) => value !== undefined && value !== 1);
-  const isCustomized =
-    mode !== undefined ||
-    surfaceStyle !== 'card' ||
-    density !== 0.5 ||
-    radius !== defaultThemeRadiusRem ||
-    hasScaleOverride ||
-    primary !== 'neutral' ||
-    neutral !== 'graphite';
-
-  function resetTheme() {
-    setMode(undefined);
-    setSurfaceStyle('card');
-    setDensity(0.5);
-    setRadius(defaultThemeRadiusRem);
-    setScale({});
-    setPrimary('neutral');
-    setNeutral('graphite');
-  }
 
   return (
     <div className="home-studio">
       <RingThemeProvider
         mode={mode}
-        surfaceStyle={surfaceStyle}
+        surfaceStyle={adjustments.surfaceStyle}
         density={density}
-        scale={scale}
-        radius={`${radius}rem`}
-        colors={{
-          primary,
-          ...(neutral === 'graphite' ? {} : { neutral }),
-        }}
+        scale={adjustments.scale}
+        radius={adjustments.radius !== undefined ? `${adjustments.radius}rem` : undefined}
+        colors={colors}
         className="home-workspace"
         style={{ display: 'block' }}
       >
@@ -165,7 +116,13 @@ function WorkspacePreview() {
                   从一套共享组件开始，组织自己的工作流。
                 </p>
               </div>
-              <Badge variant="secondary">本地示例</Badge>
+              <div className="flex items-center gap-2">
+                <Badge variant="secondary">本地示例</Badge>
+                <Button size="sm" onClick={addTask}>
+                  <Plus className="size-3.5" aria-hidden="true" />
+                  新建任务
+                </Button>
+              </div>
             </div>
             <Tabs defaultValue="preview" className="mt-5">
               <TabsList aria-label="展示方式">
@@ -269,152 +226,16 @@ function WorkspacePreview() {
         </div>
       </RingThemeProvider>
       <aside className="home-theme-panel" aria-label="实时主题调节">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-medium">主题配置</h3>
-          {isCustomized && (
-            <Button size="xs" variant="ghost" onClick={resetTheme}>
-              <RotateCcw className="size-3" />
-              重置
-            </Button>
-          )}
-        </div>
-        <div className="grid gap-1.5" role="group" aria-label="工作区明暗模式">
-          <span className="text-xs text-muted-foreground">外观</span>
-          <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
-            <Button
-              size="sm"
-              variant={activeMode === 'light' ? 'secondary' : 'ghost'}
-              className="flex-1 gap-1"
-              aria-pressed={activeMode === 'light'}
-              onClick={() => setMode('light')}
-            >
-              <Sun className="size-3.5" aria-hidden="true" />
-              浅色
-            </Button>
-            <Button
-              size="sm"
-              variant={activeMode === 'dark' ? 'secondary' : 'ghost'}
-              className="flex-1 gap-1"
-              aria-pressed={activeMode === 'dark'}
-              onClick={() => setMode('dark')}
-            >
-              <Moon className="size-3.5" aria-hidden="true" />
-              深色
-            </Button>
-          </div>
-        </div>
-        <div className="grid gap-1.5" role="group" aria-label="工作区表面风格">
-          <span className="text-xs text-muted-foreground">表面风格</span>
-          <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
-            <Button
-              size="sm"
-              variant={surfaceStyle === 'card' ? 'secondary' : 'ghost'}
-              className="flex-1"
-              aria-pressed={surfaceStyle === 'card'}
-              onClick={() => setSurfaceStyle('card')}
-            >
-              标准
-            </Button>
-            <Button
-              size="sm"
-              variant={surfaceStyle === 'tactile' ? 'secondary' : 'ghost'}
-              className="flex-1"
-              aria-pressed={surfaceStyle === 'tactile'}
-              onClick={() => setSurfaceStyle('tactile')}
-            >
-              轻立体
-            </Button>
-          </div>
-        </div>
-        <div className="-mx-2 grid gap-0.5 border-y border-border py-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button variant="ghost" className="w-full justify-between px-2" />}
-              aria-label={`工作区主色 ${primaryColorLabel(primary)}`}
-            >
-              <span>主色</span>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                <ColorDot value={primary} action />
-                {primaryColorLabel(primary)}
-              </span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44" aria-label="选择工作区主色">
-              <DropdownMenuRadioGroup
-                value={primary}
-                onValueChange={(value) => setPrimary(value as AccentChoice)}
-              >
-                {(['neutral', ...Object.keys(themeTokens.colors)] as AccentChoice[]).map((value) => (
-                  <DropdownMenuRadioItem
-                    key={value}
-                    value={value}
-                    closeOnClick={false}
-                    label={primaryColorLabel(value)}
-                  >
-                    <ColorDot value={value} action />
-                    {primaryColorLabel(value)}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button variant="ghost" className="w-full justify-between px-2" />}
-              aria-label={`工作区底色色系 ${neutralColorLabel(neutral)}`}
-            >
-              <span>底色色系</span>
-              <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                <ColorDot value={neutral} />
-                {neutralColorLabel(neutral)}
-              </span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44" aria-label="选择工作区底色色系">
-              <DropdownMenuRadioGroup
-                value={neutral}
-                onValueChange={(value) => setNeutral(value as NeutralChoice)}
-              >
-                {(['graphite', ...Object.keys(themeTokens.neutrals)] as NeutralChoice[]).map(
-                  (value) => (
-                    <DropdownMenuRadioItem
-                      key={value}
-                      value={value}
-                      closeOnClick={false}
-                      label={neutralColorLabel(value)}
-                    >
-                      <ColorDot value={value} />
-                      {neutralColorLabel(value)}
-                    </DropdownMenuRadioItem>
-                  ),
-                )}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-        <ThemeParameter
-          label="界面密度"
-          percentage
-          value={density}
-          onChange={setDensity}
-          min={0}
-          max={1}
-          largeStep={0.1}
-        />
-        {themeScaleParameters.map(({ key, ...field }) => (
-          <ThemeParameter
-            key={key}
-            {...field}
-            unit="×"
-            value={scale[key] ?? 1}
-            onChange={(value) => setScale((current) => ({ ...current, [key]: value }))}
-          />
-        ))}
-        <ThemeParameter
-          label="圆角基准"
-          min={0}
-          max={1.25}
-          unit="rem"
-          value={radius}
-          onChange={setRadius}
+        <ThemeControlPanel
+          colors={colors}
+          onChange={setColors}
+          mode={mode}
+          onModeChange={setMode}
+          density={density}
+          onDensityChange={setDensity}
+          adjustments={adjustments}
+          onAdjustmentsChange={setAdjustments}
+          onOpenTokens={onOpenTokens}
         />
       </aside>
     </div>
@@ -476,7 +297,7 @@ export function Home() {
               在右侧自由调节外观、表面质感、色板、密度与圆角，左侧工作区内的所有组件都会同步响应。
             </p>
           </div>
-          <WorkspacePreview />
+          <WorkspacePreview onOpenTokens={() => setTokensOpen(true)} />
           <div className="home-showcase-more">
             <SiteLink className="home-link" href={sitePath('templates')}>
               探索应用模板

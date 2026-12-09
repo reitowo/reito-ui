@@ -14,10 +14,10 @@ test('homepage preview filters, updates state, switches code and opens tokens', 
   await expect(page.getByText('没有匹配的任务')).toBeVisible();
   await page.getByRole('tab', { name: '查看代码' }).click();
   await expect(page.locator('[data-slot="code-content"]').first()).toContainText('SearchBar');
-  await page.getByRole('button', { name: '查看设计变量' }).click();
+  await page.locator('#design').getByRole('button', { name: '查看设计变量' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: '查看设计变量' })).toBeFocused();
+  await expect(page.locator('#design').getByRole('button', { name: '查看设计变量' })).toBeFocused();
 });
 
 test('component links open unified docs and the site brand returns home', async ({ page }) => {
@@ -35,12 +35,13 @@ test('homepage workspace supports live theme customization and component links',
   await page.goto('/');
   const workspace = page.getByRole('region', { name: '交互工作区展示' });
   const themePanel = workspace.getByRole('complementary', { name: '实时主题调节' });
-  await themePanel.getByRole('button', { name: '轻立体', exact: true }).click();
-  await expect(themePanel.getByRole('button', { name: '轻立体', exact: true })).toHaveAttribute(
+  await themePanel.getByRole('button', { name: '立体', exact: true }).click();
+  await expect(themePanel.getByRole('button', { name: '立体', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
-  await expect(themePanel.getByRole('button', { name: '重置', exact: true })).toBeVisible();
+  await themePanel.getByRole('button', { name: '调整主题参数', exact: true }).click();
+  await expect(themePanel.getByRole('group', { name: '主题参数' })).toBeVisible();
   await expect(workspace.getByRole('table')).toContainText('统一表单与设置');
   await workspace.getByRole('link', { name: '数据与文件', exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/components\/data-table$/);
