@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { demoModule } from './demo-module.ts';
 import { createComponentApi } from './component-api.ts';
+import { designSystemPages, designSystemSection, designSystemSlug } from '../src/site/design-system-pages.ts';
 import { curatedExampleManifest, publishedStoryExamples } from '../src/examples/manifest.ts';
 import type {
   DocCollection,
@@ -67,13 +68,14 @@ const guides: SourceSpec[] = [
     title: '设置页布局',
     description: '设置分组、标签行方向、表单组合以及常见误区对照。',
   },
-  {
-    slug: 'design-language',
-    file: 'apps/lab/content/docs/guides/design-language.md',
-    title: '设计语言',
-    description: '中性灰阶原则、语义色彩变量、表面质感与连续密度尺度。',
-  },
 ];
+
+const design: SourceSpec[] = designSystemPages.map((page) => ({
+  ...page,
+  file: page.slug === designSystemSlug
+    ? 'apps/lab/content/docs/guides/design-language.md'
+    : `apps/lab/content/docs/${page.slug}.md`,
+}));
 
 const recipes: SourceSpec[] = [
   {
@@ -290,7 +292,7 @@ export function loadDocs(): DocsData {
     }>;
   };
   const fileToSlug = new Map<string, string>();
-  for (const spec of [...authored, ...guides, ...recipes]) fileToSlug.set(spec.file, spec.slug);
+  for (const spec of [...authored, ...guides, ...recipes, ...design]) fileToSlug.set(spec.file, spec.slug);
   for (const [legacyFile, slug] of Object.entries(legacyGuideAliases)) fileToSlug.set(legacyFile, slug);
   for (const entry of manifest.entries) {
     fileToSlug.set(
@@ -321,6 +323,7 @@ export function loadDocs(): DocsData {
   for (const [name, specs] of [
     ['指南', guides],
     ['配方', recipes],
+    [designSystemSection, design],
   ] as const) {
     for (const spec of specs) {
       const { body } = stripTitle(read(spec.file));
@@ -452,7 +455,7 @@ export function watchedFiles(data: DocsData) {
       .readdirSync(contentDir, { recursive: true, withFileTypes: true })
       .filter((file) => file.isFile() && /\.md$/i.test(file.name))
       .map((file) => path.join(file.parentPath, file.name)),
-    ...[...guides, ...recipes].map((spec) => path.join(repoRoot, spec.file)),
+    ...[...guides, ...recipes, ...design].map((spec) => path.join(repoRoot, spec.file)),
     ...fs
       .readdirSync(path.join(repoRoot, 'docs/components'))
       .map((file) => path.join(repoRoot, 'docs/components', file)),

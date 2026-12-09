@@ -1,4 +1,5 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { Activity } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { cn } from '../lib/utils.js';
 import { panelSurfaceClassName } from '../recipes/index.js';
@@ -8,6 +9,7 @@ export type ActivityTimelineTone = 'neutral' | 'info' | 'success' | 'warning' | 
 export interface ActivityTimelineLane {
   id: string;
   label: string;
+  subtitle?: string;
   icon?: ReactNode;
 }
 
@@ -36,6 +38,8 @@ export interface ActivityTimelineProps {
   formatTime?: (milliseconds: number) => string;
   renderDetails?: (event: ActivityTimelineEvent) => ReactNode;
   label?: string;
+  summary?: ReactNode;
+  showHeader?: boolean;
   emptyMessage?: ReactNode;
   className?: string;
 }
@@ -54,6 +58,9 @@ const toneClass: Record<ActivityTimelineTone, string> = {
   warning: 'border-warning/35 bg-warning-soft text-warning',
   danger: 'border-destructive/35 bg-destructive-soft text-destructive',
 };
+
+const SCALE_TICKS = [0, 0.25, 0.5, 0.75, 1] as const;
+const GRID_TICKS = [0.25, 0.5, 0.75] as const;
 
 function endTime(event: ActivityTimelineEvent) {
   return Number.isFinite(event.end) ? Math.max(event.start, event.end!) : event.start;
@@ -112,6 +119,8 @@ export function ActivityTimeline({
   formatTime,
   renderDetails,
   label = '活动时间线',
+  summary,
+  showHeader = true,
   emptyMessage = '该时间范围内没有活动',
   className,
 }: ActivityTimelineProps) {
@@ -124,15 +133,20 @@ export function ActivityTimeline({
     [lanes, events, range],
   );
   const selected = visible.find((event) => event.id === (value === undefined ? internal : value));
+  const selectedLane = selected ? lanes.find((lane) => lane.id === selected.lane) : undefined;
   const activeId =
     visible.find((event) => event.id === focusId)?.id ?? selected?.id ?? visible[0]?.id;
   const time =
     formatTime ??
-    ((milliseconds: number) => `${Number(((milliseconds - from) / 1000).toFixed(2))} 秒`);
+    ((milliseconds: number) => `${Number(((milliseconds - from) / 1000).toFixed(2))}s`);
   const describeTime = (event: ActivityTimelineEvent) =>
     endTime(event) > event.start
       ? `${time(event.start)} – ${time(endTime(event))}`
       : time(event.start);
+  const describeDuration = (event: ActivityTimelineEvent) => {
+    const span = endTime(event) - event.start;
+    return span > 0 ? time(from + span) : undefined;
+  };
 
   function choose(id: string) {
     if (value === undefined) setInternal(id);
@@ -159,21 +173,37 @@ export function ActivityTimeline({
       data-slot="activity-timeline"
       aria-label={label}
       className={cn(
-        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] text-sm',
+        'w-full min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] text-sm',
         panelSurfaceClassName,
         className,
       )}
     >
+      {showHeader && (
+        <header
+          data-slot="activity-timeline-header"
+          className="flex h-[var(--rui-code-block-header-height)] items-center justify-between gap-3 border-b border-border bg-card px-3"
+        >
+          <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
+            <Activity className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="truncate">{label}</span>
+          </span>
+          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+            {summary ?? `${lanes.length} 条泳道 · ${visible.length} 个阶段 · ${time(to)}`}
+          </span>
+        </header>
+      )}
       {visible.length ? (
         <div data-slot="activity-timeline-viewport" className="isolate overflow-x-auto">
           <div className="min-w-[var(--rui-container-lg)]">
             <div
-              className="flex border-b border-border text-xs text-muted-foreground"
+              className="flex border-b border-border bg-muted/40 text-xs text-muted-foreground"
               aria-hidden="true"
             >
-              <div className="sticky start-0 z-[var(--rui-z-sticky)] w-24 shrink-0 bg-[var(--rui-surface)]" />
-              <div className="flex min-w-0 flex-1 justify-between px-2 py-1 tabular-nums">
-                {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
+              <div className="sticky start-0 z-[var(--rui-z-sticky)] flex w-36 shrink-0 items-center border-e border-border bg-[var(--rui-surface)] px-3 py-1.5 font-medium">
+                泳道
+              </div>
+              <div className="flex min-w-0 flex-1 items-center justify-between px-3 py-1.5 font-mono tabular-nums">
+                {SCALE_TICKS.map((tick) => (
                   <span key={tick}>{time(from + (to - from) * tick)}</span>
                 ))}
               </div>
@@ -189,25 +219,47 @@ export function ActivityTimeline({
                   className="flex border-b border-border last:border-b-0"
                 >
                   <div
-                    className="sticky start-0 z-[var(--rui-z-sticky)] flex w-24 shrink-0 items-center gap-1.5 border-e border-border bg-[var(--rui-surface)] px-2 font-medium"
+                    className="sticky start-0 z-[var(--rui-z-sticky)] flex w-36 shrink-0 items-center gap-2 border-e border-border bg-[var(--rui-surface)] px-3 py-2"
                     title={lane.label}
                   >
                     {lane.icon && (
-                      <span aria-hidden="true" className="shrink-0 text-muted-foreground">
+                      <span
+                        aria-hidden="true"
+                        className="flex size-5 shrink-0 items-center justify-center rounded-[var(--rui-radius-sm)] border border-border bg-muted/40 text-muted-foreground"
+                      >
                         {lane.icon}
                       </span>
                     )}
-                    <span className="truncate">{lane.label}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-xs font-medium text-foreground">
+                        {lane.label}
+                      </span>
+                      {lane.subtitle && (
+                        <span className="block truncate text-xs text-muted-foreground">
+                          {lane.subtitle}
+                        </span>
+                      )}
+                    </span>
                   </div>
                   <div
-                    className="relative min-w-0 flex-1 py-1"
+                    className="relative min-w-0 flex-1"
                     style={{
-                      minBlockSize: `calc(${count} * var(--rui-control-height-sm) + 2 * var(--rui-space-1))`,
+                      minBlockSize: `calc(${count} * var(--rui-control-height-sm) + 2 * var(--rui-space-2))`,
                     }}
                   >
+                    {GRID_TICKS.map((tick) => (
+                      <span
+                        key={tick}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 border-s border-dashed border-border/60"
+                        style={{ insetInlineStart: `${tick * 100}%` }}
+                      />
+                    ))}
                     {laneEvents.map(({ event, start, end, track }) => {
                       const spoken = `${event.label} · ${describeTime(event)}`;
                       const isSelected = selected?.id === event.id;
+                      const widthFraction = Math.max(end - Math.min(start, 0.94), 0.06);
+                      const duration = widthFraction >= 0.24 ? describeDuration(event) : undefined;
                       return (
                         <Button
                           key={event.id}
@@ -225,19 +277,24 @@ export function ActivityTimeline({
                           aria-controls={isSelected ? detailsId : undefined}
                           title={spoken}
                           className={cn(
-                            'absolute min-w-0 justify-start px-1.5 font-normal hover:brightness-110 aria-pressed:ring-1 aria-pressed:ring-ring',
+                            'absolute min-w-0 justify-between gap-2 px-2 text-xs font-medium hover:brightness-110 aria-pressed:ring-1 aria-pressed:ring-ring',
                             toneClass[event.tone ?? 'neutral'],
                           )}
                           style={{
                             insetInlineStart: `${Math.min(start, 0.94) * 100}%`,
-                            insetBlockStart: `calc(var(--rui-space-1) + ${track} * var(--rui-control-height-sm))`,
-                            inlineSize: `${Math.max(end - Math.min(start, 0.94), 0.06) * 100}%`,
+                            insetBlockStart: `calc(var(--rui-space-2) + ${track} * var(--rui-control-height-sm))`,
+                            inlineSize: `${widthFraction * 100}%`,
                           }}
                           onFocus={() => setFocusId(event.id)}
                           onKeyDown={(keyEvent) => navigate(keyEvent, event.id)}
                           onClick={() => choose(event.id)}
                         >
                           <span className="min-w-0 truncate">{event.label}</span>
+                          {duration && (
+                            <span className="shrink-0 font-mono text-xs tabular-nums opacity-80">
+                              {duration}
+                            </span>
+                          )}
                         </Button>
                       );
                     })}
@@ -253,16 +310,18 @@ export function ActivityTimeline({
         </p>
       )}
       {selected && (
-        <div
-          id={detailsId}
-          className="border-t border-border px-[var(--rui-content-padding)] py-[var(--rui-cell-padding-y)]"
-        >
+        <div id={detailsId} className="border-t border-border bg-card px-3 py-2 text-xs">
           {renderDetails ? (
             renderDetails(selected)
           ) : (
             <output className="flex flex-wrap items-center justify-between gap-2">
-              <span>{selected.label}</span>
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <span className="flex items-center gap-2">
+                {selectedLane && (
+                  <span className="text-muted-foreground">{selectedLane.label}</span>
+                )}
+                <span className="font-medium text-foreground">{selected.label}</span>
+              </span>
+              <span className="font-mono tabular-nums text-muted-foreground">
                 {describeTime(selected)}
               </span>
             </output>

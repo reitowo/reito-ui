@@ -7,6 +7,9 @@ const base = process.argv[3] || process.env.VITE_BASE_PATH || '/';
 const manifest = JSON.parse(fs.readFileSync('apps/lab/src/catalog-manifest.json', 'utf8'));
 const required = ['index.html', 'example.html', '404.html', 'docs/index.html', 'docs/components/index.html', 'docs/site-map/index.html', 'templates/index.html', 'templates/operations/index.html', 'templates/analytics/index.html', 'templates/projects/index.html', 'templates/schedule/index.html', 'templates/dashboard/index.html', 'templates/dashboard/inbox/index.html', 'templates/dashboard/customers/index.html', 'templates/dashboard/settings/index.html', 'templates/chat/index.html', 'templates/landing/index.html', 'llms.txt', 'llms-full.txt', 'r/registry.json', 'r/button.json'];
 for (const entry of manifest.entries) required.push(`docs/components/${entry.id}/index.html`, `docs/components/${entry.id}.md`, `docs/components/${entry.id}/content.json`);
+for (const slug of ['design-language', 'design-language/surfaces', 'design-language/geometry', 'design-language/focus']) {
+  required.push(`docs/${slug}/index.html`, `docs/${slug}.md`, `docs/${slug}/content.json`);
+}
 for (const file of required) assert.ok(fs.existsSync(path.join(directory, file)), `Missing direct-entry artifact: ${file}`);
 for (const obsolete of ['overview', 'gallery', 'components', 'examples', 'theme-guide', 'templates/nanchuang', '_preview.html']) assert.equal(fs.existsSync(path.join(directory, obsolete)), false, `Obsolete route still emitted: ${obsolete}`);
 for (const page of ['index.html', 'example.html']) {

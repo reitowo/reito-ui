@@ -7,13 +7,17 @@ import type { ColumnDef } from '@tanstack/react-table';
 import {
   Bold,
   Eye,
+  FileCheck2,
   FilePenLine,
   FileText,
   Globe,
+  Hammer,
   Italic,
   Mail,
   MoreHorizontal,
+  PackageCheck,
   PanelRightOpen,
+  ScanEye,
   Search,
   Settings,
   ShieldCheck,
@@ -983,16 +987,17 @@ export interface ComplexCatalogEntry {
   component: ComponentType | { module: string; exportName: string };
 }
 const activityLanes = [
-  { id: 'build', label: '构建' },
-  { id: 'verify', label: '验证' },
-  { id: 'package', label: '打包' },
+  { id: 'build', label: '构建', icon: <Hammer className="size-3" /> },
+  { id: 'typecheck', label: '类型检查', icon: <FileCheck2 className="size-3" /> },
+  { id: 'visual', label: '视觉比对', icon: <ScanEye className="size-3" /> },
+  { id: 'package', label: '打包归档', icon: <PackageCheck className="size-3" /> },
 ];
 const activityEvents: ActivityTimelineEvent[] = [
-  { id: 'index', lane: 'build', label: '读取索引', start: 0, end: 1300, tone: 'info' },
-  { id: 'compile', lane: 'build', label: '编译组件', start: 1300, end: 5600, tone: 'success' },
-  { id: 'types', lane: 'verify', label: '类型检查', start: 1400, end: 3600, tone: 'success' },
-  { id: 'visual', lane: 'verify', label: '截图比对', start: 3100, end: 6900, tone: 'warning' },
-  { id: 'archive', lane: 'package', label: '生成归档', start: 6900, end: 9100, tone: 'success' },
+  { id: 'index', lane: 'build', label: '读取索引', start: 0, end: 1600, tone: 'info' },
+  { id: 'compile', lane: 'build', label: '编译组件', start: 1800, end: 5800, tone: 'success' },
+  { id: 'types', lane: 'typecheck', label: '类型检查', start: 1400, end: 3900, tone: 'success' },
+  { id: 'visual', lane: 'visual', label: '截图比对', start: 3100, end: 6900, tone: 'warning' },
+  { id: 'archive', lane: 'package', label: '生成归档', start: 6900, end: 9400, tone: 'success' },
 ];
 
 export function ActivityTimelineDemo() {

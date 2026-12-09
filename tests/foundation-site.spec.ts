@@ -26,15 +26,13 @@ test('removed component URLs do not redirect or render stale implementations', a
   }
 });
 
-test('homepage composes maintained controls and table inside shared panels', async ({ page }) => {
+test('homepage composes workspace controls, table, and live theme controls', async ({ page }) => {
   await page.goto('/');
-  const showcase = page.getByRole('region', { name: '基础组件' });
-  const add = showcase.getByRole('button', { name: '添加项目', exact: true });
-  await expect(add).toHaveCSS('height', '32px');
-  await add.click();
-  await expect(showcase.getByRole('button', { name: '已添加', exact: true })).toBeVisible();
-  await expect(showcase.getByRole('table')).toBeVisible();
-  await expect(showcase.locator('[data-slot="panel"]')).toHaveCount(3);
+  const workspace = page.getByRole('region', { name: '交互工作区展示' });
+  await expect(workspace.getByRole('region', { name: '实时主题调节' })).toBeVisible();
+  await expect(workspace.getByRole('table')).toBeVisible();
+  await workspace.getByRole('button', { name: '完成组织文件与数据' }).click();
+  await expect(workspace.getByRole('button', { name: '重新打开组织文件与数据' })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

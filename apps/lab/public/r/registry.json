@@ -58,6 +58,9 @@
       "type": "registry:ui",
       "title": "ActivityTimeline 活动时间线",
       "description": "在同一时间尺度上查看各通道的事件、时长和重叠活动。",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "@ringkits/button",
         "@ringkits/ring-recipes",

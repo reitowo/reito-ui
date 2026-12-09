@@ -26,6 +26,7 @@
     @apply bg-background text-foreground font-sans;
     font-size: var(--rui-font-interface);
     line-height: var(--rui-line-height);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -51,6 +52,7 @@
   font-size: var(--rui-font-interface);
   line-height: var(--rui-line-height);
   color: var(--rui-text);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

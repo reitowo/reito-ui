@@ -10,21 +10,27 @@ import {
   ExternalLink,
   FileText,
   PanelLeft,
+  RotateCcw,
   Search,
   Sparkles,
 } from 'lucide-react';
 import {
   Badge,
   Button,
+  ButtonGroup,
   Input,
   Label,
   Progress,
+  RingThemeProvider,
   Switch,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   useRingTheme,
+  type ColorPalette,
+  type ThemeDensity,
+  type ThemeSurfaceStyle,
 } from '@ringkits/ui/basic';
 import { CodeBlock } from '@ringkits/ui/content';
 import { TokenReference } from './TokenReference';
@@ -32,7 +38,6 @@ import { version } from '../package.json';
 import { sitePath } from './routes';
 import { repository, SiteFrame, storybookUrl } from './site/SiteFrame';
 import './home.css';
-import { HomeShowcase } from './HomeShowcase';
 import manifest from './catalog-manifest.json';
 
 const example = `import { Button, Input } from '@ringkits/ui/basic';\n\nexport function SearchBar() {\n  return (\n    <div className="flex gap-2">\n      <Input aria-label="搜索项目" />\n      <Button>搜索</Button>\n    </div>\n  );\n}`;
@@ -43,149 +48,300 @@ const initialTasks = [
   { title: '预览文档与代码', area: '内容展示', done: false },
 ];
 
+type AccentChoice = 'neutral' | ColorPalette;
+
+const accentOptions: Array<{ value: AccentChoice; label: string }> = [
+  { value: 'neutral', label: '中性' },
+  { value: 'blue', label: '钴蓝' },
+  { value: 'emerald', label: '翡翠' },
+  { value: 'amber', label: '琥珀' },
+];
+
+const densityOptions: Array<{ value: ThemeDensity; label: string }> = [
+  { value: 'compact', label: '紧凑' },
+  { value: 0.5, label: '标准' },
+  { value: 'comfortable', label: '宽松' },
+];
+
+const radiusOptions: Array<{ value: string; label: string }> = [
+  { value: '0.25rem', label: '锐利' },
+  { value: '0.5rem', label: '默认' },
+  { value: '0.875rem', label: '柔和' },
+];
+
 function WorkspacePreview() {
+  const siteTheme = useRingTheme();
+  const [mode, setMode] = useState<'dark' | 'light' | undefined>(undefined);
+  const [surfaceStyle, setSurfaceStyle] = useState<ThemeSurfaceStyle>('card');
+  const [density, setDensity] = useState<ThemeDensity>('compact');
+  const [radius, setRadius] = useState<string>('0.5rem');
+  const [accent, setAccent] = useState<AccentChoice>('neutral');
   const [query, setQuery] = useState('');
   const [tasks, setTasks] = useState(initialTasks);
   const [notifications, setNotifications] = useState(true);
   const [autosave, setAutosave] = useState(false);
+
+  const activeMode = mode ?? siteTheme?.scheme ?? 'dark';
   const completed = tasks.filter((task) => task.done).length;
   const visible = tasks.filter((task) => `${task.title}${task.area}`.includes(query));
+  const isCustomized =
+    mode !== undefined ||
+    surfaceStyle !== 'card' ||
+    density !== 'compact' ||
+    radius !== '0.5rem' ||
+    accent !== 'neutral';
+
+  function resetTheme() {
+    setMode(undefined);
+    setSurfaceStyle('card');
+    setDensity('compact');
+    setRadius('0.5rem');
+    setAccent('neutral');
+  }
+
   return (
-    <div className="home-workspace">
-      <div className="home-workspace-bar">
-        <span className="flex items-center gap-2">
-          <PanelLeft className="size-4" />
-          个人工作区
-        </span>
-        <span className="text-xs text-muted-foreground">交互示例 · 本地状态</span>
-      </div>
-      <div className="home-workspace-body">
-        <aside className="home-workspace-nav" aria-label="示例组件入口">
-          <span className="text-xs text-muted-foreground">工作面</span>
-          <SiteLink href={sitePath('docs/components/workspace')}>
-            <Blocks className="size-4" />
-            项目概览
-          </SiteLink>
-          <SiteLink href={sitePath('docs/components/data-table')}>
-            <Braces className="size-4" />
-            数据与文件
-          </SiteLink>
-          <SiteLink href={sitePath('templates/chat')}>
-            <Sparkles className="size-4" />
-            AI 助手
-          </SiteLink>
-          <span className="mt-auto text-xs text-muted-foreground">React · Ring UI</span>
-        </aside>
-        <div className="home-workspace-main">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-semibold">把工作放在中心</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                从一套共享组件开始，组织自己的工作流。
-              </p>
-            </div>
-            <Badge variant="secondary">本地示例</Badge>
-          </div>
-          <Tabs defaultValue="preview" className="mt-5">
-            <TabsList aria-label="展示方式">
-              <TabsTrigger value="preview">界面预览</TabsTrigger>
-              <TabsTrigger value="code">查看代码</TabsTrigger>
-            </TabsList>
-            <TabsContent value="preview" className="mt-4">
-              <div className="home-preview-columns">
-                <div className="min-w-0">
-                  <div className="relative mb-3">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      className="pl-9"
-                      aria-label="筛选示例任务"
-                      placeholder="搜索任务…"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                    />
-                  </div>
-                  <DataTable mode="basic">
-                    <DataTable.Header>
-                      <DataTable.Row>
-                        <DataTable.Head>任务</DataTable.Head>
-                        <DataTable.Head>状态</DataTable.Head>
-                        <DataTable.Head className="text-right">操作</DataTable.Head>
-                      </DataTable.Row>
-                    </DataTable.Header>
-                    <DataTable.Body>
-                      {visible.map((task) => (
-                        <DataTable.Row key={task.title}>
-                          <DataTable.Cell>
-                            <div className="font-medium">{task.title}</div>
-                            <div className="text-xs text-muted-foreground">{task.area}</div>
-                          </DataTable.Cell>
-                          <DataTable.Cell>
-                            <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
-                              {task.done && <Check className="size-3" />}
-                              {task.done ? '已完成' : '待处理'}
-                            </span>
-                          </DataTable.Cell>
-                          <DataTable.Cell className="text-right">
-                            <Button
-                              size="icon-xs"
-                              variant="ghost"
-                              aria-label={`${task.done ? '重新打开' : '完成'}${task.title}`}
-                              onClick={() =>
-                                setTasks((items) =>
-                                  items.map((item) =>
-                                    item === task ? { ...item, done: !item.done } : item,
-                                  ),
-                                )
-                              }
-                            >
-                              <CheckCheck />
-                            </Button>
-                          </DataTable.Cell>
-                        </DataTable.Row>
-                      ))}
-                      {!visible.length && (
-                        <DataTable.Row>
-                          <DataTable.Cell colSpan={3} className="text-center text-muted-foreground">
-                            没有匹配的任务
-                          </DataTable.Cell>
-                        </DataTable.Row>
-                      )}
-                    </DataTable.Body>
-                  </DataTable>
-                </div>
-                <div className="home-settings">
-                  <h3 className="text-sm font-medium">工作偏好</h3>
-                  <div className="flex items-center justify-between gap-3">
-                    <Label htmlFor="home-notifications">任务通知</Label>
-                    <Switch
-                      id="home-notifications"
-                      checked={notifications}
-                      onCheckedChange={setNotifications}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <Label htmlFor="home-autosave">自动保存</Label>
-                    <Switch id="home-autosave" checked={autosave} onCheckedChange={setAutosave} />
-                  </div>
-                  <div className="mt-3 flex justify-between text-xs text-muted-foreground">
-                    <span>示例进度</span>
-                    <span>
-                      {completed} / {tasks.length}
-                    </span>
-                  </div>
-                  <Progress aria-label="示例任务进度" value={(completed / tasks.length) * 100} />
-                  <p className="text-xs text-muted-foreground">
-                    点击任务操作，体验共享状态与反馈。
-                  </p>
-                </div>
-              </div>
-            </TabsContent>
-            <TabsContent value="code" className="mt-4">
-              <CodeBlock code={example} language="tsx" filename="search-bar.tsx" />
-            </TabsContent>
-          </Tabs>
+    <div className="home-workspace-stack">
+      <div className="home-theme-bar" role="region" aria-label="实时主题调节">
+        <div className="home-theme-group">
+          <span className="home-theme-label">外观</span>
+          <ButtonGroup aria-label="工作区明暗模式">
+            <Button
+              size="xs"
+              variant={activeMode === 'dark' ? 'secondary' : 'outline'}
+              aria-pressed={activeMode === 'dark'}
+              onClick={() => setMode('dark')}
+            >
+              深色
+            </Button>
+            <Button
+              size="xs"
+              variant={activeMode === 'light' ? 'secondary' : 'outline'}
+              aria-pressed={activeMode === 'light'}
+              onClick={() => setMode('light')}
+            >
+              浅色
+            </Button>
+          </ButtonGroup>
         </div>
+        <div className="home-theme-group">
+          <span className="home-theme-label">质感</span>
+          <ButtonGroup aria-label="工作区表面风格">
+            <Button
+              size="xs"
+              variant={surfaceStyle === 'card' ? 'secondary' : 'outline'}
+              aria-pressed={surfaceStyle === 'card'}
+              onClick={() => setSurfaceStyle('card')}
+            >
+              标准
+            </Button>
+            <Button
+              size="xs"
+              variant={surfaceStyle === 'tactile' ? 'secondary' : 'outline'}
+              aria-pressed={surfaceStyle === 'tactile'}
+              onClick={() => setSurfaceStyle('tactile')}
+            >
+              轻立体
+            </Button>
+          </ButtonGroup>
+        </div>
+        <div className="home-theme-group">
+          <span className="home-theme-label">密度</span>
+          <ButtonGroup aria-label="工作区密度">
+            {densityOptions.map((option) => (
+              <Button
+                key={String(option.value)}
+                size="xs"
+                variant={density === option.value ? 'secondary' : 'outline'}
+                aria-pressed={density === option.value}
+                onClick={() => setDensity(option.value)}
+              >
+                {option.label}
+              </Button>
+            ))}
+          </ButtonGroup>
+        </div>
+        <div className="home-theme-group">
+          <span className="home-theme-label">圆角</span>
+          <ButtonGroup aria-label="工作区圆角">
+            {radiusOptions.map((option) => (
+              <Button
+                key={option.value}
+                size="xs"
+                variant={radius === option.value ? 'secondary' : 'outline'}
+                aria-pressed={radius === option.value}
+                onClick={() => setRadius(option.value)}
+              >
+                {option.label}
+              </Button>
+            ))}
+          </ButtonGroup>
+        </div>
+        <div className="home-theme-group">
+          <span className="home-theme-label">强调色</span>
+          <ButtonGroup aria-label="工作区强调色">
+            {accentOptions.map((option) => (
+              <Button
+                key={option.value}
+                size="xs"
+                variant={accent === option.value ? 'secondary' : 'outline'}
+                aria-pressed={accent === option.value}
+                onClick={() => setAccent(option.value)}
+              >
+                {option.label}
+              </Button>
+            ))}
+          </ButtonGroup>
+        </div>
+        {isCustomized && (
+          <Button size="xs" variant="ghost" onClick={resetTheme}>
+            <RotateCcw className="size-3" />
+            重置
+          </Button>
+        )}
       </div>
+      <RingThemeProvider
+        mode={mode}
+        surfaceStyle={surfaceStyle}
+        density={density}
+        radius={radius}
+        colors={{ primary: accent }}
+        className="home-workspace"
+      >
+        <div className="home-workspace-bar">
+          <span className="flex items-center gap-2">
+            <PanelLeft className="size-4" />
+            个人工作区
+          </span>
+          <span className="text-xs text-muted-foreground">交互示例 · 本地状态</span>
+        </div>
+        <div className="home-workspace-body">
+          <aside className="home-workspace-nav" aria-label="示例组件入口">
+            <span className="home-workspace-nav-heading">工作面</span>
+            <SiteLink className="is-active" href={sitePath('docs/components/workspace')}>
+              <Blocks className="size-3.5 shrink-0" />
+              项目概览
+            </SiteLink>
+            <SiteLink href={sitePath('docs/components/data-table')}>
+              <Braces className="size-3.5 shrink-0" />
+              数据与文件
+            </SiteLink>
+            <SiteLink href={sitePath('templates/chat')}>
+              <Sparkles className="size-3.5 shrink-0" />
+              AI 助手
+            </SiteLink>
+            <span className="home-workspace-nav-foot">Ring UI</span>
+          </aside>
+          <div className="home-workspace-main">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-semibold">把工作放在中心</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  从一套共享组件开始，组织自己的工作流。
+                </p>
+              </div>
+              <Badge variant="secondary">本地示例</Badge>
+            </div>
+            <Tabs defaultValue="preview" className="mt-5">
+              <TabsList aria-label="展示方式">
+                <TabsTrigger value="preview">界面预览</TabsTrigger>
+                <TabsTrigger value="code">查看代码</TabsTrigger>
+              </TabsList>
+              <TabsContent value="preview" className="mt-4">
+                <div className="home-preview-columns">
+                  <div className="min-w-0">
+                    <div className="relative mb-3">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        className="pl-9"
+                        aria-label="筛选示例任务"
+                        placeholder="搜索任务…"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                      />
+                    </div>
+                    <DataTable mode="basic">
+                      <DataTable.Header>
+                        <DataTable.Row>
+                          <DataTable.Head>任务</DataTable.Head>
+                          <DataTable.Head>状态</DataTable.Head>
+                          <DataTable.Head className="text-right">操作</DataTable.Head>
+                        </DataTable.Row>
+                      </DataTable.Header>
+                      <DataTable.Body>
+                        {visible.map((task) => (
+                          <DataTable.Row key={task.title}>
+                            <DataTable.Cell>
+                              <div className="font-medium">{task.title}</div>
+                              <div className="text-xs text-muted-foreground">{task.area}</div>
+                            </DataTable.Cell>
+                            <DataTable.Cell>
+                              <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
+                                {task.done && <Check className="size-3" />}
+                                {task.done ? '已完成' : '待处理'}
+                              </span>
+                            </DataTable.Cell>
+                            <DataTable.Cell className="text-right">
+                              <Button
+                                size="icon-xs"
+                                variant="ghost"
+                                aria-label={`${task.done ? '重新打开' : '完成'}${task.title}`}
+                                onClick={() =>
+                                  setTasks((items) =>
+                                    items.map((item) =>
+                                      item === task ? { ...item, done: !item.done } : item,
+                                    ),
+                                  )
+                                }
+                              >
+                                <CheckCheck />
+                              </Button>
+                            </DataTable.Cell>
+                          </DataTable.Row>
+                        ))}
+                        {!visible.length && (
+                          <DataTable.Row>
+                            <DataTable.Cell colSpan={3} className="text-center text-muted-foreground">
+                              没有匹配的任务
+                            </DataTable.Cell>
+                          </DataTable.Row>
+                        )}
+                      </DataTable.Body>
+                    </DataTable>
+                  </div>
+                  <div className="home-settings">
+                    <h3 className="text-sm font-medium">工作偏好</h3>
+                    <div className="flex items-center justify-between gap-3">
+                      <Label htmlFor="home-notifications">任务通知</Label>
+                      <Switch
+                        id="home-notifications"
+                        checked={notifications}
+                        onCheckedChange={setNotifications}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <Label htmlFor="home-autosave">自动保存</Label>
+                      <Switch id="home-autosave" checked={autosave} onCheckedChange={setAutosave} />
+                    </div>
+                    <div className="mt-3 flex justify-between text-xs text-muted-foreground">
+                      <span>示例进度</span>
+                      <span>
+                        {completed} / {tasks.length}
+                      </span>
+                    </div>
+                    <Progress aria-label="示例任务进度" value={(completed / tasks.length) * 100} />
+                    <p className="text-xs text-muted-foreground">
+                      点击任务操作，体验共享状态与反馈。
+                    </p>
+                  </div>
+                </div>
+              </TabsContent>
+              <TabsContent value="code" className="mt-4">
+                <CodeBlock code={example} language="tsx" filename="search-bar.tsx" />
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
+      </RingThemeProvider>
     </div>
   );
 }
@@ -217,7 +373,7 @@ export function Home() {
             从组件，<span className="home-title-gradient">到完整应用</span>。
           </h1>
           <p>
-            用 React 构建表单、数据表格和文档工作台。
+            一套统一组件系统，构建表单、数据表格与高密桌面工作台。
           </p>
           <div className="home-hero-actions">
             <ActionLink
@@ -237,18 +393,13 @@ export function Home() {
               开始使用
             </ActionLink>
           </div>
-          <div className="home-stack">
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>Tailwind CSS</span>
-            <span>Base UI</span>
-          </div>
         </section>
-        <HomeShowcase />
-        <section className="home-section home-container" aria-label="交互工作区展示">
-          <div className="home-section-heading mb-8">
-            <h2>组件之外，也有完整工作面。</h2>
-            <p>把输入、表格和设置组合起来，体验一个可以操作的本地工作区。</p>
+        <section className="home-section home-container home-workspace-section" aria-label="交互工作区展示">
+          <div className="home-section-heading mb-6">
+            <h2>直接体验完整工作面，主题实时可调。</h2>
+            <p>
+              切换明暗、轻立体质感、密度、圆角与强调色，所有控件、表格与设置面板都会同步响应。
+            </p>
           </div>
           <WorkspacePreview />
           <div className="home-showcase-more">
@@ -331,10 +482,11 @@ export function Home() {
         </section>
         <section id="ai-docs" className="home-section home-container">
           <div className="home-section-heading">
-            <span className="text-sm text-muted-foreground">给编码助手</span>
-            <h2>文档也可以被机器阅读。</h2>
+            <span className="text-sm text-muted-foreground">AI 编程助手</span>
+            <h2>直接喂给 AI，写页面少踩坑。</h2>
             <p>
-              每一页都有干净的 Markdown 镜像。把索引交给 Cursor 或 Claude Code，再按需打开具体页面。
+              所有组件用法和 API 都整理成了纯文本索引。把下面的链接发给 Cursor、Claude Code 或
+              Codex，它就能照着正确写法直接生成代码。
             </p>
           </div>
           <div className="home-ai-grid">
@@ -344,7 +496,7 @@ export function Home() {
                 llms.txt
                 <ArrowRight className="size-4" />
               </h3>
-              <p>全部文档、配方与组件的标题、说明和绝对链接。</p>
+              <p>全部组件和文档的目录清单，AI 需要用哪个再按需读取。</p>
             </SiteLink>
             <SiteLink className="home-ai-card" href={sitePath('llms-full.txt')}>
               <FileText className="size-5" />
@@ -352,7 +504,7 @@ export function Home() {
                 llms-full.txt
                 <ArrowRight className="size-4" />
               </h3>
-              <p>整站全文，适合一次装入完整约束。</p>
+              <p>整站完整文档打包成一份文本，适合一次性喂给大模型。</p>
             </SiteLink>
             <SiteLink className="home-ai-card" href={sitePath('docs/ai')}>
               <Sparkles className="size-5" />
@@ -360,7 +512,7 @@ export function Home() {
                 与 AI 协作
                 <ArrowRight className="size-4" />
               </h3>
-              <p>如何引用这些地址，以及可安装的 ring-ui skill。</p>
+              <p>查看具体配置方式，以及可直接安装的 Ring UI 技能。</p>
             </SiteLink>
           </div>
         </section>

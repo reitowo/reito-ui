@@ -21,6 +21,8 @@ function charColumns(ch: string) {
     : 1;
 }
 
+const PROMPT = '\x1b[36m~/ring-ui\x1b[0m \x1b[2m❯\x1b[0m ';
+
 export function TerminalSessionDemo() {
   const draft = useRef('');
   const output = useRef<((chunk: TerminalChunk) => void) | null>(null);
@@ -30,7 +32,15 @@ export function TerminalSessionDemo() {
         output.current = receive;
         draft.current = '';
         receive(
-          '\x1b[32m✓\x1b[0m 本地构建完成\r\n  组件索引与类型检查已通过。\r\n  输入 help 查看示例命令。\r\n\r\n\x1b[36mring\x1b[0m > ',
+          [
+            '\x1b[2m$ ring check --workspace @ringkits/ui\x1b[0m',
+            '\x1b[32m✓\x1b[0m tokens:audit    \x1b[2m0 unapproved · tokens synchronized\x1b[0m',
+            '\x1b[32m✓\x1b[0m typecheck       \x1b[2m4 workspaces passed\x1b[0m',
+            '\x1b[32m✓\x1b[0m build           \x1b[2mready\x1b[0m',
+            '',
+            '\x1b[2m输入 help 查看示例命令，支持中文输入与清屏。\x1b[0m',
+            PROMPT,
+          ].join('\r\n'),
         );
         return () => {
           output.current = null;
@@ -46,9 +56,16 @@ export function TerminalSessionDemo() {
             draft.current = '';
             output.current?.('\r\n');
             if (command === 'clear') output.current?.('\x1b[2J\x1b[H');
-            else if (command === 'help') output.current?.('help  显示帮助\r\nclear 清空屏幕\r\n');
+            else if (command === 'help')
+              output.current?.(
+                '  help    \x1b[2m显示可用示例命令\x1b[0m\r\n  status  \x1b[2m查看当前工作区状态\x1b[0m\r\n  clear   \x1b[2m清空终端屏幕\x1b[0m\r\n',
+              );
+            else if (command === 'status')
+              output.current?.(
+                '  \x1b[32m●\x1b[0m @ringkits/ui  \x1b[2mWebGL · Unicode 11 · WebLinks\x1b[0m\r\n',
+              );
             else if (command) output.current?.(`\x1b[33m未知示例命令\x1b[0m：${command}\r\n`);
-            output.current?.('\x1b[36mring\x1b[0m > ');
+            output.current?.(PROMPT);
           } else if ((character === '\x7f' || character === '\b') && chars.length > 0) {
             const removed = chars.pop()!;
             draft.current = chars.join('');
@@ -63,5 +80,5 @@ export function TerminalSessionDemo() {
     }),
     [],
   );
-  return <Terminal connection={connection} label="本地终端示例" />;
+  return <Terminal connection={connection} label="本地终端 · zsh" />;
 }

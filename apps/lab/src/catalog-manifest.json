@@ -142,7 +142,7 @@
           "id": "data",
           "label": "数据与集合",
           "description": "表格、树形结构、时间线、图表与看板。",
-          "count": 11,
+          "count": 10,
           "components": [
             "data-table",
             "tree",
@@ -151,7 +151,6 @@
             "virtual-scroller",
             "chart",
             "timeline",
-            "activity-timeline",
             "organization-chart",
             "kanban",
             "scheduler"
@@ -177,15 +176,16 @@
         {
           "id": "editors",
           "label": "编辑与开发工具",
-          "description": "行内编辑、富文本、差异视图、日志与终端。",
-          "count": 6,
+          "description": "行内编辑、富文本、差异视图、日志、终端与活动轨迹。",
+          "count": 7,
           "components": [
             "inline-edit",
             "key-value-editor",
             "rich-text-editor",
             "diff-viewer",
             "log-viewer",
-            "terminal"
+            "terminal",
+            "activity-timeline"
           ]
         }
       ]
@@ -1314,7 +1314,7 @@
       "demoExport": "ActivityTimelineDemo",
       "stories": 5,
       "collection": "components",
-      "category": "data"
+      "category": "editors"
     },
     {
       "layer": "complex",

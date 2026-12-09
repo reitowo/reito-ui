@@ -31,21 +31,24 @@ test('component links open unified docs and the site brand returns home', async 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('从组件，到完整应用');
 });
 
-test('homepage showcases working controls and canonical component links', async ({ page }) => {
+test('homepage workspace supports live theme customization and component links', async ({ page }) => {
   await page.goto('/');
-  const showcase = page.getByRole('region', { name: '基础组件' });
-  await expect(showcase.locator('[data-slot="panel"]')).toHaveCount(3);
-  await showcase.getByRole('button', { name: '添加项目', exact: true }).click();
-  await expect(showcase.getByRole('button', { name: '已添加', exact: true })).toBeVisible();
-  await showcase.getByRole('button', { name: '已添加', exact: true }).click();
-  await expect(showcase.getByRole('button', { name: '添加项目', exact: true })).toBeVisible();
-  await expect(showcase.getByRole('table')).toContainText('组件清单');
-  await showcase.getByRole('link', { name: 'Table', exact: true }).click();
+  const workspace = page.getByRole('region', { name: '交互工作区展示' });
+  const themeBar = workspace.getByRole('region', { name: '实时主题调节' });
+  await themeBar.getByRole('button', { name: '轻立体', exact: true }).click();
+  await expect(themeBar.getByRole('button', { name: '轻立体', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await themeBar.getByRole('button', { name: '钴蓝', exact: true }).click();
+  await expect(themeBar.getByRole('button', { name: '重置', exact: true })).toBeVisible();
+  await expect(workspace.getByRole('table')).toContainText('统一表单与设置');
+  await workspace.getByRole('link', { name: '数据与文件', exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/components\/data-table$/);
 });
 
 for (const theme of ['dark', 'light'] as const) {
-  test(`${theme}/comfortable: narrow showcase keeps controls and links usable`, async ({
+  test(`${theme}/comfortable: narrow workspace keeps controls and links usable`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 900 });
@@ -54,14 +57,14 @@ for (const theme of ['dark', 'light'] as const) {
     await chooseThemeMode(page, theme);
     await chooseThemeDensity(page, 'comfortable');
     await expect(page.locator('html')).toHaveAttribute('data-density', '1');
-    const showcase = page.getByRole('region', { name: '基础组件' });
-    const sync = showcase.getByRole('switch', { name: '自动同步' });
-    await sync.click();
-    await expect(sync).not.toBeChecked();
+    const workspace = page.getByRole('region', { name: '交互工作区展示' });
+    const notifications = workspace.getByRole('switch', { name: '任务通知' });
+    await notifications.click();
+    await expect(notifications).not.toBeChecked();
     const viewport = page.locator('[data-site-scroll] > [data-overlay-viewport]');
     expect(await viewport.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
-    await showcase.getByRole('link', { name: '容器与区域' }).click();
-    await expect(page).toHaveURL(/\/docs\/components\/composition$/);
+    await workspace.getByRole('link', { name: '项目概览' }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/workspace$/);
   });
 }
 

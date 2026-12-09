@@ -5,6 +5,7 @@ import type { DocSummary } from './docs-types';
 import { SiteLink } from './SiteLink';
 import { sitePath } from '../routes';
 import { ComponentThumbnail } from './ComponentThumbnail';
+import { previewPresentation } from './preview-presentation';
 
 export function ComponentCard({
   page,
@@ -18,6 +19,7 @@ export function ComponentCard({
   onNavigate?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   const component = page.component!;
+  const { layout } = previewPresentation(component.id);
   const titleId = useId();
   const descriptionId = useId();
   return (
@@ -25,6 +27,7 @@ export function ComponentCard({
       className="docs-component-card p-0 shadow-none"
       data-component={component.id}
       data-collection={component.collection}
+      data-layout={layout}
     >
       <SiteLink
         className="docs-component-link"

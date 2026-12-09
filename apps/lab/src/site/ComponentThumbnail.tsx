@@ -1,7 +1,11 @@
 import { Component, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Skeleton, Theme, useRingTheme } from '@ringkits/ui/basic';
 import { loadComponentDemo, type DemoProps } from './demo-loader';
-import { previewPresentation, type PreviewCanvas } from './preview-presentation';
+import {
+  previewPresentation,
+  type PreviewCanvas,
+  type PreviewLayout,
+} from './preview-presentation';
 import { observeThumbnail } from './thumbnail-reveal';
 import './thumbnail.css';
 
@@ -27,10 +31,12 @@ class ThumbnailBoundary extends Component<
 function ThumbnailContent({
   id,
   canvas,
+  layout,
   children,
 }: {
   id: string;
   canvas: PreviewCanvas;
+  layout: PreviewLayout;
   children: ReactNode;
 }) {
   const theme = useRingTheme();
@@ -47,7 +53,12 @@ function ThumbnailContent({
       }}
     >
       <div className="thumbnail-viewport">
-        <div className="thumbnail-content" data-thumbnail-id={id} data-canvas={canvas}>
+        <div
+          className="thumbnail-content"
+          data-thumbnail-id={id}
+          data-canvas={canvas}
+          data-layout={layout}
+        >
           {children}
         </div>
       </div>
@@ -57,7 +68,7 @@ function ThumbnailContent({
 
 /** Directory samples share the app's module graph and are inert in the page. */
 export function ComponentThumbnail({ id }: { id: string }) {
-  const { canvas } = previewPresentation(id);
+  const { canvas, layout } = previewPresentation(id);
   const root = useRef<HTMLDivElement>(null);
   const [Demo, setDemo] = useState<ComponentType<DemoProps>>();
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -116,7 +127,7 @@ export function ComponentThumbnail({ id }: { id: string }) {
     >
       {state === 'ready' && Demo && (
         <ThumbnailBoundary onError={() => setState('error')}>
-          <ThumbnailContent id={id} canvas={canvas}>
+          <ThumbnailContent id={id} canvas={canvas} layout={layout}>
             <Demo thumbnail />
           </ThumbnailContent>
         </ThumbnailBoundary>

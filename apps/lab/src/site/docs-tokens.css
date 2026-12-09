@@ -73,8 +73,8 @@
   --gallery-title-size: var(--rui-text-2xl);
   --gallery-title-line: calc(var(--rui-text-md) + var(--rui-text-lg));
   --gallery-heading-inset: calc(var(--rui-space-2) + var(--rui-space-1) / 2);
-  --gallery-font-scale: 0.72;
-  --gallery-control-scale: 0.72;
+  --gallery-font-scale: 0.84;
+  --gallery-control-scale: 0.84;
   --gallery-surface-canvas-width: var(--rui-container-md);
   --gallery-surface-canvas-height: var(--rui-inspector-height);
 }

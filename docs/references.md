@@ -541,3 +541,7 @@ Ring 采用现有 Base UI Collapsible 的高度测量、过渡生命周期与键
 ## 手机首页与渐变标题（2026-12-09）
 
 对照用户提供的深色手机截图，在 Chromium 与 WebKit 检查了 390px 深色和 430px 浅色首页。品牌、导航和工具在同一行，标题离顶栏更近。参考 AffectUI 在短语上移动颜色的做法，Ring UI 使用自身的前景色和主题强调色，仅在「到完整应用」上播放一次。启用减少动态效果时保留静态渐变。[AffectUI Gradient Text](https://www.affectui.com/motion/gradient-text)
+
+## 设计系统文档（2026-12-09）
+
+参考 AffectUI 浅色总览的专题入口、用户提供的手机导航截图，以及焦点专题对输入框和内部按钮的分别演示。在 1440px Chromium 和 390px WebKit 检查了 Ring UI 的深浅主题。Ring UI 复用现有文档框架和 Drawer，将表面、尺度、焦点归入三个专题，用本库组件演示连续密度、嵌套圆角和键盘操作。总览图形使用 Ring UI 自身的表面、边界和焦点变量绘制。[AffectUI 设计系统](https://www.affectui.com/design-system) · [AffectUI 焦点](https://www.affectui.com/design-system/focus)

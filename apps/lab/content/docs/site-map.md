@@ -15,6 +15,7 @@ description: 站点页面结构、组件目录、应用模板、主题能力与 
 | [快速开始](/docs/getting-started) | 首个页面 | 使用主题包和基础组件写出第一个页面 |
 | [主题](/docs/theming) | 配色与尺度 | 调整主色、底色、表面风格、密度与全局圆角 |
 | [与 AI 协作](/docs/ai) | 辅助开发 | 使用 Markdown 镜像与规则文件辅助生成界面 |
+| [设计系统](/docs/design-language) | 设计规则 | 查看[颜色与表面](/docs/design-language/surfaces)、[尺度与圆角](/docs/design-language/geometry)及[焦点与状态](/docs/design-language/focus) |
 
 ## 指南与配方
 
@@ -24,7 +25,6 @@ description: 站点页面结构、组件目录、应用模板、主题能力与 
 | 指南 | [设计契约](/docs/design-contract) | 常见界面骨架、控件选型与文字层级约定 |
 | 指南 | [工作台布局](/docs/layouts/dashboard) | 带侧栏应用的外壳结构与滚动区域划分 |
 | 指南 | [设置页布局](/docs/layouts/settings) | 分组、标签行与表单验证组合规范 |
-| 指南 | [设计语言](/docs/design-language) | 语义色彩角色、尺度梯度与交互状态规则 |
 | 配方 | [工作台配方](/docs/recipes/dashboard-workspace) | 任务列表、详情检查器、搜索与表格组合范例 |
 | 配方 | [内容工作面](/docs/recipes/content-workspace) | 文档列表、正文阅读与同步目录组合范例 |
 | 配方 | [动态条件表单](/docs/recipes/dynamic-form) | 条件显隐字段的校验与隐藏值处理模式 |

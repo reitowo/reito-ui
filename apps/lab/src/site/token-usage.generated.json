@@ -1552,15 +1552,16 @@
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
-        "--rui-cell-padding-y",
+        "--rui-code-block-header-height",
         "--rui-container-lg",
         "--rui-content-padding",
         "--rui-control-height-sm",
         "--rui-danger",
         "--rui-focus",
         "--rui-panel-backdrop",
+        "--rui-radius-sm",
         "--rui-radius-surface",
-        "--rui-space-1",
+        "--rui-space-2",
         "--rui-success",
         "--rui-surface",
         "--rui-surface-edge",
@@ -1967,6 +1968,7 @@
         "--rui-border",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
+        "--rui-code-block-header-height",
         "--rui-control-height",
         "--rui-control-height-xs",
         "--rui-danger",
@@ -1974,17 +1976,22 @@
         "--rui-focus",
         "--rui-focus-width",
         "--rui-panel-backdrop",
+        "--rui-radius-full",
         "--rui-radius-lg",
-        "--rui-radius-surface",
         "--rui-space-1",
         "--rui-space-2",
+        "--rui-space-3",
         "--rui-space-4",
+        "--rui-success",
+        "--rui-surface",
         "--rui-surface-edge",
         "--rui-surface-elevation",
         "--rui-surface-fill",
         "--rui-terminal-height",
         "--rui-text",
+        "--rui-text-2xs",
         "--rui-text-muted",
+        "--rui-text-sm",
         "--rui-text-xs"
       ]
     },
@@ -2966,10 +2973,6 @@
     ],
     "--rui-cell-padding-y": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "banner",
         "name": "Banner 通知条"
       },
@@ -3060,6 +3063,16 @@
       {
         "id": "workspace",
         "name": "Workspace 工作区布局"
+      }
+    ],
+    "--rui-code-block-header-height": [
+      {
+        "id": "activity-timeline",
+        "name": "ActivityTimeline 活动时间线"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal 终端"
       }
     ],
     "--rui-color-picker-hue-gradient": [
@@ -7522,6 +7535,10 @@
         "name": "Switch"
       },
       {
+        "id": "terminal",
+        "name": "Terminal 终端"
+      },
+      {
         "id": "timeline",
         "name": "Timeline 时间线"
       },
@@ -7672,6 +7689,10 @@
         "name": "Accordion"
       },
       {
+        "id": "activity-timeline",
+        "name": "ActivityTimeline 活动时间线"
+      },
+      {
         "id": "diff-viewer",
         "name": "DiffViewer 差异查看"
       },
@@ -7794,10 +7815,6 @@
         "name": "SettingsSection 设置分组"
       },
       {
-        "id": "terminal",
-        "name": "Terminal 终端"
-      },
-      {
         "id": "tree-select",
         "name": "TreeSelect 树选择"
       },
@@ -7886,10 +7903,6 @@
       {
         "id": "accordion",
         "name": "Accordion"
-      },
-      {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
       },
       {
         "id": "banner",
@@ -8021,6 +8034,10 @@
       }
     ],
     "--rui-space-2": [
+      {
+        "id": "activity-timeline",
+        "name": "ActivityTimeline 活动时间线"
+      },
       {
         "id": "button-group",
         "name": "Button Group"
@@ -8180,6 +8197,10 @@
         "name": "SettingsSection 设置分组"
       },
       {
+        "id": "terminal",
+        "name": "Terminal 终端"
+      },
+      {
         "id": "tree",
         "name": "Tree 树"
       },
@@ -8314,6 +8335,10 @@
         "name": "Rating"
       },
       {
+        "id": "terminal",
+        "name": "Terminal 终端"
+      },
+      {
         "id": "toast",
         "name": "Toast"
       },
@@ -8444,6 +8469,10 @@
       {
         "id": "tabs",
         "name": "Tabs"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal 终端"
       },
       {
         "id": "tree",
@@ -9128,6 +9157,10 @@
       {
         "id": "rich-text-editor",
         "name": "RichTextEditor 富文本编辑"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal 终端"
       }
     ],
     "--rui-text-lg": [
@@ -9460,6 +9493,10 @@
       {
         "id": "date-picker",
         "name": "DatePicker 日期选择"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal 终端"
       }
     ],
     "--rui-text-xl": [

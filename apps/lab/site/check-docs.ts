@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { llmsFull, llmsIndex, loadDocs } from './docs-pipeline.ts';
 import { publishedStoryExamples } from '../src/examples/manifest.ts';
+import { designSystemPages } from '../src/site/design-system-pages.ts';
 
 const urls = {
   site: 'https://ringkits.github.io/ui',
@@ -34,6 +35,7 @@ for (const slug of [
   'ai',
   'composition',
   'components/button',
+  ...designSystemPages.map(({ slug }) => slug),
 ]) {
   assert.ok(slugs.has(slug), `missing docs page ${slug}`);
 }

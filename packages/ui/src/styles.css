@@ -3,6 +3,7 @@
 @import '@fullcalendar/react/skeleton.css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/geist-mono/index.css';
 @import '../../tokens/dist/tailwind.css';
 @import './styles/base.css';
 @import './styles/surfaces.css';

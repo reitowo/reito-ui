@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
-import { AlertCircle, ArrowLeft, ArrowRight, Menu } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   Alert,
   AlertDescription,
@@ -32,7 +32,7 @@ import {
 import { MarkdownContent } from '@ringkits/ui/content';
 import type { DocContent, DocSummary } from './docs-types';
 import { scrollToHash, sitePath } from '../routes';
-import { repository, SiteFrame, storybookUrl, storyLink } from './SiteFrame';
+import { repository, SiteFooter, SiteFrame, storybookUrl, storyLink } from './SiteFrame';
 import { ActionLink, SiteLink } from './SiteLink';
 import { pages, order, directoryHref } from './docs-data';
 import { DocsSidebar } from './DocsSidebar';
@@ -45,11 +45,13 @@ import { useDocContent } from './use-doc-content';
 import { DocCodeBlock } from './DocCodeBlock';
 import { DocsReadingControls, type DocsHeading } from './DocsReadingControls';
 import { additionalEnabled } from './additional/enabled';
+import { designSystemPages, designSystemSlug, isDesignSystemPage } from './design-system-pages';
 
 const ComponentReviewAddon = import.meta.env.DEV
   ? lazy(() => import('./additional/ComponentReviewAddon'))
   : null;
 const ComponentPreview = lazy(() => import('./ComponentPreview'));
+const DesignSystemPreview = lazy(() => import('./DesignSystemPreview'));
 const ThemePlayground = lazy(() =>
   import('./ThemePlayground').then((module) => ({ default: module.ThemePlayground })),
 );
@@ -121,6 +123,7 @@ function Article({ page, content }: { page: DocSummary; content: DocContent }) {
   const article = useRef<HTMLElement>(null);
   const body = useMemo(() => resolveBody(content.markdown), [content]);
   const hasPreview = Boolean(page.component);
+  const designPage = isDesignSystemPage(page.slug) ? page.slug : undefined;
   const toc = useMemo(() => {
     const sections = outline(body);
     if (content.examples) {
@@ -170,9 +173,10 @@ function Article({ page, content }: { page: DocSummary; content: DocContent }) {
     }
     return sections;
   }, [body, content.api, content.examples, hasPreview, page.component]);
-  const index = order.indexOf(page.slug);
-  const previous = pages.get(order[index - 1]);
-  const next = pages.get(order[index + 1]);
+  const pageOrder = designPage ? designSystemPages.map(({ slug }) => slug) : order;
+  const index = pageOrder.indexOf(page.slug);
+  const previous = pages.get(pageOrder[index - 1]);
+  const next = pages.get(pageOrder[index + 1]);
   const components = useMemo(
     () => ({
       h2: ({ children }: { children?: ReactNode }) => (
@@ -199,7 +203,7 @@ function Article({ page, content }: { page: DocSummary; content: DocContent }) {
         className={`rui-surface-enter docs-article ${page.component ? 'docs-component-article' : ''}`}
         aria-labelledby="docs-title"
       >
-        <Breadcrumb className="docs-breadcrumb" aria-label="路径导航">
+        {page.slug !== designSystemSlug && <Breadcrumb className="docs-breadcrumb" aria-label="路径导航">
           <BreadcrumbList className="text-xs">
             {page.component ? (
               <>
@@ -231,16 +235,25 @@ function Article({ page, content }: { page: DocSummary; content: DocContent }) {
               </>
             ) : (
               <BreadcrumbItem>
-                <BreadcrumbPage className="text-muted-foreground">{page.section}</BreadcrumbPage>
+                {designPage ? (
+                  <BreadcrumbLink render={<SiteLink href={sitePath('docs/' + designSystemSlug)} />}>
+                    {page.section}
+                  </BreadcrumbLink>
+                ) : <BreadcrumbPage className="text-muted-foreground">{page.section}</BreadcrumbPage>}
               </BreadcrumbItem>
             )}
           </BreadcrumbList>
-        </Breadcrumb>
+        </Breadcrumb>}
         <h1 id="docs-title" tabIndex={-1}>
           {page.title}
         </h1>
         <p className="docs-description">{page.description}</p>
-        {!page.component && (
+        {designPage && (
+          <Suspense fallback={<div className="site-preview-loading" aria-busy="true" />}>
+            <DesignSystemPreview slug={designPage} />
+          </Suspense>
+        )}
+        {!page.component && !designPage && (
           <div className="docs-actions">
             <CopyMarkdown page={page} />
             <ActionLink href={sitePath(`docs/${page.slug}.md`)} variant="outline" size="sm">
@@ -377,7 +390,9 @@ function Article({ page, content }: { page: DocSummary; content: DocContent }) {
           )}
         </nav>
       </article>
-      <DocsReadingControls article={article} sections={toc} docked={Boolean(page.component)} />
+      {(!designPage || toc.length > 2) && (
+        <DocsReadingControls article={article} sections={toc} docked={Boolean(page.component)} />
+      )}
     </>
   );
 }
@@ -408,42 +423,18 @@ function ArticleRoute({ page }: { page: DocSummary }) {
 
 export function Docs() {
   const slug = (useParams()['*'] || 'introduction').replace(/\/+$/, '');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const mobileTrigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const closeWithEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented) return;
-      setMenuOpen(false);
-      mobileTrigger.current?.focus();
-    };
-    document.addEventListener('keydown', closeWithEscape);
-    return () => document.removeEventListener('keydown', closeWithEscape);
-  }, [menuOpen]);
   const page = pages.get(slug);
   const directory = slug === 'components';
   return (
     <SiteFrame
-      section="docs"
+      section={isDesignSystemPage(slug) ? 'design' : directory || page?.component ? 'components' : 'docs'}
       className="docs-frame"
+      currentDoc={slug}
       title={`${directory ? '组件' : (page?.title ?? '页面不存在')} · Ring UI`}
       footer={false}
     >
-      <div className="docs-mobile-bar">
-        <Button
-          ref={mobileTrigger}
-          variant="ghost"
-          size="sm"
-          aria-expanded={menuOpen}
-          aria-controls="docs-sidebar"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <Menu />
-          文档与组件目录
-        </Button>
-      </div>
       <div id="docs-layout" className="docs-layout">
-        <DocsSidebar current={slug} open={menuOpen} onNavigate={() => setMenuOpen(false)} />
+        <DocsSidebar current={slug} />
         <main id="site-main" className="docs-main rui-scroll-focus" tabIndex={-1}>
           <div
             className={`docs-content-layout ${
@@ -470,6 +461,7 @@ export function Docs() {
               </Empty>
             )}
           </div>
+          <SiteFooter variant="docs" />
         </main>
       </div>
     </SiteFrame>

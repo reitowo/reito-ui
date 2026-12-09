@@ -343,7 +343,6 @@
             "virtual-scroller",
             "chart",
             "timeline",
-            "activity-timeline",
             "organization-chart",
             "kanban",
             "scheduler"
@@ -368,14 +367,15 @@
         {
           "id": "editors",
           "label": "编辑与开发工具",
-          "description": "行内编辑、富文本、差异视图、日志与终端。",
+          "description": "行内编辑、富文本、差异视图、日志、终端与活动轨迹。",
           "components": [
             "inline-edit",
             "key-value-editor",
             "rich-text-editor",
             "diff-viewer",
             "log-viewer",
-            "terminal"
+            "terminal",
+            "activity-timeline"
           ]
         }
       ]

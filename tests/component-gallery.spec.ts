@@ -153,8 +153,10 @@ test('directory follows sidebar purpose categories and component order', async (
 
   const mobileNav = page.getByRole('button', { name: '文档与组件目录' });
   await mobileNav.click();
-  await expect(mobileNav).toHaveAttribute('aria-expanded', 'true');
-  await page.getByRole('textbox', { name: '搜索文档与组件' }).press('Escape');
+  const mobileDirectory = page.getByRole('dialog', { name: '站点目录' });
+  await expect(mobileDirectory).toBeVisible();
+  await mobileDirectory.getByRole('textbox', { name: '搜索文档与组件' }).press('Escape');
+  await expect(mobileDirectory).toBeHidden();
   await expect(mobileNav).toHaveAttribute('aria-expanded', 'false');
   await expect(mobileNav).toBeFocused();
 });

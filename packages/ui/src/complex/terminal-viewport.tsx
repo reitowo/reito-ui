@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SquareTerminal } from 'lucide-react';
 import type { ITerminalOptions, Terminal as Xterm } from '@xterm/xterm';
 import { panelSurfaceClassName } from '../recipes/index.js';
 import { useRingTheme } from '../theme.js';
@@ -15,6 +16,7 @@ export interface TerminalConnection {
 export interface TerminalViewportProps {
   connection: TerminalConnection;
   label?: string;
+  showHeader?: boolean;
   readOnly?: boolean;
   scrollback?: number;
   renderer?: 'auto' | 'webgl' | 'dom';
@@ -27,8 +29,11 @@ function terminalTheme(host: HTMLElement): ITerminalOptions {
   return {
     fontFamily: style.fontFamily,
     fontSize: Number.parseFloat(style.fontSize),
-    lineHeight: 1.45,
+    lineHeight: 1.55,
+    fontWeight: '400',
+    fontWeightBold: '600',
     cursorStyle: 'bar',
+    cursorInactiveStyle: 'outline',
     cursorBlink: true,
     cursorWidth: 2,
     smoothScrollDuration: 100,
@@ -59,6 +64,7 @@ function terminalTheme(host: HTMLElement): ITerminalOptions {
 export function TerminalViewport({
   connection,
   label = '终端会话',
+  showHeader = true,
   readOnly = false,
   scrollback = 4000,
   renderer = 'auto',
@@ -188,23 +194,50 @@ export function TerminalViewport({
       aria-label={label}
       aria-busy={status === 'loading'}
       className={cn(
-        'relative min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] text-foreground',
+        'relative min-w-0 overflow-hidden rounded-[var(--rui-radius-lg)] text-foreground',
         panelSurfaceClassName,
         className,
       )}
     >
-      <div
-        ref={host}
-        className="h-[var(--rui-terminal-height)] min-w-0 overflow-hidden bg-sunken p-2 font-mono text-xs"
-      />
-      {status !== 'ready' && (
-        <p
-          role={status === 'error' ? 'alert' : 'status'}
-          className="absolute start-2 top-2 text-xs text-muted-foreground"
-        >
-          {status === 'error' ? '终端未能打开' : '正在打开终端…'}
-        </p>
+      {showHeader && (
+        <header className="flex h-[var(--rui-code-block-header-height)] items-center justify-between gap-[var(--rui-space-2)] border-b border-border bg-card px-[var(--rui-space-3)]">
+          <div className="flex min-w-0 items-center gap-[var(--rui-space-2)]">
+            <SquareTerminal
+              className="size-3.5 shrink-0 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <span className="truncate text-xs font-medium text-foreground">{label}</span>
+          </div>
+          <div className="flex shrink-0 items-center gap-[var(--rui-space-1)] text-[length:var(--rui-text-2xs)] text-muted-foreground">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'size-1.5 rounded-full',
+                status === 'error'
+                  ? 'bg-destructive'
+                  : status === 'ready'
+                    ? 'bg-[var(--rui-success)]'
+                    : 'bg-muted-foreground',
+              )}
+            />
+            <span>{status === 'error' ? '异常' : readOnly ? '只读' : '就绪'}</span>
+          </div>
+        </header>
       )}
+      <div className="relative bg-[var(--rui-bg)] px-[var(--rui-space-4)] py-[var(--rui-space-3)]">
+        <div
+          ref={host}
+          className="h-[var(--rui-terminal-height)] min-w-0 overflow-hidden bg-[var(--rui-bg)] font-mono text-[length:var(--rui-text-sm)]"
+        />
+        {status !== 'ready' && (
+          <p
+            role={status === 'error' ? 'alert' : 'status'}
+            className="absolute start-4 top-3 text-xs text-muted-foreground"
+          >
+            {status === 'error' ? '终端未能打开' : '正在打开终端…'}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

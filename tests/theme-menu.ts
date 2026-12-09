@@ -18,6 +18,7 @@ export async function chooseThemeDensity(page: Page, density: 'compact' | 'comfo
 export async function chooseThemeMode(page: Page, mode: 'dark' | 'light' | 'system') {
   await page.getByRole('button', { name: '主题', exact: true }).click();
   await page
+    .locator('[data-slot="popover-content"]')
     .getByRole('button', {
       name: mode === 'dark' ? '深色' : mode === 'light' ? '浅色' : '跟随系统',
       exact: true,
