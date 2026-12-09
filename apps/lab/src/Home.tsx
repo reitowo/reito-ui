@@ -36,6 +36,7 @@ import {
   useRingTheme,
   type ColorPalette,
   type NeutralPalette,
+  type ThemeScale,
   type ThemeSurfaceStyle,
 } from '@ringkits/ui/basic';
 import { CodeBlock } from '@ringkits/ui/content';
@@ -43,6 +44,7 @@ import { themeTokens } from '@ringkits/tokens/themes';
 import {
   defaultThemeRadiusRem,
   ThemeParameter,
+  themeScaleParameters,
 } from '../../../packages/ui/src/basic/theme-parameter';
 import { neutralColorLabel, primaryColorLabel } from './theme-color-labels';
 import { TokenReference } from './TokenReference';
@@ -85,6 +87,7 @@ function WorkspacePreview() {
   const [surfaceStyle, setSurfaceStyle] = useState<ThemeSurfaceStyle>('card');
   const [density, setDensity] = useState<number>(0.5);
   const [radius, setRadius] = useState<number>(defaultThemeRadiusRem);
+  const [scale, setScale] = useState<ThemeScale>({});
   const [primary, setPrimary] = useState<AccentChoice>('neutral');
   const [neutral, setNeutral] = useState<NeutralChoice>('graphite');
   const [query, setQuery] = useState('');
@@ -95,11 +98,13 @@ function WorkspacePreview() {
   const activeMode = mode ?? siteTheme?.scheme ?? 'dark';
   const completed = tasks.filter((task) => task.done).length;
   const visible = tasks.filter((task) => `${task.title}${task.area}`.includes(query));
+  const hasScaleOverride = Object.values(scale).some((value) => value !== undefined && value !== 1);
   const isCustomized =
     mode !== undefined ||
     surfaceStyle !== 'card' ||
     density !== 0.5 ||
     radius !== defaultThemeRadiusRem ||
+    hasScaleOverride ||
     primary !== 'neutral' ||
     neutral !== 'graphite';
 
@@ -108,6 +113,7 @@ function WorkspacePreview() {
     setSurfaceStyle('card');
     setDensity(0.5);
     setRadius(defaultThemeRadiusRem);
+    setScale({});
     setPrimary('neutral');
     setNeutral('graphite');
   }
@@ -118,6 +124,7 @@ function WorkspacePreview() {
         mode={mode}
         surfaceStyle={surfaceStyle}
         density={density}
+        scale={scale}
         radius={`${radius}rem`}
         colors={{
           primary,
@@ -392,6 +399,15 @@ function WorkspacePreview() {
           max={1}
           largeStep={0.1}
         />
+        {themeScaleParameters.map(({ key, ...field }) => (
+          <ThemeParameter
+            key={key}
+            {...field}
+            unit="×"
+            value={scale[key] ?? 1}
+            onChange={(value) => setScale((current) => ({ ...current, [key]: value }))}
+          />
+        ))}
         <ThemeParameter
           label="圆角基准"
           min={0}
