@@ -34,14 +34,13 @@ test('component links open unified docs and the site brand returns home', async 
 test('homepage workspace supports live theme customization and component links', async ({ page }) => {
   await page.goto('/');
   const workspace = page.getByRole('region', { name: '交互工作区展示' });
-  const themeBar = workspace.getByRole('region', { name: '实时主题调节' });
-  await themeBar.getByRole('button', { name: '轻立体', exact: true }).click();
-  await expect(themeBar.getByRole('button', { name: '轻立体', exact: true })).toHaveAttribute(
+  const themePanel = workspace.getByRole('complementary', { name: '实时主题调节' });
+  await themePanel.getByRole('button', { name: '轻立体', exact: true }).click();
+  await expect(themePanel.getByRole('button', { name: '轻立体', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
-  await themeBar.getByRole('button', { name: '钴蓝', exact: true }).click();
-  await expect(themeBar.getByRole('button', { name: '重置', exact: true })).toBeVisible();
+  await expect(themePanel.getByRole('button', { name: '重置', exact: true })).toBeVisible();
   await expect(workspace.getByRole('table')).toContainText('统一表单与设置');
   await workspace.getByRole('link', { name: '数据与文件', exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/components\/data-table$/);

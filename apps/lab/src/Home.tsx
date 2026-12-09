@@ -9,15 +9,21 @@ import {
   CheckCheck,
   ExternalLink,
   FileText,
+  Moon,
   PanelLeft,
   RotateCcw,
   Search,
   Sparkles,
+  Sun,
 } from 'lucide-react';
 import {
   Badge,
   Button,
-  ButtonGroup,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
   Input,
   Label,
   Progress,
@@ -29,10 +35,16 @@ import {
   TabsTrigger,
   useRingTheme,
   type ColorPalette,
-  type ThemeDensity,
+  type NeutralPalette,
   type ThemeSurfaceStyle,
 } from '@ringkits/ui/basic';
 import { CodeBlock } from '@ringkits/ui/content';
+import { themeTokens } from '@ringkits/tokens/themes';
+import {
+  defaultThemeRadiusRem,
+  ThemeParameter,
+} from '../../../packages/ui/src/basic/theme-parameter';
+import { neutralColorLabel, primaryColorLabel } from './theme-color-labels';
 import { TokenReference } from './TokenReference';
 import { version } from '../package.json';
 import { sitePath } from './routes';
@@ -49,33 +61,32 @@ const initialTasks = [
 ];
 
 type AccentChoice = 'neutral' | ColorPalette;
+type NeutralChoice = 'graphite' | NeutralPalette;
 
-const accentOptions: Array<{ value: AccentChoice; label: string }> = [
-  { value: 'neutral', label: '中性' },
-  { value: 'blue', label: '钴蓝' },
-  { value: 'emerald', label: '翡翠' },
-  { value: 'amber', label: '琥珀' },
-];
-
-const densityOptions: Array<{ value: ThemeDensity; label: string }> = [
-  { value: 'compact', label: '紧凑' },
-  { value: 0.5, label: '标准' },
-  { value: 'comfortable', label: '宽松' },
-];
-
-const radiusOptions: Array<{ value: string; label: string }> = [
-  { value: '0.25rem', label: '锐利' },
-  { value: '0.5rem', label: '默认' },
-  { value: '0.875rem', label: '柔和' },
-];
+function ColorDot({ value, action = false }: { value: string; action?: boolean }) {
+  const color =
+    value === 'graphite'
+      ? 'var(--rui-text-muted)'
+      : action && value === 'neutral'
+        ? 'var(--rui-text)'
+        : themeTokens.paletteVariables[value]['500'];
+  return (
+    <span
+      aria-hidden="true"
+      className="size-2.5 shrink-0 rounded-full"
+      style={{ backgroundColor: color }}
+    />
+  );
+}
 
 function WorkspacePreview() {
   const siteTheme = useRingTheme();
   const [mode, setMode] = useState<'dark' | 'light' | undefined>(undefined);
   const [surfaceStyle, setSurfaceStyle] = useState<ThemeSurfaceStyle>('card');
-  const [density, setDensity] = useState<ThemeDensity>('compact');
-  const [radius, setRadius] = useState<string>('0.5rem');
-  const [accent, setAccent] = useState<AccentChoice>('neutral');
+  const [density, setDensity] = useState<number>(0.5);
+  const [radius, setRadius] = useState<number>(defaultThemeRadiusRem);
+  const [primary, setPrimary] = useState<AccentChoice>('neutral');
+  const [neutral, setNeutral] = useState<NeutralChoice>('graphite');
   const [query, setQuery] = useState('');
   const [tasks, setTasks] = useState(initialTasks);
   const [notifications, setNotifications] = useState(true);
@@ -87,125 +98,33 @@ function WorkspacePreview() {
   const isCustomized =
     mode !== undefined ||
     surfaceStyle !== 'card' ||
-    density !== 'compact' ||
-    radius !== '0.5rem' ||
-    accent !== 'neutral';
+    density !== 0.5 ||
+    radius !== defaultThemeRadiusRem ||
+    primary !== 'neutral' ||
+    neutral !== 'graphite';
 
   function resetTheme() {
     setMode(undefined);
     setSurfaceStyle('card');
-    setDensity('compact');
-    setRadius('0.5rem');
-    setAccent('neutral');
+    setDensity(0.5);
+    setRadius(defaultThemeRadiusRem);
+    setPrimary('neutral');
+    setNeutral('graphite');
   }
 
   return (
-    <div className="home-workspace-stack">
-      <div className="home-theme-bar" role="region" aria-label="实时主题调节">
-        <div className="home-theme-group">
-          <span className="home-theme-label">外观</span>
-          <ButtonGroup aria-label="工作区明暗模式">
-            <Button
-              size="xs"
-              variant={activeMode === 'dark' ? 'secondary' : 'outline'}
-              aria-pressed={activeMode === 'dark'}
-              onClick={() => setMode('dark')}
-            >
-              深色
-            </Button>
-            <Button
-              size="xs"
-              variant={activeMode === 'light' ? 'secondary' : 'outline'}
-              aria-pressed={activeMode === 'light'}
-              onClick={() => setMode('light')}
-            >
-              浅色
-            </Button>
-          </ButtonGroup>
-        </div>
-        <div className="home-theme-group">
-          <span className="home-theme-label">质感</span>
-          <ButtonGroup aria-label="工作区表面风格">
-            <Button
-              size="xs"
-              variant={surfaceStyle === 'card' ? 'secondary' : 'outline'}
-              aria-pressed={surfaceStyle === 'card'}
-              onClick={() => setSurfaceStyle('card')}
-            >
-              标准
-            </Button>
-            <Button
-              size="xs"
-              variant={surfaceStyle === 'tactile' ? 'secondary' : 'outline'}
-              aria-pressed={surfaceStyle === 'tactile'}
-              onClick={() => setSurfaceStyle('tactile')}
-            >
-              轻立体
-            </Button>
-          </ButtonGroup>
-        </div>
-        <div className="home-theme-group">
-          <span className="home-theme-label">密度</span>
-          <ButtonGroup aria-label="工作区密度">
-            {densityOptions.map((option) => (
-              <Button
-                key={String(option.value)}
-                size="xs"
-                variant={density === option.value ? 'secondary' : 'outline'}
-                aria-pressed={density === option.value}
-                onClick={() => setDensity(option.value)}
-              >
-                {option.label}
-              </Button>
-            ))}
-          </ButtonGroup>
-        </div>
-        <div className="home-theme-group">
-          <span className="home-theme-label">圆角</span>
-          <ButtonGroup aria-label="工作区圆角">
-            {radiusOptions.map((option) => (
-              <Button
-                key={option.value}
-                size="xs"
-                variant={radius === option.value ? 'secondary' : 'outline'}
-                aria-pressed={radius === option.value}
-                onClick={() => setRadius(option.value)}
-              >
-                {option.label}
-              </Button>
-            ))}
-          </ButtonGroup>
-        </div>
-        <div className="home-theme-group">
-          <span className="home-theme-label">强调色</span>
-          <ButtonGroup aria-label="工作区强调色">
-            {accentOptions.map((option) => (
-              <Button
-                key={option.value}
-                size="xs"
-                variant={accent === option.value ? 'secondary' : 'outline'}
-                aria-pressed={accent === option.value}
-                onClick={() => setAccent(option.value)}
-              >
-                {option.label}
-              </Button>
-            ))}
-          </ButtonGroup>
-        </div>
-        {isCustomized && (
-          <Button size="xs" variant="ghost" onClick={resetTheme}>
-            <RotateCcw className="size-3" />
-            重置
-          </Button>
-        )}
-      </div>
+    <div className="home-studio">
       <RingThemeProvider
         mode={mode}
         surfaceStyle={surfaceStyle}
         density={density}
-        radius={radius}
-        colors={{ primary: accent }}
+        radius={`${radius}rem`}
+        colors={{
+          primary,
+          ...(neutral === 'graphite' ? {} : { neutral }),
+        }}
         className="home-workspace"
+        style={{ display: 'block' }}
       >
         <div className="home-workspace-bar">
           <span className="flex items-center gap-2">
@@ -342,6 +261,146 @@ function WorkspacePreview() {
           </div>
         </div>
       </RingThemeProvider>
+      <aside className="home-theme-panel" aria-label="实时主题调节">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-sm font-medium">主题配置</h3>
+          {isCustomized && (
+            <Button size="xs" variant="ghost" onClick={resetTheme}>
+              <RotateCcw className="size-3" />
+              重置
+            </Button>
+          )}
+        </div>
+        <div className="grid gap-1.5" role="group" aria-label="工作区明暗模式">
+          <span className="text-xs text-muted-foreground">外观</span>
+          <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
+            <Button
+              size="sm"
+              variant={activeMode === 'light' ? 'secondary' : 'ghost'}
+              className="flex-1 gap-1"
+              aria-pressed={activeMode === 'light'}
+              onClick={() => setMode('light')}
+            >
+              <Sun className="size-3.5" aria-hidden="true" />
+              浅色
+            </Button>
+            <Button
+              size="sm"
+              variant={activeMode === 'dark' ? 'secondary' : 'ghost'}
+              className="flex-1 gap-1"
+              aria-pressed={activeMode === 'dark'}
+              onClick={() => setMode('dark')}
+            >
+              <Moon className="size-3.5" aria-hidden="true" />
+              深色
+            </Button>
+          </div>
+        </div>
+        <div className="grid gap-1.5" role="group" aria-label="工作区表面风格">
+          <span className="text-xs text-muted-foreground">表面风格</span>
+          <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
+            <Button
+              size="sm"
+              variant={surfaceStyle === 'card' ? 'secondary' : 'ghost'}
+              className="flex-1"
+              aria-pressed={surfaceStyle === 'card'}
+              onClick={() => setSurfaceStyle('card')}
+            >
+              标准
+            </Button>
+            <Button
+              size="sm"
+              variant={surfaceStyle === 'tactile' ? 'secondary' : 'ghost'}
+              className="flex-1"
+              aria-pressed={surfaceStyle === 'tactile'}
+              onClick={() => setSurfaceStyle('tactile')}
+            >
+              轻立体
+            </Button>
+          </div>
+        </div>
+        <div className="-mx-2 grid gap-0.5 border-y border-border py-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="ghost" className="w-full justify-between px-2" />}
+              aria-label={`工作区主色 ${primaryColorLabel(primary)}`}
+            >
+              <span>主色</span>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <ColorDot value={primary} action />
+                {primaryColorLabel(primary)}
+              </span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-44" aria-label="选择工作区主色">
+              <DropdownMenuRadioGroup
+                value={primary}
+                onValueChange={(value) => setPrimary(value as AccentChoice)}
+              >
+                {(['neutral', ...Object.keys(themeTokens.colors)] as AccentChoice[]).map((value) => (
+                  <DropdownMenuRadioItem
+                    key={value}
+                    value={value}
+                    closeOnClick={false}
+                    label={primaryColorLabel(value)}
+                  >
+                    <ColorDot value={value} action />
+                    {primaryColorLabel(value)}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="ghost" className="w-full justify-between px-2" />}
+              aria-label={`工作区底色色系 ${neutralColorLabel(neutral)}`}
+            >
+              <span>底色色系</span>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <ColorDot value={neutral} />
+                {neutralColorLabel(neutral)}
+              </span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-44" aria-label="选择工作区底色色系">
+              <DropdownMenuRadioGroup
+                value={neutral}
+                onValueChange={(value) => setNeutral(value as NeutralChoice)}
+              >
+                {(['graphite', ...Object.keys(themeTokens.neutrals)] as NeutralChoice[]).map(
+                  (value) => (
+                    <DropdownMenuRadioItem
+                      key={value}
+                      value={value}
+                      closeOnClick={false}
+                      label={neutralColorLabel(value)}
+                    >
+                      <ColorDot value={value} />
+                      {neutralColorLabel(value)}
+                    </DropdownMenuRadioItem>
+                  ),
+                )}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        <ThemeParameter
+          label="界面密度"
+          percentage
+          value={density}
+          onChange={setDensity}
+          min={0}
+          max={1}
+          largeStep={0.1}
+        />
+        <ThemeParameter
+          label="圆角基准"
+          min={0}
+          max={1.25}
+          unit="rem"
+          value={radius}
+          onChange={setRadius}
+        />
+      </aside>
     </div>
   );
 }
@@ -396,9 +455,9 @@ export function Home() {
         </section>
         <section className="home-section home-container home-workspace-section" aria-label="交互工作区展示">
           <div className="home-section-heading mb-6">
-            <h2>直接体验完整工作面，主题实时可调。</h2>
+            <h2>一套组件，适配不同产品风格。</h2>
             <p>
-              切换明暗、轻立体质感、密度、圆角与强调色，所有控件、表格与设置面板都会同步响应。
+              在右侧自由调节外观、表面质感、色板、密度与圆角，左侧工作区内的所有组件都会同步响应。
             </p>
           </div>
           <WorkspacePreview />

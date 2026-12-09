@@ -5,7 +5,7 @@ import {
 } from '../apps/lab/src/theme-color-labels';
 
 export function densityField(page: Page) {
-  return page.getByLabel('界面密度数值', { exact: true });
+  return page.locator('[data-slot="popover-content"]').getByLabel('界面密度数值', { exact: true });
 }
 
 export async function chooseThemeDensity(page: Page, density: 'compact' | 'comfortable') {
