@@ -37,7 +37,7 @@ description: 让 Cursor、Claude Code 等编码助手读取 llms.txt、整站 Ma
 
 ## 可安装的 Skill
 
-仓库提供一份可携带的 agent skill：[`skills/ring-ui`](https://github.com/reitowo/reito-ui/tree/main/skills/ring-ui)。它包含核心规则、按任务路由的布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与一份只用公开组件的可执行页面 `workbench.tsx`。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/ring-ui` 或 `.claude/skills/ring-ui`）即可。
+仓库提供一份可携带的 agent skill：[`skills/ring-ui`](https://github.com/ringkits/ui/tree/main/skills/ring-ui)。它包含核心规则、按任务路由的布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与一份只用公开组件的可执行页面 `workbench.tsx`。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/ring-ui` 或 `.claude/skills/ring-ui`）即可。
 
 ## 使用边界
 

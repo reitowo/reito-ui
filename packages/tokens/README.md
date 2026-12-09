@@ -21,6 +21,6 @@ Exports:
 - `@ringkits/tokens/metrics`: numeric positioning and timing values with TypeScript declarations.
 - `@ringkits/tokens/themes`: runtime theme bindings, color palettes and typed semantic/component overrides. CSS aliases keep their base-variable references; numeric metrics remain build-time defaults.
 
-[Design language and examples](https://reitowo.github.io/reito-ui/) · [Source](https://github.com/reitowo/reito-ui)
+[Design language and examples](https://ringkits.github.io/ui/) · [Source](https://github.com/ringkits/ui)
 
 MIT. These are original tokens, not official Cursor or Claude tokens.

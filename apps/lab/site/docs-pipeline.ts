@@ -20,7 +20,7 @@ import type {
  * `{{STORYBOOK_URL}}` placeholders; each output resolves them for its own medium.
  */
 
-export const repository = 'https://github.com/reitowo/ring-ui';
+export const repository = 'https://github.com/ringkits/ui';
 const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const contentDir = fileURLToPath(new URL('../content/docs/', import.meta.url));
 const manifestPath = fileURLToPath(new URL('../src/catalog-manifest.json', import.meta.url));
@@ -211,7 +211,7 @@ function rewriteLinks(markdown: string, sourceFile: string, fileToSlug: Map<stri
             const anchor = hash ? `#${hash}` : '';
             if (slug && !bang) return `[${text}](/docs/${slug}${anchor}${title})`;
             const url = bang
-              ? `https://raw.githubusercontent.com/reitowo/ring-ui/main/${resolved}`
+              ? `https://raw.githubusercontent.com/ringkits/ui/main/${resolved}`
               : `${repository}/blob/main/${resolved}${anchor}`;
             return `${bang}[${text}](${url}${title})`;
           },

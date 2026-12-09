@@ -13,7 +13,7 @@ import { version } from '../../package.json';
 import './site.css';
 import { SiteLink } from './SiteLink';
 
-export const repository = 'https://github.com/reitowo/reito-ui';
+export const repository = 'https://github.com/ringkits/ui';
 export const siteBase = import.meta.env.BASE_URL;
 export const storybookUrl = (
   import.meta.env.VITE_STORYBOOK_URL ||

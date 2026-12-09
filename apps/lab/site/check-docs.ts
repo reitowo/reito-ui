@@ -3,8 +3,8 @@ import { llmsFull, llmsIndex, loadDocs } from './docs-pipeline.ts';
 import { publishedStoryExamples } from '../src/examples/manifest.ts';
 
 const urls = {
-  site: 'https://reitowo.github.io/ring-ui',
-  storybook: 'https://reitowo.github.io/ring-ui/storybook',
+  site: 'https://ringkits.github.io/ui',
+  storybook: 'https://ringkits.github.io/ui/storybook',
 };
 const data = loadDocs();
 const slugs = new Set(data.pages.map((page) => page.slug));

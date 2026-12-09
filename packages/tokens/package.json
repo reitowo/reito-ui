@@ -32,11 +32,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/reitowo/reito-ui.git",
+    "url": "git+https://github.com/ringkits/ui.git",
     "directory": "packages/tokens"
   },
-  "homepage": "https://reitowo.github.io/reito-ui/",
+  "homepage": "https://ringkits.github.io/ui/",
   "bugs": {
-    "url": "https://github.com/reitowo/reito-ui/issues"
+    "url": "https://github.com/ringkits/ui/issues"
   }
 }

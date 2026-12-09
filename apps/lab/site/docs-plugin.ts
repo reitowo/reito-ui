@@ -93,7 +93,7 @@ export function ringDocs(): Plugin {
       const dist = path.resolve(config.root, config.build.outDir);
       const indexPath = path.join(dist, 'index.html');
       if (!fs.existsSync(indexPath)) return;
-      const site = trim(process.env.VITE_SITE_URL || 'https://reitowo.github.io/ring-ui');
+      const site = trim(process.env.VITE_SITE_URL || 'https://ringkits.github.io/ui');
       const urls = { site, storybook: trim(process.env.VITE_STORYBOOK_URL || `${site}/storybook`) };
       const resources = [
         'llms.txt',

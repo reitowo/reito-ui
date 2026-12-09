@@ -13,7 +13,7 @@ const checkMode = process.argv.includes('--check');
 const REGISTRY_NAMESPACE = '@ringkits';
 const REGISTRY_SCHEMA = 'https://ui.shadcn.com/schema/registry.json';
 const ITEM_SCHEMA = 'https://ui.shadcn.com/schema/registry-item.json';
-const HOMEPAGE = 'https://reitowo.github.io/reito-ui/';
+const HOMEPAGE = 'https://ringkits.github.io/ui/';
 
 const BUNDLED_CHILDREN = {
   'basic/combobox': ['primitives/combobox-parts.tsx', 'basic/combobox-multiple.tsx', 'basic/combobox-remote.tsx', 'basic/combobox-remote-multiple.tsx', 'basic/combobox-options.tsx'],

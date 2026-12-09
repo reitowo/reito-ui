@@ -21,13 +21,15 @@ PR 不使用发布凭据。失败保留 Playwright 诊断。CI 同分支新提�
 | 字段 | 值 |
 | --- | --- |
 | Provider | GitHub Actions |
-| Organization or user | reitowo |
-| Repository | reito-ui |
+| Organization or user | ringkits |
+| Repository | ui |
 | Workflow filename | publish.yml |
 | Environment name | npm |
 | Allowed actions | 允许直接 npm publish |
 
 使用 GitHub 托管 Ubuntu runner、npm 11.6.2、OIDC 和 provenance；不需要 GitHub NPM_TOKEN secret。仅提交 workflow 不会自动完成 npm 网站上的信任绑定。
+
+在下一次打标签前配置两个包的 Trusted Publisher。新绑定需在两天内完成首次实际发布，才能绑定到 GitHub 仓库的固定标识。重跑已发布版本只校验包的完整性。
 
 后续先同步版本、提交合并到 main，再显式打标签发布：
 

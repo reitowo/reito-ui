@@ -34,4 +34,4 @@
 
 `tests/home.spec.ts` 验证首页交互与导航。`tests/docs-site.spec.ts` 验证文档导航、单页正文、Markdown 镜像和 LLM 索引。
 
-Storybook 地址由 `VITE_STORYBOOK_URL` 配置，本地默认 `http://127.0.0.1:6006`。AI 文档里的绝对链接在生产使用 `https://reitowo.github.io/ring-ui`（可用 `VITE_SITE_URL` 覆盖）。
+Storybook 地址由 `VITE_STORYBOOK_URL` 配置，本地默认 `http://127.0.0.1:6006`。AI 文档里的绝对链接在生产使用 `https://ringkits.github.io/ui`（可用 `VITE_SITE_URL` 覆盖）。
