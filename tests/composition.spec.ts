@@ -48,7 +48,7 @@ for (const theme of ['light', 'dark'])
         '0px',
       );
       await expect(page.locator('[data-slot=empty]')).toHaveCSS('padding', `${empty}px`);
-      await expect(page.getByTestId('mono')).toHaveCSS('font-family', /Cascadia Code/);
+      await expect(page.getByTestId('mono')).toHaveCSS('font-family', /Geist Mono Variable/);
       await expect
         .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
         .toBe(true);

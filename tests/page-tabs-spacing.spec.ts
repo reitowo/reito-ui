@@ -55,7 +55,7 @@ for (const theme of ['light', 'dark']) {
           await expect(tiers).toHaveCSS('border-right-width', '0px');
           expect(selectedStyle).toEqual({ opacity: '1', bottom: '-1px', height: '2px' });
         } else {
-          await expect(tabs).toHaveCSS('border-radius', '6px');
+          await expect(tabs).toHaveCSS('border-radius', '8px');
           expect(selectedStyle.opacity).toBe('0');
         }
         await page.getByLabel('用途草稿').fill('切换页签后保留的草稿');
