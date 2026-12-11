@@ -1,4 +1,4 @@
-import { focusRingInsetClassName, panelSurfaceClassName } from '../recipes/index.js';
+import { ChromeFrame, focusRingInsetClassName } from '../recipes/index.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Eye, EyeOff, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react';
 import { Button } from '../primitives/button.js';
@@ -317,38 +317,87 @@ export function KeyValueEditor({
         : `${value.length} 项配置有效`);
 
   return (
-    <section
-      aria-label={label}
+    <ChromeFrame
+      slot="key-value-editor"
+      label={label}
       aria-busy={saving}
-      className={cx(
-        '@container/key-value-editor min-w-0 space-y-[var(--rui-content-gap-sm)] font-sans text-sm text-foreground',
-        className,
-      )}
-    >
-      <header className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)]">
-        <h3 className="font-medium">{label}</h3>
-        <Button
-          ref={addButton}
-          variant="outline"
-          size="sm"
-          disabled={locked || (maxRows !== undefined && value.length >= maxRows)}
-          onClick={add}
-        >
-          <Plus aria-hidden="true" />
-          添加键值
-        </Button>
-      </header>
-      {value.length ? (
-        <div
-          className={cx(
-            'overflow-hidden rounded-[var(--rui-radius-surface)]',
-            panelSurfaceClassName,
+      className={cx('@container/key-value-editor', className)}
+      toolbarAsHeader
+      toolbarClassName="justify-between bg-card"
+      toolbar={
+        <>
+          <h3 className="text-xs font-medium text-foreground">{label}</h3>
+          <Button
+            ref={addButton}
+            variant="outline"
+            size="xs"
+            disabled={locked || (maxRows !== undefined && value.length >= maxRows)}
+            onClick={add}
+          >
+            <Plus aria-hidden="true" />
+            添加键值
+          </Button>
+        </>
+      }
+      footer={
+        <div className="space-y-[var(--rui-space-2)]">
+          <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)]">
+            <p role="status" className="text-xs text-muted-foreground">
+              {status}
+              {maxRows !== undefined && ` · 最多 ${maxRows} 项`}
+            </p>
+            {onSubmit && (
+              <div className="flex flex-wrap gap-[var(--rui-space-2)]">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={locked || !dirtyChanges.length}
+                  onClick={() => replace(baseline.current, '已恢复到最近一次应用')}
+                >
+                  <X aria-hidden="true" />
+                  {cancelLabel}
+                </Button>
+                {defaultValue && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={locked || !resetChanges.length}
+                    onClick={() => replace(defaultValue, '已恢复默认值，尚未应用')}
+                  >
+                    <RotateCcw aria-hidden="true" />
+                    {resetLabel}
+                  </Button>
+                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={locked || invalidCount > 0 || !dirtyChanges.length}
+                  onClick={() => {
+                    void submit();
+                  }}
+                >
+                  <Save aria-hidden="true" />
+                  {saving ? '正在应用…' : submitLabel}
+                </Button>
+              </div>
+            )}
+          </div>
+          {submissionError && (
+            <p role="alert" className="text-sm text-destructive">
+              {submissionError}
+            </p>
           )}
-        >
+        </div>
+      }
+    >
+      {value.length ? (
+        <div>
           <div
             aria-hidden="true"
             className={cx(
-              'hidden items-center gap-2 border-b border-border px-2 py-1 text-xs text-muted-foreground @md/key-value-editor:grid',
+              'hidden items-center gap-2 border-b border-border bg-muted/30 px-2 py-1 text-xs text-muted-foreground @md/key-value-editor:grid',
               columns,
             )}
           >
@@ -523,58 +572,10 @@ export function KeyValueEditor({
           </ol>
         </div>
       ) : (
-        <p className="rounded-lg border border-dashed border-border p-[var(--rui-content-padding)] text-muted-foreground">
+        <p className="p-[var(--rui-content-padding)] text-muted-foreground">
           尚未添加键值，使用“添加键值”开始。
         </p>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-[var(--rui-content-gap-sm)]">
-        <p role="status" className="text-xs text-muted-foreground">
-          {status}
-          {maxRows !== undefined && ` · 最多 ${maxRows} 项`}
-        </p>
-        {onSubmit && (
-          <div className="flex flex-wrap gap-[var(--rui-space-2)]">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={locked || !dirtyChanges.length}
-              onClick={() => replace(baseline.current, '已恢复到最近一次应用')}
-            >
-              <X aria-hidden="true" />
-              {cancelLabel}
-            </Button>
-            {defaultValue && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={locked || !resetChanges.length}
-                onClick={() => replace(defaultValue, '已恢复默认值，尚未应用')}
-              >
-                <RotateCcw aria-hidden="true" />
-                {resetLabel}
-              </Button>
-            )}
-            <Button
-              type="button"
-              size="sm"
-              disabled={locked || invalidCount > 0 || !dirtyChanges.length}
-              onClick={() => {
-                void submit();
-              }}
-            >
-              <Save aria-hidden="true" />
-              {saving ? '正在应用…' : submitLabel}
-            </Button>
-          </div>
-        )}
-      </div>
-      {submissionError && (
-        <p role="alert" className="text-sm text-destructive">
-          {submissionError}
-        </p>
-      )}
-    </section>
+    </ChromeFrame>
   );
 }

@@ -845,7 +845,7 @@ function RichTextEditorToolbar({
                         {linkError}
                       </p>
                     )}
-                    <div className="flex justify-end gap-[var(--rui-space-1)]">
+                    <div className="flex items-center justify-end gap-[var(--rui-space-1)]">
                       <Button
                         type="button"
                         size="xs"
@@ -968,7 +968,7 @@ function RichTextEditorToolbar({
                             aria-label={`${imageUpload.file.name}上传进度`}
                           />
                         )}
-                        <div className="flex justify-end">
+                        <div className="flex items-center justify-end">
                           {imageUpload.status === 'uploading' ? (
                             <Button
                               type="button"
@@ -1860,7 +1860,7 @@ export function RichTextEditor({
                   <Spinner />
                   正在生成本地宿主补全…
                 </div>
-                <div className="flex justify-end">
+                <div className="flex items-center justify-end">
                   <Button type="button" size="xs" variant="ghost" onClick={dismissCompletion}>
                     <X aria-hidden="true" />
                     取消生成
@@ -1870,7 +1870,7 @@ export function RichTextEditor({
             ) : completion.status === 'ready' ? (
               <>
                 <p className="whitespace-pre-wrap text-foreground">{completion.text}</p>
-                <div className="flex justify-end gap-[var(--rui-space-1)]">
+                <div className="flex items-center justify-end gap-[var(--rui-space-1)]">
                   <Button type="button" size="xs" variant="ghost" onClick={dismissCompletion}>
                     拒绝
                   </Button>
@@ -1884,7 +1884,7 @@ export function RichTextEditor({
                 <p role="alert" className="text-destructive">
                   {completion.message}
                 </p>
-                <div className="flex justify-end gap-[var(--rui-space-1)]">
+                <div className="flex items-center justify-end gap-[var(--rui-space-1)]">
                   <Button type="button" size="xs" variant="ghost" onClick={dismissCompletion}>
                     关闭
                   </Button>

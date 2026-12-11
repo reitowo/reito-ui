@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Code2, FileDiff, MoreHorizontal, WrapText } from 'lucide-react';
 import { Button } from '../primitives/button.js';
-import { panelSurfaceClassName, panelToolbarClassName } from '../recipes/index.js';
+import { ChromeFrame } from '../recipes/index.js';
 import { cx } from './shared.js';
 
 export interface DiffSourceLine {
@@ -236,73 +236,70 @@ export function DiffViewer({
   }
 
   return (
-    <section
-      aria-label={filename}
-      data-slot="diff-viewer"
+    <ChromeFrame
+      slot="diff-viewer"
+      label={filename}
       data-view={activeView}
-      className={cx(
-        'min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] font-sans text-sm text-foreground',
-        panelSurfaceClassName,
-        className,
-      )}
-    >
-      <header
-        data-slot="diff-viewer-toolbar"
-        className={cx(panelToolbarClassName, 'justify-between bg-muted/25')}
-      >
-        <div className="flex min-w-0 items-center gap-2">
-          <FileDiff aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-          <h3 className="min-w-0 truncate font-medium" title={filename}>
-            {filename}
-          </h3>
-          {available && (
-            <p
-              aria-label={`新增 ${additions} 行，删除 ${removals} 行`}
-              className="flex shrink-0 gap-1.5 font-mono text-xs tabular-nums"
-            >
-              <span className="rounded-sm bg-success/10 px-1.5 py-0.5 text-success">
-                +{additions}
-              </span>
-              <span className="rounded-sm bg-destructive/10 px-1.5 py-0.5 text-destructive">
-                −{removals}
-              </span>
-            </p>
-          )}
-        </div>
-        <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)]">
-          <div role="group" aria-label="差异布局" className="flex gap-1">
+      className={className}
+      toolbarAsHeader
+      toolbarClassName="justify-between bg-muted/25"
+      toolbar={
+        <>
+          <div className="flex min-w-0 items-center gap-2">
+            <FileDiff aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            <h3 className="min-w-0 truncate font-medium" title={filename}>
+              {filename}
+            </h3>
+            {available && (
+              <p
+                aria-label={`新增 ${additions} 行，删除 ${removals} 行`}
+                className="flex shrink-0 gap-1.5 font-mono text-xs tabular-nums"
+              >
+                <span className="rounded-sm bg-success/10 px-1.5 py-0.5 text-success">
+                  +{additions}
+                </span>
+                <span className="rounded-sm bg-destructive/10 px-1.5 py-0.5 text-destructive">
+                  −{removals}
+                </span>
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-[var(--rui-content-gap-sm)]">
+            <div role="group" aria-label="差异布局" className="flex gap-1">
+              <Button
+                variant={activeView === 'inline' ? 'secondary' : 'ghost'}
+                size="sm"
+                aria-pressed={activeView === 'inline'}
+                disabled={!available}
+                onClick={() => changeView('inline')}
+              >
+                <Code2 aria-hidden="true" />
+                单列视图
+              </Button>
+              <Button
+                variant={activeView === 'split' ? 'secondary' : 'ghost'}
+                size="sm"
+                aria-pressed={activeView === 'split'}
+                disabled={!available}
+                onClick={() => changeView('split')}
+              >
+                并排视图
+              </Button>
+            </div>
             <Button
-              variant={activeView === 'inline' ? 'secondary' : 'ghost'}
+              variant="ghost"
               size="sm"
-              aria-pressed={activeView === 'inline'}
+              aria-pressed={wrap}
               disabled={!available}
-              onClick={() => changeView('inline')}
+              onClick={() => setWrap((value) => !value)}
             >
-              <Code2 aria-hidden="true" />
-              单列视图
-            </Button>
-            <Button
-              variant={activeView === 'split' ? 'secondary' : 'ghost'}
-              size="sm"
-              aria-pressed={activeView === 'split'}
-              disabled={!available}
-              onClick={() => changeView('split')}
-            >
-              并排视图
+              <WrapText aria-hidden="true" />
+              自动换行
             </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-pressed={wrap}
-            disabled={!available}
-            onClick={() => setWrap((value) => !value)}
-          >
-            <WrapText aria-hidden="true" />
-            自动换行
-          </Button>
-        </div>
-      </header>
+        </>
+      }
+    >
       {error ? (
         <div
           role="alert"
@@ -431,6 +428,6 @@ export function DiffViewer({
           </table>
         </div>
       )}
-    </section>
+    </ChromeFrame>
   );
 }

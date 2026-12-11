@@ -683,15 +683,12 @@
       ]
     },
     "tabs": {
-      "materials": [
-        "field"
-      ],
+      "materials": [],
       "componentTokens": [
-        "--rui-component-input-border-rest"
+        "--rui-component-toggle-pressed-bg"
       ],
       "semanticTokens": [
         "--rui-action-font-size",
-        "--rui-bg",
         "--rui-border",
         "--rui-border-width",
         "--rui-button-height",
@@ -701,14 +698,15 @@
         "--rui-control-elevation",
         "--rui-control-inset",
         "--rui-duration-fast",
-        "--rui-field-elevation",
+        "--rui-elevated",
         "--rui-focus",
         "--rui-focus-width",
+        "--rui-hover",
         "--rui-motion-easing-standard",
         "--rui-opacity-disabled",
         "--rui-outline-width",
-        "--rui-radius-control",
-        "--rui-radius-control-inset",
+        "--rui-radius-track",
+        "--rui-radius-track-inset",
         "--rui-surface",
         "--rui-text",
         "--rui-text-muted"
@@ -1546,27 +1544,19 @@
       ]
     },
     "activity-timeline": {
-      "materials": [
-        "panel"
-      ],
+      "materials": [],
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
-        "--rui-code-block-header-height",
         "--rui-container-lg",
         "--rui-content-padding",
         "--rui-control-height-sm",
         "--rui-danger",
         "--rui-focus",
-        "--rui-panel-backdrop",
         "--rui-radius-sm",
-        "--rui-radius-surface",
         "--rui-space-2",
         "--rui-success",
         "--rui-surface",
-        "--rui-surface-edge",
-        "--rui-surface-elevation",
-        "--rui-surface-fill",
         "--rui-text",
         "--rui-text-muted",
         "--rui-warning",
@@ -1968,7 +1958,6 @@
         "--rui-border",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
-        "--rui-code-block-header-height",
         "--rui-control-height",
         "--rui-control-height-xs",
         "--rui-danger",
@@ -2249,13 +2238,10 @@
       ]
     },
     "diff-viewer": {
-      "materials": [
-        "panel"
-      ],
+      "materials": [],
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
-        "--rui-border-width",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
@@ -2263,29 +2249,19 @@
         "--rui-danger",
         "--rui-focus-width",
         "--rui-line-interface",
-        "--rui-panel-backdrop",
         "--rui-radius-lg",
         "--rui-radius-sm",
-        "--rui-radius-surface",
         "--rui-success",
         "--rui-surface",
-        "--rui-surface-edge",
-        "--rui-surface-elevation",
-        "--rui-surface-fill",
-        "--rui-text",
         "--rui-text-muted",
-        "--rui-toolbar-height",
         "--rui-z-sticky"
       ]
     },
     "log-viewer": {
-      "materials": [
-        "panel"
-      ],
+      "materials": [],
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
-        "--rui-border-width",
         "--rui-cell-padding-x",
         "--rui-cell-padding-y",
         "--rui-content-gap-sm",
@@ -2293,21 +2269,13 @@
         "--rui-danger",
         "--rui-focus",
         "--rui-focus-width",
-        "--rui-panel-backdrop",
-        "--rui-radius-surface",
-        "--rui-surface-edge",
-        "--rui-surface-elevation",
-        "--rui-surface-fill",
         "--rui-text",
         "--rui-text-muted",
-        "--rui-toolbar-height",
         "--rui-warning"
       ]
     },
     "key-value-editor": {
-      "materials": [
-        "panel"
-      ],
+      "materials": [],
       "componentTokens": [],
       "semanticTokens": [
         "--rui-border",
@@ -2318,13 +2286,9 @@
         "--rui-danger",
         "--rui-focus",
         "--rui-focus-width",
-        "--rui-panel-backdrop",
-        "--rui-radius-lg",
-        "--rui-radius-surface",
         "--rui-space-1",
         "--rui-space-2",
-        "--rui-surface-edge",
-        "--rui-surface-elevation",
+        "--rui-surface",
         "--rui-surface-fill",
         "--rui-text",
         "--rui-text-muted"
@@ -2583,10 +2547,6 @@
         "name": "Slider"
       },
       {
-        "id": "tabs",
-        "name": "Tabs"
-      },
-      {
         "id": "terminal",
         "name": "Terminal 终端"
       },
@@ -2833,20 +2793,12 @@
         "name": "ColorPicker / ColorInput"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "input-tags",
         "name": "InputTags"
       },
       {
         "id": "listbox",
         "name": "Listbox"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "markdown-content",
@@ -3063,16 +3015,6 @@
       {
         "id": "workspace",
         "name": "Workspace 工作区布局"
-      }
-    ],
-    "--rui-code-block-header-height": [
-      {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
-        "id": "terminal",
-        "name": "Terminal 终端"
       }
     ],
     "--rui-color-picker-hue-gradient": [
@@ -3757,10 +3699,6 @@
         "name": "Select"
       },
       {
-        "id": "tabs",
-        "name": "Tabs"
-      },
-      {
         "id": "textarea",
         "name": "Textarea"
       }
@@ -4426,6 +4364,10 @@
       }
     ],
     "--rui-component-toggle-pressed-bg": [
+      {
+        "id": "tabs",
+        "name": "Tabs"
+      },
       {
         "id": "toggle",
         "name": "Toggle"
@@ -5549,6 +5491,10 @@
       {
         "id": "select",
         "name": "Select"
+      },
+      {
+        "id": "tabs",
+        "name": "Tabs"
       }
     ],
     "--rui-empty-padding": [
@@ -5657,10 +5603,6 @@
       {
         "id": "switch",
         "name": "Switch"
-      },
-      {
-        "id": "tabs",
-        "name": "Tabs"
       },
       {
         "id": "textarea",
@@ -6405,6 +6347,10 @@
       {
         "id": "sidebar",
         "name": "Sidebar"
+      },
+      {
+        "id": "tabs",
+        "name": "Tabs"
       },
       {
         "id": "tree",
@@ -7221,10 +7167,6 @@
     ],
     "--rui-panel-backdrop": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "alert",
         "name": "Alert"
       },
@@ -7249,24 +7191,12 @@
         "name": "DataTable 数据表格"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "kanban",
         "name": "Kanban 看板"
       },
       {
-        "id": "key-value-editor",
-        "name": "KeyValueEditor 键值编辑"
-      },
-      {
         "id": "knob",
         "name": "Knob"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "organization-chart",
@@ -7435,22 +7365,12 @@
         "name": "Slider"
       },
       {
-        "id": "tabs",
-        "name": "Tabs"
-      },
-      {
         "id": "toggle",
         "name": "Toggle"
       },
       {
         "id": "toggle-group",
         "name": "Toggle Group"
-      }
-    ],
-    "--rui-radius-control-inset": [
-      {
-        "id": "tabs",
-        "name": "Tabs"
       }
     ],
     "--rui-radius-full": [
@@ -7595,10 +7515,6 @@
       {
         "id": "kanban",
         "name": "Kanban 看板"
-      },
-      {
-        "id": "key-value-editor",
-        "name": "KeyValueEditor 键值编辑"
       },
       {
         "id": "order-list",
@@ -7747,10 +7663,6 @@
     ],
     "--rui-radius-surface": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "alert",
         "name": "Alert"
       },
@@ -7771,10 +7683,6 @@
         "name": "Dialog"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "empty",
         "name": "Empty"
       },
@@ -7787,16 +7695,8 @@
         "name": "Item"
       },
       {
-        "id": "key-value-editor",
-        "name": "KeyValueEditor 键值编辑"
-      },
-      {
         "id": "listbox",
         "name": "Listbox"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "organization-chart",
@@ -7835,6 +7735,18 @@
       {
         "id": "tree-select",
         "name": "TreeSelect 树选择"
+      }
+    ],
+    "--rui-radius-track": [
+      {
+        "id": "tabs",
+        "name": "Tabs"
+      }
+    ],
+    "--rui-radius-track-inset": [
+      {
+        "id": "tabs",
+        "name": "Tabs"
       }
     ],
     "--rui-radius-xs": [
@@ -8427,6 +8339,10 @@
         "name": "Kbd"
       },
       {
+        "id": "key-value-editor",
+        "name": "KeyValueEditor 键值编辑"
+      },
+      {
         "id": "markdown-content",
         "name": "MarkdownContent"
       },
@@ -8493,10 +8409,6 @@
     ],
     "--rui-surface-edge": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "alert",
         "name": "Alert"
       },
@@ -8521,10 +8433,6 @@
         "name": "DataTable 数据表格"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "kanban",
         "name": "Kanban 看板"
       },
@@ -8533,16 +8441,8 @@
         "name": "Kbd"
       },
       {
-        "id": "key-value-editor",
-        "name": "KeyValueEditor 键值编辑"
-      },
-      {
         "id": "knob",
         "name": "Knob"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "organization-chart",
@@ -8579,10 +8479,6 @@
     ],
     "--rui-surface-elevation": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "alert",
         "name": "Alert"
       },
@@ -8611,10 +8507,6 @@
         "name": "DataTable 数据表格"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "image-gallery",
         "name": "ImageGallery"
       },
@@ -8623,16 +8515,8 @@
         "name": "Kanban 看板"
       },
       {
-        "id": "key-value-editor",
-        "name": "KeyValueEditor 键值编辑"
-      },
-      {
         "id": "knob",
         "name": "Knob"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "organization-chart",
@@ -8669,10 +8553,6 @@
     ],
     "--rui-surface-fill": [
       {
-        "id": "activity-timeline",
-        "name": "ActivityTimeline 活动时间线"
-      },
-      {
         "id": "alert",
         "name": "Alert"
       },
@@ -8697,10 +8577,6 @@
         "name": "DataTable 数据表格"
       },
       {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
         "id": "kanban",
         "name": "Kanban 看板"
       },
@@ -8711,10 +8587,6 @@
       {
         "id": "knob",
         "name": "Knob"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
       },
       {
         "id": "organization-chart",
@@ -8981,10 +8853,6 @@
       {
         "id": "dialog",
         "name": "Dialog"
-      },
-      {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
       },
       {
         "id": "drawer",
@@ -9534,14 +9402,6 @@
       }
     ],
     "--rui-toolbar-height": [
-      {
-        "id": "diff-viewer",
-        "name": "DiffViewer 差异查看"
-      },
-      {
-        "id": "log-viewer",
-        "name": "LogViewer 日志查看"
-      },
       {
         "id": "workspace",
         "name": "Workspace 工作区布局"

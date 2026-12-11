@@ -14,6 +14,7 @@ export default defineConfig({
         basic: src('basic.ts'),
         complex: src('complex/index.ts'),
         content: src('content/index.ts'),
+        eslint: src('eslint.ts'),
       },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

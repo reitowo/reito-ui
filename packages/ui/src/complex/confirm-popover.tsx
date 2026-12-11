@@ -131,7 +131,7 @@ export function ConfirmPopover({
             </p>
           )}
         </div>
-        <div className="flex flex-wrap justify-end gap-[var(--rui-content-gap-sm)] border-t border-border px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]">
+        <div className="flex flex-wrap items-center justify-end gap-[var(--rui-content-gap-sm)] border-t border-border px-[var(--rui-compact-surface-padding-x)] py-[var(--rui-compact-surface-padding-y)]">
           <PopoverClose
             render={<Button type="button" variant="ghost" size="default" />}
             disabled={busy}

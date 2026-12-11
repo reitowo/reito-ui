@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  fieldElevationClassName,
-  focusRingClassName,
-  interactiveItemTransitionClassName,
-} from '../recipes/index.js';
+import { focusRingClassName, interactiveItemTransitionClassName } from '../recipes/index.js';
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { mergeStateClassName } from '../lib/utils.js';
@@ -31,7 +27,7 @@ const tabsListVariants = cva(
     'group-data-horizontal/tabs:justify-start group-data-horizontal/tabs:overflow-x-auto',
     'group-data-horizontal/tabs:[scrollbar-width:none]',
     // Surface
-    'rounded-[var(--rui-radius-control)]',
+    'rounded-[var(--rui-radius-track)]',
     // Spacing
     'p-[var(--rui-control-inset)]',
     // Typography
@@ -45,7 +41,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: ['bg-muted', fieldElevationClassName],
+        default: ['bg-[var(--rui-hover)] dark:bg-muted'],
         line: [
           'gap-[var(--rui-content-gap-sm)] bg-transparent',
           'group-data-horizontal/tabs:w-full',
@@ -99,7 +95,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
           // Spacing
           'gap-1.5',
           // Surface
-          'rounded-[var(--rui-radius-control-inset)] border border-transparent',
+          'rounded-[var(--rui-radius-track-inset)] border border-transparent',
           // Spacing
           'px-[var(--rui-button-padding-x)] py-0',
           // Typography
@@ -133,8 +129,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         'group-data-[variant=line]/tabs-list:data-active:bg-transparent',
         'dark:group-data-[variant=line]/tabs-list:data-active:border-transparent',
         'dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
-        'data-active:bg-background data-active:text-foreground',
-        'dark:data-active:border-[var(--rui-component-input-border-rest)] dark:data-active:bg-input/30 dark:data-active:text-foreground',
+        'data-active:bg-[var(--rui-elevated)] data-active:font-medium data-active:text-foreground',
+        'dark:data-active:bg-[var(--rui-component-toggle-pressed-bg)]',
         [
           // Layout
           'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity',

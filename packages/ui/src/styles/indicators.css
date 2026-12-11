@@ -68,8 +68,8 @@
   height: var(--active-tab-height, 0);
   translate: var(--active-tab-left, 0) var(--active-tab-top, 0);
   pointer-events: none;
-  border-radius: var(--rui-radius-control-inset);
-  background: var(--rui-bg);
+  border-radius: var(--rui-radius-track-inset);
+  background: var(--rui-elevated);
   box-shadow: var(--rui-control-elevation);
 }
 [data-slot='tabs-list'][data-animated] > [data-slot='tabs-trigger'][data-active] {

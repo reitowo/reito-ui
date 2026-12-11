@@ -244,7 +244,7 @@ export function Compare({
       className={cn('min-w-0 space-y-[var(--rui-content-gap-sm)]', className)}
     >
       {!images && (beforeLabel || afterLabel) && (
-        <div className="flex justify-between gap-[var(--rui-content-gap-sm)] text-xs text-muted-foreground">
+        <div className="flex items-center justify-between gap-[var(--rui-content-gap-sm)] text-xs text-muted-foreground">
           <span>{beforeText}</span>
           <span>{afterText}</span>
         </div>

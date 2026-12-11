@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SquareTerminal } from 'lucide-react';
 import type { ITerminalOptions, Terminal as Xterm } from '@xterm/xterm';
-import { panelSurfaceClassName } from '../recipes/index.js';
+import { ChromeFrame } from '../recipes/index.js';
 import { useRingTheme } from '../theme.js';
 import { cn } from '../lib/utils.js';
 
@@ -189,25 +189,19 @@ export function TerminalViewport({
   }, [connection, readOnly, scrollback]);
 
   return (
-    <section
-      data-slot="terminal-session"
-      aria-label={label}
+    <ChromeFrame
+      slot="terminal-session"
+      label={label}
       aria-busy={status === 'loading'}
-      className={cn(
-        'relative min-w-0 overflow-hidden rounded-[var(--rui-radius-lg)] text-foreground',
-        panelSurfaceClassName,
-        className,
-      )}
-    >
-      {showHeader && (
-        <header className="flex h-[var(--rui-code-block-header-height)] items-center justify-between gap-[var(--rui-space-2)] border-b border-border bg-card px-[var(--rui-space-3)]">
-          <div className="flex min-w-0 items-center gap-[var(--rui-space-2)]">
-            <SquareTerminal
-              className="size-3.5 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <span className="truncate text-xs font-medium text-foreground">{label}</span>
-          </div>
+      className={cn('relative', className)}
+      headerIcon={
+        showHeader ? (
+          <SquareTerminal className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        ) : undefined
+      }
+      headerTitle={showHeader ? label : undefined}
+      headerMeta={
+        showHeader ? (
           <div className="flex shrink-0 items-center gap-[var(--rui-space-1)] text-[length:var(--rui-text-2xs)] text-muted-foreground">
             <span
               aria-hidden="true"
@@ -222,8 +216,9 @@ export function TerminalViewport({
             />
             <span>{status === 'error' ? '异常' : readOnly ? '只读' : '就绪'}</span>
           </div>
-        </header>
-      )}
+        ) : undefined
+      }
+    >
       <div className="relative bg-[var(--rui-bg)] px-[var(--rui-space-4)] py-[var(--rui-space-3)]">
         <div
           ref={host}
@@ -238,7 +233,7 @@ export function TerminalViewport({
           </p>
         )}
       </div>
-    </section>
+    </ChromeFrame>
   );
 }
 

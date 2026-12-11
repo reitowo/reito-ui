@@ -497,7 +497,7 @@ export function TimeField({
                   当前范围与步进下没有可选时间
                 </p>
               )}
-              <div className="flex justify-end gap-2">
+              <div className="flex items-center justify-end gap-2">
                 <Button
                   type="button"
                   size="sm"

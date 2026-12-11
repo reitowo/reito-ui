@@ -818,7 +818,7 @@
     "$type": "shadow",
     "$value": [
       {
-        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.72 },
+        "color": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.22 },
         "offsetX": { "value": 0, "unit": "px" },
         "offsetY": { "value": 1, "unit": "px" },
         "blur": { "value": 0, "unit": "px" },

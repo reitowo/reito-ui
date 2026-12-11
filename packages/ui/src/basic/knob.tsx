@@ -252,7 +252,7 @@ export function Knob({
         {showRange && (
           <div
             data-slot="knob-range"
-            className="-mt-[var(--rui-space-1)] flex w-full justify-between px-[var(--rui-space-1)] text-xs tabular-nums text-muted-foreground"
+            className="-mt-[var(--rui-space-1)] flex w-full items-center justify-between px-[var(--rui-space-1)] text-xs tabular-nums text-muted-foreground"
           >
             <span>{formatValue(safeMin)}</span>
             <span>{formatValue(safeMax)}</span>

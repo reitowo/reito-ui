@@ -888,7 +888,7 @@ function RecordTable<TData>({
           </span>
         )}
         {editMode === 'cell' && (
-          <div className="flex justify-end gap-[var(--rui-space-1)]">
+          <div className="flex items-center justify-end gap-[var(--rui-space-1)]">
             <Button
               variant="ghost"
               size="icon-xs"
@@ -1100,7 +1100,7 @@ function RecordTable<TData>({
           >
             {!grouped &&
               (currentEditing?.rowId === row.id ? (
-                <div className="flex justify-end gap-[var(--rui-space-1)]">
+                <div className="flex items-center justify-end gap-[var(--rui-space-1)]">
                   <Button
                     variant="ghost"
                     size="icon-xs"

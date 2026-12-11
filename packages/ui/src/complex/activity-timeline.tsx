@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } 
 import { Activity } from 'lucide-react';
 import { Button } from '../primitives/button.js';
 import { cn } from '../lib/utils.js';
-import { panelSurfaceClassName } from '../recipes/index.js';
+import { ChromeFrame } from '../recipes/index.js';
 
 export type ActivityTimelineTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
@@ -169,29 +169,44 @@ export function ActivityTimeline({
   }
 
   return (
-    <section
-      data-slot="activity-timeline"
-      aria-label={label}
-      className={cn(
-        'w-full min-w-0 overflow-hidden rounded-[var(--rui-radius-surface)] text-sm',
-        panelSurfaceClassName,
-        className,
-      )}
-    >
-      {showHeader && (
-        <header
-          data-slot="activity-timeline-header"
-          className="flex h-[var(--rui-code-block-header-height)] items-center justify-between gap-3 border-b border-border bg-card px-3"
-        >
-          <span className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
-            <Activity className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="truncate">{label}</span>
-          </span>
-          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+    <ChromeFrame
+      slot="activity-timeline"
+      label={label}
+      className={cn('w-full', className)}
+      headerIcon={
+        showHeader ? (
+          <Activity className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        ) : undefined
+      }
+      headerTitle={showHeader ? label : undefined}
+      headerMeta={
+        showHeader ? (
+          <span className="text-xs tabular-nums text-muted-foreground">
             {summary ?? `${lanes.length} 条泳道 · ${visible.length} 个阶段 · ${time(to)}`}
           </span>
-        </header>
-      )}
+        ) : undefined
+      }
+      footerId={detailsId}
+      footer={
+        selected ? (
+          renderDetails ? (
+            renderDetails(selected)
+          ) : (
+            <output className="flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                {selectedLane && (
+                  <span className="text-muted-foreground">{selectedLane.label}</span>
+                )}
+                <span className="font-medium text-foreground">{selected.label}</span>
+              </span>
+              <span className="font-mono tabular-nums text-muted-foreground">
+                {describeTime(selected)}
+              </span>
+            </output>
+          )
+        ) : undefined
+      }
+    >
       {visible.length ? (
         <div data-slot="activity-timeline-viewport" className="isolate overflow-x-auto">
           <div className="min-w-[var(--rui-container-lg)]">
@@ -309,25 +324,6 @@ export function ActivityTimeline({
           {emptyMessage}
         </p>
       )}
-      {selected && (
-        <div id={detailsId} className="border-t border-border bg-card px-3 py-2 text-xs">
-          {renderDetails ? (
-            renderDetails(selected)
-          ) : (
-            <output className="flex flex-wrap items-center justify-between gap-2">
-              <span className="flex items-center gap-2">
-                {selectedLane && (
-                  <span className="text-muted-foreground">{selectedLane.label}</span>
-                )}
-                <span className="font-medium text-foreground">{selected.label}</span>
-              </span>
-              <span className="font-mono tabular-nums text-muted-foreground">
-                {describeTime(selected)}
-              </span>
-            </output>
-          )}
-        </div>
-      )}
-    </section>
+    </ChromeFrame>
   );
 }

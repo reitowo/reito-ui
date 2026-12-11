@@ -625,6 +625,11 @@
       }
     }
   },
+  "chrome-header-height": {
+    "$type": "dimension",
+    "$description": "Shared information header height for viewer and developer chrome frames.",
+    "$value": "{density.dense.toolbar-height}"
+  },
   "code-block-header-inset-start": {
     "$type": "dimension",
     "$value": {

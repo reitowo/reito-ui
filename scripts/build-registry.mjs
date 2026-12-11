@@ -13,7 +13,7 @@ const checkMode = process.argv.includes('--check');
 const REGISTRY_NAMESPACE = '@ringkits';
 const REGISTRY_SCHEMA = 'https://ui.shadcn.com/schema/registry.json';
 const ITEM_SCHEMA = 'https://ui.shadcn.com/schema/registry-item.json';
-const HOMEPAGE = 'https://ringkits.github.io/ui/';
+const HOMEPAGE = 'https://ui.reito.fun/';
 
 const BUNDLED_CHILDREN = {
   'basic/combobox': ['primitives/combobox-parts.tsx', 'basic/combobox-multiple.tsx', 'basic/combobox-remote.tsx', 'basic/combobox-remote-multiple.tsx', 'basic/combobox-options.tsx'],
@@ -288,6 +288,7 @@ async function generateRegistry() {
   const stylesIndexCss = [
     "@import 'tw-animate-css';",
     "@import '@fontsource-variable/inter/index.css';",
+    "@import '@fontsource-variable/geist-mono/index.css';",
     "@import './tokens.css';",
     "@import './tailwind.css';",
     ...styleRawCssFiles.map((f) => `@import './${f}';`),
@@ -323,7 +324,7 @@ async function generateRegistry() {
     type: 'registry:style',
     title: 'Ring UI Styles & Tokens',
     description: 'Ring UI theme tokens CSS, Tailwind v4 semantic bridge, surface/scrollbar/motion utilities, and dark/dense custom variants.',
-    dependencies: ['@fontsource-variable/inter', 'tw-animate-css'],
+    dependencies: ['@fontsource-variable/geist-mono', '@fontsource-variable/inter', 'tw-animate-css'],
     files: [
       {
         path: 'registry/ringkits/styles/ring-ui/index.css',
@@ -458,7 +459,9 @@ async function generateRegistry() {
     baseRegistryDeps: [`${REGISTRY_NAMESPACE}/ring-styles`, `${REGISTRY_NAMESPACE}/ring-utils`],
   });
 
-  const recipeFiles = (await readdir(path.join(uiSrc, 'recipes'))).filter((f) => f.endsWith('.ts')).sort();
+  const recipeFiles = (await readdir(path.join(uiSrc, 'recipes')))
+    .filter((f) => f.endsWith('.ts') || f.endsWith('.tsx'))
+    .sort();
   const ringRecipesItem = await buildSourceBundleItem({
     name: 'ring-recipes',
     type: 'registry:lib',
@@ -488,6 +491,46 @@ async function generateRegistry() {
     });
     items.push(item);
   }
+
+  // 4. Build installable page blocks from maintained single-source recipes.
+  const workbenchBlockContent = await readFile(path.join(root, 'skills/ring-ui/assets/workbench.tsx'), 'utf8');
+  const settingsBlockContent = await readFile(path.join(root, 'skills/ring-ui/assets/settings.tsx'), 'utf8');
+  items.push(
+    {
+      $schema: ITEM_SCHEMA,
+      name: 'block-records-page',
+      type: 'registry:block',
+      title: 'Records & Operations Page Block',
+      description:
+        'Complete Ring UI records/operations page with DashboardGroup, Page/Panel regions, filters, ItemGroup, Empty, and Dialog using zero application CSS.',
+      dependencies: ['@ringkits/tokens', '@ringkits/ui', 'lucide-react'],
+      files: [
+        {
+          path: 'registry/ringkits/blocks/records-page.tsx',
+          type: 'registry:block',
+          target: 'components/blocks/records-page.tsx',
+          content: workbenchBlockContent,
+        },
+      ],
+    },
+    {
+      $schema: ITEM_SCHEMA,
+      name: 'block-settings-page',
+      type: 'registry:block',
+      title: 'Workspace Settings Page Block',
+      description:
+        'Complete Ring UI settings page using Page, Stack, SettingsSection, SettingsRow, Input, SelectInput, and Switch with zero application CSS.',
+      dependencies: ['@ringkits/tokens', '@ringkits/ui'],
+      files: [
+        {
+          path: 'registry/ringkits/blocks/settings-page.tsx',
+          type: 'registry:block',
+          target: 'components/blocks/settings-page.tsx',
+          content: settingsBlockContent,
+        },
+      ],
+    },
+  );
 
   const registryIndex = {
     $schema: REGISTRY_SCHEMA,

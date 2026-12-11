@@ -314,5 +314,18 @@
         "scale": "size"
       }
     }
+  },
+  "chrome-header-height": {
+    "$type": "dimension",
+    "$description": "Shared information header height for viewer and developer chrome frames.",
+    "$value": {
+      "value": 36,
+      "unit": "px"
+    },
+    "$extensions": {
+      "ring": {
+        "scale": "size"
+      }
+    }
   }
 }

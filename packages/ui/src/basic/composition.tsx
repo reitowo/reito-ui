@@ -183,8 +183,10 @@ function PageContent({ gap, ...props }: ComponentProps<typeof Stack>) {
   return <Stack data-slot="page-content" gap={gap ?? inheritedGap} {...props} />;
 }
 
+type HeaderShortcut = HeaderContent | { title?: undefined; description?: never; actions?: never };
+
 export type PageProps = Omit<ComponentProps<'section'>, 'title'> &
-  Partial<HeaderContent> & { gap?: ContentGap; inset?: boolean };
+  HeaderShortcut & { gap?: ContentGap; inset?: boolean };
 
 /** Page owns the outer edge and header-to-content gap; explicit slots never add another content wrapper. */
 function PageRoot({
@@ -306,7 +308,7 @@ function PanelFooter({ children, className, ...props }: ComponentProps<'div'>) {
 }
 
 export type PanelProps = Omit<ComponentProps<'section'>, 'title'> &
-  Partial<HeaderContent> & {
+  HeaderShortcut & {
     footer?: ReactNode;
     flush?: boolean;
   };

@@ -6,11 +6,11 @@ import {
   Blocks,
   Braces,
   Check,
-  CheckCheck,
   ExternalLink,
   FileText,
   PanelLeft,
   Plus,
+  RotateCcw,
   Search,
   Sparkles,
 } from 'lucide-react';
@@ -158,9 +158,18 @@ function WorkspacePreview({ onOpenTokens }: { onOpenTokens: () => void }) {
                               <div className="text-xs text-muted-foreground">{task.area}</div>
                             </DataTable.Cell>
                             <DataTable.Cell>
-                              <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
-                                {task.done && <Check className="size-3" />}
-                                {task.done ? '已完成' : '待处理'}
+                              <span className="inline-flex items-center gap-2 whitespace-nowrap text-xs">
+                                <span
+                                  aria-hidden="true"
+                                  className={
+                                    task.done
+                                      ? 'size-1.5 shrink-0 rounded-full bg-[var(--rui-success)]'
+                                      : 'size-1.5 shrink-0 rounded-full bg-muted-foreground/50'
+                                  }
+                                />
+                                <span className={task.done ? 'text-foreground' : 'text-muted-foreground'}>
+                                  {task.done ? '已完成' : '待处理'}
+                                </span>
                               </span>
                             </DataTable.Cell>
                             <DataTable.Cell className="text-right">
@@ -176,7 +185,7 @@ function WorkspacePreview({ onOpenTokens }: { onOpenTokens: () => void }) {
                                   )
                                 }
                               >
-                                <CheckCheck />
+                                {task.done ? <RotateCcw /> : <Check />}
                               </Button>
                             </DataTable.Cell>
                           </DataTable.Row>
@@ -205,7 +214,7 @@ function WorkspacePreview({ onOpenTokens }: { onOpenTokens: () => void }) {
                       <Label htmlFor="home-autosave">自动保存</Label>
                       <Switch id="home-autosave" checked={autosave} onCheckedChange={setAutosave} />
                     </div>
-                    <div className="mt-3 flex justify-between text-xs text-muted-foreground">
+                    <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                       <span>示例进度</span>
                       <span>
                         {completed} / {tasks.length}
@@ -317,7 +326,7 @@ export function Home() {
               中性灰阶、克制的边界、明确的焦点。颜色、间距、尺寸与 <code>--rui-radius</code>{' '}
               来自共享 tokens，深浅主题从控件延伸到浮层。
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Button variant="outline" onClick={() => setTokensOpen(true)}>
                 查看设计变量
                 <ArrowRight />
@@ -329,7 +338,7 @@ export function Home() {
             </div>
           </div>
           <div className="home-token-panel">
-            <div className="flex justify-between text-sm">
+            <div className="flex items-center justify-between text-sm">
               <span>一个主题，所有组件</span>
               <ThemeSwatchLabel />
             </div>
@@ -339,7 +348,7 @@ export function Home() {
               <div className="bg-muted">辅助</div>
               <div className="bg-primary text-primary-foreground">操作</div>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Button>主要操作</Button>
               <Button variant="outline">次要操作</Button>
               <Badge variant="secondary">共享样式</Badge>
@@ -357,7 +366,7 @@ export function Home() {
               通过 npm 安装组件与设计 tokens，在应用入口引入样式即可使用。仓库同时提供
               Storybook、统一组件文档和应用模板。
             </p>
-            <div className="mt-5 flex flex-wrap gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <SiteLink className="home-link" href={sitePath('docs/installation')}>
                 安装说明
                 <ArrowRight className="size-3" />
@@ -415,7 +424,7 @@ export function Home() {
         <section className="home-container home-closing">
           <h2>先试用，再组合。</h2>
           <p>在文档中试用组件，在模板中体验完整工作流程。</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <ActionLink href={sitePath('docs/components')}>
               打开组件库
               <ArrowRight />

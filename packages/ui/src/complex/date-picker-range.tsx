@@ -272,7 +272,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
             {invalid}
           </p>
         )}
-        <div className="flex flex-wrap justify-between gap-[var(--rui-space-2)] border-t border-border pt-[var(--rui-compact-surface-padding-y)]">
+        <div className="flex flex-wrap items-center justify-between gap-[var(--rui-space-2)] border-t border-border pt-[var(--rui-compact-surface-padding-y)]">
           <Button
             variant="ghost"
             size="sm"

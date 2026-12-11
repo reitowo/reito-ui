@@ -27,6 +27,17 @@ for (const file of (await Promise.all(['packages/ui/src','apps/lab/src','apps/wo
     ts.forEachChild(node, inspectControl);
   }
   inspectControl(source);
+  // A justified flex row must say how its children align vertically; the default stretch
+  // top-aligns text of different sizes, so a muted caption sits higher than its label.
+  for (const [index, line] of content.split('\n').entries()) {
+    for (const [, classes] of line.matchAll(/className=["'`{]+([^"'`}]*)/g)) {
+      const tokens = classes.split(/\s+/).map((token) => token.replace(/^[\w-]+:/, ''));
+      const row = tokens.includes('flex') || tokens.includes('inline-flex');
+      const justified = tokens.some((token) => /^justify-(between|end|center|around|evenly)$/.test(token));
+      const aligned = tokens.some((token) => /^(items-|flex-col|self-)/.test(token));
+      if (row && justified && !aligned) problems.push(`${file}:${index + 1}: justified flex row needs items-center or items-baseline`);
+    }
+  }
   if (/\b(?:NativeSelect|NativeSelectOption|NativeSelectOptGroup)\b|<select\b|from\s+['"][^'"]*\/(?:native|native-select)(?:\.js)?['"]/.test(content)) {
     problems.push(`${file}: use SelectInput or Select; browser picker compatibility components are not part of this library`);
   }
@@ -42,6 +53,11 @@ for (const file of (await Promise.all(['packages/ui/src/primitives','packages/ui
 for (const file of styles) for (const [,name] of (await readFile(file, 'utf8')).matchAll(/(--rui-[\w-]+)\s*:/g)) defined.add(name);
 for (const file of styles) {
   const content = await readFile(file, 'utf8');
+  for (const [index, line] of content.split('\n').entries()) {
+    if (/display:\s*(inline-)?flex\b/.test(line) && /justify-content:\s*(space-between|flex-end|end|center|space-around|space-evenly)/.test(line) && !/align-items|flex-direction:\s*column/.test(line)) {
+      problems.push(`${file}:${index + 1}: justified flex row needs align-items`);
+    }
+  }
   for (const [,name] of content.matchAll(/var\((--rui-[\w-]+)/g)) if (!defined.has(name)) problems.push(`${file}: undefined token ${name}`);
   if (/(?:#[\da-f]{3,8}\b|\brgba?\(\s*\d|\bhsla?\(\s*\d)/i.test(content)) problems.push(`${file}: raw palette color; use semantic tokens`);
 }

@@ -35,9 +35,31 @@ description: 让 Cursor、Claude Code 等编码助手读取 llms.txt、整站 Ma
 只使用公开组件与语义 token；普通页面不写应用 CSS、间距或排版 utility。
 ```
 
+## 整页 Blocks（推荐优先安装）
+
+与其让 AI 从零拼 `div`，不如直接把标准页面骨架装进项目，再替换业务字段和接口回调：
+
+```bash
+# 记录与管理页（含侧栏、筛选、列表、空态与弹窗，零应用 CSS）
+npx shadcn@latest add {{SITE_URL}}/r/block-records-page.json
+
+# 工作区设置页（含 Page、SettingsSection、SettingsRow 与表单控件）
+npx shadcn@latest add {{SITE_URL}}/r/block-settings-page.json
+```
+
+## 消费端 ESLint 护栏
+
+在业务项目的 `eslint.config.js` 中直接启用 `@ringkits/ui/eslint`，让 IDE 和 CI 自动拦截裸 `<button>`/`<input>`、不存在的 `--rui-*` token 和 Radix 旧写法 `asChild`：
+
+```js
+import ringUi from '@ringkits/ui/eslint';
+
+export default [ringUi.configs.recommended];
+```
+
 ## 可安装的 Skill
 
-仓库提供一份可携带的 agent skill：[`skills/ring-ui`](https://github.com/ringkits/ui/tree/main/skills/ring-ui)。它包含核心规则、按任务路由的布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与一份只用公开组件的可执行页面 `workbench.tsx`。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/ring-ui` 或 `.claude/skills/ring-ui`）即可。
+仓库提供一份可携带的 agent skill：[`skills/ring-ui`](https://github.com/ringkits/ui/tree/main/skills/ring-ui)。它包含核心工作流、自动同步的 97 组件速查表、合法 Token 白名单、布局参考（dashboard、settings）、[设计契约](/docs/design-contract) 与可执行整页骨架（`workbench.tsx`、`settings.tsx`）。把整个目录复制到助手的 skills 目录（例如 `.cursor/skills/ring-ui` 或 `.claude/skills/ring-ui`）即可。
 
 ## 使用边界
 

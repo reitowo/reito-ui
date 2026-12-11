@@ -1,4 +1,11 @@
 export {
+  ChromeFrame,
+  chromeFooterClassName,
+  chromeHeaderClassName,
+  chromeRootClassName,
+  type ChromeFrameProps,
+} from './chrome-frame.js';
+export {
   controlDestructiveElevationClassName,
   controlGhostSurfaceClassName,
   controlOutlineSurfaceClassName,
