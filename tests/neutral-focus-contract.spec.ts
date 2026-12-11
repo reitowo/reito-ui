@@ -19,12 +19,15 @@ for (const theme of ['dark', 'light'])
         ];
         for (const item of cases) {
           await page.goto('/docs/components/' + item.id);
-          const control = page
+          const located = page
             .locator('.site-preview-stage')
             .locator(item.selector)
             .filter({ hasText: item.id === 'button' ? item.label : undefined })
             .first();
-          await expect(control).toBeVisible();
+          await expect(located).toBeVisible();
+          // Pin the exact element so later preview renders cannot re-target a same-named control.
+          await located.evaluate((node) => node.setAttribute('data-focus-under-test', ''));
+          const control = page.locator('[data-focus-under-test]');
           await control.click();
           if (item.id === 'select') {
             await expect(page.getByRole('listbox')).toBeVisible();

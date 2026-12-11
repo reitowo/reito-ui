@@ -23,7 +23,11 @@ test('one React Router application owns links and browser history', async ({ pag
     .getByRole('link', { name: '组件', exact: true })
     .click();
   await expect(page).toHaveURL(/\/docs\/components$/);
-  await page.locator('.docs-guide-collection > .docs-collection-trigger').click();
+  await page
+    .locator('.docs-guide-collection > .docs-collection-trigger')
+    .filter({ hasText: '文档' })
+    .first()
+    .click();
   const navigation = page.getByRole('navigation', { name: '文档导航' });
   await navigation.getByRole('link', { name: '安装', exact: true }).click();
   await expect(page.getByRole('heading', { name: '安装', level: 1 })).toBeVisible();
@@ -32,7 +36,7 @@ test('one React Router application owns links and browser history', async ({ pag
   await page.goForward();
   await expect(page.getByRole('heading', { name: '安装', level: 1 })).toBeVisible();
   expect(await page.evaluate(() => (window as any).__routerDocument)).toBe('same-document');
-  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link')).toHaveCount(2);
+  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link')).toHaveCount(4);
 });
 
 test('component directory filters and opens the unified preview, source and documentation', async ({

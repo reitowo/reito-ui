@@ -94,13 +94,13 @@ test('xterm renders ANSI output and returns keyboard input to the host transport
     });
   });
   await story(page, '复杂-terminalprompt-命令交互--tty-session');
-  const terminal = page.getByRole('region', { name: '本地终端示例' });
-  await expect(terminal.locator('.xterm-rows')).toContainText('本地构建完成');
-  await expect(terminal.locator('.xterm-fg-2')).toContainText('✓');
+  const terminal = page.getByRole('region', { name: '本地终端 · zsh' });
+  await expect(terminal.locator('.xterm-rows')).toContainText('tokens:audit');
+  await expect(terminal.locator('.xterm-fg-2').first()).toContainText('✓');
   await terminal.locator('.xterm-helper-textarea').focus();
   await page.keyboard.type('help');
   await page.keyboard.press('Enter');
-  await expect(terminal.locator('.xterm-rows')).toContainText('显示帮助');
+  await expect(terminal.locator('.xterm-rows')).toContainText('显示可用示例命令');
 });
 
 test('kanban enforces column capacity through the keyboard move path', async ({ page }) => {
